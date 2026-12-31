@@ -1,0 +1,402 @@
+/* Màn Chat: screens/Chat.tsx, components/chat/**. Lớp riêng tiền tố ch-.
+   Tông Sơn Thủy: thân là tờ giấy sương dưới hàng tab, danh sách tin là ô đá mực lõm như chat bang;
+   tin người khác là bong bóng đá, tin của mình là giấy; tin Hệ Thống là dải kim nhũ trầm ở giữa có nhãn son. Không glow, không màu chói.
+   Sticker và huy hiệu bang dùng lớp gd- của guild.css (Chat.tsx nạp kèm). */
+
+.ch-screen {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(180deg, rgba(14, 20, 19, 0) 0%, rgba(14, 20, 19, 0.85) 240px, var(--color-ink) 400px),
+    radial-gradient(120% 60% at 50% -10%, #3c5650 0%, #1a2726 60%, var(--color-ink) 100%);
+}
+
+.ch-mock {
+  margin: -4px 12px 6px;
+  padding: 2px 8px;
+  border: 1.5px dashed rgba(216, 187, 114, 0.5);
+  border-radius: 8px;
+  color: var(--color-gold);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ch-body { margin-bottom: 6px; }
+/* Bốn tab một hàng như hd-tabs-many của màn Tướng: chữ không xuống dòng. */
+
+/* Trạng thái nối */
+.ch-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 4px;
+  color: var(--color-inkmuted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.ch-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-inkmuted); }
+.ch-dot[data-status="online"] { background: var(--color-ngoc-deep); }
+.ch-dot[data-status="offline"], .ch-dot[data-status="closed"] { background: var(--color-son); }
+.ch-link { color: var(--color-ngoc-deep); font-weight: 800; text-decoration: underline; }
+
+/* Danh sách tin */
+.ch-list-wrap { position: relative; display: flex; flex: 1; min-height: 0; flex-direction: column; }
+.ch-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 6px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(27, 38, 37, 0.9), rgba(14, 20, 19, 0.95)), var(--tex-stone);
+  background-size: 100% 100%, 320px 320px;
+}
+.ch-empty {
+  margin: 24px 10px;
+  color: var(--color-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+.ch-body > .ch-empty { color: var(--color-inkmuted); }
+
+.ch-msg { display: flex; align-items: flex-start; gap: 6px; margin-top: 2px; }
+.ch-msg.has-head { margin-top: 10px; }
+.ch-msg.is-me { justify-content: flex-end; }
+.ch-msg-ava { flex: none; width: 34px; }
+.ch-face { flex: none; }
+.ch-msg-body { display: flex; flex-direction: column; align-items: flex-start; max-width: 80%; min-width: 0; }
+.ch-msg.is-me .ch-msg-body { align-items: flex-end; }
+.ch-msg-name {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  margin-bottom: 2px;
+  color: var(--color-cream);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.ch-name-btn { min-width: 0; max-width: 200px; color: var(--mist, #c9d6cf); font-weight: 800; text-align: left; }
+.ch-name-btn:active { color: var(--color-gold); }
+.ch-time { color: var(--color-muted); font-size: 10px; font-weight: 600; }
+.ch-bubble {
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 4px 12px 12px 12px;
+  background: var(--color-panel-3);
+  color: var(--color-cream);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.ch-bubble.has-att { padding: 6px; }
+.ch-bubble.has-att .ch-text { padding: 0 4px 5px; }
+.ch-text { white-space: pre-wrap; word-break: break-word; }
+.ch-msg.is-me .ch-bubble {
+  border-radius: 12px 4px 12px 12px;
+  background-color: #d6e7de;
+  background-image: var(--tex-paper);
+  background-size: 320px 320px;
+  color: var(--color-inkbrown);
+}
+.ch-msg-sticker { margin-top: -2px; }
+.ch-msg-note { margin-top: 1px; color: var(--color-muted); font-size: 10px; font-weight: 600; }
+.ch-msg-note.is-fail { color: var(--color-lose); }
+
+.ch-sys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 10px 4px 6px;
+  padding: 5px 9px;
+  border: 1.5px solid rgba(216, 187, 114, 0.45);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(140, 114, 52, 0.28), rgba(140, 114, 52, 0.1));
+  color: var(--color-paper);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ch-sys-tag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--color-son-deep);
+  color: var(--color-cream);
+  font-family: var(--font-brush);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.ch-sys-text { flex: 1 1 180px; min-width: 0; word-break: break-word; }
+.ch-sys-time { margin-left: auto; color: var(--color-muted); font-size: 10px; }
+
+.ch-new-below {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 3px 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-ngoc);
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 2px 0 rgba(6, 10, 9, 0.7);
+  animation: ch-in 0.18s ease-out both;
+}
+
+/* Đính kèm */
+.ch-att {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 232px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 9px;
+  background-color: var(--color-paper);
+  background-image: var(--tex-paper);
+  background-size: 320px 320px;
+  color: var(--color-inkbrown);
+  font-size: 12px;
+}
+.ch-msg.is-me .ch-att { background-color: var(--color-paper-2); }
+.ch-att-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  color: var(--color-inkmuted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.ch-att-meta b { color: var(--color-inkbrown); }
+.ch-att-tag { color: var(--color-gold-deep); }
+.ch-att-team { flex-direction: column; align-items: stretch; gap: 0; }
+.ch-att-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.ch-att-unit { position: relative; width: 100%; }
+.ch-att-lv {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(14, 20, 19, 0.82);
+  color: var(--color-cream);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ch-att-clip { text-align: left; }
+.ch-clip-film {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(180deg, var(--color-ink) 0 5px, transparent 5px 9px) left 2px top 0 / 4px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--color-ink) 0 5px, transparent 5px 9px) right 2px top 0 / 4px 100% no-repeat,
+    linear-gradient(160deg, #3c5650, #1b2625);
+}
+.ch-clip-play {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 12px solid var(--color-paper);
+}
+.ch-att-guild { width: 250px; }
+/* Xin vào: Ngọc Bài cỡ sm (bản trơn), chữ dài như "Sếp đã có bang" co rồi xuống hai dòng trong nút. */
+.ch-join { flex: none; width: 96px; }
+
+/* Ô soạn */
+.ch-compose { display: flex; flex-direction: column; gap: 5px; padding-top: 6px; }
+.ch-input-row { display: flex; align-items: stretch; gap: 5px; }
+.ch-tool {
+  flex: none;
+  padding: 0 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-panel-3);
+  color: var(--color-cream);
+  font-size: 12px;
+  font-weight: 800;
+}
+.ch-tool.is-on { background: var(--color-ngoc-deep); }
+.ch-field { position: relative; display: flex; flex: 1; min-width: 0; }
+.ch-field input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 44px 8px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: #fbfcf8;
+  color: var(--color-inkbrown);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ch-field input::placeholder { color: var(--color-inkmuted); font-weight: 500; }
+.ch-field input:focus { outline: 2px solid var(--color-ngoc); outline-offset: 0; }
+.ch-count {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-inkmuted);
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ch-count.is-near { color: var(--color-gold-deep); }
+.ch-count.is-full { color: var(--color-son-deep); }
+.ch-send { flex: none; min-width: 64px; }
+.ch-wait-note, .ch-readonly {
+  color: var(--color-inkmuted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.ch-readonly { padding: 8px 4px 2px; }
+.ch-muted {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--color-son-deep);
+  border-radius: 10px;
+  background: rgba(200, 64, 44, 0.12);
+  color: var(--color-son-deep);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.ch-err {
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(132, 37, 26, 0.85);
+  color: var(--color-cream);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.ch-att-preview {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1.5px dashed var(--color-line);
+  border-radius: 10px;
+  background: rgba(28, 40, 38, 0.06);
+}
+.ch-att-preview .ch-att { width: 100%; }
+.ch-att-x {
+  flex: none;
+  padding: 4px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-panel-3);
+  color: var(--color-cream);
+  font-size: 12px;
+  font-weight: 800;
+}
+.ch-stickers { margin-top: 0; max-height: 180px; }
+.ch-recruit-btn { align-self: center; min-width: 150px; }
+
+/* Menu đính kèm, chọn tướng */
+.ch-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 10px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-paper-2);
+  text-align: left;
+}
+.ch-menu-item b { font-size: 14px; font-weight: 900; }
+.ch-menu-item span { color: var(--color-inkmuted); font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+.ch-menu-item:active { background: var(--color-paper-3); }
+.ch-menu-item.is-note { border-style: dashed; background: transparent; }
+.ch-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.ch-hero-cell { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; }
+.ch-report-quote {
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--color-son);
+  background: rgba(28, 40, 38, 0.06);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+/* Riêng */
+.ch-dm-list { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 6px; overflow-y: auto; padding: 2px 0 4px; }
+.ch-dm-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 11px;
+  background: var(--color-paper-2);
+}
+.ch-dm-row:active { background: var(--color-paper-3); }
+.ch-dm-row.is-unread { border-color: var(--color-son-deep); box-shadow: inset 3px 0 0 var(--color-son); }
+.ch-dm-last {
+  display: block;
+  overflow: hidden;
+  color: var(--color-inkmuted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.ch-unread {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-son);
+  color: var(--color-cream);
+  font-size: 11px;
+  font-weight: 900;
+}
+.ch-dm-head { display: flex; align-items: center; gap: 7px; padding: 0 2px 6px; }
+.ch-dm-back { flex: none; }
+
+/* Nút chia sẻ ở màn khác */
+/* Nút Khoe ở thanh đầu màn: Mộc Bài sm sát mép để chừa chỗ cho tên màn và chip tiền. */
+.ch-share-btn { flex: none; --padL: 0px; --padR: 0px; }
+
+@keyframes ch-in {
+  from { opacity: 0; transform: translate(-50%, 6px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-new-below { animation: none; }
+}
+:root[data-reduce-motion] .ch-new-below { animation: none; }
+
+/* Tab kênh ở hàng đáy ScreenShell, viên rộng theo chữ (Tuyển Bang, Hệ Thống dài hơn Riêng). */
+.ch-screen .shell-tab { flex: 1 1 auto; padding: 0 6px; }

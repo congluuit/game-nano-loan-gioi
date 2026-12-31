@@ -1,0 +1,357 @@
+{
+  "$comment": "Chữ màn Nhà Thành Thiên Thư. buildings theo BuildingId (apps/game/src/app/home/buildings.ts), unlock theo FeatureId có stage lớn hơn 0 (unlocks.json). Luật viết",
+  "buildings": {
+    "campaign": {
+      "name": "Cổng Thành",
+      "sub": "Chiến dịch, ải kế tiếp",
+      "locked": [
+        "Cổng đang sơn lại. Thợ bảo sơn khô thì mở, sơn thì chưa mua.",
+        "Bảo vệ đi ăn trưa, cổng tự khóa theo quy trình."
+      ]
+    },
+    "idle": {
+      "name": "Rương Treo Máy",
+      "sub": "Lương chảy cả khi ngủ",
+      "locked": [
+        "Rương đang treo máy giùm thợ. Thợ đi ngủ trước rồi.",
+        "Chìa khóa rương bị gộp sang server bên kia."
+      ]
+    },
+    "summon": {
+      "name": "Miếu Chiêu Mộ",
+      "sub": "Gọi tướng, cầu tỷ lệ",
+      "locked": [
+        "Miếu đang chỉnh tỷ lệ. Chỉnh xong vẫn thấp như cũ.",
+        "Thầy cúng xin nghỉ phép, hẹn tuần sau cầu tiếp.",
+        "Nhang hết. Đã đặt hàng, bên giao hàng đang treo máy."
+      ]
+    },
+    "quests": {
+      "name": "Bảng Cáo Thị",
+      "sub": "Nhiệm vụ, thành tựu",
+      "locked": [
+        "Bảng chưa dán việc. Sếp chưa giao, thợ chưa làm.",
+        "Tờ cáo thị bay mất, thợ đang chạy theo."
+      ]
+    },
+    "mail": {
+      "name": "Trạm Dịch",
+      "sub": "Thư và quà bù lỗi",
+      "locked": [
+        "Ngựa trạm đang treo máy, thư về sau.",
+        "Bưu tá đọc trộm thư bù lỗi, cười chưa xong."
+      ]
+    },
+    "shop": {
+      "name": "Chợ Phiên",
+      "sub": "Cửa hàng, Chợ Đen",
+      "locked": [
+        "Chủ tiệm đang kiểm kho. Kho trống nên kiểm nhanh, giờ đang ngủ.",
+        "Chợ chưa họp. Hàng còn kẹt ở cổng thanh toán giả.",
+        "Quầy đang dựng. Thợ dựng ngược, giờ quầy bán cho chính thợ."
+      ]
+    },
+    "equipment": {
+      "name": "Kho Binh Khí",
+      "sub": "Trang bị, Bảo Vật",
+      "locked": [
+        "Kho đang kiểm kê. Thiếu một cái giáp, cả kho đi tìm.",
+        "Thợ rèn đang rèn chìa khóa cho chính cái kho này."
+      ]
+    },
+    "dungeons": {
+      "name": "Kho Bạc",
+      "sub": "Kho Bạc, Lò Luyện, Lò Rèn",
+      "locked": [
+        "Kho Bạc đang đếm tiền. Đếm tới đâu quên tới đó.",
+        "Lò chưa nhóm lửa. Thợ đang đốt bằng bản vá cũ, khói quá."
+      ]
+    },
+    "tower": {
+      "name": "Tháp Thiên Thư",
+      "sub": "Leo tầng, giữ tầng",
+      "locked": [
+        "Tháp xây tới tầng hai thì hết gạch, thợ về quê lấy thêm.",
+        "Thang máy tháp đang tải 99%, đã ba ngày.",
+        "Bản vẽ ghi một nghìn tầng, thợ đọc thành mười."
+      ]
+    },
+    "puzzle": {
+      "name": "Đài Trận Pháp",
+      "sub": "Thử thách xếp trận",
+      "locked": [
+        "Đài đang tự giải câu đố của chính nó. Chưa ra.",
+        "Thợ xếp nhầm trận, giờ chưa ai ra được."
+      ]
+    },
+    "codex": {
+      "name": "Thư Các",
+      "sub": "Thiên Thư Lục",
+      "locked": [
+        "Thư Các đang chép lại sách. Thợ chép chữ xấu, phải chép lại.",
+        "Thủ thư mượn sách về nhà, chưa trả."
+      ]
+    },
+    "maze": {
+      "name": "Mê Cung",
+      "sub": "Mỗi tuần một lượt",
+      "locked": [
+        "Mê Cung đang vẽ lại lối đi. Vẽ xong thì chính thợ vẽ cũng lạc.",
+        "Cổng Mê Cung khóa từ bên trong. Người giữ chìa đang tìm lối ra."
+      ]
+    },
+    "fortune": {
+      "name": "Miếu Xin Xăm",
+      "sub": "Mỗi ngày một quẻ",
+      "locked": [
+        "Miếu đang vót lại thẻ tre. Lần trước vót ra toàn Đại Hung.",
+        "Ông từ đi photo quẻ, máy photo kẹt giấy."
+      ]
+    },
+    "market": {
+      "name": "Dãy Sạp",
+      "sub": "Chợ họp ba buổi",
+      "locked": [
+        "Chợ đang chia chỗ ngồi. Ai cũng đòi sạp đầu cổng.",
+        "Quang gánh còn thiếu một đầu. Thợ mây hẹn mai giao."
+      ]
+    },
+    "dorm": {
+      "name": "Khu Tập Thể",
+      "sub": "Bếp chung, sân chung",
+      "locked": [
+        "Đang chia phòng. Ai cũng đòi phòng gần bếp.",
+        "Ống nước tầng hai còn rò, thợ hứa chiều qua."
+      ]
+    },
+    "arena": {
+      "name": "Võ Đài",
+      "sub": "Đấu trường",
+      "locked": [
+        "Võ đài đang lát sàn. Lát xong thợ đấu thử, vỡ sàn, lát lại.",
+        "Trọng tài đang học luật. Luật ba trang, mới đọc tới trang một."
+      ]
+    },
+    "gate": {
+      "name": "Giữ Cổng",
+      "sub": "Thủ thành theo sóng",
+      "locked": [
+        "Cổng chưa có cánh. Thợ bảo muốn giữ cổng thì cần cổng trước.",
+        "Quái đã xếp hàng chờ, thợ chưa xếp xong gạch."
+      ]
+    },
+    "boss": {
+      "name": "Hang Boss",
+      "sub": "Săn Boss mỗi ngày",
+      "locked": [
+        "Boss đang trang điểm, xin chờ thêm vài ải.",
+        "Hang đang thông gió. Boss than nóng, đòi máy lạnh."
+      ]
+    },
+    "expedition": {
+      "name": "Bến Xe Ngựa",
+      "sub": "Đi Công Tác",
+      "locked": [
+        "Ngựa đang nghỉ phép năm. Xe tự lái thì chưa cập nhật.",
+        "Phiếu công tác chờ ký. Người ký cũng đang đi công tác."
+      ]
+    },
+    "elite": {
+      "name": "Ải Tinh Anh",
+      "sub": "Phó bản khó, rơi mảnh",
+      "locked": [
+        "Thợ xây đánh thử thua ba lần, đang nghỉ dưỡng.",
+        "Tinh anh đang họp giao ban. Họp xong chắc sang năm.",
+        "Bản khó còn khó cả với người xây."
+      ]
+    },
+    "resonance": {
+      "name": "Đàn Cộng Hưởng",
+      "sub": "Tướng kèm tướng lên cấp",
+      "locked": [
+        "Đàn lệch tông. Thợ chỉnh dây đã chuyển việc.",
+        "Server mới hưởng, chưa cộng. Chờ cộng xong mới mở."
+      ]
+    }
+  },
+  "unlock": {
+    "dorm": [
+      "Khu Tập Thể mở. Phòng miễn phí, cơm rau tự lo.",
+      "Giao việc bốn hay tám tiếng, xong thì quay lại thu."
+    ],
+    "market": [
+      "Chợ Phiên họp ba buổi: 12 giờ, 18 giờ, 21 giờ.",
+      "Giao tướng đi gánh hàng, nhớ ngó chừng hàng xóm."
+    ],
+    "ugc": [
+      "Khu Câu Đố có thêm bàn Ra Đề.",
+      "Tự dựng đề cho người khác kẹt, hoặc vào giải đề của họ."
+    ],
+    "summon": [
+      "Miếu Chiêu Mộ mở cửa. Tỷ lệ in bảng to, không giấu.",
+      "Thầy cúng đi làm lại rồi, nhang cũng về rồi."
+    ],
+    "quests": [
+      "Bảng Cáo Thị dán việc rồi, sếp.",
+      "Làm việc có thưởng, chuyện hiếm ở công ty này."
+    ],
+    "codex": [
+      "Thư Các mở. Tiểu sử từng tướng đã chép xong.",
+      "Chữ thủ thư vẫn xấu, mong sếp thông cảm."
+    ],
+    "events": [
+      "Sự kiện đã mở trên cột bên phải.",
+      "Mỗi tuần một kiểu vui, thưởng là thưởng thật."
+    ],
+    "shop": [
+      "Chợ Phiên họp rồi. Chủ tiệm đã tỉnh ngủ.",
+      "Hàng ghi giá rõ ràng. Riêng Chợ Đen thì đừng hỏi nguồn."
+    ],
+    "equipment": [
+      "Kho Binh Khí mở. Cái giáp thất lạc đã tìm thấy.",
+      "Mặc đồ cho tướng đi sếp, đừng để đánh tay không."
+    ],
+    "pass": [
+      "Pass Mùa đã mở. Làm việc mỗi ngày là lên cấp.",
+      "Giống bảng chấm công, nhưng có quà."
+    ],
+    "idle_quick": [
+      "Nhận nhanh đã mở trong Rương Treo Máy.",
+      "Ứng lương trước một khoản, khỏi chờ rương đầy."
+    ],
+    "idle_ad": [
+      "Rương Treo Máy có thêm nút xem quảng cáo nhân đôi.",
+      "Lần này quảng cáo nói thật. Xem xong là gấp đôi."
+    ],
+    "dungeon_gold": [
+      "Kho Bạc mở cửa. Đếm tiền giùm kho, chia phần cho sếp.",
+      "Lò Luyện với Lò Rèn còn đang nhóm lửa."
+    ],
+    "puzzle": [
+      "Đài Trận Pháp mở. Câu đố xếp trận đang chờ sếp.",
+      "Thợ đã ra được rồi, giờ tới lượt sếp vào."
+    ],
+    "dungeon_exp": [
+      "Lò Luyện đã nhóm lửa trong Kho Bạc.",
+      "Tướng thiếu kinh nghiệm thì vào đây luyện cho chín."
+    ],
+    "weapon": [
+      "Binh Khí Bản Mệnh mở. Tướng 5 sao có món riêng.",
+      "Rèn tới +30 thì vũ khí đánh hay hơn chủ."
+    ],
+    "pet": [
+      "Linh Thú mở. Nuôi một con, nó đứng sau đội tự ra chiêu.",
+      "Thú không bị đánh, chỉ bị đói."
+    ],
+    "meme_shop": [
+      "Tiệm Meme mở trong Cửa hàng, bán sticker và khung ảnh.",
+      "Đọc hết thoại cuối chương có Meme Ticket để tiêu ở đây."
+    ],
+    "gold_shop": [
+      "Tiệm Vàng Dư mở trong Cửa hàng, chỉ nhận vàng.",
+      "Kho sếp chật vàng rồi, để chủ tiệm dọn giúp."
+    ],
+    "endless": [
+      "Ải Vô Tận mở. Hết ải thì công ty mở thêm ải.",
+      "Bốn tuần một mùa, leo càng cao rương treo máy càng đầy."
+    ],
+    "summit": [
+      "Giải Đỉnh Cao mở. Top Đấu trường đánh, cả server xem.",
+      "Không vào giải thì đoán, đoán trúng có quà."
+    ],
+    "guild_war": [
+      "Bang chiến mở. Cả bang ra trận, cổng nào cũng cần người.",
+      "Mỗi ngày hai lượt đánh, lượt nào cũng tính sao."
+    ],
+    "world_chat": [
+      "Chat thế giới mở. Cả server nghe sếp nói.",
+      "Nói ít thôi, mười giây một câu, luật của làng."
+    ],
+    "maze": [
+      "Mê Cung mở. Vào rồi mới biết lối ra ở đâu.",
+      "Máu không hồi giữa các trận, tính cho kỹ."
+    ],
+    "fortune": [
+      "Miếu Xin Xăm mở. Mỗi ngày lắc một quẻ rồi hãy đi làm.",
+      "Quẻ xấu thì lộc to, nên xui cũng có lãi."
+    ],
+    "duel": [
+      "Giải Cân Não mở. Ai cũng cấp 120, hơn nhau cách mua người.",
+      "Mỗi ngày một vé. Hết vé thì chơi tập, nghĩ không mất tiền."
+    ],
+    "friends": [
+      "Bạn bè mở. Kết bạn, tặng Tim, mượn tướng.",
+      "Tình bạn ở đây quy ra Tim, Tim quy ra hàng."
+    ],
+    "referral": [
+      "Phòng tuyển dụng mở. Rủ bạn vào làm có thưởng.",
+      "Lấy mã ở Bạn bè, tab Tuyển Dụng."
+    ],
+    "elite": [
+      "Ải Tinh Anh mở. Khó thật, không phải quảng cáo.",
+      "Thắng có mảnh tướng, thua có kinh nghiệm sống."
+    ],
+    "tower": [
+      "Tháp Thiên Thư xây xong. Thợ đã về từ quê.",
+      "Leo tầng nào giữ tầng đó, không ai đẩy sếp xuống."
+    ],
+    "dungeon_forge": [
+      "Lò Rèn đỏ lửa trong Kho Bạc.",
+      "Thợ rèn hứa không rèn nhầm chìa khóa nữa."
+    ],
+    "expedition": [
+      "Bến Xe Ngựa mở. Tướng rảnh tay được đi công tác.",
+      "Đi xa về có quà, phụ cấp công tác tính đủ."
+    ],
+    "gate": [
+      "Giữ Cổng mở. Cổng có cánh rồi, quái cũng tới rồi.",
+      "Đặt tướng giữ cổng, đừng để quái vào thành."
+    ],
+    "weekly_banner": [
+      "Banner Tuần mở. Mỗi tuần một UR mới lên kệ.",
+      "Tích phù chờ tuần có tướng mình mê rồi hãy xả."
+    ],
+    "arena": [
+      "Võ Đài mở. Sàn mới lát, xin đánh nhẹ tay.",
+      "Đối thủ có tên hài nhưng đánh thật, sếp cẩn thận."
+    ],
+    "resonance": [
+      "Đàn Cộng Hưởng chỉnh dây xong.",
+      "Tướng mạnh kèm tướng mới lên cấp, như kèm việc người mới."
+    ],
+    "world_boss": [
+      "Hang Boss mở. Boss trang điểm xong rồi.",
+      "Mỗi ngày một lượt săn, đánh càng đau thưởng càng to."
+    ],
+    "tower_faction": [
+      "Tháp Phe mở cạnh Tháp Thiên Thư.",
+      "Mỗi phe một tháp, đồng hương leo với nhau."
+    ],
+    "artifact": [
+      "Bảo Vật đã mở trong Kho Binh Khí.",
+      "Đồ gia bảo nhé sếp, mất là phải viết bản tường trình."
+    ]
+  },
+  "rail": {
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "notice": "Thông báo",
+    "quests": "Nhiệm vụ",
+    "mail": "Thư",
+    "friends": "Bạn bè",
+    "guild": "Bang",
+    "bag": "Hành lý",
+    "events": "Sự kiện",
+    "pass": "Pass Mùa",
+    "topup": "Nạp",
+    "first": "Nạp Đầu",
+    "monthly": "Thẻ Tháng",
+    "fund": "Quỹ",
+    "noads": "Bỏ Quảng Cáo",
+    "login": "Điểm danh",
+    "soon": "Sắp có"
+  },
+  "mainline": {
+    "label": "Chính tuyến"
+  }
+}

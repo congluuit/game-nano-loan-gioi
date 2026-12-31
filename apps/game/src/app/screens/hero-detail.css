@@ -1,0 +1,463 @@
+/* Màn Tướng chi tiết không panel. Tiền tố hdx-.
+   Thân màn (ScreenShell scroll=false): tranh nền phủ kín, nửa trên (--art) là chỗ tranh thở với tên dọc, bậc, phe, vai, nút nhỏ,
+   mũi tên đổi tướng; nửa dưới cuộn riêng, chữ viết thẳng lên nền đã tối. Hàng hành động (action của ScreenShell) đứng trên hàng
+   Về và tab con. Chữ: thư pháp cho tên, bậc, số tự hào; Baloo không viền cho số liệu; viền mực chỉ cho chữ từ
+   16px đè lên tranh. Chỉ dùng token; hoạt ảnh chỉ đổi transform, opacity. */
+
+/* Thân khung không đặt position: tờ giấy chiêu, Duyên, hộp thoại (absolute) phủ cả màn kể cả hàng đáy. */
+/* Nền tối dưới hàng tiền (tranh bắt đầu ngay dưới), không để lộ nền giấy của khung. */
+.shell.hdx { background: var(--color-ink); }
+.hdx-body {
+  --art: 42%;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Tranh nền */
+.hdx-stage { position: absolute; inset: 0; z-index: 0; }
+.hdx .hdx-splash.hero-splash {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.hdx .hdx-splash.hero-splash.is-awakened { box-shadow: none; }
+/* Tranh ngầu 3:4 rộng bằng màn, neo đỉnh: mặt nằm ở nửa trên, thân dưới chìm vào lớp tối. */
+.hdx .hdx-splash .hero-splash-img {
+  inset: 0 0 auto 0;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+/* Tướng đứng idle: nhân vật cao bằng nửa trên, đứng lệch trái chừa cột tên bên phải. */
+.hdx .hdx-splash .hero-splash-idle {
+  left: 50%;
+  top: 0.5%;
+  width: auto;
+  height: calc(var(--art) - 1%);
+  transform: translateX(-62%);
+}
+.hdx .hdx-splash .hero-splash-backdrop { height: 62%; object-position: 50% 30%; }
+.hdx .hdx-splash .hero-splash-portrait.portrait { top: 8px; right: auto; left: 50%; height: calc(var(--art) - 16px); transform: translateX(-60%); }
+/* Lớp tối: trong ở nửa trên, tối dần từ khoảng 40% xuống đáy; mép phải tối nhẹ cho cột tên đọc rõ. */
+.hdx .hdx-splash .hero-splash-shade {
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 26%, color-mix(in srgb, var(--color-ink) 55%, transparent) 40%,
+      color-mix(in srgb, var(--color-ink) 88%, transparent) 54%, color-mix(in srgb, var(--color-ink) 96%, transparent) 100%),
+    radial-gradient(120px 260px at 100% 0%, color-mix(in srgb, var(--color-ink) 55%, transparent) 0%, transparent 100%);
+}
+.hdx-rig { position: absolute; inset: 0 0 auto 0; height: var(--art); }
+.hdx-rig > * { width: 100%; height: 100%; }
+.hdx-stage > .hd-amb { inset: 0 0 auto 0; height: var(--art); }
+/* Bùng mực ngà ở chân tướng mỗi lần lên cấp (power.css .pw-foot-burst). */
+.hdx-foot { left: 40%; top: calc(var(--art) - 118px); bottom: auto; }
+
+/* Lớp chữ, nút trên tranh */
+.hdx-over {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  height: var(--art);
+  pointer-events: none;
+}
+.hdx-over > * { pointer-events: auto; }
+
+/* Cột phải: tên dọc, chữ bậc, icon phe và vai. */
+.hdx-col {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.hdx-vname-host {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.hdx-vname {
+  margin: 0;
+  max-height: 100%;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  font-family: var(--font-brush);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 3px 8px rgba(11, 17, 16, 0.6);
+}
+.hdx-vname.is-wrap { white-space: normal; text-wrap: balance; }
+.hdx-tier {
+  position: relative;
+  flex: none;
+  font-family: var(--font-brush);
+  font-size: 30px;
+  line-height: 1;
+  -webkit-text-stroke: 0.13em var(--color-outline);
+  paint-order: stroke fill;
+}
+.hdx-tier.ur-text { -webkit-text-stroke: 0.05em var(--color-outline); filter: drop-shadow(0 2px 0 var(--color-outline)); }
+.hdx-tier-tc {
+  position: absolute;
+  top: -4px;
+  right: -12px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--color-son);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 0 var(--color-outline), 0 0 3px var(--color-outline);
+}
+.hdx-badges { display: flex; flex: none; gap: 4px; }
+.hdx-badge {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.72);
+}
+
+/* Cột trái: nút tròn nhỏ (Trận hay Tranh, Áo, Khoe). */
+.hdx-tools {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hdx-knob > .icon-btn-disc { background: radial-gradient(circle at 50% 35%, var(--color-panel-3) 0 40%, rgba(14, 20, 19, 0.85) 100%); }
+.hdx-knob > .icon-btn-disc > img { width: 76%; height: 76%; object-fit: contain; }
+.hdx-tools .hdx-share { margin-left: 4px; }
+
+/* Mũi tên đổi tướng: hai núm đá ở mép dưới nửa trên. */
+.hdx-arrow { position: absolute; bottom: 4px; }
+.hdx-arrow.is-l { left: 8px; }
+.hdx-arrow.is-r { right: 8px; }
+
+/* Câu thoại sau khi nâng: bóng giấy nhỏ trên đầu tướng. */
+.hdx-say {
+  position: absolute;
+  top: 8px;
+  left: 64px;
+  right: 76px;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: calc(100% - 140px);
+  padding: 4px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.3;
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+
+/* Nửa dưới */
+.hdx-low {
+  position: absolute;
+  inset: var(--art) 0 0 0;
+  z-index: 2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 14px 14px;
+  color: var(--color-cream);
+}
+
+.hdx-pw-row { display: flex; min-width: 0; align-items: center; gap: 6px; }
+.hdx-pw-k {
+  flex: none;
+  font-family: var(--font-callig);
+  font-size: 15px;
+  line-height: 1;
+  -webkit-text-stroke: 2.5px var(--color-outline);
+  paint-order: stroke fill;
+  color: var(--ngoc-hi);
+}
+.hdx-pw { flex: none; }
+.hdx-pw .pw-num.pw-md { font-size: 22px; }
+.hdx-stars { margin-left: auto; flex: none; }
+
+.hdx-sub { margin-top: 1px; font-size: 12px; font-weight: 500; font-style: italic; line-height: 1.3; color: color-mix(in srgb, var(--color-cream) 72%, transparent); }
+
+.hdx-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.hdx-tag {
+  --tc: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, var(--tc) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tc) 12%, rgba(14, 20, 19, 0.4));
+  color: color-mix(in srgb, var(--tc) 55%, var(--color-cream));
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.hdx-tag.is-son { --tc: var(--color-son); }
+.hdx-tag.is-ngoc { --tc: var(--color-ngoc); }
+.hdx-tag.is-gold { --tc: var(--color-gold); }
+.hdx-tag.is-win { --tc: var(--color-win); }
+.hdx-tag.is-man { --tc: var(--color-man); }
+.hdx-tag.is-ur { --tc: var(--color-ur); }
+.hdx-tag.is-off { --tc: var(--color-muted); opacity: 0.75; }
+
+.hdx-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--lc, var(--color-gold));
+  border-radius: 4px;
+  background: rgba(14, 20, 19, 0.55);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.hdx-line.is-man { --lc: var(--color-man); }
+.hdx-line.is-ngoc { --lc: var(--color-ngoc); }
+
+/* Bảng chỉ số viết lên nền (StatTable layout ink): hai cột, nhãn xám, số ngà, phần cộng ngọc. */
+.st-ink {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 14px;
+  margin-top: 8px;
+}
+.st-ink-head {
+  grid-column: 1 / -1;
+  justify-self: end;
+  margin-bottom: -2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-ngoc);
+}
+.st-ink-head.is-max { color: var(--color-gold); }
+.st-ink-head.is-break { color: var(--color-son); }
+.st-ink-row { display: flex; min-width: 0; align-items: baseline; gap: 6px; font-size: 13px; line-height: 1.55; }
+.st-ink-k { flex: none; width: 58px; font-size: 12px; font-weight: 500; color: var(--color-muted); }
+.st-ink-v { min-width: 0; font-weight: 600; color: var(--color-cream); }
+.st-ink-up { font-size: 11px; font-weight: 700; color: var(--ngoc-hi, var(--color-ngoc)); white-space: nowrap; }
+.st-ink-up.is-max { color: var(--color-gold); }
+.st-ink-up.is-break { color: var(--color-son); }
+
+/* Hàng icon tròn: chiêu 48px, trang bị 52px; nhãn 10,5px không viền. */
+.hdx-icons { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
+.hdx-ic {
+  display: flex;
+  min-width: 0;
+  width: 60px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cream);
+  -webkit-tap-highlight-color: transparent;
+}
+.hdx-ic:active .hdx-ic-disc { transform: translateY(2px); }
+.hdx-ic-disc { position: relative; display: grid; place-items: center; border-radius: 999px; }
+.hdx-ic-disc.is-skill { width: 48px; height: 48px; }
+.hdx-ic-disc.is-skill > .skill-icon { width: 48px !important; height: 48px !important; border-radius: 999px; }
+.hdx-ic-disc.is-skill > .skill-icon::after { border-radius: 999px; }
+.hdx-ic-disc.is-gear {
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-outline);
+  background: radial-gradient(circle at 50% 35%, var(--color-panel-3) 0 40%, var(--color-panel) 100%);
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.hdx-ic.is-empty .hdx-ic-disc.is-gear { border-style: dashed; border-color: color-mix(in srgb, var(--color-muted) 70%, transparent); background: rgba(14, 20, 19, 0.55); box-shadow: none; }
+.hdx-ic.is-locked .hdx-ic-disc { opacity: 0.7; }
+.hdx-gear-card.equip-card { position: absolute; inset: -2px; width: auto !important; height: auto !important; border-width: 2px; border-radius: 999px; }
+.hdx-gear-card .eq-art { border-radius: 999px; }
+.hdx-gear-card .eq-tier, .hdx-gear-card .eq-set-dot { display: none; }
+.hdx-gear-card .eq-plus { top: -4px; right: -6px; border-radius: 999px; padding: 0 4px; }
+.hdx-gear-plus { position: relative; width: 14px; height: 14px; opacity: 0.7; }
+.hdx-gear-plus::before, .hdx-gear-plus::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: 2px; background: var(--color-muted); transform: translate(-50%, -50%); }
+.hdx-gear-plus::before { width: 14px; height: 3px; }
+.hdx-gear-plus::after { width: 3px; height: 14px; }
+.hdx-ic-l { max-width: 100%; font-size: 10.5px; font-weight: 600; line-height: 1.2; text-align: center; color: color-mix(in srgb, var(--color-cream) 78%, transparent); }
+
+.hdx-more { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; }
+.hdx-link {
+  position: relative;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ngoc) 55%, transparent);
+  background: none;
+  color: var(--ngoc-hi, var(--color-ngoc));
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.hdx-link::after { content: ''; position: absolute; inset: -8px -5px; }
+.hdx-link:active { transform: translateY(1px); }
+.hdx-hint { margin-top: 6px; font-size: 11px; font-weight: 500; line-height: 1.4; color: var(--color-muted); }
+.hdx-hint b { font-weight: 700; color: color-mix(in srgb, var(--color-cream) 80%, transparent); }
+
+/* Tướng chưa có: mảnh có trên cần, thanh mảnh, cách nhận, Đi lấy. */
+.hdx-get { position: relative; margin-top: 12px; }
+.hdx-get-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.hdx-get-n { font-size: 14px; font-weight: 700; color: var(--color-cream); }
+.hdx-get-n.is-short { color: var(--color-lose); }
+.hdx-get-bar { position: relative; height: 6px; margin-top: 5px; overflow: hidden; border-radius: 999px; background: rgba(201, 214, 207, 0.16); }
+.hdx-get-bar > span { position: absolute; inset: 0; border-radius: 999px; background: var(--color-gold); transform-origin: left center; }
+.hdx-get-src { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; }
+.hdx-get-k { margin-right: 2px; font-size: 11px; font-weight: 500; color: var(--color-muted); }
+.hdx-get-none { font-size: 11px; color: var(--color-muted); }
+.hdx-get-go { margin-top: 8px; }
+
+/* Tab Trang bị, Thức tỉnh. */
+.hdx-tab { padding-top: 4px; }
+.hdx-tab > * + * { margin-top: 10px; }
+.hdx-paper { padding: 10px; }
+.hdx-paper-k { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--color-inkmuted); }
+.eq-row-bare .eq-row-label { color: color-mix(in srgb, var(--color-cream) 70%, transparent); font-weight: 600; }
+.hdx-awk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.hdx-awk-cap { font-size: 12px; font-weight: 500; color: var(--color-muted); }
+.hdx-awk-cap b { font-weight: 700; color: var(--color-cream); }
+.hdx-acts { gap: 14px; }
+
+/* Tab Trang phục (components/skin/SkinTab.tsx). */
+.hdx-skin-rail { padding-top: 8px; }
+.hdx-skin-info { margin-top: 6px; }
+.hdx-skin-name { font-size: 22px; line-height: 1.25; color: var(--color-cream); -webkit-text-stroke: 0.12em var(--color-outline); paint-order: stroke fill; }
+.hdx-skin-title { font-size: 12px; font-weight: 600; color: var(--color-gold); }
+.hdx-skin-desc { margin-top: 4px; font-size: 12px; font-weight: 500; line-height: 1.4; color: color-mix(in srgb, var(--color-cream) 82%, transparent); }
+.hdx-skin-note { margin-top: 4px; font-size: 11px; font-weight: 500; line-height: 1.35; color: var(--color-muted); }
+
+/* Hàng hành động (ScreenShell action) đứng trên hàng Về và tab con */
+.hdx .shell-dock { flex-wrap: wrap; row-gap: 4px; padding-top: 4px; }
+.hdx .shell-dock > .shell-action { order: -1; flex: 1 1 100%; min-width: 0; }
+/* Bốn tab con cùng hàng nút Về: tab chia đều chỗ còn lại (không xuống dòng), chữ co bằng FitText. */
+.hdx .shell-dock > .shell-tabs { flex: 1 1 0; }
+.hdx .shell-dock > .shell-tabs { gap: 4px; }
+.hdx .shell-tab { padding: 0 3px; }
+.hdx-act { display: flex; width: 100%; min-width: 0; align-items: stretch; gap: 8px; padding-top: 11px; }
+.hdx-act.is-skin { justify-content: flex-end; }
+.hdx-act-btn { min-width: 150px; }
+.hdx-act-price { margin-left: 6px; font-size: 13px; }
+.hdx-act-stamp {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  min-height: 48px;
+  border: 2px dashed color-mix(in srgb, var(--color-ngoc) 60%, transparent);
+  border-radius: 14px;
+  color: var(--color-ngoc);
+  font-weight: 700;
+}
+.hdx-act-stamp.is-off { border-color: color-mix(in srgb, var(--color-muted) 60%, transparent); color: var(--color-muted); }
+
+/* Cụm cấp: số thư pháp vàng 36px, /trần, đường cấp mảnh có dấu mốc, dòng mốc kế. */
+.hdx-lv { position: relative; display: flex; min-width: 92px; max-width: 128px; flex: 0 1 118px; flex-direction: column; justify-content: center; }
+.hdx-lv-head { position: relative; display: flex; align-items: baseline; gap: 2px; line-height: 1; }
+.hdx-lv-num {
+  display: inline-block;
+  font-family: var(--font-brush);
+  font-size: 36px;
+  line-height: 0.95;
+  color: var(--color-gold);
+  -webkit-text-stroke: 0.12em var(--color-outline);
+  paint-order: stroke fill;
+}
+.hdx-lv-num.is-res { color: var(--color-ngoc); }
+.hdx-lv-max { font-size: 14px; font-weight: 700; color: color-mix(in srgb, var(--color-cream) 70%, transparent); }
+.hdx-gain { top: -10px; }
+.hdx-road { position: relative; height: 5px; margin-top: 4px; border-radius: 999px; background: rgba(201, 214, 207, 0.18); }
+.hdx-road-fill, .hdx-road-ghost { position: absolute; inset: 0; border-radius: 999px; transform-origin: left center; transition: transform 0.2s ease-out; }
+.hdx-road-fill { background: var(--color-gold); }
+.hdx-road-ghost { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-gold) 55%, transparent) 0 4px, transparent 4px 7px); }
+.hdx-road.is-res .hdx-road-fill { background: var(--color-ngoc); }
+.hdx-road-mark {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border: 1px solid var(--color-outline);
+  background: var(--color-panel-3);
+  transform: translateY(-50%) rotate(45deg);
+}
+.hdx-road-mark.is-past { background: var(--color-gold); }
+.hdx-road-mark.is-next { width: 8px; height: 8px; margin-left: -4px; background: var(--color-son); }
+.hdx-lv-note { margin-top: 3px; font-size: 10.5px; font-weight: 500; line-height: 1.25; color: var(--color-muted); }
+.hdx-lv-note b { font-weight: 700; color: var(--color-cream); }
+.hdx-lv-note.is-break b { color: var(--color-son); }
+
+.hdx-main-wrap { position: relative; display: flex; min-width: 0; flex: 1 1 auto; }
+.hdx-main.lh-main { min-height: 56px; }
+.hdx-main.lh-main.lh-main-row { padding: 8px 6px 10px; }
+.hdx-main .lh-main-t { font-size: 17px; }
+.hdx-main.is-star { padding: 8px 14px 10px; }
+.hdx-main.is-star .lh-price { width: 100%; min-width: 0; }
+.hdx-main.is-star .hu-shard { min-width: 0; max-width: 100%; }
+.hdx-main.is-star .hu-shard-bar { min-width: 30px; }
+.hdx-main.is-star .hu-shard-num { font-size: 11.5px; }
+.hdx-main.is-star .lh-main-t { font-size: 16px; }
+.hdx-side.gb {
+  display: flex;
+  width: 52px;
+  min-height: 56px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+.hdx-side .gb-in { flex-direction: column; gap: 0; }
+.hdx-side-t { font-size: 14px; font-weight: 800; line-height: 1.1; }
+.hdx-side-s { font-size: 11px; font-weight: 700; line-height: 1.1; color: var(--color-muted); }
+.hdx-act .lh-side.lh-hunt { width: 74px; min-height: 56px; padding: 0 4px; font-size: 15px; white-space: nowrap; }
+.hdx-maxed {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 2px dashed color-mix(in srgb, var(--color-gold) 55%, var(--color-outline));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-gold) 10%, var(--color-ink));
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Khung hẹp 360px: cột cấp và nút gọn lại. */
+@media (max-width: 379px) {
+  .hdx-low { padding: 2px 12px 12px; }
+  .hdx-lv { min-width: 84px; flex-basis: 104px; }
+  .hdx-lv-num { font-size: 32px; }
+  .hdx-icons { gap: 6px; }
+  .hdx-ic { width: 58px; }
+  .hdx-main .lh-main-t { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hdx-road-fill, .hdx-road-ghost { transition: none; }
+}
+html[data-reduce-motion] .hdx-road-fill, html[data-reduce-motion] .hdx-road-ghost { transition: none; }

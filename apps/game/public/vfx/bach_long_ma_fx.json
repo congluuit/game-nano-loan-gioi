@@ -1,0 +1,48 @@
+{
+ "frames": {
+  "bach_long_ma_horse": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 425,
+    "h": 330
+   },
+   "sourceSize": {
+    "w": 425,
+    "h": 330
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 425,
+    "h": 330
+   }
+  },
+  "bach_long_ma_scroll": {
+   "frame": {
+    "x": 429,
+    "y": 0,
+    "w": 207,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 207,
+    "h": 120
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 207,
+    "h": 120
+   }
+  }
+ },
+ "meta": {
+  "image": "bach_long_ma_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 330
+  },
+  "scale": 1
+ }
+}

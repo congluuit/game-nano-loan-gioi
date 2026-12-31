@@ -1,0 +1,7 @@
+{
+  "cmdPerMinute": 300,
+  "authPerMinute": 10,
+  "readPerMinute": 60,
+  "cmdBurstPerSecond": 20,
+  "retryAfterSec": 60
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "items.json",
+  "description": "Kho vật phẩm NANO Loạn Giới. Kiểm tra bằng validateItems trong packages/data/src/items.ts.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "name", "type", "rarity", "short", "desc"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+      "name": { "type": "string", "minLength": 1 },
+      "type": { "enum": ["currency", "material", "ticket", "shard", "chest", "cosmetic"] },
+      "rarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+      "short": { "type": "string", "minLength": 1, "maxLength": 3 },
+      "desc": { "type": "string" },
+      "icon": { "type": "string" },
+      "iconTiers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["min", "icon"],
+          "properties": { "min": { "type": "number", "minimum": 0 }, "icon": { "type": "string" } }
+        }
+      },
+      "bar": { "type": "boolean" },
+      "daily": { "type": "integer", "minimum": 0 },
+      "cap": { "type": "integer", "minimum": 1 },
+      "hero": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "achievements": [
+    {
+      "id": "a_stage", "metric": "campaign_cleared", "goto": "campaign",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 100, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "manh_ssr", "qty": 10 }] },
+        { "target": 300, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "manh_ssr", "qty": 30 }], "title": true },
+        { "target": 450, "reward": [{ "item": "kimcuong", "qty": 400 }, { "item": "manh_ssr", "qty": 30 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_heroes", "metric": "heroes_owned", "goto": "summon",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+        { "target": 20, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 40, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "manh_ssr", "qty": 10 }] },
+        { "target": 60, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "manh_ssr", "qty": 30 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_damage", "event": "damage_dealt", "goto": "campaign",
+      "tiers": [
+        { "target": 100000, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 1000000, "reward": [{ "item": "kimcuong", "qty": 40 }, { "item": "manh_r", "qty": 20 }] },
+        { "target": 10000000, "reward": [{ "item": "kimcuong", "qty": 70 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 100000000, "reward": [{ "item": "kimcuong", "qty": 180 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_flawless", "event": "battle_end", "filter": { "win": true, "flawless": true }, "goto": "campaign",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 80 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 200, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_clips", "event": "clip_exported", "goto": "home",
+      "tiers": [
+        { "target": 1, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_gacha", "event": "gacha_pulled", "goto": "summon",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 100, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "phu_thuong", "qty": 2 }] },
+        { "target": 500, "reward": [{ "item": "kimcuong", "qty": 180 }, { "item": "phu_thienthu", "qty": 2 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_level", "event": "hero_leveled", "goto": "heroes",
+      "tiers": [
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 500, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "da_dotpha", "qty": 20 }] },
+        { "target": 2000, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "da_dotpha", "qty": 60 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_enhance", "event": "equip_enhanced", "goto": "equipment",
+      "tiers": [
+        { "target": 20, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 200, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "da_cuonghoa", "qty": 100 }] },
+        { "target": 1000, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "da_cuonghoa", "qty": 300 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_star", "event": "hero_star", "goto": "heroes",
+      "tiers": [
+        { "target": 5, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 30, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 100, "reward": [{ "item": "kimcuong", "qty": 180 }, { "item": "manh_ssr", "qty": 20 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_tower", "event": "tower_floor", "goto": "tower",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 40 }, { "item": "vang", "qty": 60000 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 200, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "vang", "qty": 200000 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_puzzle", "event": "puzzle_solved", "filter": { "first": true }, "goto": "puzzle",
+      "tiers": [
+        { "target": 5, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 30, "reward": [{ "item": "kimcuong", "qty": 25 }, { "item": "vang", "qty": 40000 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 100, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "vang", "qty": 120000 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_gate", "event": "gate_fought", "goto": "gate",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "vang", "qty": 50000 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 200, "reward": [{ "item": "kimcuong", "qty": 90 }, { "item": "vang", "qty": 180000 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_arena", "event": "arena_fought", "filter": { "win": true }, "goto": "arena",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 100, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "vang", "qty": 50000 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 500, "reward": [{ "item": "kimcuong", "qty": 90 }, { "item": "vang", "qty": 180000 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_boss", "event": "boss_fought", "goto": "boss",
+      "tiers": [
+        { "target": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+        { "target": 50, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "vang", "qty": 50000 }, { "item": "manh_sr", "qty": 10 }] },
+        { "target": 200, "reward": [{ "item": "kimcuong", "qty": 90 }, { "item": "vang", "qty": 180000 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    },
+    {
+      "id": "a_duel", "event": "duel_finished", "filter": { "perfect": true }, "goto": "duel",
+      "tiers": [
+        { "target": 1, "reward": [{ "item": "kimcuong", "qty": 30 }], "title": true },
+        { "target": 5, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "manh_sr", "qty": 10 }], "title": true },
+        { "target": 20, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "manh_ssr", "qty": 10 }], "title": true }
+      ]
+    }
+  ]
+}

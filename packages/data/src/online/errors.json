@@ -1,0 +1,14 @@
+{
+  "maxBatch": 10,
+  "maxMessage": 500,
+  "maxStack": 4000,
+  "maxScreen": 64,
+  "maxBody": 65536,
+  "samplesPerGroup": 20,
+  "stackFrames": 6,
+  "keepDays": 30,
+  "sampleKeepDays": 14,
+  "clientPerMinute": 10,
+  "clientMaxPerSession": 100,
+  "clientFlushMs": 5000
+}

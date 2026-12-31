@@ -1,0 +1,771 @@
+{
+  "$comment": "Thử Thách Trận Pháp. Quy ước ở puzzles.ts. 30 câu p01 đến p30 khó dần (10 dễ, 12 vừa, 8 khó), thiết kế và kiểm bằng scripts/puzzle.ts (vét cạn mọi cách xếp). lesson là ghi chú nội bộ cho ịch bản.",
+  "feature": "puzzle",
+  "reward": [
+    { "item": "kimcuong", "qty": 50 }
+  ],
+  "epoch": "2026-11-01",
+  "bg": "bg/ch01.webp",
+  "baseModifiers": [
+    { "kind": "stat", "side": 0, "stat": "crit", "value": -1 },
+    { "kind": "stat", "side": 1, "stat": "crit", "value": -1 },
+    { "kind": "stat", "side": 0, "stat": "dodge", "value": -1 },
+    { "kind": "stat", "side": 1, "stat": "dodge", "value": -1 }
+  ],
+  "puzzles": [
+    {
+      "id": "p01",
+      "level": 1,
+      "lesson": "Giữ hậu. Ngộ Không và Tào Tháo địch sẽ nhảy vào tướng đánh xa đứng sâu nhất của ta là Chu Du. Đặt Lữ Bố ở hàng sau ngay cạnh Chu Du (ô 6): cận chiến xuất phát ở hàng sau đứng giữ trận, sát thủ vừa đáp xuống là bị chém. Lữ Bố lên hàng trước thì Chu Du chết sớm.",
+      "heroes": [
+        { "heroId": "lu_bo", "level": 30 },
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "hoa_da", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "ton_ngo_khong", "level": 35, "cell": 4 },
+        { "heroId": "tao_thao", "level": 35, "cell": 3 },
+        { "heroId": "hua_chu", "level": 35, "cell": 1 }
+      ],
+      "seed": 9249,
+      "solution": [
+        { "heroId": "lu_bo", "cell": 6 },
+        { "heroId": "chu_du", "cell": 7 },
+        { "heroId": "hoa_da", "cell": 4 }
+      ]
+    },
+    {
+      "id": "p02",
+      "level": 1,
+      "lesson": "Tam Tài, thứ tự trong cột. Luật bắt ba người một cột. Người đứng trước đỡ 30% sát thương cho người ngay sau. Tào Tháo địch sẽ nhảy vào Chu Du ở cuối cột, nên người ngay trước Chu Du phải là Thánh Gióng máu dày (ô 4), Ngụy Quân Tử chắn đầu cột (ô 1).",
+      "heroes": [
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "chu_cuoi", "level": 28, "cell": 4 },
+        { "heroId": "tao_thao", "level": 30, "cell": 6 },
+        { "heroId": "gia_cat_luong", "level": 30, "cell": 5 },
+        { "heroId": "duong_tang", "level": 30, "cell": 3 }
+      ],
+      "seed": 13700,
+      "rules": [
+        { "kind": "requireFormation", "id": "tam_tai" }
+      ],
+      "solution": [
+        { "heroId": "thanh_giong", "cell": 4 },
+        { "heroId": "chu_du", "cell": 7 },
+        { "heroId": "nguy_quan_tu", "cell": 1 }
+      ]
+    },
+    {
+      "id": "p03",
+      "level": 1,
+      "lesson": "Không có đỡ đòn thì người máu dày đứng trước. Đội chỉ có Tào Tháo, Gia Cát Lượng, Chu Du. Gia Cát Lượng máu dày nhất trong hai người đánh xa nên lên hàng trước (ô 2) làm bia đỡ Trương Phi, Chu Du ở lại hàng sau, Tào Tháo đứng hàng giữa vẫn nhảy vào hàng sau địch được.",
+      "heroes": [
+        { "heroId": "tao_thao", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "chu_du", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "duong_tang", "level": 40, "cell": 1 },
+        { "heroId": "chu_du", "level": 40, "cell": 7 },
+        { "heroId": "truong_phi", "level": 40, "cell": 2 }
+      ],
+      "seed": 10127,
+      "solution": [
+        { "heroId": "tao_thao", "cell": 4 },
+        { "heroId": "gia_cat_luong", "cell": 2 },
+        { "heroId": "chu_du", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p04",
+      "level": 1,
+      "lesson": "Cận chiến lao vào địch gần nhất trong cột mình đứng. Chu Du địch đứng lộ ở hàng giữa cột trái: đặt Võ Tòng ở cột trái (ô 0) để chém Chu Du ngay từ đầu. Võ Tòng ở cột giữa thì phải chạy xa tới Gia Cát Lượng và bỏ phí mấy giây đầu.",
+      "heroes": [
+        { "heroId": "hoa_da", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "vo_tong", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "chu_du", "level": 38, "cell": 3 },
+        { "heroId": "gia_cat_luong", "level": 38, "cell": 7 },
+        { "heroId": "nguy_quan_tu", "level": 38, "cell": 2 }
+      ],
+      "seed": 13522,
+      "solution": [
+        { "heroId": "hoa_da", "cell": 7 },
+        { "heroId": "nguy_quan_tu", "cell": 1 },
+        { "heroId": "vo_tong", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p05",
+      "level": 1,
+      "lesson": "Lưỡng Nghi. Hai góc chéo (ô 0 và ô 8) bật Lưỡng Nghi: một người tung tuyệt kỹ thì người góc kia được 30 nộ. Gia Cát Lượng ô 0 và Ngộ Không ô 8 đẩy nộ cho nhau, tuyệt kỹ cả đội của Gia Cát Lượng đến sớm; Ngộ Không xuất phát góc sau vẫn nhảy vào hàng sau địch. Quan Vũ đứng đâu cũng được.",
+      "heroes": [
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "ton_ngo_khong", "level": 30 },
+        { "heroId": "quan_vu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "luu_bi", "level": 30, "cell": 7 },
+        { "heroId": "hoa_da", "level": 30, "cell": 5 },
+        { "heroId": "hua_chu", "level": 30, "cell": 1 },
+        { "heroId": "chu_cuoi", "level": 30, "cell": 0 }
+      ],
+      "seed": 13103,
+      "solution": [
+        { "heroId": "gia_cat_luong", "cell": 0 },
+        { "heroId": "ton_ngo_khong", "cell": 8 },
+        { "heroId": "quan_vu", "cell": 1 }
+      ]
+    },
+    {
+      "id": "p06",
+      "level": 1,
+      "lesson": "Đánh người hồi máu trước. Hoa Đà địch đứng hàng giữa cột phải: đặt Thánh Gióng ở cột phải (ô 2) để lao thẳng vào Hoa Đà. Thánh Gióng ở cột giữa sẽ đụng Quan Vũ trước, Hoa Đà hồi máu cho cả đội địch.",
+      "heroes": [
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "trieu_van", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "quan_vu", "level": 22, "cell": 7 },
+        { "heroId": "thanh_giong", "level": 22, "cell": 3 },
+        { "heroId": "hoa_da", "level": 22, "cell": 5 },
+        { "heroId": "duong_tang", "level": 22, "cell": 0 }
+      ],
+      "seed": 13222,
+      "solution": [
+        { "heroId": "chu_du", "cell": 6 },
+        { "heroId": "thanh_giong", "cell": 2 },
+        { "heroId": "trieu_van", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p07",
+      "level": 1,
+      "lesson": "Đánh người hồi máu trước. Lưu Bị địch đứng hàng trước cột trái để hồi máu cho cả đội: đặt Thánh Gióng ở cột trái (ô 0) chém thẳng Lưu Bị. Thánh Gióng ở cột giữa thì đụng Đường Tăng, Lưu Bị hồi máu thoải mái.",
+      "heroes": [
+        { "heroId": "duong_tang", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "luu_bi", "level": 21, "cell": 0 },
+        { "heroId": "hoa_da", "level": 21, "cell": 5 },
+        { "heroId": "duong_tang", "level": 21, "cell": 1 },
+        { "heroId": "vo_tong", "level": 21, "cell": 6 }
+      ],
+      "seed": 13123,
+      "solution": [
+        { "heroId": "duong_tang", "cell": 7 },
+        { "heroId": "nguy_quan_tu", "cell": 8 },
+        { "heroId": "thanh_giong", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p08",
+      "level": 1,
+      "lesson": "Giữ hậu giữa hai người đánh xa. Tào Tháo và Ngộ Không địch nhảy vào hàng sau của ta. Đặt Thánh Gióng ở ô 7 giữa Tư Mã Ý và Gia Cát Lượng: cận chiến hàng sau giữ trận, hai sát thủ đáp xuống bên nào cũng trong tầm chém.",
+      "heroes": [
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "tu_ma_y", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tao_thao", "level": 27, "cell": 6 },
+        { "heroId": "ton_ngo_khong", "level": 27, "cell": 3 },
+        { "heroId": "lu_bo", "level": 27, "cell": 2 },
+        { "heroId": "duong_tang", "level": 27, "cell": 0 }
+      ],
+      "seed": 10218,
+      "solution": [
+        { "heroId": "thanh_giong", "cell": 7 },
+        { "heroId": "gia_cat_luong", "cell": 8 },
+        { "heroId": "tu_ma_y", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p09",
+      "level": 1,
+      "lesson": "Giữ hậu ngay sau người hồi máu. Hoa Đà là người đánh xa duy nhất nên Ngộ Không địch sẽ nhảy vào Hoa Đà. Đưa Hoa Đà lên hàng giữa (ô 4) và đặt Thánh Gióng ngay sau ở ô 7: Thánh Gióng giữ hậu, Ngộ Không vừa đáp là bị chém.",
+      "heroes": [
+        { "heroId": "sa_tang", "level": 30 },
+        { "heroId": "hoa_da", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "duong_tang", "level": 28, "cell": 4 },
+        { "heroId": "ton_ngo_khong", "level": 28, "cell": 6 },
+        { "heroId": "quan_vu", "level": 28, "cell": 1 },
+        { "heroId": "lu_bo", "level": 28, "cell": 7 },
+        { "heroId": "truong_phi", "level": 28, "cell": 8 }
+      ],
+      "seed": 13325,
+      "solution": [
+        { "heroId": "sa_tang", "cell": 1 },
+        { "heroId": "hoa_da", "cell": 4 },
+        { "heroId": "thanh_giong", "cell": 7 }
+      ]
+    },
+    {
+      "id": "p10",
+      "level": 1,
+      "lesson": "Tư Mã Ý phản đòn. Tuyệt kỹ Tư Mã Ý phản 60% sát thương và làm choáng kẻ vừa đánh mình. Đặt Tư Mã Ý ở ô 0 chắn ngay trước Thánh Gióng, kẻ đánh mạnh nhất của địch: Thánh Gióng tự đánh vào gương. Dời Tư Mã Ý đi ô khác là thua.",
+      "heroes": [
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "trieu_van", "level": 30 },
+        { "heroId": "tu_ma_y", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "quan_vu", "level": 31, "cell": 6 },
+        { "heroId": "thanh_giong", "level": 31, "cell": 0 },
+        { "heroId": "chu_du", "level": 31, "cell": 1 }
+      ],
+      "seed": 10120,
+      "solution": [
+        { "heroId": "luu_bi", "cell": 7 },
+        { "heroId": "trieu_van", "cell": 1 },
+        { "heroId": "tu_ma_y", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p11",
+      "level": 2,
+      "lesson": "Sát thủ không cần đứng hàng trước. Luật bắt Trường Xà. Đừng để Tào Tháo chiếm chỗ hàng trước: cho Gia Cát Lượng vào giữa hàng trước (ô 1), Na Tra và Hứa Chử chắn hai bên. Tào Tháo đứng phía sau vẫn nhảy vào hàng sau địch như thường.",
+      "heroes": [
+        { "heroId": "tao_thao", "level": 30 },
+        { "heroId": "na_tra", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "hua_chu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "duong_tang", "level": 24, "cell": 0 },
+        { "heroId": "luu_bi", "level": 24, "cell": 3 },
+        { "heroId": "na_tra", "level": 24, "cell": 1 },
+        { "heroId": "gia_cat_luong", "level": 24, "cell": 4 },
+        { "heroId": "chu_cuoi", "level": 24, "cell": 5 }
+      ],
+      "seed": 11202,
+      "rules": [
+        { "kind": "requireFormation", "id": "truong_xa" }
+      ],
+      "solution": [
+        { "heroId": "tao_thao", "cell": 5 },
+        { "heroId": "na_tra", "cell": 0 },
+        { "heroId": "gia_cat_luong", "cell": 1 },
+        { "heroId": "hua_chu", "cell": 2 }
+      ]
+    },
+    {
+      "id": "p12",
+      "level": 2,
+      "lesson": "Cấm hồi máu. Hoa Đà không cứu được ai, đừng phí người chịu đòn. Trương Phi một mình hàng trước (ô 0) hút đòn, ba người còn lại xếp Trường Xà hàng sau (ô 6, 7, 8) lấy thêm tốc. Tào Tháo ở ô 8: sát thủ xuất phát ở đâu cũng nhảy, nên dùng nó lấp hàng sau.",
+      "heroes": [
+        { "heroId": "hoa_da", "level": 30 },
+        { "heroId": "chu_cuoi", "level": 30 },
+        { "heroId": "tao_thao", "level": 30 },
+        { "heroId": "truong_phi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "vo_tong", "level": 20, "cell": 4 },
+        { "heroId": "tu_ma_y", "level": 20, "cell": 5 },
+        { "heroId": "na_tra", "level": 20, "cell": 3 },
+        { "heroId": "luu_bi", "level": 20, "cell": 2 },
+        { "heroId": "hua_chu", "level": 20, "cell": 8 }
+      ],
+      "seed": 11530,
+      "modifiers": [
+        { "kind": "noHeal" }
+      ],
+      "solution": [
+        { "heroId": "hoa_da", "cell": 7 },
+        { "heroId": "chu_cuoi", "cell": 6 },
+        { "heroId": "tao_thao", "cell": 8 },
+        { "heroId": "truong_phi", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p13",
+      "level": 2,
+      "lesson": "Lưỡng Nghi, chọn đúng cặp góc. Luật bắt Lưỡng Nghi. Lữ Bố ở góc trước trái (ô 0) đối đầu Võ Tòng, Gia Cát Lượng ở góc sau phải (ô 8): Lữ Bố chém ra nộ là Gia Cát Lượng có thêm 30 nộ, tuyệt kỹ tăng tốc cả đội đến sớm. Cặp góc 2 và 6 bắt Gia Cát Lượng đứng sai chỗ.",
+      "heroes": [
+        { "heroId": "sa_tang", "level": 30 },
+        { "heroId": "yen_thanh", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "lu_bo", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "lu_bo", "level": 31, "cell": 7 },
+        { "heroId": "vo_tong", "level": 31, "cell": 0 },
+        { "heroId": "luu_bi", "level": 31, "cell": 8 }
+      ],
+      "seed": 11630,
+      "rules": [
+        { "kind": "requireFormation", "id": "luong_nghi" }
+      ],
+      "solution": [
+        { "heroId": "sa_tang", "cell": 1 },
+        { "heroId": "yen_thanh", "cell": 2 },
+        { "heroId": "gia_cat_luong", "cell": 8 },
+        { "heroId": "lu_bo", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p14",
+      "level": 2,
+      "lesson": "Tránh vùng chậm. Vùng chậm phủ giữa sân bên ta (ô 1, 4, 7), ai đứng trong bị giảm 60% tốc. Hoa Đà ở ô 7 hồi máu chậm hẳn: đưa Hoa Đà ra ô 0, ngoài vùng và gần tiền tuyến. Cận chiến trong vùng không sao vì chạy ra khỏi vùng ngay.",
+      "heroes": [
+        { "heroId": "hoa_da", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "hua_chu", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "chu_cuoi", "level": 45, "cell": 7 },
+        { "heroId": "gia_cat_luong", "level": 45, "cell": 1 },
+        { "heroId": "nguy_quan_tu", "level": 45, "cell": 4 },
+        { "heroId": "tu_ma_y", "level": 45, "cell": 3 }
+      ],
+      "seed": 11407,
+      "modifiers": [
+        { "kind": "slowZone", "x": 360, "y": 900, "r": 160, "pct": 0.6 }
+      ],
+      "solution": [
+        { "heroId": "hoa_da", "cell": 0 },
+        { "heroId": "thanh_giong", "cell": 4 },
+        { "heroId": "hua_chu", "cell": 1 },
+        { "heroId": "nguy_quan_tu", "cell": 2 }
+      ]
+    },
+    {
+      "id": "p15",
+      "level": 2,
+      "lesson": "Dồn cột để đánh hồi máu. Hoa Đà địch đứng hàng giữa cột trái. Thánh Gióng ở ô 0 và Na Tra ngay sau ở ô 3 cùng lao vào Hoa Đà, Lữ Bố ô 2 cột phải, Tư Mã Ý ô 6 sau cùng. Thánh Gióng hay Na Tra rời cột trái là không ai chạm được Hoa Đà, địch hồi máu tới hết giờ.",
+      "heroes": [
+        { "heroId": "na_tra", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "lu_bo", "level": 30 },
+        { "heroId": "tu_ma_y", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tao_thao", "level": 29, "cell": 4 },
+        { "heroId": "thanh_giong", "level": 29, "cell": 2 },
+        { "heroId": "duong_tang", "level": 29, "cell": 7 },
+        { "heroId": "hoa_da", "level": 29, "cell": 3 },
+        { "heroId": "tru_bat_gioi", "level": 29, "cell": 8 }
+      ],
+      "seed": 11401,
+      "modifiers": [
+        { "kind": "slowZone", "x": 360, "y": 900, "r": 160, "pct": 0.6 }
+      ],
+      "solution": [
+        { "heroId": "na_tra", "cell": 3 },
+        { "heroId": "thanh_giong", "cell": 0 },
+        { "heroId": "lu_bo", "cell": 2 },
+        { "heroId": "tu_ma_y", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p16",
+      "level": 2,
+      "lesson": "Lưỡng Nghi cho đúng người. Luật bắt Lưỡng Nghi. Cặp góc là Lữ Bố (ô 2) và Tư Mã Ý (ô 6), không phải Tào Tháo: Lữ Bố chém liên tục ra nộ nhanh, đẩy nộ cho Tư Mã Ý phản đòn sớm. Tào Tháo xuống ô 8 vẫn nhảy được.",
+      "heroes": [
+        { "heroId": "chu_cuoi", "level": 30 },
+        { "heroId": "tu_ma_y", "level": 30 },
+        { "heroId": "lu_bo", "level": 30 },
+        { "heroId": "tao_thao", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "na_tra", "level": 34, "cell": 8 },
+        { "heroId": "luu_bi", "level": 34, "cell": 4 },
+        { "heroId": "nguy_quan_tu", "level": 34, "cell": 1 }
+      ],
+      "seed": 11624,
+      "rules": [
+        { "kind": "requireFormation", "id": "luong_nghi" }
+      ],
+      "solution": [
+        { "heroId": "chu_cuoi", "cell": 7 },
+        { "heroId": "tu_ma_y", "cell": 6 },
+        { "heroId": "lu_bo", "cell": 2 },
+        { "heroId": "tao_thao", "cell": 8 }
+      ]
+    },
+    {
+      "id": "p17",
+      "level": 2,
+      "lesson": "Đòn chém cả cột. Tuyệt kỹ Quan Vũ chém một đường thẳng dọc cột. Cột trái địch có Chu Du và Gia Cát Lượng xếp hàng dọc: đặt Quan Vũ đầu cột trái (ô 0), Võ Tòng và Chú Cuội phía sau thành Tam Tài theo luật, một nhát trúng cả hai pháp sư.",
+      "heroes": [
+        { "heroId": "quan_vu", "level": 30 },
+        { "heroId": "vo_tong", "level": 30 },
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "chu_cuoi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "vo_tong", "level": 28, "cell": 8 },
+        { "heroId": "quan_vu", "level": 28, "cell": 4 },
+        { "heroId": "tu_ma_y", "level": 28, "cell": 7 },
+        { "heroId": "chu_du", "level": 28, "cell": 3 },
+        { "heroId": "gia_cat_luong", "level": 28, "cell": 6 }
+      ],
+      "seed": 11329,
+      "rules": [
+        { "kind": "requireFormation", "id": "tam_tai" }
+      ],
+      "solution": [
+        { "heroId": "quan_vu", "cell": 0 },
+        { "heroId": "vo_tong", "cell": 3 },
+        { "heroId": "luu_bi", "cell": 2 },
+        { "heroId": "chu_cuoi", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p18",
+      "level": 2,
+      "lesson": "Bao vây chỗ sát thủ đáp. Tào Tháo và Ngộ Không địch sẽ nhảy vào Tư Mã Ý, người đánh xa duy nhất. Kéo cả ba cận chiến về hàng giữa (ô 3, 4, 5) ngay trước Tư Mã Ý: Trường Xà thêm tốc, sát thủ đáp xuống là lọt giữa ba người.",
+      "heroes": [
+        { "heroId": "tu_ma_y", "level": 30 },
+        { "heroId": "vo_tong", "level": 30 },
+        { "heroId": "hua_chu", "level": 30 },
+        { "heroId": "truong_phi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tao_thao", "level": 24, "cell": 5 },
+        { "heroId": "ton_ngo_khong", "level": 24, "cell": 2 },
+        { "heroId": "hoa_da", "level": 24, "cell": 4 }
+      ],
+      "seed": 11718,
+      "solution": [
+        { "heroId": "tu_ma_y", "cell": 7 },
+        { "heroId": "vo_tong", "cell": 4 },
+        { "heroId": "hua_chu", "cell": 5 },
+        { "heroId": "truong_phi", "cell": 3 }
+      ]
+    },
+    {
+      "id": "p19",
+      "level": 2,
+      "lesson": "Tam Tài che sát thủ. Ngộ Không và Triệu Vân địch nhảy vào hàng sau. Xếp Sa Tăng, Chu Du, Gia Cát Lượng thành cột giữa (ô 1, 4, 7): người trước đỡ 30% cho người sau, Sa Tăng còn chia sát thương cho đồng đội cùng cột. Ngụy Quân Tử ô 0 chắn bên.",
+      "heroes": [
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "sa_tang", "level": 30 },
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "hua_chu", "level": 25, "cell": 6 },
+        { "heroId": "tu_ma_y", "level": 25, "cell": 1 },
+        { "heroId": "trieu_van", "level": 25, "cell": 3 },
+        { "heroId": "truong_phi", "level": 25, "cell": 2 },
+        { "heroId": "ton_ngo_khong", "level": 25, "cell": 0 }
+      ],
+      "seed": 11125,
+      "solution": [
+        { "heroId": "nguy_quan_tu", "cell": 0 },
+        { "heroId": "sa_tang", "cell": 1 },
+        { "heroId": "chu_du", "cell": 4 },
+        { "heroId": "gia_cat_luong", "cell": 7 }
+      ]
+    },
+    {
+      "id": "p20",
+      "level": 2,
+      "lesson": "Chọn cột cho chiến binh. Luật bắt Tam Tài. Cột trái địch là Trương Phi rồi Lưu Bị hồi máu: dựng cột trái Tam Tài (Lưu Bị ô 0, Võ Tòng ô 3, Chú Cuội ô 6) để Võ Tòng lao dọc cột trái tới Lưu Bị, Gia Cát Lượng ô 8 đứng riêng xa Lữ Bố.",
+      "heroes": [
+        { "heroId": "vo_tong", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "chu_cuoi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "truong_phi", "level": 27, "cell": 3 },
+        { "heroId": "luu_bi", "level": 27, "cell": 6 },
+        { "heroId": "chu_du", "level": 27, "cell": 5 },
+        { "heroId": "na_tra", "level": 27, "cell": 8 },
+        { "heroId": "lu_bo", "level": 27, "cell": 1 }
+      ],
+      "seed": 11316,
+      "rules": [
+        { "kind": "requireFormation", "id": "tam_tai" }
+      ],
+      "solution": [
+        { "heroId": "vo_tong", "cell": 3 },
+        { "heroId": "gia_cat_luong", "cell": 8 },
+        { "heroId": "luu_bi", "cell": 0 },
+        { "heroId": "chu_cuoi", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p21",
+      "level": 2,
+      "lesson": "Ba sát thủ, không đỡ đòn. Địch có Tào Tháo, Ngộ Không, Triệu Vân. Dựng cột giữa Tam Tài: Gia Cát Lượng ô 1 chắn trước, Tư Mã Ý ô 4 phản đòn ở giữa, Đường Tăng ô 7 cuối cột; người trước đỡ 30% cho người sau. Lục Nhĩ Mi Hầu ô 5 đứng cạnh cột vẫn nhảy được.",
+      "heroes": [
+        { "heroId": "duong_tang", "level": 30 },
+        { "heroId": "luc_nhi_mi_hau", "level": 30 },
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "tu_ma_y", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tao_thao", "level": 28, "cell": 2 },
+        { "heroId": "ton_ngo_khong", "level": 28, "cell": 4 },
+        { "heroId": "chu_cuoi", "level": 28, "cell": 3 },
+        { "heroId": "trieu_van", "level": 28, "cell": 5 },
+        { "heroId": "sa_tang", "level": 28, "cell": 1 }
+      ],
+      "seed": 11725,
+      "solution": [
+        { "heroId": "duong_tang", "cell": 7 },
+        { "heroId": "luc_nhi_mi_hau", "cell": 5 },
+        { "heroId": "gia_cat_luong", "cell": 1 },
+        { "heroId": "tu_ma_y", "cell": 4 }
+      ]
+    },
+    {
+      "id": "p22",
+      "level": 2,
+      "lesson": "Tránh vùng chậm, giữ cột. Vùng chậm phủ giữa sân bên ta. Đường Tăng ở ô 7 bị chậm 60%: đưa sang ô 0 ngoài vùng. Võ Tòng đứng ngay sau ở ô 3 giữ cột trái, chặn Tào Tháo địch cùng cột nhảy vào Đường Tăng.",
+      "heroes": [
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "truong_phi", "level": 30 },
+        { "heroId": "vo_tong", "level": 30 },
+        { "heroId": "duong_tang", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tao_thao", "level": 30, "cell": 0 },
+        { "heroId": "hua_chu", "level": 30, "cell": 5 },
+        { "heroId": "sa_tang", "level": 30, "cell": 4 },
+        { "heroId": "vo_tong", "level": 30, "cell": 7 },
+        { "heroId": "duong_tang", "level": 30, "cell": 6 }
+      ],
+      "seed": 11410,
+      "modifiers": [
+        { "kind": "slowZone", "x": 360, "y": 900, "r": 160, "pct": 0.6 }
+      ],
+      "solution": [
+        { "heroId": "nguy_quan_tu", "cell": 2 },
+        { "heroId": "truong_phi", "cell": 1 },
+        { "heroId": "vo_tong", "cell": 3 },
+        { "heroId": "duong_tang", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p23",
+      "level": 3,
+      "lesson": "Đánh xa không nhất thiết đứng sau. Vùng chậm nuốt giữa sân bên ta, Lưu Bị ở ô 7 hồi chậm. Đưa Lưu Bị lên ô 2 thành Trường Xà hàng trước với Quan Vũ ô 0 và Trư Bát Giới ô 1: ngoài vùng, thêm tốc, đứng sát người cần hồi. Lưu Bị không ở hàng trước thì không thắng.",
+      "heroes": [
+        { "heroId": "tao_thao", "level": 30 },
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "tru_bat_gioi", "level": 30 },
+        { "heroId": "quan_vu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "chu_cuoi", "level": 43, "cell": 7 },
+        { "heroId": "vo_tong", "level": 43, "cell": 6 },
+        { "heroId": "gia_cat_luong", "level": 43, "cell": 1 },
+        { "heroId": "duong_tang", "level": 43, "cell": 8 }
+      ],
+      "seed": 11425,
+      "modifiers": [
+        { "kind": "slowZone", "x": 360, "y": 900, "r": 160, "pct": 0.6 }
+      ],
+      "solution": [
+        { "heroId": "tao_thao", "cell": 5 },
+        { "heroId": "luu_bi", "cell": 2 },
+        { "heroId": "tru_bat_gioi", "cell": 1 },
+        { "heroId": "quan_vu", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p24",
+      "level": 3,
+      "lesson": "Hai trận pháp cùng lúc. Luật bắt Lưỡng Nghi. Trương Phi ô 0 và Ngộ Không ô 8 giữ Lưỡng Nghi, đồng thời Đường Tăng, Lưu Bị, Ngộ Không cả hàng sau thành Trường Xà. Ngộ Không xuất phát hàng sau vẫn nhảy vào hàng sau địch.",
+      "heroes": [
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "duong_tang", "level": 30 },
+        { "heroId": "ton_ngo_khong", "level": 30 },
+        { "heroId": "truong_phi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "trieu_van", "level": 29, "cell": 8 },
+        { "heroId": "sa_tang", "level": 29, "cell": 0 },
+        { "heroId": "luu_bi", "level": 29, "cell": 4 },
+        { "heroId": "gia_cat_luong", "level": 29, "cell": 7 }
+      ],
+      "seed": 11626,
+      "rules": [
+        { "kind": "requireFormation", "id": "luong_nghi" }
+      ],
+      "solution": [
+        { "heroId": "luu_bi", "cell": 7 },
+        { "heroId": "duong_tang", "cell": 6 },
+        { "heroId": "ton_ngo_khong", "cell": 8 },
+        { "heroId": "truong_phi", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p25",
+      "level": 3,
+      "lesson": "Đối đầu cùng cột. Luật bắt Lưỡng Nghi. Thánh Gióng ta ở ô 0 đối đầu Thánh Gióng địch cùng cột trái, Chú Cuội ô 1 cột giữa tự hồi máu mỗi hiệp, Lưỡng Nghi do Ngụy Quân Tử ô 2 và Hoa Đà ô 6 giữ. Thánh Gióng rời ô 0 là thua.",
+      "heroes": [
+        { "heroId": "chu_cuoi", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "hoa_da", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "thanh_giong", "level": 38, "cell": 0 },
+        { "heroId": "lu_bo", "level": 38, "cell": 5 },
+        { "heroId": "vo_tong", "level": 38, "cell": 7 },
+        { "heroId": "nguy_quan_tu", "level": 38, "cell": 1 }
+      ],
+      "seed": 11609,
+      "rules": [
+        { "kind": "requireFormation", "id": "luong_nghi" }
+      ],
+      "solution": [
+        { "heroId": "chu_cuoi", "cell": 1 },
+        { "heroId": "nguy_quan_tu", "cell": 2 },
+        { "heroId": "hoa_da", "cell": 6 },
+        { "heroId": "thanh_giong", "cell": 0 }
+      ]
+    },
+    {
+      "id": "p26",
+      "level": 3,
+      "lesson": "Trường Xà hàng giữa và giữ hậu. Luật bắt Trường Xà. Đặt Trường Xà ở hàng giữa: Trư Bát Giới ô 3, Na Tra ô 4, Chu Du ô 5. Lữ Bố ở ô 8 ngay sau Chu Du giữ hậu, chặn Ngộ Không địch nhảy vào Chu Du. Mỗi người lệch một ô là thua.",
+      "heroes": [
+        { "heroId": "na_tra", "level": 30 },
+        { "heroId": "tru_bat_gioi", "level": 30 },
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "lu_bo", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "ton_ngo_khong", "level": 33, "cell": 4 },
+        { "heroId": "na_tra", "level": 33, "cell": 6 },
+        { "heroId": "nguy_quan_tu", "level": 33, "cell": 5 },
+        { "heroId": "hoa_da", "level": 33, "cell": 3 }
+      ],
+      "seed": 11209,
+      "rules": [
+        { "kind": "requireFormation", "id": "truong_xa" }
+      ],
+      "solution": [
+        { "heroId": "na_tra", "cell": 4 },
+        { "heroId": "tru_bat_gioi", "cell": 3 },
+        { "heroId": "chu_du", "cell": 5 },
+        { "heroId": "lu_bo", "cell": 8 }
+      ]
+    },
+    {
+      "id": "p27",
+      "level": 3,
+      "lesson": "Vùng chậm và giữ hậu. Vùng chậm phủ giữa sân bên ta. Hứa Chử là đỡ đòn, chậm cũng không sao: đứng ô 7 trong vùng giữ hậu, hai người đánh xa Lưu Bị (ô 6) và Chú Cuội (ô 8) đứng hai góc sau ngoài vùng. Thánh Gióng ô 0 một mình lao lên. Đánh xa nào đứng ô 7 là thua.",
+      "heroes": [
+        { "heroId": "chu_cuoi", "level": 30 },
+        { "heroId": "luu_bi", "level": 30 },
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "hua_chu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "tu_ma_y", "level": 38, "cell": 4 },
+        { "heroId": "quan_vu", "level": 38, "cell": 2 },
+        { "heroId": "nguy_quan_tu", "level": 38, "cell": 3 },
+        { "heroId": "truong_phi", "level": 38, "cell": 6 },
+        { "heroId": "duong_tang", "level": 38, "cell": 0 }
+      ],
+      "seed": 11406,
+      "modifiers": [
+        { "kind": "slowZone", "x": 360, "y": 900, "r": 160, "pct": 0.6 }
+      ],
+      "solution": [
+        { "heroId": "chu_cuoi", "cell": 8 },
+        { "heroId": "luu_bi", "cell": 6 },
+        { "heroId": "thanh_giong", "cell": 0 },
+        { "heroId": "hua_chu", "cell": 7 }
+      ]
+    },
+    {
+      "id": "p28",
+      "level": 3,
+      "lesson": "Cấm hồi máu, Tam Tài cột trái. Ngộ Không địch sẽ nhảy vào Chu Du. Dựng cả cột trái: Thánh Gióng ô 0 chắn trước, Ngụy Quân Tử ô 3, Chu Du ô 6 cuối cột, Trương Phi ô 2 đứng riêng cột phải. Không ai hồi máu nên từng phần sát thương Tam Tài đỡ được đều quyết định.",
+      "heroes": [
+        { "heroId": "thanh_giong", "level": 30 },
+        { "heroId": "chu_du", "level": 30 },
+        { "heroId": "nguy_quan_tu", "level": 30 },
+        { "heroId": "truong_phi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "vo_tong", "level": 33, "cell": 1 },
+        { "heroId": "chu_du", "level": 33, "cell": 8 },
+        { "heroId": "ton_ngo_khong", "level": 33, "cell": 4 },
+        { "heroId": "quan_vu", "level": 33, "cell": 5 }
+      ],
+      "seed": 11517,
+      "modifiers": [
+        { "kind": "noHeal" }
+      ],
+      "solution": [
+        { "heroId": "thanh_giong", "cell": 0 },
+        { "heroId": "chu_du", "cell": 6 },
+        { "heroId": "nguy_quan_tu", "cell": 3 },
+        { "heroId": "truong_phi", "cell": 2 }
+      ]
+    },
+    {
+      "id": "p29",
+      "level": 3,
+      "lesson": "Tam Tài và người đứng ngoài cột. Luật bắt Tam Tài. Cột phải: Triệu Vân ô 2 chắn trước, Sa Tăng ô 5 chia sát thương, Gia Cát Lượng ô 8. Quan Vũ đứng ô 6 cột trái, cột của Lưu Bị địch, lao lên chém dọc cột đó. Mỗi người lệch một ô là thua.",
+      "heroes": [
+        { "heroId": "gia_cat_luong", "level": 30 },
+        { "heroId": "trieu_van", "level": 30 },
+        { "heroId": "sa_tang", "level": 30 },
+        { "heroId": "quan_vu", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "hoa_da", "level": 32, "cell": 4 },
+        { "heroId": "luu_bi", "level": 32, "cell": 3 },
+        { "heroId": "sa_tang", "level": 32, "cell": 5 }
+      ],
+      "seed": 11318,
+      "rules": [
+        { "kind": "requireFormation", "id": "tam_tai" }
+      ],
+      "solution": [
+        { "heroId": "gia_cat_luong", "cell": 8 },
+        { "heroId": "trieu_van", "cell": 2 },
+        { "heroId": "sa_tang", "cell": 5 },
+        { "heroId": "quan_vu", "cell": 6 }
+      ]
+    },
+    {
+      "id": "p30",
+      "level": 3,
+      "lesson": "Nhắm người hồi máu, chặn bằng choáng. Lưu Bị địch đứng hàng trước cột phải: Lữ Bố ô 2 chém thẳng Lưu Bị. Chú Cuội ô 0 chặn Thánh Gióng địch bằng choáng, Ngộ Không ô 1 nhảy vào hàng sau, Trư Bát Giới ô 4 đứng sau làm lớp chắn thứ hai.",
+      "heroes": [
+        { "heroId": "chu_cuoi", "level": 30 },
+        { "heroId": "ton_ngo_khong", "level": 30 },
+        { "heroId": "lu_bo", "level": 30 },
+        { "heroId": "tru_bat_gioi", "level": 30 }
+      ],
+      "enemy": [
+        { "heroId": "thanh_giong", "level": 25, "cell": 0 },
+        { "heroId": "truong_phi", "level": 25, "cell": 6 },
+        { "heroId": "ton_ngo_khong", "level": 25, "cell": 8 },
+        { "heroId": "trieu_van", "level": 25, "cell": 4 },
+        { "heroId": "luu_bi", "level": 25, "cell": 2 }
+      ],
+      "seed": 11142,
+      "solution": [
+        { "heroId": "chu_cuoi", "cell": 0 },
+        { "heroId": "ton_ngo_khong", "cell": 1 },
+        { "heroId": "lu_bo", "cell": 2 },
+        { "heroId": "tru_bat_gioi", "cell": 4 }
+      ]
+    }
+  ]
+}

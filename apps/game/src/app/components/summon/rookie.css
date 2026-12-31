@@ -1,0 +1,79 @@
+/* Banner Tân Thủ (RookieBanner.tsx): mảnh chọn ở dải banner và tờ giấy kết quả. Ít khung: luật là chữ trên
+   giấy, lưới chân dung chỉ có viền màu bậc. */
+.smn-thumb.is-rookie { border-color: var(--color-gold); }
+.rk-thumb-tag {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--color-son);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 14px;
+}
+
+.rk-card { padding: 2px 2px 8px; border-bottom: 1px dashed rgba(28, 40, 38, 0.25); }
+.rk-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.rk-price { font-family: var(--font-display, inherit); font-size: 22px; line-height: 1; }
+.rk-cost { display: inline-flex; align-items: center; gap: 3px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+.rk-cost .gb-tag-icon, .rk-cost img { width: 18px; height: 18px; }
+.rk-rules { margin: 6px 0 0; padding-left: 16px; list-style: disc; font-size: 12px; font-weight: 700; line-height: 1.4; }
+.rk-note { margin: 8px 0 10px; font-size: 12px; line-height: 1.4; color: var(--color-muted, rgba(28, 40, 38, 0.7)); }
+.rk-main { width: 100%; }
+
+.rk-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 6px; font-size: 12px; font-weight: 700; }
+.rk-sum-r { display: inline-flex; gap: 8px; }
+
+.rk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.rk-cell {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  animation: rk-in 0.32s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.rk-face { border: 2px solid var(--rc); border-radius: 8px; }
+.rk-cell.is-SSR .rk-face { box-shadow: 0 0 0 1px var(--rc), 0 0 8px color-mix(in srgb, var(--rc) 55%, transparent); }
+.rk-tier {
+  position: absolute;
+  top: -3px;
+  left: -2px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--color-ink);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 13px;
+}
+.rk-new {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--color-son);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 13px;
+}
+.rk-name { display: block; margin-top: 2px; font-size: 10px; font-weight: 800; line-height: 1.15; }
+/* Nhãn bậc nằm trên nền mực nên dùng màu bậc gốc, không lấy bản sẫm của giấy. */
+.smn-sheet .rk-tier.rar-R { color: #8fd3c2; }
+.smn-sheet .rk-tier.rar-SR { color: var(--sr-sr); }
+.smn-sheet .rk-tier.rar-SSR { color: var(--sr-ssr); }
+
+.rk-last {
+  margin: 8px 0 0;
+  padding: 4px 8px;
+  border-left: 3px solid var(--color-son);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.rk-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+@keyframes rk-in { from { transform: rotateY(80deg) scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+html[data-reduce-motion] .rk-cell { animation-duration: 0.01s; animation-delay: 0s; }

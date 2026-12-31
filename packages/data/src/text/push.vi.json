@@ -1,0 +1,228 @@
+{
+  "$comment": "Chữ thông báo đẩy. Mỗi loại 4 câu, chọn xoay vòng. Biến: {hours} số giờ treo máy tối đa, {hero} tên tướng đi công tác về đầu tiên, {boss} tên boss hôm nay, {event} tên sự kiện. Tiêu đề tối đa 40 ký tự, thân tối đa 110 ký tự (test push-text soát). Không gạch dài, không emoji, không ba chấm. {ticket} tên vé đã đầy, {attacker} người vừa chiếm ghế Đấu trường, {rank} hạng mới, {boss} tên Boss Bang hôm nay.",
+  "lines": {
+    "idle_full": [
+      {
+        "title": "Kho treo máy đầy rồi sếp",
+        "body": "Đội đã treo đủ {hours} tiếng, rương chật như hộp thư sáng thứ Hai. Vào nhận kẻo phí công."
+      },
+      {
+        "title": "Rương treo máy kêu cứu",
+        "body": "Vàng tràn ra tới hành lang rồi. Treo thêm cũng không ra thêm, coi như làm không lương."
+      },
+      {
+        "title": "Báo cáo cuối ca",
+        "body": "Treo đủ {hours} tiếng, chỉ tiêu vượt mức. Sếp không nhận thì tháng này anh em làm từ thiện."
+      },
+      {
+        "title": "Hết chỗ chứa thưởng",
+        "body": "Anh em treo máy chăm quá, kho đầy tới nóc. Sếp ghé nhận để cả đội còn treo tiếp."
+      }
+    ],
+    "expedition_back": [
+      {
+        "title": "{hero} đi công tác về",
+        "body": "Mang quà về đầy túi, kèm theo hóa đơn taxi. Sếp vào ký nhận giùm."
+      },
+      {
+        "title": "Đoàn công tác đã về",
+        "body": "{hero} và đồng đội về tới cổng, đang đòi công tác phí. Sếp vào nhận thưởng nha."
+      },
+      {
+        "title": "Công tác xong rồi sếp",
+        "body": "{hero} báo cáo: việc xong, quà có, chỉ thiếu đúng một ngày phép bù."
+      },
+      {
+        "title": "Có người về phòng",
+        "body": "{hero} vừa về, kể chuyện chuyến đi còn dài hơn chuyến đi. Nhận thưởng rồi giao việc mới thôi."
+      }
+    ],
+    "boss_new": [
+      {
+        "title": "Boss mới nhận ca",
+        "body": "{boss} vừa vào ca sáng nay, máu đầy, tự tin quá mức. Cả server đang chờ sếp mở màn."
+      },
+      {
+        "title": "{boss} đã xuất hiện",
+        "body": "Boss hôm nay đứng chờ sẵn rồi. Vé Săn Boss của sếp còn nguyên, xài đi kẻo phí."
+      },
+      {
+        "title": "Có kèo đánh boss",
+        "body": "{boss} vừa đăng bài khiêu khích cả server. Sếp vào dạy nó một bài về chỉ tiêu."
+      },
+      {
+        "title": "Lịch hôm nay: đánh boss",
+        "body": "{boss} đã có mặt. Đánh sớm thì lên bảng sớm, đánh muộn thì ngồi đọc tên người khác."
+      }
+    ],
+    "event_start": [
+      {
+        "title": "Sự kiện mới mở cửa",
+        "body": "{event} bắt đầu rồi. Quà xếp hàng, điểm chờ sẵn, chỉ thiếu mỗi sếp."
+      },
+      {
+        "title": "{event} đã lên sóng",
+        "body": "Nhà phát hành vừa cắt băng khai mạc. Vào sớm lấy quà đăng nhập ngày đầu."
+      },
+      {
+        "title": "Có sự kiện, có quà",
+        "body": "{event} đang chạy. Anh em đã xếp hàng trước cổng từ lúc chưa mở."
+      },
+      {
+        "title": "Thông báo nội bộ",
+        "body": "{event} chính thức khởi động. Sếp vắng thì quà vẫn chờ, nhưng chỉ chờ có hạn."
+      }
+    ],
+    "season_new": [
+      {
+        "title": "Mùa mới bắt đầu",
+        "body": "{theme} đã mở. Pass đổi chủ đề, Đấu trường mở bảng mới, mời sếp vào ca."
+      },
+      {
+        "title": "Thiên Thư sang mùa",
+        "body": "{theme} chính thức khai mạc. Quà mốc mới xếp sẵn, chỉ chờ sếp ký nhận."
+      },
+      {
+        "title": "Mùa cũ đã chốt sổ",
+        "body": "Bảng cũ đóng, {theme} mở. Ai về đầu mùa thì đứng đầu hàng."
+      },
+      {
+        "title": "Thông báo mở mùa",
+        "body": "{theme} bắt đầu từ hôm nay. Thực Tập Sinh đã dọn bàn, ghế sếp vẫn trống."
+      }
+    ],
+    "holiday_start": [
+      {
+        "title": "Lễ {event} bắt đầu",
+        "body": "Cửa hàng lễ đã mở, quà đăng nhập xếp sẵn. Vào gom xu lễ kẻo lỡ."
+      },
+      {
+        "title": "{event} đã tới",
+        "body": "Thiên Thư treo đèn mừng lễ. Mỗi ngày vào nhận quà, xu dư cuối lễ đổi ra vàng."
+      },
+      {
+        "title": "Mừng lễ cùng anh em",
+        "body": "{event} đang chạy. Quầy đổi quà có hạn, sếp ghé sớm."
+      },
+      {
+        "title": "Thông báo nghỉ lễ",
+        "body": "Lễ {event} mở rồi, nhưng anh em không nghỉ. Vào nhận quà cho công bằng."
+      }
+    ],
+    "guildwar_open": [
+      {
+        "title": "Bang chiến vào giờ đánh",
+        "body": "Bang chiến tuần này mở ngày đánh rồi. Anh em đang chờ sếp vào cắm cờ."
+      },
+      {
+        "title": "Kèn hiệu Bang chiến",
+        "body": "Giờ đánh đã tới, thành bên kia còn nguyên. Mỗi lượt của sếp là một ngôi sao cho bang."
+      },
+      {
+        "title": "Bang cần sếp",
+        "body": "Bang chiến đang ở ngày đánh. Vắng một người là bang mất một lượt, mất luôn mặt mũi."
+      },
+      {
+        "title": "Lịch họp khẩn của bang",
+        "body": "Bang chiến mở ngày đánh. Bang chủ dặn ai vào trước được khen trước."
+      }
+    ],
+    "arena_drop": [
+      {
+        "title": "Ghế Đấu trường bị chiếm",
+        "body": "{attacker} vừa ngồi vào ghế của sếp. Giờ sếp ở hạng {rank}, đòi lại thôi."
+      },
+      {
+        "title": "Có người giành ghế",
+        "body": "{attacker} thắng đội phòng thủ của sếp. Hạng mới là {rank}, ghế cũ vẫn còn ấm."
+      },
+      {
+        "title": "Báo cáo phòng thủ",
+        "body": "Đội phòng thủ vừa thua {attacker}, sếp xuống hạng {rank}. Xếp lại đội rồi khiêu chiến lại nha."
+      },
+      {
+        "title": "Mất ghế rồi sếp",
+        "body": "{attacker} lên ghế, sếp xuống hạng {rank}. Ghế này đòi lại được, vé vẫn còn đó."
+      }
+    ],
+    "ticket_full": [
+      {
+        "title": "{ticket} đầy rồi",
+        "body": "Vé tích đủ trần, ngày mai phát thêm là phí. Sếp vào dùng bớt cho có lời."
+      },
+      {
+        "title": "Vé đang dư",
+        "body": "{ticket} chất đầy ngăn kéo. Không dùng thì vé mới không vào được, tiếc lắm."
+      },
+      {
+        "title": "Kho vé hết chỗ",
+        "body": "{ticket} đã đủ trần. Đánh vài trận hay càn quét một lượt cho nhẹ ngăn."
+      },
+      {
+        "title": "Nhắc dùng vé",
+        "body": "{ticket} đầy, vé phát ngày mai sẽ bay mất. Sếp ghé dùng trước giờ đổi ngày."
+      }
+    ],
+    "guild_boss": [
+      {
+        "title": "Boss Bang chờ sếp",
+        "body": "{boss} đứng giữa sân bang, lượt của sếp hôm nay còn nguyên. Vào bào máu cho bang."
+      },
+      {
+        "title": "Bang đang đánh boss",
+        "body": "Anh em đã vào đánh {boss}. Sếp còn lượt, góp tay cho bang lên bảng."
+      },
+      {
+        "title": "Lượt Boss Bang còn đó",
+        "body": "Hôm nay sếp chưa đánh hết lượt Boss Bang. Bỏ lượt là bỏ Công Đức."
+      },
+      {
+        "title": "{boss} khiêu khích bang",
+        "body": "Boss Bang hôm nay còn máu, sếp còn lượt. Ra tay trước khi người khác hạ mất."
+      }
+    ],
+    "market_open": [
+      {
+        "title": "Phiên chợ mở",
+        "body": "Sáu kiện hàng mới về sạp. Giao tướng đi gánh rồi sếp làm việc khác cũng được."
+      },
+      {
+        "title": "Chợ họp rồi sếp",
+        "body": "Hàng xóm đã bày hàng, sạp của sếp còn trống trơn."
+      },
+      {
+        "title": "Tới giờ gánh hàng",
+        "body": "Phiên chợ vừa mở. Tướng rảnh trong kho đang nhiều, cho họ đi gánh."
+      }
+    ],
+    "market_raid": [
+      {
+        "title": "Sạp đang bị giành",
+        "body": "{attacker} vừa lấy {crate} của sếp. Sổ Nợ ghi tên rồi, vào đòi thôi."
+      },
+      {
+        "title": "Mất hàng rồi sếp",
+        "body": "{attacker} ghé sạp, mang theo {crate} lúc về. Không trả tiền."
+      },
+      {
+        "title": "Sổ Nợ có tên mới",
+        "body": "{attacker} nợ sếp {crate}. Đòi trong ba ngày, không tốn lượt."
+      }
+    ]
+  },
+  "fallback": {
+    "hero": "Đồng nghiệp",
+    "season": "Mùa mới",
+    "boss": "Boss hôm nay",
+    "event": "Sự kiện mới",
+    "hours": "đủ",
+    "ticket": "Vé",
+    "attacker": "Một người lạ",
+    "crate": "kiện hàng",
+    "rank": "mới"
+  },
+  "test": {
+    "title": "Thông báo thử",
+    "body": "Nếu sếp đọc được dòng này thì đường dây thông báo đã thông. Chúc sếp treo máy vui."
+  }
+}

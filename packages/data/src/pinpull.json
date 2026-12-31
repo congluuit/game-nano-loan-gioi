@@ -1,0 +1,13 @@
+{
+  "$comment": "Rút chốt hằng ngày. Mỗi ngày game 3 màn, mỗi bậc một màn (dễ, vừa, khó), chọn tất định từ kho pinpull_pool.json (sinh bằng apps/game/src/minigame/gen, có kiểm lời giải). Mỗi bậc xáo một lần theo hạt cố định rồi đi vòng, nên một màn khó lặp lại sau đúng 24 ngày (vừa 36, dễ 30), bộ ba trùng hẳn sau 360 ngày. Ba Chìa Khóa mỗi ngày là ba lượt nhận thưởng: thắng màn lần đầu trong ngày dùng một chìa và nhận rương nhỏ. Rương: vàng bằng goldMinutes phút treo máy ở ải đã qua (bossGold, cùng cách tính với Boss Bang), cộng chance phần trăm ra 1 Phù Thường. Một ngày đủ 3 màn khoảng 45 phút treo máy vàng, nhỏ so với 24 giờ treo máy mỗi ngày. Thắng đủ 3 màn trong ngày là một ngày tròn; mỗi streakDays ngày tròn liên tiếp tặng streakReward (1 Phù Thiên Thư mỗi 5 ngày, khoảng 6 phù mỗi tháng nếu chơi đều, ngang một lượt Chiêu Mộ mỗi 5 ngày). Mở ở ải unlockStage (không có trong unlocks.json vì file đó thuộc luồng người mới).",
+  "unlockStage": 20,
+  "epoch": "2026-11-02",
+  "tiers": [
+    { "tier": 1, "goldMinutes": 10, "chance": 5 },
+    { "tier": 2, "goldMinutes": 15, "chance": 10 },
+    { "tier": 3, "goldMinutes": 20, "chance": 15 }
+  ],
+  "chanceItem": "phu_thuong",
+  "streakDays": 5,
+  "streakReward": [{ "item": "phu_thienthu", "qty": 1 }]
+}

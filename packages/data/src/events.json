@@ -1,0 +1,372 @@
+{
+  "$comment": "Sự kiện. Sự kiện tuần không có start, end: chạy theo vòng weekly (tuần game thứ k kể từ epoch chạy rotation[k % độ dài vòng], từ thứ Hai 05:00 tới thứ Hai sau). Sự kiện cố định có start, end ISO có múi giờ như banners.json. Mỗi sự kiện ghép các phần: points (bảng điểm tích lũy và mốc), login (đăng nhập sự kiện), shop (cửa hàng sự kiện), boosts (rơi gấp đôi, giảm giá, làm mới miễn phí, thưởng câu đố). kind là khung hiện ở màn Sự kiện. Số đã dò (core-events): một sự kiện tuần chơi trọn (free, 2 lượt quay một ngày, đủ vé phó bản) nhận cỡ 400 đến 600 kim cương quy đổi chưa kể boost (phù Thiên Thư 300, phù Phe 360, phù Thường 80, 375 vàng 1 kim cương; test events-balance.test.ts). Luật điểm tránh việc làm lại không tốn gì: câu đố chỉ tính lần giải đầu trong ngày. Lớp cố định repeat weekly chạy mọi tuần song song với vòng xoay; Tích Quay đếm lượt Banner Tuần, Tích Tiêu đếm kim cương tiêu (1 điểm) và phù tiêu (bằng giá kim cương của phù), Tích Nạp chỉ server cộng, Đổi Thưởng Tuần tiêu xu_tuan (chỉ có từ Tích Quay, dư thì thứ Hai sau đổi weeklyCoin.gold vàng mỗi xu qua thư). Mốc mảnh UR là của UR nổi bật Banner Tuần trong tuần của lượt chạy. Người không nạp chơi đều (khoảng 20 lượt, 11.000 điểm Tích Tiêu một tuần) lấy được mốc thường; mốc mảnh UR (60 lượt, 18.000 điểm) dành cho tuần xả phù đã tích. Tuần Chiêu Mộ chỉ còn boost: Tích Quay điểm gấp đôi, Quầy Phù thêm 2 suất Phù Thiên Thư lẻ và 1 suất Phù Phe lẻ mỗi ngày. (can-bang-vong, đo bằng bot 56 ngày): Ấn Thiên Mệnh ở Tích Tiêu thêm mốc 1.500 (1), 4.000 lên 4, mốc 8.000 thêm 1 vì Lục mốc 800 (10 Ấn) người không nạp chưa tới trong 8 tuần đầu; tuần chơi đều 11 Ấn (Tích Quay 2, Tích Tiêu 6, Đổi Thưởng 3), tuần chưa quay Banner Tuần vẫn có 6 từ Tích Tiêu; 60 Ấn khoảng tuần 6 đến 7. Vòng xoay 8 ô trùng mùa 56 ngày, 4 ô cũ giữ thứ tự ở đầu (09/11 Chợ Đen, 16/11 Chiêu Mộ, 23/11 Trận Pháp; Tuần Trận Pháp có lại boost formation: trận pháp xoay theo tuần của lượt mạnh thêm 50% phần thưởng chỉ số trong trận PvE, core reducers/events-formation.ts), 4 ô mới: Tuần Đấu Trường (ải 75, Danh Vọng và Gạch Cổng nhận gấp 1,5), Tuần Leo Tháp (ải 40, thưởng tháp và Săn Boss gấp 1,5), Tuần Linh Thú (ải 55, Ổ Linh Thú sinh gấp đôi, cửa hàng xu sự kiện bán Trứng, Linh Thực), Tuần Giang Hồ (mọi người, thưởng Công Tác gấp 1,5). Tuần Chiêu Mộ thêm bảng điểm mọi banner cho người chưa mở Banner Tuần. Mỗi ô chơi trọn 560 đến 600 kim cương quy đổi (giá vật phẩm và điểm một tuần chơi đều ở packages/data/test/events-free.ts). Tân Thủ chạy 7 ngày theo ngày tạo nhân vật. Tích Tiêu có Đua Top (board) thưởng hạng nhỏ, chỉ kim cương, phù, vàng (không Ấn Thiên Mệnh).",
+  "feature": "events",
+  "weekly": {
+    "epoch": "2026-11-02",
+    "rotation": ["tuan_ruong", "tuan_cho_den", "tuan_chieu_mo", "tuan_tran_phap", "tuan_dau_truong", "tuan_leo_thap", "tuan_linh_thu", "tuan_giang_ho"]
+  },
+  "graceDays": 1,
+  "weeklyCoin": { "item": "xu_tuan", "gold": 50 },
+  "topupVndPerGem": 100,
+  "events": [
+    {
+      "id": "tuan_ruong",
+      "kind": "double",
+      "art": "tuan_ruong",
+      "points": {
+        "rules": [
+          { "event": "chest_opened", "points": 10 },
+          { "event": "dungeon_cleared", "points": 20 },
+          { "event": "elite_cleared", "points": 10 }
+        ],
+        "milestones": [
+          { "at": 100, "reward": [{ "item": "vang", "qty": 30000 }] },
+          { "at": 250, "reward": [{ "item": "da_cuonghoa", "qty": 30 }, { "item": "bui_tinhluyen", "qty": 20 }] },
+          { "at": 450, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+          { "at": 700, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+        ]
+      },
+      "boosts": [
+        { "kind": "drop", "target": "dungeon", "mult": 2 },
+        { "kind": "drop", "target": "elite", "mult": 2 },
+        { "kind": "drop", "target": "idle_equip", "mult": 2 },
+        { "kind": "drop", "target": "chest", "mult": 2 }
+      ]
+    },
+    {
+      "id": "tuan_cho_den",
+      "kind": "shop",
+      "art": "tuan_cho_den",
+      "boosts": [
+        { "kind": "shop_discount", "shop": "cho_den", "pct": 20 },
+        { "kind": "shop_free_refresh", "shop": "cho_den", "count": 1 }
+      ],
+      "shop": {
+        "currency": "xu_sukien",
+        "goods": [
+          { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_sukien", "qty": 300 }], "limit": 1 },
+          { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_sukien", "qty": 250 }], "limit": 1 },
+          { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 2 }], "cost": [{ "item": "xu_sukien", "qty": 150 }], "limit": 1 },
+          { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_sukien", "qty": 100 }], "limit": 2 }
+        ]
+      },
+      "points": {
+        "rules": [{ "event": "shop_bought", "points": 10 }],
+        "milestones": [
+          { "at": 50, "reward": [{ "item": "xu_sukien", "qty": 150 }] },
+          { "at": 150, "reward": [{ "item": "xu_sukien", "qty": 200 }] },
+          { "at": 300, "reward": [{ "item": "xu_sukien", "qty": 250 }] }
+        ]
+      }
+    },
+    {
+      "id": "tuan_chieu_mo",
+      "kind": "double",
+      "art": "tuan_chieu_mo",
+      "boosts": [
+        { "kind": "points_mult", "event": "tich_quay", "mult": 2 },
+        { "kind": "shop_extra", "shop": "quay_phu", "good": "thienthu_1", "extra": 2 },
+        { "kind": "shop_extra", "shop": "quay_phu", "good": "phe_1", "extra": 1 }
+      ],
+      "points": {
+        "rules": [{ "event": "gacha_pulled", "points": 1 }],
+        "milestones": [
+          { "at": 10, "reward": [{ "item": "phu_thuong", "qty": 2 }] },
+          { "at": 20, "reward": [{ "item": "manh_sr", "qty": 5 }] },
+          { "at": 30, "reward": [{ "item": "manh_ssr", "qty": 3 }, { "item": "kimcuong", "qty": 40 }] }
+        ]
+      }
+    },
+    {
+      "id": "tuan_tran_phap",
+      "kind": "milestone",
+      "art": "tuan_tran_phap",
+      "boosts": [{ "kind": "puzzle_reward", "mult": 2 }, { "kind": "formation", "pct": 0.5 }],
+      "points": {
+        "rules": [
+          { "event": "puzzle_solved", "filter": { "first": true }, "points": 30 },
+          { "event": "tower_floor", "points": 10 },
+          { "event": "battle_end", "filter": { "win": true }, "points": 2 }
+        ],
+        "milestones": [
+          { "at": 60, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+          { "at": 150, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+          { "at": 250, "reward": [{ "item": "phu_phe", "qty": 1 }] }
+        ]
+      }
+    },
+    {
+      "id": "tuan_dau_truong",
+      "kind": "milestone",
+      "art": "tuan_dau_truong",
+      "feature": "arena",
+      "boosts": [
+        { "kind": "currency_mult", "item": "xu_dautruong", "mult": 1.5 },
+        { "kind": "currency_mult", "item": "xu_thuthanh", "mult": 1.5 }
+      ],
+      "points": {
+        "rules": [
+          { "event": "arena_fought", "points": 5 },
+          { "event": "gate_fought", "points": 10 }
+        ],
+        "milestones": [
+          { "at": 60, "reward": [{ "item": "ve_dautruong", "qty": 5 }, { "item": "xu_dautruong", "qty": 100 }] },
+          { "at": 150, "reward": [{ "item": "xu_dautruong", "qty": 200 }] },
+          { "at": 250, "reward": [{ "item": "manh_ssr", "qty": 3 }] }
+        ]
+      }
+    },
+    {
+      "id": "tuan_leo_thap",
+      "kind": "milestone",
+      "art": "tuan_leo_thap",
+      "feature": "tower",
+      "boosts": [
+        { "kind": "drop", "target": "tower", "mult": 1.5 },
+        { "kind": "drop", "target": "boss", "mult": 1.5 }
+      ],
+      "points": {
+        "rules": [
+          { "event": "tower_floor", "points": 15 },
+          { "event": "boss_fought", "points": 10 },
+          { "event": "elite_cleared", "points": 5 }
+        ],
+        "milestones": [
+          { "at": 60, "reward": [{ "item": "xu_thap", "qty": 200 }] },
+          { "at": 150, "reward": [{ "item": "xu_boss", "qty": 200 }] },
+          { "at": 250, "reward": [{ "item": "da_dotpha", "qty": 25 }] }
+        ]
+      }
+    },
+    {
+      "id": "tuan_linh_thu",
+      "kind": "shop",
+      "art": "tuan_linh_thu",
+      "feature": "pet",
+      "boosts": [{ "kind": "pet_nest", "mult": 2 }],
+      "points": {
+        "rules": [
+          { "event": "pet_hatched", "points": 10 },
+          { "event": "pet_leveled", "points": 6 }
+        ],
+        "milestones": [
+          { "at": 40, "reward": [{ "item": "trung_linhthu", "qty": 1 }, { "item": "xu_sukien", "qty": 50 }] },
+          { "at": 90, "reward": [{ "item": "linh_thuc", "qty": 300 }, { "item": "xu_sukien", "qty": 100 }] },
+          { "at": 150, "reward": [{ "item": "trung_linhthu", "qty": 1 }] }
+        ]
+      },
+      "shop": {
+        "currency": "xu_sukien",
+        "goods": [
+          { "id": "trung_linhthu", "reward": [{ "item": "trung_linhthu", "qty": 1 }], "cost": [{ "item": "xu_sukien", "qty": 150 }], "limit": 2 },
+          { "id": "linh_thuc", "reward": [{ "item": "linh_thuc", "qty": 300 }], "cost": [{ "item": "xu_sukien", "qty": 140 }], "limit": 2 }
+        ]
+      }
+    },
+    {
+      "id": "tuan_giang_ho",
+      "kind": "milestone",
+      "art": "tuan_giang_ho",
+      "boosts": [{ "kind": "drop", "target": "expedition", "mult": 1.5 }],
+      "points": {
+        "rules": [
+          { "event": "quest_claimed", "points": 3 },
+          { "event": "expedition_done", "points": 5 },
+          { "event": "minigame_played", "points": 5 }
+        ],
+        "milestones": [
+          { "at": 60, "reward": [{ "item": "vang", "qty": 60000 }] },
+          { "at": 150, "reward": [{ "item": "kinhnghiem", "qty": 30000 }, { "item": "kimcuong", "qty": 30 }] },
+          { "at": 250, "reward": [{ "item": "phu_thuong", "qty": 3 }] }
+        ]
+      }
+    },
+    {
+      "id": "tan_thu",
+      "$comment": "Bảng mốc tiến độ 7 ngày đầu theo ngày tạo nhân vật, tách khỏi Quà 7 ngày đầu (login.json week). Ải qua lần đầu 1 điểm, mỗi tướng mới 5 điểm; người mới chơi đều 7 ngày qua khoảng 60 đến 90 ải và nhận 4 đến 6 tướng nên tới mốc cuối. Đăng nhập 3 ô nhỏ. Cả sự kiện khoảng 780 kim cương quy đổi, dưới nửa Quà 7 ngày đầu (test events-balance).",
+      "kind": "login",
+      "art": "tan_thu",
+      "schedule": { "kind": "account", "days": 7 },
+      "login": [
+        [{ "item": "kimcuong", "qty": 30 }],
+        [{ "item": "phu_thuong", "qty": 1 }],
+        [{ "item": "da_cuonghoa", "qty": 20 }]
+      ],
+      "points": {
+        "rules": [
+          { "event": "stage_cleared", "filter": { "first": true }, "points": 1 },
+          { "event": "hero_obtained", "points": 5 }
+        ],
+        "milestones": [
+          { "at": 10, "reward": [{ "item": "vang", "qty": 20000 }] },
+          { "at": 25, "reward": [{ "item": "phu_thuong", "qty": 1 }] },
+          { "at": 40, "reward": [{ "item": "kimcuong", "qty": 80 }] },
+          { "at": 60, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+          { "at": 90, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+        ]
+      }
+    },
+    {
+      "id": "tich_quay",
+      "feature": "weekly_banner",
+      "kind": "points",
+      "art": "tich_quay",
+      "repeat": "weekly",
+      "from": "2026-11-16",
+      "weeklyBanner": true,
+      "banner": "tuan",
+      "points": {
+        "rules": [{ "event": "gacha_pulled", "filter": { "banner": "tuan" }, "points": 1 }],
+        "milestones": [
+          { "at": 10, "reward": [{ "item": "xu_tuan", "qty": 100 }] },
+          { "at": 20, "reward": [{ "item": "phu_thienthu", "qty": 1 }, { "item": "an_thienmenh", "qty": 2 }] },
+          { "at": 30, "reward": [{ "item": "xu_tuan", "qty": 200 }] },
+          { "at": 45, "reward": [{ "item": "xu_tuan", "qty": 200 }] },
+          { "at": 60, "reward": [{ "item": "xu_tuan", "qty": 100 }], "featuredShards": 10 }
+        ]
+      }
+    },
+    {
+      "id": "tich_tieu",
+      "kind": "milestone",
+      "art": "tich_tieu",
+      "repeat": "weekly",
+      "from": "2026-11-16",
+      "weeklyBanner": true,
+      "points": {
+        "rules": [
+          { "event": "gem_spent", "points": 1 },
+          { "event": "ticket_spent", "filter": { "item": "phu_thienthu" }, "points": 300 },
+          { "event": "ticket_spent", "filter": { "item": "phu_phe" }, "points": 360 }
+        ],
+        "milestones": [
+          { "at": 1500, "reward": [{ "item": "vang", "qty": 50000 }, { "item": "an_thienmenh", "qty": 1 }] },
+          { "at": 4000, "reward": [{ "item": "tinh_sieuviet", "qty": 1 }, { "item": "an_thienmenh", "qty": 4 }] },
+          { "at": 8000, "reward": [{ "item": "phu_thienthu", "qty": 1 }, { "item": "an_thienmenh", "qty": 1 }] },
+          { "at": 12000, "reward": [{ "item": "da_dotpha", "qty": 20 }, { "item": "vang", "qty": 50000 }] },
+          { "at": 18000, "reward": [], "featuredShards": 10 }
+        ]
+      },
+      "board": {
+        "rewards": [
+          { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "phu_thienthu", "qty": 1 }] },
+          { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 200 }] },
+          { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 120 }] },
+          { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 60 }] },
+          { "upTo": 100, "reward": [{ "item": "vang", "qty": 30000 }] }
+        ]
+      }
+    },
+    {
+      "id": "tich_nap",
+      "kind": "milestone",
+      "art": "tich_nap",
+      "repeat": "weekly",
+      "from": "2026-11-16",
+      "weeklyBanner": true,
+      "serverOnly": true,
+      "points": {
+        "rules": [{ "event": "topup_gems", "points": 1 }],
+        "milestones": [
+          { "at": 250, "reward": [{ "item": "phu_thienthu", "qty": 1 }, { "item": "an_thienmenh", "qty": 5 }, { "item": "khung_nap_tuan", "qty": 1 }] },
+          { "at": 990, "reward": [{ "item": "phu_thienthu", "qty": 2 }, { "item": "an_thienmenh", "qty": 10 }] },
+          { "at": 2500, "reward": [], "featuredShards": 10 }
+        ]
+      }
+    },
+    {
+      "id": "doi_thuong_tuan",
+      "feature": "weekly_banner",
+      "kind": "shop",
+      "art": "doi_thuong_tuan",
+      "repeat": "weekly",
+      "from": "2026-11-16",
+      "weeklyBanner": true,
+      "shop": {
+        "currency": "xu_tuan",
+        "goods": [
+          { "id": "manh_ur", "reward": [], "featuredShards": 5, "cost": [{ "item": "xu_tuan", "qty": 300 }], "limit": 1 },
+          { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_tuan", "qty": 150 }], "limit": 1 },
+          { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_tuan", "qty": 30 }], "limit": 3 },
+          { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_tuan", "qty": 60 }], "limit": 2 },
+          { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 2 }], "cost": [{ "item": "xu_tuan", "qty": 80 }], "limit": 1 },
+          { "id": "ve_tinhanh", "reward": [{ "item": "ve_tinhanh", "qty": 2 }], "cost": [{ "item": "xu_tuan", "qty": 50 }], "limit": 2 }
+        ]
+      }
+    },
+    {
+      "id": "ra_mat_ur",
+      "$comment": "Ra mắt UR, chỉ chạy ở tuần UR nổi bật Banner Tuần lên banner lần đầu (lịch có đè). Chuỗi Nhập Môn 7 bước tuần tự, làm được khi chưa có tướng và từ lúc mở Chiêu Mộ (ải 10). Mảnh UR cả chuỗi 10 (đo lại đích UR tuần 5 đến 6).",
+      "kind": "points",
+      "repeat": "weekly",
+      "from": "2026-11-16",
+      "weeklyBanner": true,
+      "launch": true,
+      "banner": "tuan",
+      "feature": "weekly_banner",
+      "chain": {
+        "steps": [
+          { "event": "gacha_pulled", "filter": { "banner": "tuan" }, "target": 10, "goto": "summon", "reward": [{ "item": "phu_thuong", "qty": 1 }, { "item": "vang", "qty": 20000 }] },
+          { "event": "stage_cleared", "target": 3, "goto": "campaign", "reward": [{ "item": "vang", "qty": 20000 }, { "item": "xu_tuan", "qty": 20 }] },
+          { "event": "idle_claimed", "target": 3, "goto": "home", "reward": [{ "item": "phu_thuong", "qty": 1 }], "featuredShards": 2 },
+          { "event": "codex_viewed", "filter": { "heroId": "{featured}" }, "target": 1, "goto": "codex", "reward": [{ "item": "vang", "qty": 20000 }, { "item": "xu_tuan", "qty": 20 }] },
+          { "event": "equip_enhanced", "target": 5, "goto": "equipment", "reward": [{ "item": "phu_thuong", "qty": 1 }], "featuredShards": 3 },
+          { "event": "gacha_pulled", "filter": { "banner": "tuan" }, "target": 10, "goto": "summon", "reward": [{ "item": "phu_thienthu", "qty": 1 }, { "item": "xu_tuan", "qty": 20 }] },
+          { "event": "quest_claimed", "target": 5, "reward": [{ "item": "vang", "qty": 20000 }], "featuredShards": 5 }
+        ]
+      }
+    },
+    {
+      "id": "ra_mat_na_tra",
+      "kind": "points",
+      "art": "ra_mat_na_tra",
+      "start": "2026-11-01T05:00:00+07:00",
+      "end": "2026-11-15T05:00:00+07:00",
+      "hero": "na_tra",
+      "banner": "gioihan_na_tra",
+      "points": {
+        "rules": [{ "event": "gacha_pulled", "filter": { "banner": "gioihan_na_tra" }, "points": 1 }],
+        "milestones": [
+          { "at": 10, "reward": [{ "item": "manh_na_tra", "qty": 10 }] },
+          { "at": 20, "reward": [{ "item": "phu_thienthu", "qty": 1 }] },
+          { "at": 40, "reward": [{ "item": "manh_na_tra", "qty": 20 }] }
+        ]
+      }
+    },
+    {
+      "id": "go_quang_cao",
+      "$comment": "Sự kiện của stunt Hội chiếm app, 18/01 05:00 tới 22/01/2027 05:00, trùng ngày mở chương 15. theme hoi_chiem_app là cờ client đổi giao diện. Bộ đếm biển chung cả cụm dùng khung Boss Sự Kiện máu chung: đội boss là Thông Báo Cập Nhật, máu chung là số biển, mốc máu là mốc biển gỡ chung. Thắng trận ở đâu cũng gỡ 1 biển (1 điểm), mỗi lượt đánh Boss Sự Kiện cộng điểm theo phần trăm biển gỡ. Giá trị chơi trọn khoảng 0,8 lần một sự kiện tuần (4 ngày, cộng 5 kim cương mỗi lần bấm Để sau ở giao diện stunt). Boss.shared points, máu chung là số biển (mỗi điểm sự kiện của người trong cụm gỡ 1 biển). hp là máu cho tới 20 người đánh Boss thế giới hôm trước (server nhân tuyến tính khi đông hơn, bossHpScale). ước 2000 (20 người x 40 điểm x 2,5 ngày: 15 tới 25 trận thắng, 3 lượt đánh biển 5 tới 10 phần trăm). đo bằng bot (13 bot: người không nạp vào 02/11, 16/11, 28/12, người nạp vừa, 4 ngày sự kiện): trận thắng chỉ 1 tới 30 điểm mỗi ngày (người đã kẹt ải chỉ còn Đấu trường, Tháp), còn mỗi lượt đánh biển bào 21 tới 81 phần trăm (Thông Báo Cập Nhật đứng một mình, chưa có hộ tống), nên một người được 76 tới 234 điểm mỗi ngày, trung vị 146; máu 2000 hết trong khoảng 0,7 ngày. Nay 7500 = 20 x 146 x 2,6 ngày, cả cụm gỡ xong khoảng chiều ngày thứ ba (20/01). stunt: Để sau 5 kim cương, 4 lần mỗi ngày game (4 ngày là 80); thư xin lỗi của Thực Tập Sinh kèm 20 kim cương khi lượt hết, gửi người có điểm trong lượt. Chơi trọn cả Để sau và quà thư khoảng 600 kim cương quy đổi, ngang một sự kiện tuần.",
+      "kind": "points",
+      "art": "go_quang_cao",
+      "start": "2027-01-18T05:00:00+07:00",
+      "end": "2027-01-22T05:00:00+07:00",
+      "theme": "hoi_chiem_app",
+      "points": {
+        "rules": [{ "event": "battle_end", "filter": { "win": true }, "points": 1 }],
+        "milestones": [
+          { "at": 30, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+          { "at": 80, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+          { "at": 150, "reward": [{ "item": "phu_thuong", "qty": 2 }] }
+        ]
+      },
+      "boss": {
+        "team": ["thong_bao_cap_nhat"],
+        "hp": 7500,
+        "shared": "points",
+        "fightsPerDay": 3,
+        "pointsPerPct": 1,
+        "milestones": [
+          { "pct": 25, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+          { "pct": 50, "reward": [{ "item": "vang", "qty": 20000 }] },
+          { "pct": 75, "reward": [{ "item": "phu_thuong", "qty": 1 }] },
+          { "pct": 100, "reward": [{ "item": "kimcuong", "qty": 50 }] }
+        ]
+      },
+      "stunt": {
+        "dismiss": [{ "item": "kimcuong", "qty": 5 }],
+        "dismissDaily": 4,
+        "apology": { "mail": "m_stunt_go_quang_cao", "reward": [{ "item": "kimcuong", "qty": 20 }] }
+      }
+    }
+  ]
+}

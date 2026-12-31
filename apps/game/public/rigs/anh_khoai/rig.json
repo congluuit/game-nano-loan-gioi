@@ -1,0 +1,158 @@
+{
+ "id": "anh_khoai",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    70.72,
+    20.11
+   ],
+   "pos": [
+    -23.75,
+    -154.6
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    46.68,
+    17.84
+   ],
+   "pos": [
+    54.22,
+    -156.26
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    113.08,
+    167.47
+   ],
+   "pos": [
+    10.06,
+    -166.69
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    54.08,
+    14.42
+   ],
+   "pos": [
+    -81.61,
+    -137.16
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    35.7,
+    2.94
+   ],
+   "pos": [
+    -22.65,
+    66.71
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    81.6,
+    138.96
+   ],
+   "pos": [
+    1.51,
+    -155.57
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    22.6,
+    17.1
+   ],
+   "pos": [
+    75.07,
+    -128.98
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    17.72,
+    21.99
+   ],
+   "pos": [
+    3.05,
+    58.65
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    69.58,
+    365.32
+   ],
+   "pos": [
+    43.92,
+    14.67
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ],
+ "twoHand": true
+}

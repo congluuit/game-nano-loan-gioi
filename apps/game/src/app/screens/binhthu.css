@@ -1,0 +1,156 @@
+/* Màn Binh Thư. Lớp riêng tiền tố bt-. Tông Sơn Thủy: khung đá mực
+   cho thẻ bộ, kim nhũ khi nhận được, ngọc khi đủ bộ, giấy sương cho lời khuyên. Không glow neon. */
+
+.bt-screen {
+  background-image:
+    radial-gradient(80% 24% at 50% 18%, rgba(79, 179, 148, 0.1) 0%, rgba(79, 179, 148, 0) 70%),
+    var(--tex-grain),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.05) 0%, rgba(14, 20, 19, 0.38) 45%, rgba(14, 20, 19, 0.6) 100%);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+}
+
+.bt-tagline {
+  margin: 0 6px;
+  padding: 3px 10px 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-ink) 58%, transparent);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(238, 243, 236, 0.85);
+}
+
+.bt-progress {
+  width: fit-content;
+  margin: 5px auto 0;
+  padding: 1px 12px 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-gold);
+}
+
+.bt-tier { margin-top: 12px; }
+
+.bt-tier-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 2px 6px;
+  font-family: var(--font-brush, inherit);
+  font-size: 19px;
+  color: var(--color-cream);
+  text-shadow: 0 2px 0 rgba(5, 9, 8, 0.7);
+}
+.bt-tier-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-gold) 55%, transparent), transparent);
+}
+
+.bt-card {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 8px 9px 9px;
+}
+.bt-card.is-full { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-ngoc) 45%, transparent), 0 3px 0 var(--color-outline); }
+.bt-card.is-claimable { box-shadow: inset 0 0 0 2px var(--color-gold-deep), 0 3px 0 var(--color-outline); }
+
+.bt-head { display: flex; align-items: flex-start; gap: 8px; }
+.bt-name {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--color-cream);
+}
+.bt-sub {
+  margin-top: 1px;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-muted);
+}
+.bt-side { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+.bt-count {
+  min-width: 38px;
+  padding: 1px 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 9px;
+  background: var(--color-panel-3);
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+  color: var(--color-muted);
+}
+.bt-count.is-full { background: var(--color-ngoc-deep); color: var(--color-cream); }
+.bt-reward { display: flex; gap: 3px; }
+
+.bt-heroes {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 7px;
+}
+.bt-hero { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; }
+.bt-hero.is-missing .bt-portrait { filter: grayscale(1) brightness(0.55); opacity: 0.7; }
+.bt-hero.is-missing .bt-hname { color: var(--color-inkmuted); }
+.bt-hname {
+  width: 100%;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-cream);
+}
+.bt-role {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.bt-combos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 7px; }
+.bt-combo-label { font-size: 11px; font-weight: 900; color: var(--color-gold); }
+.bt-combo {
+  padding: 1px 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-son-deep) 55%, var(--color-panel-2));
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+
+.bt-tips-toggle::after { content: ''; position: absolute; inset: -9px -8px -11px; }
+.bt-tips-toggle {
+  position: relative;
+  margin-top: 6px;
+  padding: 0 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--color-ngoc);
+}
+.bt-tips {
+  margin-top: 4px;
+  padding: 6px 9px 6px 20px;
+  list-style: disc;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.bt-tips li + li { margin-top: 3px; }
+
+.bt-actions { display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 32px; }
+.bt-done, .bt-need, .bt-inuse { font-size: 11.5px; font-weight: 800; color: var(--color-muted); }
+.bt-done { color: var(--color-ngoc); }
+.bt-inuse { margin-left: auto; color: var(--color-gold); }

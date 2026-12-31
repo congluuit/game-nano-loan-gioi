@@ -1,0 +1,501 @@
+# Backend NANO Loạn Giới.
+# Tài nguyên thật: D1 nxt-dev, nxt-staging; KV nxt-content-dev, nxt-content-staging; R2 nxt-assets-dev, nxt-assets-staging.
+# wrangler dev chạy D1, KV, R2 cục bộ trong .wrangler/state (id chỉ dùng khi --remote hoặc deploy).
+name = "nxt-api"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENV_NAME = "dev"
+ALLOWED_ORIGINS = "http://localhost:5190,http://localhost:5290,http://localhost:5291,http://localhost:5292,http://localhost:5293,https://localhost,capacitor://localhost"
+# Cho phép opts.adWatched, opts.purchased và lệnh dev_* (chỉ dev và staging).
+TRUST_CLIENT_FLAGS = "1"
+# "1" thì chỉ submit_battle trao thưởng trận (bật lúc ghép: game đã gửi mọi trận trừ câu đố qua start_battle, submit_battle).
+STRICT_BATTLE = "1"
+# Cloudflare Access cho /v1/admin/* (middleware/admin.ts). Rỗng thì chỉ nhận header X-Admin-Token = secret ADMIN_DEV_TOKEN.
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+ADMIN_ORIGINS = "http://localhost:5300"
+# Email được làm việc phá hủy ở admin (xóa người chơi, xóa sạch, gộp máy chủ, xóa nhật ký). Rỗng ở dev, staging là
+# mọi admin; rỗng ở production là không ai (middleware/admin.ts requireSuper).
+SUPER_ADMINS = ""
+# Tài khoản Cloudflare cho SQL API của Analytics Engine (secret CF_ANALYTICS_TOKEN, routes/admin-metrics.ts).
+CF_ACCOUNT_ID = ""
+ANALYTICS_DATASET = "nxt_events_dev"
+# OAuth (auth/**). Client id để rỗng là tắt provider đó; secret đặt bằng wrangler secret put (GOOGLE_CLIENT_SECRET,
+# APPLE_PRIVATE_KEY, ZALO_APP_SECRET). PUBLIC_API_URL dựng redirect_uri.
+PUBLIC_API_URL = "http://localhost:8787"
+GOOGLE_CLIENT_ID = ""
+APPLE_CLIENT_ID = ""
+APPLE_TEAM_ID = ""
+APPLE_KEY_ID = ""
+ZALO_APP_ID = ""
+# Push (push/**): FCM HTTP v1 (secret FCM_SERVICE_ACCOUNT là JSON khóa dịch vụ), web push VAPID (secret VAPID_PRIVATE_KEY).
+FCM_PROJECT_ID = ""
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = "mailto:dev@example.com"
+# Iap (iap/**): RevenueCat webhook (secret REVENUECAT_WEBHOOK_AUTH, REVENUECAT_API_KEY). Rỗng là tắt.
+REVENUECAT_PROJECT = ""
+# Ads (ads/**): "1" thì nhận callback SSV của AdMob và cấp bằng chứng quảng cáo (adToken).
+ADMOB_SSV = "1"
+# payment/**: cổng thanh toán web đang dùng ("fake" hoặc "" là tắt). Secret PAY_FAKE_SECRET ký webhook giả.
+PAY_GATEWAY = "fake"
+# Người chơi ảo (routes/admin-virtual.ts). Production để "0", code vẫn từ chối nếu đặt sai.
+VIRTUAL_PLAYERS = "1"
+# Công tắc chuyển save trên máy lên (routes/import.ts): "0" là đóng, trả 409 already_imported.
+IMPORT_LOCAL = "1"
+
+# 05:00 giờ Việt Nam là 22:00 UTC (cron.ts). Thêm 08:00 (01:00 UTC) để push boss mới, sự kiện ra ngoài giờ yên lặng.
+# "*/10 * * * *" là VIRTUAL_CRON (lịch người chơi ảo, cron.ts tách riêng).
+# "15,45 * * * *" là PURCHASE_WATCH_CRON (cron.ts: chỉ soát biên lai pending kẹt, purchases/watch.ts).
+[triggers]
+crons = ["0 22 * * *", "0 1 * * *", "*/10 * * * *", "15,45 * * * *"]
+
+[[durable_objects.bindings]]
+name = "PLAYER"
+class_name = "PlayerActor"
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "SeasonLeaderboard"
+
+[[durable_objects.bindings]]
+name = "WORLD_BOSS"
+class_name = "WorldBoss"
+
+# Một instance mỗi bang (names.ts guildName).
+[[durable_objects.bindings]]
+name = "GUILD"
+class_name = "GuildActor"
+
+# Bậc thang Đấu trường, một instance toàn server (objects/ArenaLadder.ts LADDER_NAME 'main').
+[[durable_objects.bindings]]
+name = "LADDER"
+class_name = "ArenaLadder"
+
+# Chat Thế Giới (một instance mỗi phòng room:<n>) và chat riêng (một instance mỗi cặp dm:<a>~<b>).
+[[durable_objects.bindings]]
+name = "WORLD_CHAT"
+class_name = "WorldChat"
+
+[[durable_objects.bindings]]
+name = "DIRECT_CHAT"
+class_name = "DirectChat"
+
+# Bang chiến, điều phối một instance 'main' (objects/GuildWarHub.ts) và một instance mỗi cặp gw:<warId> (GuildWarActor).
+[[durable_objects.bindings]]
+name = "GUILD_WAR_HUB"
+class_name = "GuildWarHub"
+
+[[durable_objects.bindings]]
+name = "GUILD_WAR"
+class_name = "GuildWarActor"
+
+# Giải Đỉnh Cao, một instance mỗi tuần summit:<thứ Hai> (objects/SummitActor.ts).
+[[durable_objects.bindings]]
+name = "SUMMIT"
+class_name = "SummitActor"
+
+# Việc nền gộp, xóa sạch, Dò rác máy chủ, một instance `main` (objects/ServerOpsActor.ts).
+[[durable_objects.bindings]]
+name = "SERVER_OPS"
+class_name = "ServerOpsActor"
+
+# Phòng Liên Hoan Bang, một instance mỗi bang.
+[[durable_objects.bindings]]
+name = "GUILD_PARTY"
+class_name = "GuildPartyActor"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PlayerActor"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["SeasonLeaderboard", "WorldBoss"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["GuildActor"]
+
+# ArenaLadder (migrations ở cấp gốc áp cho mọi env).
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["ArenaLadder"]
+
+# WorldChat, DirectChat (cấp gốc, áp cho mọi env).
+[[migrations]]
+tag = "v5"
+new_sqlite_classes = ["WorldChat", "DirectChat"]
+
+# GuildWarHub, GuildWarActor (cấp gốc, áp cho mọi env).
+[[migrations]]
+tag = "v6"
+new_sqlite_classes = ["GuildWarHub", "GuildWarActor"]
+
+# SummitActor (cấp gốc, áp cho mọi env).
+[[migrations]]
+tag = "v7"
+new_sqlite_classes = ["SummitActor"]
+
+# ServerOpsActor (cấp gốc, áp cho mọi env).
+[[migrations]]
+tag = "v8"
+new_sqlite_classes = ["ServerOpsActor"]
+
+# GuildPartyActor (cấp gốc, áp cho mọi env).
+[[migrations]]
+tag = "v9"
+new_sqlite_classes = ["GuildPartyActor"]
+
+# Workers Analytics Engine (analytics.ts).
+[[analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "nxt_events_dev"
+
+# middleware/ratelimit.ts: period chỉ nhận 10 hoặc 60 giây; namespace_id là số nguyên riêng mỗi giới hạn trong tài khoản.
+[[ratelimits]]
+name = "RL_CMD"
+namespace_id = "2001"
+simple = { limit = 300, period = 60 }
+
+[[ratelimits]]
+name = "RL_AUTH"
+namespace_id = "2002"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RL_READ"
+namespace_id = "2003"
+simple = { limit = 60, period = 60 }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nxt-dev"
+database_id = "THAY_BANG_D1_ID_DEV"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "THAY_BANG_KV_ID_DEV"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "nxt-assets-dev"
+
+# Iap: webhook RevenueCat và cổng web đẩy vào hàng đợi, queue.ts cấp quyền lợi (purchases/grant.ts).
+[[queues.producers]]
+binding = "PURCHASES"
+queue = "nxt-purchases-dev"
+
+[[queues.consumers]]
+queue = "nxt-purchases-dev"
+max_batch_size = 10
+max_retries = 5
+# Thử hết 5 lần thì sang hàng đợi chết (tạo trước khi deploy: wrangler queues create nxt-purchases-dev-dlq).
+dead_letter_queue = "nxt-purchases-dev-dlq"
+
+# Worker này tiêu thụ cả hàng đợi chết: queue.ts báo động [NXT-PURCHASE-DLQ], giữ biên lai pending cho admin Cấp lại.
+[[queues.consumers]]
+queue = "nxt-purchases-dev-dlq"
+max_batch_size = 10
+max_retries = 10
+
+# Từ staging phục vụ cả game như production: https://staging.example.com, Workers Static Assets
+# từ apps/game/dist build với VITE_API_URL của staging, /v1/* chạy Worker trước. Vẫn giữ nxt-api-staging.example.workers.dev cho
+# admin staging. Tên miền tự tạo khi wrangler deploy (zone example.com cùng tài khoản)
+[env.staging]
+name = "nxt-api-staging"
+routes = [{ pattern = "staging.example.com", custom_domain = true }]
+assets = { directory = "../game/dist", binding = "STATIC", not_found_handling = "single-page-application", run_worker_first = ["/v1/*", "/.well-known/apple-app-site-association"] }
+
+[env.staging.vars]
+ENV_NAME = "staging"
+ALLOWED_ORIGINS = "https://staging.example.com,http://localhost:5190,http://localhost:5290,http://localhost:5291,http://localhost:5292,http://localhost:5293,https://localhost,capacitor://localhost"
+TRUST_CLIENT_FLAGS = "1"
+STRICT_BATTLE = "1"
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
+ADMIN_ORIGINS = "http://localhost:5300,https://nxt-admin-staging.pages.dev"
+SUPER_ADMINS = "admin@example.com"
+CF_ACCOUNT_ID = ""
+ANALYTICS_DATASET = "nxt_events_staging"
+PUBLIC_API_URL = "https://staging.example.com"
+GOOGLE_CLIENT_ID = ""
+APPLE_CLIENT_ID = ""
+APPLE_TEAM_ID = ""
+APPLE_KEY_ID = ""
+ZALO_APP_ID = ""
+# Push (push/**): FCM HTTP v1 (secret FCM_SERVICE_ACCOUNT là JSON khóa dịch vụ), web push VAPID (secret VAPID_PRIVATE_KEY).
+FCM_PROJECT_ID = ""
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = "mailto:dev@example.com"
+# Iap (iap/**): RevenueCat webhook (secret REVENUECAT_WEBHOOK_AUTH, REVENUECAT_API_KEY). Rỗng là tắt.
+REVENUECAT_PROJECT = ""
+# Ads (ads/**): "1" thì nhận callback SSV của AdMob và cấp bằng chứng quảng cáo (adToken).
+ADMOB_SSV = "1"
+# payment/**: cổng thanh toán web đang dùng ("fake" hoặc "" là tắt). Secret PAY_FAKE_SECRET ký webhook giả.
+PAY_GATEWAY = "fake"
+VIRTUAL_PLAYERS = "1"
+IMPORT_LOCAL = "1"
+
+# Workers Logs (dashboard Workers, mục Observability). Lấy đủ log vì báo động [NXT-PURCHASE-*] không được rơi.
+[env.staging.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.staging.triggers]
+crons = ["0 22 * * *", "0 1 * * *", "*/10 * * * *", "15,45 * * * *"]
+
+[[env.staging.durable_objects.bindings]]
+name = "PLAYER"
+class_name = "PlayerActor"
+
+[[env.staging.durable_objects.bindings]]
+name = "BOARD"
+class_name = "SeasonLeaderboard"
+
+[[env.staging.durable_objects.bindings]]
+name = "WORLD_BOSS"
+class_name = "WorldBoss"
+
+[[env.staging.durable_objects.bindings]]
+name = "GUILD"
+class_name = "GuildActor"
+
+[[env.staging.durable_objects.bindings]]
+name = "LADDER"
+class_name = "ArenaLadder"
+
+[[env.staging.durable_objects.bindings]]
+name = "WORLD_CHAT"
+class_name = "WorldChat"
+
+[[env.staging.durable_objects.bindings]]
+name = "DIRECT_CHAT"
+class_name = "DirectChat"
+
+[[env.staging.durable_objects.bindings]]
+name = "GUILD_WAR_HUB"
+class_name = "GuildWarHub"
+
+[[env.staging.durable_objects.bindings]]
+name = "GUILD_WAR"
+class_name = "GuildWarActor"
+
+[[env.staging.durable_objects.bindings]]
+name = "SUMMIT"
+class_name = "SummitActor"
+
+[[env.staging.durable_objects.bindings]]
+name = "SERVER_OPS"
+class_name = "ServerOpsActor"
+
+# Phòng Liên Hoan Bang, một instance mỗi bang.
+[[env.staging.durable_objects.bindings]]
+name = "GUILD_PARTY"
+class_name = "GuildPartyActor"
+
+[[env.staging.analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "nxt_events_staging"
+
+[[env.staging.ratelimits]]
+name = "RL_CMD"
+namespace_id = "2101"
+simple = { limit = 300, period = 60 }
+
+[[env.staging.ratelimits]]
+name = "RL_AUTH"
+namespace_id = "2102"
+simple = { limit = 10, period = 60 }
+
+[[env.staging.ratelimits]]
+name = "RL_READ"
+namespace_id = "2103"
+simple = { limit = 60, period = 60 }
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "nxt-staging"
+database_id = "THAY_BANG_D1_ID_STAGING"
+migrations_dir = "migrations"
+
+[[env.staging.kv_namespaces]]
+binding = "CONTENT"
+id = "THAY_BANG_KV_ID_STAGING"
+
+[[env.staging.r2_buckets]]
+binding = "ASSETS"
+bucket_name = "nxt-assets-staging"
+
+[[env.staging.queues.producers]]
+binding = "PURCHASES"
+queue = "nxt-purchases-staging"
+
+[[env.staging.queues.consumers]]
+queue = "nxt-purchases-staging"
+max_batch_size = 10
+max_retries = 5
+# Thử hết 5 lần thì sang hàng đợi chết (tạo trước khi deploy: wrangler queues create nxt-purchases-staging-dlq).
+dead_letter_queue = "nxt-purchases-staging-dlq"
+
+# Worker này tiêu thụ cả hàng đợi chết: queue.ts báo động [NXT-PURCHASE-DLQ], giữ biên lai pending cho admin Cấp lại.
+[[env.staging.queues.consumers]]
+queue = "nxt-purchases-staging-dlq"
+max_batch_size = 10
+max_retries = 10
+
+# Production game.example.com trên MỘT Worker. Worker phục vụ cả game (Workers Static Assets từ
+# apps/game/dist, build với VITE_API_URL=https://game.example.com) và API (/v1/* chạy Worker trước). Cùng origin nên game không
+# cần CORS; ALLOWED_ORIGINS chỉ cho bản native (capacitor://localhost, https://localhost). Deploy: deploy.bat hoặc
+# node tools/launch/deploy.mjs. Tài nguyên tạo: D1 nxt-prod, KV nxt-content-prod, R2 nxt-assets-prod,
+# Queue nxt-purchases-prod; dataset Analytics nxt_events_prod tự tạo lần ghi đầu.
+[env.production]
+name = "nxt-api-prod"
+routes = [{ pattern = "game.example.com", custom_domain = true }]
+workers_dev = false
+assets = { directory = "../game/dist", binding = "STATIC", not_found_handling = "single-page-application", run_worker_first = ["/v1/*", "/.well-known/apple-app-site-association"] }
+
+[env.production.vars]
+ENV_NAME = "production"
+ALLOWED_ORIGINS = "https://game.example.com,capacitor://localhost,https://localhost"
+# Production không tin cờ client: dev_*, opts.adWatched, opts.purchased bị từ chối (quảng cáo cần adToken, mua cần cổng thật).
+TRUST_CLIENT_FLAGS = "0"
+STRICT_BATTLE = "1"
+# Cloudflare Access (Zero Trust team ten-team-cua-ban), ứng dụng "NXT Admin production" cho admin.example.com, nxt-admin.pages.dev
+# và *.nxt-admin.pages.dev, chỉ cho email trong policy Admin vào (mã một lần qua email). Đổi người được vào: sửa policy trên dashboard.
+ACCESS_TEAM_DOMAIN = "https://ten-team-cua-ban.cloudflareaccess.com"
+ACCESS_AUD = "THAY_BANG_ACCESS_AUD"
+ADMIN_ORIGINS = "https://admin.example.com,https://nxt-admin.pages.dev"
+# Điền email người quản trị cao nhất (ngăn bằng dấu phẩy, đúng email đăng nhập Access) trước khi deploy; rỗng là không ai xóa người chơi, xóa sạch,
+# gộp máy chủ hay xóa nhật ký được.
+SUPER_ADMINS = ""
+CF_ACCOUNT_ID = "THAY_BANG_CLOUDFLARE_ACCOUNT_ID"
+ANALYTICS_DATASET = "nxt_events_prod"
+PUBLIC_API_URL = "https://game.example.com"
+GOOGLE_CLIENT_ID = ""
+APPLE_CLIENT_ID = ""
+APPLE_TEAM_ID = ""
+APPLE_KEY_ID = ""
+ZALO_APP_ID = ""
+FCM_PROJECT_ID = ""
+# deploy.mjs sinh cặp VAPID lần đầu (khóa riêng là secret VAPID_PRIVATE_KEY) và ghi khóa công khai vào dòng dưới.
+VAPID_PUBLIC_KEY = ""
+VAPID_SUBJECT = "mailto:dev@example.com"
+REVENUECAT_PROJECT = ""
+ADMOB_SSV = "1"
+# Rỗng là tắt thanh toán web (cổng giả không bao giờ bật ở production). Gắn cổng thật thì đổi ở đây (payment/gateway.ts).
+PAY_GATEWAY = ""
+VIRTUAL_PLAYERS = "0"
+# Production đóng: máy chủ có từ ngày mở nên không còn save máy cũ cần chuyển, để mở chỉ là cửa cho save tự soạn.
+IMPORT_LOCAL = "0"
+
+# Workers Logs. Lấy đủ (1) để báo động [NXT-PURCHASE-*] và lỗi hiếm không bị lấy mẫu mất; gói Workers trả phí có
+# 20 triệu dòng log mỗi tháng, vượt thì hạ xuống 0.25 (báo động vẫn còn trong admin_audit).
+[env.production.observability]
+enabled = true
+head_sampling_rate = 1
+
+[env.production.triggers]
+crons = ["0 22 * * *", "0 1 * * *", "15,45 * * * *"]
+
+[[env.production.durable_objects.bindings]]
+name = "PLAYER"
+class_name = "PlayerActor"
+
+[[env.production.durable_objects.bindings]]
+name = "BOARD"
+class_name = "SeasonLeaderboard"
+
+[[env.production.durable_objects.bindings]]
+name = "WORLD_BOSS"
+class_name = "WorldBoss"
+
+[[env.production.durable_objects.bindings]]
+name = "GUILD"
+class_name = "GuildActor"
+
+[[env.production.durable_objects.bindings]]
+name = "LADDER"
+class_name = "ArenaLadder"
+
+[[env.production.durable_objects.bindings]]
+name = "WORLD_CHAT"
+class_name = "WorldChat"
+
+[[env.production.durable_objects.bindings]]
+name = "DIRECT_CHAT"
+class_name = "DirectChat"
+
+[[env.production.durable_objects.bindings]]
+name = "GUILD_WAR_HUB"
+class_name = "GuildWarHub"
+
+[[env.production.durable_objects.bindings]]
+name = "GUILD_WAR"
+class_name = "GuildWarActor"
+
+[[env.production.durable_objects.bindings]]
+name = "SUMMIT"
+class_name = "SummitActor"
+
+[[env.production.durable_objects.bindings]]
+name = "SERVER_OPS"
+class_name = "ServerOpsActor"
+
+# Phòng Liên Hoan Bang, một instance mỗi bang.
+[[env.production.durable_objects.bindings]]
+name = "GUILD_PARTY"
+class_name = "GuildPartyActor"
+
+[[env.production.analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "nxt_events_prod"
+
+[[env.production.ratelimits]]
+name = "RL_CMD"
+namespace_id = "2201"
+simple = { limit = 300, period = 60 }
+
+[[env.production.ratelimits]]
+name = "RL_AUTH"
+namespace_id = "2202"
+simple = { limit = 10, period = 60 }
+
+[[env.production.ratelimits]]
+name = "RL_READ"
+namespace_id = "2203"
+simple = { limit = 60, period = 60 }
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "nxt-prod"
+database_id = "THAY_BANG_D1_ID_PRODUCTION"
+migrations_dir = "migrations"
+
+[[env.production.kv_namespaces]]
+binding = "CONTENT"
+id = "THAY_BANG_KV_ID_PRODUCTION"
+
+[[env.production.r2_buckets]]
+binding = "ASSETS"
+bucket_name = "nxt-assets-prod"
+
+[[env.production.queues.producers]]
+binding = "PURCHASES"
+queue = "nxt-purchases-prod"
+
+[[env.production.queues.consumers]]
+queue = "nxt-purchases-prod"
+max_batch_size = 10
+max_retries = 5
+# Thử hết 5 lần thì sang hàng đợi chết (tạo trước khi deploy: wrangler queues create nxt-purchases-prod-dlq).
+dead_letter_queue = "nxt-purchases-prod-dlq"
+
+# Worker này tiêu thụ cả hàng đợi chết: queue.ts báo động [NXT-PURCHASE-DLQ], giữ biên lai pending cho admin Cấp lại.
+[[env.production.queues.consumers]]
+queue = "nxt-purchases-prod-dlq"
+max_batch_size = 10
+max_retries = 10

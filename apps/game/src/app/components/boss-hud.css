@@ -1,0 +1,116 @@
+/* HUD trận Săn Boss (BossHud.tsx), tông Sơn Thủy: rãnh đá mực lạnh, máu boss đỏ son, phần bào trong lượt này là
+   giấy sương kẻ sọc mực nhạt, phần đã mất từ lượt trước để trống rãnh. Nấc mốc là vạch mực, mốc đã qua thành kim nhũ. Chỉ đổi
+   transform, opacity (rẻ); hoạt ảnh tắt khi prefers-reduced-motion. */
+.boss-hud {
+  --bh-son: linear-gradient(180deg, color-mix(in srgb, var(--color-son) 80%, var(--color-cream)), var(--color-son) 55%, var(--color-son-deep));
+  --bh-son-rage: linear-gradient(180deg, var(--color-son), var(--color-son-deep) 55%, color-mix(in srgb, var(--color-son-deep) 65%, var(--color-ink)));
+}
+.boss-hud-name {
+  color: var(--color-cream);
+  filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.8));
+}
+/* Tấm lót mực mờ sau HUD để chữ đọc được trên mọi nền chương. */
+.boss-hud-panel {
+  padding: 4px 8px 1px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0.62), rgba(14, 20, 19, 0.42));
+  box-shadow: inset 0 0 0 1px rgba(216, 187, 114, 0.16);
+}
+.boss-hud-phase { color: color-mix(in srgb, var(--color-son) 55%, var(--color-cream)); text-shadow: 0 1px 0 rgba(11, 17, 16, 0.9); }
+.boss-hud-phase.is-rage { color: color-mix(in srgb, var(--color-son) 75%, var(--color-cream)); }
+.boss-hud.is-rage .boss-hud-panel { box-shadow: inset 0 0 0 1px rgba(200, 64, 44, 0.55); }
+
+.boss-hud-bar {
+  position: relative;
+  height: 16px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-ink);
+  box-shadow: 0 2px 0 rgba(11, 17, 16, 0.6), inset 0 1px 0 rgba(157, 176, 168, 0.18);
+  overflow: hidden;
+}
+.boss-hud-bar > .bh-seg {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  border-radius: 3px;
+}
+/* Phần máu lúc vào trận: phần nằm sau thanh máu hiện tại là đoạn bào được trong lượt này. */
+.boss-hud-bar > .bh-start {
+  background:
+    repeating-linear-gradient(135deg, rgba(86, 104, 98, 0.38) 0 3px, transparent 3px 7px),
+    linear-gradient(180deg, var(--color-paper), var(--color-paper-2) 60%, var(--color-paper-3));
+}
+.boss-hud-bar > .bh-trail { background: rgba(238, 241, 234, 0.75); transition: transform 0.55s ease-in 0.15s; }
+.boss-hud-bar > .bh-fill {
+  background: var(--bh-son);
+  box-shadow: inset 0 2px 0 rgba(255, 240, 232, 0.25);
+  transition: transform 0.14s linear;
+}
+.boss-hud.is-rage .boss-hud-bar > .bh-fill { background: var(--bh-son-rage); }
+.boss-hud-bar > .bh-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(14, 20, 19, 0.85);
+}
+.boss-hud-bar > .bh-tick.is-reached { background: var(--color-gold); box-shadow: 0 0 0 1px rgba(14, 20, 19, 0.7); }
+.boss-hud-bar > .bh-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  opacity: 0;
+  pointer-events: none;
+}
+.boss-hud-marks { position: relative; height: 11px; }
+.boss-hud-marks > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 11px;
+  color: var(--color-muted);
+  text-shadow: 0 1px 0 rgba(11, 17, 16, 0.9);
+}
+.boss-hud-marks > span.is-reached { color: var(--color-gold); }
+.boss-hud-dmg {
+  display: inline-block;
+  color: var(--color-gold);
+  filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.85));
+  transform-origin: 50% 70%;
+}
+.boss-hud-pop { animation: boss-hud-pop 1.8s ease-out both; }
+@keyframes boss-hud-pop {
+  0% { opacity: 0; transform: translateY(4px) scale(0.85); }
+  12% { opacity: 1; transform: translateY(0) scale(1.06); }
+  20% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boss-hud-pop { animation: none; }
+  .boss-hud-bar > .bh-trail, .boss-hud-bar > .bh-fill { transition: none; }
+}
+
+/* Đổi pha thì thanh nháy son (bh-son) và tên pha dập giữa khung (boss-hud-stamp), cả hai chỉ chạy Web
+   Animation từ BossHud.phaseStamp, đứng yên ở opacity 0. */
+.boss-hud-bar > .bh-flash.bh-son { background: var(--color-son); }
+.boss-hud-stamp {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  z-index: 2;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 26px;
+  line-height: 1;
+  color: color-mix(in srgb, var(--color-son) 80%, var(--color-cream));
+  -webkit-text-stroke: 5px var(--color-outline);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.75));
+  pointer-events: none;
+}

@@ -1,0 +1,128 @@
+/* Màn Sự kiện. Lớp riêng dùng tiền tố evs-; thẻ ở components/event-card.css. Tông Sơn Thủy. */
+
+.evs-screen {
+  background-image:
+    radial-gradient(90% 24% at 50% 10%, rgba(200, 64, 44, 0.1) 0%, rgba(200, 64, 44, 0) 70%),
+    var(--tex-grain),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.05) 0%, rgba(14, 20, 19, 0.38) 45%, rgba(14, 20, 19, 0.6) 100%);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+}
+
+.evs-tagline {
+  margin: 0 6px;
+  padding: 3px 10px 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-ink) 58%, transparent);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(238, 243, 236, 0.9);
+}
+
+.evs-lockboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--color-panel-3), var(--color-panel));
+  box-shadow: inset 0 0 0 2px rgba(200, 64, 44, 0.55), 0 3px 0 rgba(11, 17, 16, 0.75);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.evs-summary {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+.evs-summary > span {
+  padding: 1px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.6);
+}
+.evs-summary b { color: var(--color-cream); }
+.evs-summary .is-hot { background: var(--color-son-deep); color: var(--color-cream); }
+
+.evs-slot { scroll-margin-top: 6px; }
+
+.evs-empty { margin-top: 10px; padding: 14px 12px; font-size: 13px; font-weight: 700; text-align: center; }
+
+.evs-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 4px;
+}
+
+
+/* Chữ phụ nằm thẳng trên nền màn (sương sáng trên, mực dưới): ngà có bóng mực để đọc được ở cả hai nửa. */
+.evs-hint { font-size: 10.5px; font-weight: 700; color: var(--color-cream); text-shadow: 0 1px 2px rgba(11, 17, 16, 0.95), 0 0 5px rgba(11, 17, 16, 0.7); }
+
+/* Nhóm "Tuần này" gom lớp cố định của vòng tuần, một đồng hồ chung. Khung đá mực viền son mảnh,
+   dấu son bút lông ở đầu, đồng hồ là nhãn ngà trên mực. */
+.evs-week {
+  margin-top: 8px;
+  padding: 6px 6px 8px;
+  border: 3px solid var(--color-outline);
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-panel-3) 85%, transparent), color-mix(in srgb, var(--color-ink) 80%, transparent));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-son) 45%, transparent), 0 3px 0 rgba(11, 17, 16, 0.75);
+}
+.evs-week-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.evs-week-seal {
+  padding: 0 10px 1px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-son);
+  color: var(--color-cream);
+  font-size: 17px;
+  line-height: 1.35;
+  box-shadow: 0 2px 0 var(--color-outline);
+  transform: rotate(-2deg);
+}
+.evs-week-clock {
+  padding: 1px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.75);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.evs-week-clock b { color: var(--color-cream); }
+.evs-week-hint { margin: 4px 4px 6px; font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--color-muted); }
+
+/* Thẻ sự kiện (EventCard) phần: tên mảnh UR nổi bật dưới thưởng mốc, ghi chú xu tuần dư thành vàng. */
+.evc-ur-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-ur) 22%, var(--color-paper));
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-son-deep);
+  white-space: nowrap;
+}
+.evc-ur-tag.is-sm { margin-left: 0; padding: 0 4px; font-size: 9.5px; max-width: 72px; overflow: hidden; text-overflow: clip; }
+.evc-coin-note { margin: 3px 2px 5px; font-size: 11px; font-weight: 700; line-height: 1.3; color: var(--color-inkmuted); }
+.evc-coin-note b { color: var(--color-inkbrown); }
+
+/* Thẻ Tân Thủ (sự kiện theo nhân vật) đứng đầu màn, trên nhóm Tuần này. */
+.evs-account { margin-top: 8px; }

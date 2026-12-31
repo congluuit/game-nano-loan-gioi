@@ -1,0 +1,217 @@
+/* Màn Phó bản tài nguyên. Thẻ phó bản có tranh, hàng vé, danh sách 12 bậc mở rộng được.
+   Tông Giấy Mực. Thẻ khung gỗ, danh sách bậc là các tờ giấy, bậc kế viền đỏ son.
+   Tông Sơn Thủy. Thẻ đá mực, phó bản đang chọn viền ngọc, bậc là tờ giấy sương. */
+
+/* Tranh đầu màn */
+/* Ba thẻ phó bản cũ thành tab ở đáy ScreenShell; tranh thẻ của phó bản đang chọn phủ nửa trên màn, tan dần xuống danh sách.
+   isolation để lớp tranh z-index -1 nằm trên nền night-bg của khung mà dưới chữ và nút. */
+.dg-shell { isolation: isolate; }
+.dg-hero {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(46%, 380px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+.dg-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  user-select: none;
+}
+/* Mực mờ trên đỉnh cho hàng tiền và tiêu đề. */
+.dg-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0.6) 0%, rgba(14, 20, 19, 0.15) 40%, rgba(14, 20, 19, 0.35) 100%);
+}
+.dg-hero.is-locked img { filter: grayscale(1) brightness(0.55); }
+/* Màu nền khi chưa có tranh. */
+.dg-tint-kho_bac { background: radial-gradient(circle at 50% 40%, var(--color-gold-deep), var(--color-panel) 75%); }
+.dg-tint-lo_luyen { background: radial-gradient(circle at 50% 40%, var(--color-son-deep), var(--color-panel) 75%); }
+.dg-tint-lo_ren { background: radial-gradient(circle at 50% 40%, var(--color-ngoc-deep), var(--color-panel) 75%); }
+
+/* Mô tả phó bản nằm trên tranh nền (nửa trên sương sáng): lót mực trong để chữ ngà đọc được. */
+.dg-desc { padding: 3px 8px 4px; border-radius: 10px; background: color-mix(in srgb, var(--color-ink) 58%, transparent); }
+
+/* Hàng vé */
+.dg-ticketbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 6px 8px;
+  border-radius: 14px;
+}
+
+/* Danh sách bậc */
+.dg-list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+}
+/* Mỗi bậc là một tờ giấy sương; chữ mực. */
+.dg-tier {
+  margin-bottom: 6px;
+  color: var(--color-inkbrown);
+  border: 2.5px solid var(--color-outline);
+  border-radius: 10px;
+  background-color: var(--color-paper);
+  background-image: var(--tex-paper), radial-gradient(130% 90% at 50% 40%, var(--color-paper) 0%, var(--color-paper-2) 100%);
+  background-size: 256px 256px, 100% 100%;
+  background-blend-mode: multiply, normal;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 3px 0 rgba(5, 9, 8, 0.7);
+}
+.dg-tier.is-cleared { box-shadow: inset 0 0 0 2px rgba(29, 97, 80, 0.55), 0 3px 0 rgba(5, 9, 8, 0.7); }
+.dg-tier.is-next { box-shadow: inset 0 0 0 2.5px var(--color-son), 0 3px 0 rgba(5, 9, 8, 0.7); }
+.dg-tier.is-locked {
+  color: var(--color-inkmuted);
+  background-color: var(--color-paper-2);
+  background-image: var(--tex-paper), linear-gradient(180deg, var(--color-paper-2), var(--color-paper-3));
+  filter: saturate(0.6);
+}
+.dg-tier.is-on:not(.is-next) { box-shadow: inset 0 0 0 2.5px var(--color-ngoc-deep), 0 3px 0 rgba(5, 9, 8, 0.7); }
+.dg-tier .text-muted { color: var(--color-inkmuted); }
+.dg-tier-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  text-align: left;
+}
+/* Số bậc như con dấu: đá mực thường, ngọc khi đã thắng, son khi là bậc kế. */
+.dg-tier-n {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-panel-2);
+  font-size: 19px;
+  line-height: 1;
+  color: var(--color-cream);
+}
+.dg-tier.is-cleared .dg-tier-n { background: var(--color-ngoc-deep); }
+.dg-tier.is-next .dg-tier-n { background: var(--color-son); }
+.dg-tier.is-locked .dg-tier-n { background: var(--color-paper-3); color: var(--color-inkmuted); }
+.dg-lock {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-son-deep);
+}
+.dg-tier-body {
+  padding: 0 8px 8px;
+  animation: rise 0.24s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+/* Thưởng xem trước */
+.dg-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 2px;
+}
+.dg-reward-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.dg-reward-cell.is-chance { color: var(--color-ngoc-deep); }
+.dg-reward-equip {
+  border: 1.5px solid rgba(28, 40, 38, 0.5);
+  border-radius: 8px;
+  background: rgba(180, 194, 184, 0.42);
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Đội địch */
+.dg-enemies {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.dg-enemy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 52px;
+}
+.dg-enemy .portrait { width: 48px; border-radius: 10px; }
+.dg-enemy-lv {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-top-right-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  color: var(--color-cream);
+  font-size: 10px;
+  font-weight: 800;
+}
+.dg-enemy-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  color: var(--color-gold-deep);
+}
+.dg-cost {
+  margin-left: 4px;
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-tier-body { animation: none; }
+  .dg-card { transition: none; }
+}
+
+/* Sương cửa hang, ô vé thở
+   Sương: hai dải ellipse sáng ở phần tranh phó bản còn lộ (sau tiêu đề và hàng vé, danh sách bậc che nửa dưới), trôi ngang ngược chiều và phồng lên (transform, opacity), như sương tràn ra
+   khỏi hang. Ô vé còn vé: quầng ngọc thở bằng fx-breathe của motion-kit. Đứng yên khi tắt chuyển động. */
+.dg-fog {
+  position: absolute;
+  left: -20%;
+  top: 22%;
+  width: 90%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(232, 238, 232, 0.55), rgba(232, 238, 232, 0.2) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: dg-fog 9s ease-in-out infinite;
+}
+.dg-fog.is-2 { left: 30%; top: 32%; animation-duration: 11s; animation-delay: -5s; }
+@keyframes dg-fog {
+  0% { transform: translateX(0) scale(0.8); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateX(22%) scale(1.25); opacity: 0; }
+}
+.dg-ticketbar { position: relative; }
+.dg-ticketbar.is-ready { --breathe-c: color-mix(in srgb, var(--color-ngoc) 70%, transparent); --breathe-r: 15px; }
+html.motion-off .dg-fog { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dg-fog { display: none; }
+}

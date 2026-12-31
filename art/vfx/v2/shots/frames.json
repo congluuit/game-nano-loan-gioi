@@ -1,0 +1,114 @@
+{
+ "frames": [
+  {
+   "name": "sh_feather",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    0,
+    60,
+    330,
+    480
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_talisman",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    330,
+    60,
+    635,
+    480
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_flower",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    635,
+    60,
+    945,
+    480
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_note",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    945,
+    60,
+    1225,
+    480
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_rock",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    1225,
+    60,
+    1536,
+    480
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_arrow",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    0,
+    520,
+    330,
+    960
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_coin",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    330,
+    520,
+    635,
+    960
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_dart",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    635,
+    520,
+    945,
+    960
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_cup",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    945,
+    520,
+    1225,
+    960
+   ],
+   "max": 140
+  },
+  {
+   "name": "sh_bun",
+   "sheet": "shots_sheet_v1.png",
+   "box": [
+    1225,
+    520,
+    1536,
+    960
+   ],
+   "max": 140
+  }
+ ]
+}

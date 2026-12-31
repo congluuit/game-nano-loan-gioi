@@ -1,0 +1,224 @@
+{
+ "id": "than_dieu",
+ "version": 1,
+ "kind": "bird",
+ "image": "pet.webp",
+ "size": [
+  1024,
+  396
+ ],
+ "height": 380.0,
+ "width": 359.6,
+ "frames": {
+  "body": [
+   362,
+   0,
+   176,
+   204
+  ],
+  "head": [
+   542,
+   0,
+   187,
+   171
+  ],
+  "head_cast": [
+   733,
+   0,
+   188,
+   171
+  ],
+  "head_blink": [
+   0,
+   224,
+   189,
+   171
+  ],
+  "wing_far": [
+   0,
+   0,
+   175,
+   220
+  ],
+  "wing_near": [
+   179,
+   0,
+   179,
+   219
+  ],
+  "tail": [
+   193,
+   224,
+   198,
+   158
+  ],
+  "feather": [
+   395,
+   224,
+   98,
+   137
+  ]
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "s": 1
+  },
+  {
+   "name": "body",
+   "parent": "root",
+   "x": 29.46,
+   "y": -98.29,
+   "rot": 0.0783,
+   "s": 1.1793
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": -3.4,
+   "y": -79.33,
+   "rot": -0.0052,
+   "s": 0.991,
+   "spring": {
+    "stiff": 180,
+    "damp": 12,
+    "inertia": 1,
+    "limit": 8
+   }
+  },
+  {
+   "name": "wing_near",
+   "parent": "body",
+   "x": 53.87,
+   "y": -93.08,
+   "rot": 0.8816,
+   "s": 0.8056,
+   "spring": {
+    "stiff": 90,
+    "damp": 9,
+    "inertia": 0.5,
+    "limit": 18
+   },
+   "drive": {
+    "fold": -176,
+    "sweep": 84,
+    "wing": 57
+   }
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "x": -36.33,
+   "y": 36.02,
+   "rot": -0.4274,
+   "s": 0.7208,
+   "spring": {
+    "stiff": 120,
+    "damp": 9,
+    "inertia": 0.8,
+    "limit": 14
+   },
+   "drive": {
+    "tail": 35
+   }
+  },
+  {
+   "name": "wing_far",
+   "parent": "body",
+   "x": -63.44,
+   "y": -67.61,
+   "rot": 0.358,
+   "s": 0.848,
+   "spring": {
+    "stiff": 90,
+    "damp": 9,
+    "inertia": 0.5,
+    "limit": 18
+   },
+   "drive": {
+    "fold": -127,
+    "sweep": 92,
+    "wing": 50,
+    "fold:x": 8,
+    "fold:y": -26
+   }
+  }
+ ],
+ "slots": [
+  {
+   "name": "tail",
+   "bone": "tail",
+   "frame": "tail",
+   "px": 180.22,
+   "py": 77.79,
+   "z": 5
+  },
+  {
+   "name": "wing_far",
+   "bone": "wing_far",
+   "frame": "wing_far",
+   "px": 156.1,
+   "py": 166.73,
+   "z": 8
+  },
+  {
+   "name": "wing_near",
+   "bone": "wing_near",
+   "frame": "wing_near",
+   "px": 160.88,
+   "py": 166.41,
+   "z": 9
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "frame": "body",
+   "px": 87.99,
+   "py": 122.42,
+   "z": 20
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "frame": "head",
+   "px": 107.43,
+   "py": 160.99,
+   "z": 40,
+   "variants": {
+    "cast": {
+     "frame": "head_cast",
+     "x": -107.81,
+     "y": -161.34,
+     "rot": 0.0066,
+     "s": 1.0014
+    },
+    "blink": {
+     "frame": "head_blink",
+     "x": -107.89,
+     "y": -160.99,
+     "rot": 0.0015,
+     "s": 0.9998
+    }
+   }
+  }
+ ],
+ "points": {
+  "cast": {
+   "bone": "head",
+   "x": 57.16,
+   "y": -54.08
+  },
+  "center": {
+   "bone": "body",
+   "x": 0.01,
+   "y": -20.42
+  }
+ },
+ "free": [
+  "feather"
+ ]
+}

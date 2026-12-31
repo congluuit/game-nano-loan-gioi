@@ -1,0 +1,29 @@
+{
+  "$comment": "Giải Đỉnh Cao tuần, quy ước ở summit.ts. Người: 64 người hạng cao nhất Đấu trường bậc thang, 16 bảng 4 người đánh vòng tròn, nhất nhì vào vòng 32 rồi loại trực tiếp; thiếu người thì ít bảng hơn và loại trực tiếp bắt đầu muộn hơn (summitGroupCount). Lịch giờ Việt Nam: chốt người thứ Sáu 05:00 (đầu ngày game, sau ảnh chụp hạng Đấu trường 21:00 tối thứ Năm nên ai leo tới 21:00 vẫn kịp), vòng bảng thứ Sáu ba lượt 12:00, 16:00, 20:00 (mỗi lượt 32 trận, người đi làm xem được lượt trưa và tối), thứ Bảy vòng 32 lúc 12:00, vòng 16 lúc 16:00, tứ kết 20:00, Chủ Nhật bán kết 16:00, chung kết 20:00 đánh 3 ván (đủ 2 ván thắng thì dừng; ván lẻ đổi bên vì hết giờ phe phòng thủ thắng). Dự đoán đóng 5 phút trước giờ trận để server kịp chốt sổ. Xu dự đoán: 100 mỗi ngày game khi tính năng mở, trần 500 (đủ 5 ngày tích từ thứ Hai tới thứ Sáu, không dồn quá một tuần), đặt 10 tới 100 xu một trận (100 xu chỉ một trận nên phải chia ra đoán nhiều trận, không dồn hết vào một kèo), đúng nhận lại gấp đôi qua thư. Đoán trúng một nửa thì xu kỳ vọng giữ nguyên, nên người chơi đều thu khoảng 700 xu mỗi tuần (7 ngày x 100); đoán theo lực chiến trúng nhiều hơn thì lãi dần qua các lượt (xu trả về đặt tiếp lượt sau). Tiệm Dự Đoán (shops.json du_doan) mua sạch tốn 780 xu, khoảng 1,11 tuần thu nhập của người trúng một nửa (mua được phần lớn trong một tuần, người đoán giỏi mua sạch), test summit.test.ts giữ tỷ lệ trong 1 đến 1,3. Thưởng vòng (kim cương, thư khi giải xong): bị loại ở bảng 150, vòng 32 250, vòng 16 350, tứ kết 500, bán kết 700, á quân 1.000, vô địch 1.500 cộng Khung Vô Địch Tuần. Thu nhập kim cương miễn phí ổn định 500 tới 700 một ngày, nên giải cộng thêm khoảng 3 tới 30 phần trăm một tuần cho 64 người đứng đầu, đủ để tranh nhưng không lệch kinh tế; tổng 64 người 17.500 kim cương mỗi tuần.",
+  "feature": "summit",
+  "size": 64,
+  "groupSize": 4,
+  "groupAdvance": 2,
+  "schedule": {
+    "lock": 5,
+    "groups": 5,
+    "groupHours": [12, 16, 20],
+    "knockout": 6,
+    "knockoutHours": [12, 16, 20],
+    "final": 0,
+    "semiHour": 16,
+    "finalHour": 20
+  },
+  "finalBestOf": 3,
+  "predict": { "currency": "xu_dudoan", "daily": 100, "cap": 500, "min": 10, "max": 100, "payout": 2, "closeMinutes": 5 },
+  "rewards": {
+    "champion": [{ "item": "kimcuong", "qty": 1500 }, { "item": "khung_vodich", "qty": 1 }],
+    "final": [{ "item": "kimcuong", "qty": 1000 }],
+    "semi": [{ "item": "kimcuong", "qty": 700 }],
+    "quarter": [{ "item": "kimcuong", "qty": 500 }],
+    "top16": [{ "item": "kimcuong", "qty": 350 }],
+    "top32": [{ "item": "kimcuong", "qty": 250 }],
+    "group": [{ "item": "kimcuong", "qty": 150 }]
+  },
+  "shop": "du_doan"
+}

@@ -1,0 +1,207 @@
+{
+  "$comment": "Binh Khí Bản Mệnh. Quy ước ở weapons.ts, chữ ở text/weapons.vi.json, bảng đo: pnpm --filter @nxt/data weapon --sim 16 (cách đo ở scripts/weapon-lib.ts), test packages/data/test/weapons.test.ts và weapons-balance.test.ts. Khuôn theo vai (roles), tổng chỉ số ở +30 (mỗi cấp cộng mốc +10): đỡ đòn Máu 19%, Thủ 15%; chiến binh Công 15%, Máu 15%; sát thủ Công 16,5%, Chí mạng 6,5 điểm; pháp sư Công 20,5%; hỗ trợ và hồi máu Máu 18%, Hồi nộ 0,15; khống chế Tốc 8%, Hồi nộ 0,15, Máu 8% (Máu chỉ ở mốc +10, để lực chiến không đứng yên). Mốc +20: chiến binh, sát thủ, pháp sư tuyệt kỹ x1,12; đỡ đòn khiên 8% máu đầu trận; hỗ trợ, hồi máu 15 nộ đầu trận; khống chế khống chế dài thêm 15%. Mốc +30 (cộng dồn với +20): đỡ đòn tung tuyệt kỹ xong giảm 20% sát thương 4 giây; chiến binh tuyệt kỹ x1,08 nữa và hút máu 15% 4 giây; sát thủ chí mạng thêm 20%; pháp sư tuyệt kỹ đốt 2 địch 15% Công mỗi giây trong 4 giây; hỗ trợ tuyệt kỹ cho cả đội 5 nộ; hồi máu tuyệt kỹ hồi 6% máu tối đa cho 2 đồng đội thấp máu nhất; khống chế tuyệt kỹ rút 15 nộ của địch Công cao nhất. Đè theo tướng (overrides, hai tướng mỗi phe): Lữ Bố, Gia Cát Lượng, Tôn Ngộ Không, Đát Kỷ, Lỗ Trí Thâm, Yến Thanh, Kiếm Khách Hướng Nội, Ni Cô Nga Mi, Sơn Tinh, Thủy Tinh đổi nội tại +30; Âu Cơ đổi nội tại +20 (15 nộ đầu trận của khuôn hỗ trợ làm Âu Cơ qua ngưỡng tung tuyệt kỹ sớm, +30 bằng 3,8 lần lên một sao, còn 12 nộ trở xuống thì không hơn gì; thay bằng khiên cả đội 4% máu đầu trận, 0,6 lần). Số đo lực chiến: lực chiến của chính tướng +30 chia +0, trong đội đo của artifact-lib, ở ngày 30 (cấp 100, 5 sao thức tỉnh, đồ bậc 5 Sử Thi +10) và ngày 60 (cấp 140, 7 sao, đồ bậc 6 Sử Thi +12): pháp sư x1,107 tới x1,116 (ngày 60 x1,098 tới x1,106), chiến binh và sát thủ x1,085 tới x1,093, đỡ đòn x1,066 tới x1,068, hỗ trợ và hồi máu x1,027 tới x1,029, khống chế x1,013 tới x1,014 (Hồi nộ và nội tại không vào lực chiến); mốc lên một sao x1,122 tới x1,124, nên +30 luôn dưới một sao về lực chiến và dưới ngưỡng 15%. Tướng đứng một mình không đồ, trận pháp, duyên (cột trần, chỉ để tham khảo) cao nhất x1,154 (pháp sư), riêng Lư Tuấn Nghĩa x1,198. Số đo trận (16 hạt giống, một tướng mang +30 trong đội, đối thủ là chính đội đó không Binh Khí): chênh máu bằng 0,3 tới 2 lần chính tướng đó lên một sao với phần lớn tướng, trung vị khoảng 0,9; Chu Du 3,3 lần vì lên sao của Chu Du đáng ít trong soi gương (chênh tuyệt đối +7, giữa bảng); đỡ đòn, Ni Cô Nga Mi, Đới Tông, Đát Kỷ lên một sao gần như không đổi gì trong soi gương nên không chia được (chênh +13 trở xuống). Hỗ trợ từng dùng khiên cả đội 5% máu mỗi tuyệt kỹ ở +30: chênh +20 tới +56, 3 tới 6,7 lần một sao, nên đổi sang 5 nộ cả đội. Giá: mở 120 Tinh Hồn Binh Khí và 200.000 vàng; cấp n tốn 5 + (n - 1) Tinh Hồn và 20.000 + 4.000 x (n - 1) vàng; +0 lên +30 tốn 585 Tinh Hồn và 2.340.000 vàng; cộng cả mở, tới +10 là 215, +20 là 410, +30 là 705. Nguồn (shops.json, giới hạn tuần, thêm cuối pool): Tiệm Mê Cung 10 Tinh Hồn giá 100 xu, tối đa 3 (30 mỗi tuần; tiệm mua sạch 1.930 xu so với khoảng 1.000 xu một lượt qua hết, 1,93 tuần, dưới trần 2 của test Mê Cung); Tiệm Bang Chiến 5 Tinh Hồn giá 20 Huy Chương, tối đa 1 (tiệm 580, bằng 2,18 tuần thu nhập của bang thua lười 2 sao, trần 2,2 của guildwar.test.ts nên chỉ thêm được chừng này). Người không nạp mua hết phần Tinh Hồn mỗi tuần từ tuần mở Mê Cung (ải 65, khoảng ngày 5), Bang chiến chậm một tuần: có 30, 65, 100, 135 sau tuần 1 tới 4, đủ mở món đầu ở tuần 4 (khoảng ngày 30 tới 33, cùng lúc SSR đầu lên 5 sao); từ lúc mở, +10 mất thêm khoảng 3 tuần, +30 thêm khoảng 17 tuần (khoảng 4 tháng). Tiệm Dự Đoán không bán: xu phát miễn phí cho mọi người từ ải 75 nên chỉ quà nhỏ (summit.json).",
+  "feature": "weapon",
+  "rarities": ["SSR", "UR"],
+  "unlockStar": 5,
+  "unlockCost": [{ "item": "tinh_binhkhi", "qty": 120 }, { "item": "vang", "qty": 200000 }],
+  "maxLevel": 30,
+  "material": "tinh_binhkhi",
+  "levelCost": { "base": 5, "step": 1, "goldBase": 20000, "goldStep": 4000 },
+  "milestones": [10, 20, 30],
+  "roles": {
+    "tank": {
+      "perLevel": [{ "stat": "hp", "value": 0.005 }, { "stat": "def", "value": 0.004 }],
+      "milestone": [{ "stat": "hp", "value": 0.04 }, { "stat": "def", "value": 0.03 }],
+      "passives20": [{ "kind": "battleStart", "effects": [{ "kind": "shield", "target": "self", "pctMaxHp": 0.08, "seconds": 8 }] }],
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "effects": [{ "kind": "status", "target": "self", "status": "reduce", "value": 0.2, "seconds": 4 }]
+        }
+      ]
+    },
+    "warrior": {
+      "perLevel": [{ "stat": "atk", "value": 0.004 }, { "stat": "hp", "value": 0.004 }],
+      "milestone": [{ "stat": "atk", "value": 0.03 }, { "stat": "hp", "value": 0.03 }],
+      "passives20": [{ "kind": "skillMod", "skill": "ultimate", "mult": 1.12 }],
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "mult": 1.08,
+          "effects": [{ "kind": "lifesteal", "target": "self", "pct": 0.15, "seconds": 4 }]
+        }
+      ]
+    },
+    "assassin": {
+      "perLevel": [{ "stat": "atk", "value": 0.0045 }, { "stat": "crit", "value": 0.0015 }],
+      "milestone": [{ "stat": "atk", "value": 0.03 }, { "stat": "crit", "value": 0.02 }],
+      "passives20": [{ "kind": "skillMod", "skill": "ultimate", "mult": 1.12 }],
+      "passives30": [{ "kind": "critDamage", "value": 0.2 }]
+    },
+    "mage": {
+      "perLevel": [{ "stat": "atk", "value": 0.0055 }],
+      "milestone": [{ "stat": "atk", "value": 0.04 }],
+      "passives20": [{ "kind": "skillMod", "skill": "ultimate", "mult": 1.12 }],
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "effects": [{ "kind": "dot", "target": "random2", "dot": "burn", "pct": 0.15, "seconds": 4 }]
+        }
+      ]
+    },
+    "support": {
+      "perLevel": [{ "stat": "hp", "value": 0.005 }, { "stat": "rageGain", "value": 0.004 }],
+      "milestone": [{ "stat": "hp", "value": 0.03 }, { "stat": "rageGain", "value": 0.03 }],
+      "passives20": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "self", "value": 15 }] }],
+      "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "rage", "target": "allAllies", "value": 5 }] }]
+    },
+    "healer": {
+      "perLevel": [{ "stat": "hp", "value": 0.005 }, { "stat": "rageGain", "value": 0.004 }],
+      "milestone": [{ "stat": "hp", "value": 0.03 }, { "stat": "rageGain", "value": 0.03 }],
+      "passives20": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "self", "value": 15 }] }],
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "effects": [{ "kind": "heal", "target": "lowestHpAllies2", "mult": 0, "pctMaxHp": 0.06 }]
+        }
+      ]
+    },
+    "control": {
+      "perLevel": [{ "stat": "spd", "value": 0.002 }, { "stat": "rageGain", "value": 0.004 }],
+      "milestone": [{ "stat": "spd", "value": 0.02 }, { "stat": "rageGain", "value": 0.03 }, { "stat": "hp", "value": 0.08 }],
+      "passives20": [{ "kind": "ccDurationBonus", "pct": 0.15 }],
+      "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "rageDrain", "target": "highestAtkEnemy", "value": 15 }] }]
+    }
+  },
+  "overrides": {
+    "lu_bo": { "passives30": [{ "kind": "skillMod", "skill": "ultimate", "mult": 1.08, "knockback": 1.3 }] },
+    "gia_cat_luong": {
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "effects": [{ "kind": "buff", "target": "allAllies", "stat": "spd", "value": 0.1, "turns": 2 }]
+        }
+      ]
+    },
+    "ton_ngo_khong": { "passives30": [{ "kind": "extraAttack", "chance": 0.15 }] },
+    "dat_ky": {
+      "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "charm", "target": "random1", "seconds": 1.5, "chance": 0.3 }] }]
+    },
+    "lo_tri_tham": { "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "taunt", "target": "nearest3", "seconds": 2 }] }] },
+    "yen_thanh": { "passives30": [{ "kind": "onDodge", "effects": [{ "kind": "rage", "target": "self", "value": 10 }] }] },
+    "kiem_khach_huong_noi": { "passives30": [{ "kind": "firstUltBonus", "mult": 1.35 }] },
+    "ni_co_nga_mi": {
+      "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "dispel", "target": "allAllies", "what": "debuff", "count": 1 }] }]
+    },
+    "son_tinh": {
+      "passives30": [
+        {
+          "kind": "skillMod",
+          "skill": "ultimate",
+          "effects": [{ "kind": "shield", "target": "allyColumn", "pctMaxHp": 0.05, "seconds": 4 }]
+        }
+      ]
+    },
+    "thuy_tinh": {
+      "passives30": [{ "kind": "skillMod", "skill": "ultimate", "effects": [{ "kind": "slow", "target": "allEnemies", "pct": 0.2, "seconds": 3 }] }]
+    },
+    "au_co": { "passives20": [{ "kind": "battleStart", "effects": [{ "kind": "shield", "target": "allAllies", "pctMaxHp": 0.04, "seconds": 6 }] }] }
+  },
+  "types": {
+    "gia_cat_luong": "quat",
+    "tao_thao": "dao_gam",
+    "lu_bo": "kich",
+    "luu_bi": "kiem",
+    "chu_du": "kiem",
+    "quan_vu": "dai_dao",
+    "tu_ma_y": "quat",
+    "truong_phi": "giao",
+    "trieu_van": "giao",
+    "dieu_thuyen": "quat",
+    "hoa_da": "kim",
+    "hua_chu": "quyen",
+    "hoang_cai": "roi",
+    "tieu_kieu": "nhac_cu",
+    "truong_lieu": "kich",
+    "luc_ton": "truong",
+    "ma_toc": "sach",
+    "duong_tang": "thien_truong",
+    "tru_bat_gioi": "dinh_ba",
+    "ton_ngo_khong": "gay",
+    "na_tra": "giao",
+    "nhi_lang_than": "kich",
+    "bach_cot_tinh": "truong",
+    "khuong_tu_nha": "roi",
+    "hong_hai_nhi": "giao",
+    "nguu_ma_vuong": "gay",
+    "thai_thuong_lao_quan": "phat_tran",
+    "sa_tang": "thien_truong",
+    "tho_dia": "truong",
+    "bach_long_ma": "giao",
+    "dat_ky": "truong",
+    "luc_nhi_mi_hau": "gay",
+    "thiet_phien_cong_chua": "quat",
+    "tieu_yeu_tuan_nui": "gay",
+    "vo_tong": "quyen",
+    "lo_tri_tham": "thien_truong",
+    "lam_xung": "giao",
+    "ngo_dung": "quat",
+    "yen_thanh": "cung",
+    "ly_quy": "bua",
+    "hoa_vinh": "cung",
+    "tong_giang": "truong",
+    "cong_ton_thang": "kiem",
+    "thoi_thien": "dao",
+    "ton_nhi_nuong": "giao",
+    "co_dai_tau": "gay",
+    "lu_tuan_nghia": "giao",
+    "doi_tong": "gay",
+    "ho_tam_nuong": "dao",
+    "an_dao_toan": "kim",
+    "truong_thanh": "am_khi",
+    "nguy_quan_tu": "kiem",
+    "kiem_khach_huong_noi": "kiem",
+    "lao_dien_nui_sau": "am_khi",
+    "bang_chu_an_xin": "gay",
+    "ni_co_nga_mi": "kiem",
+    "cong_tu_si_tinh": "quat",
+    "tieu_luu_manh": "dao_gam",
+    "hoa_thuong_thieu_lam": "quyen",
+    "dao_si_vo_dang": "phat_tran",
+    "nu_hiep_lai_nhai": "kiem",
+    "tieu_su_mat_hang": "dao",
+    "tieu_nhi_rot_ruou": "am_khi",
+    "thich_khach_phong_bat": "dao_gam",
+    "kiem_thanh_ve_huu": "kiem",
+    "giao_chu_livestream": "gay",
+    "lang_bam_giang_ho": "truong",
+    "mon_do_gac_cong": "gay",
+    "chu_cuoi": "bua",
+    "thanh_giong": "roi",
+    "thach_sanh": "bua",
+    "tam": "am_khi",
+    "son_tinh": "truong",
+    "thuy_tinh": "dinh_ba",
+    "trang_quynh": "but",
+    "mai_an_tiem": "gay",
+    "lang_lieu": "gay",
+    "luc_van_tien": "gay",
+    "coc_kien_troi": "gay",
+    "so_dua": "truong",
+    "lac_long_quan": "giao",
+    "au_co": "truong",
+    "anh_khoai": "gay",
+    "ly_thong": "gay",
+    "thang_bom": "quat",
+    "hang_nga": "truong",
+    "than_cong_bao": "truong",
+    "thai_bach_kim_tinh": "phat_tran",
+    "ong_tao": "gay",
+    "dai_hiep_doi_no": "gay"
+  }
+}

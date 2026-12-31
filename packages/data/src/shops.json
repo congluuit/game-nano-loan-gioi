@@ -1,0 +1,326 @@
+{
+  "$comment": "Cửa hàng. Quy ước ở shops.ts. Lý do số (test shops.test.ts của data và core kiểm các ràng buộc). Tạp Hóa: món vàng là chỗ tiêu vàng thừa, đổi vàng ra kinh nghiệm 5 ăn 1 (treo máy cho khoảng 1,25 vàng mỗi kinh nghiệm, lên cấp tốn hai thứ gần bằng nhau); món kim cương đắt hơn nhận nhanh treo máy từ chương 2 trở đi (2 giờ treo cho 50 kim cương) để không thành đường tắt. Chợ Đen: quét sạch 6 ô không làm mới tốn trung bình khoảng 1.000 kim cương sau giảm, tức một ngày kim cương miễn phí (500 đến 1.200), người chơi phải chọn giữa Chợ Đen và gacha; Phù Thiên Thư giá gốc bằng một lượt gacha (300). Mảnh Tướng: 10 Mảnh Vạn Năng đổi 5 mảnh riêng (2 ăn 1); lên sao thì Mảnh Vạn Năng thay mảnh riêng 1 ăn 1 nhưng tối đa 50%, nên đổi ở đây đắt ít nhất 1 / universalMaxRate lần dùng thẳng, chỉ có lợi khi đã chạm trần 50%. Xưởng Rèn: giá trang bị chọn bộ khoảng 50 lần Bụi phân rã món cùng phẩm ở bậc 1 (Hiếm 200, Sử Thi 500, Truyền Thuyết 1.500) và luôn lớn hơn Bụi phân rã món đó ở bậc 8, nên mua rồi phân rã không lời; treo máy cho khoảng 28 món mỗi ngày, phân rã hết được khoảng 60 đến 150 Bụi tùy bậc, nên Hiếm khoảng 2 ngày, Sử Thi 4 đến 8 ngày, Truyền Thuyết khoảng 2 tuần. Tiệm Vàng Dư (tiem_vang): chỗ tiêu vàng thừa, mở ở ải 270. Mua sạch một tuần tốn 2,25 triệu vàng ở ải 270, 4,25 triệu từ ải 360, 8,25 triệu từ ải 450, thấp hơn thu nhập vàng một tuần của người không nạp ở cùng đoạn (5 triệu ngày 30 tới 45, 7 triệu ngày 45 tới 62) để còn vàng lên cấp. Giá cao hơn từng thử (gần gấp đôi) làm bot nạp vừa thiếu vàng lên cấp, chậm khoảng 30 ải ở ngày 30. Mảnh SSR chỉ 5 mỗi tuần (10 sau ải 450), bằng một món cùng loại của Trang Thiên Thư.",
+  "shops": [
+    {
+      "id": "quay_phu",
+      "$comment": "Quầy Phù: chỗ duy nhất đổi kim cương ra phù gacha (banner không nhận kim cương trực tiếp). Lẻ 1 phù giá bằng một lượt cũ (Thiên Thư 300, Phe 360); gói 10 giảm 10% (2.700, 3.240). Giới hạn mỗi ngày game để kim cương không đổ hết vào gacha một lúc mà dồn thành phù tích sẵn, chờ sự kiện tung banner thì xài: Thiên Thư lẻ 5 lượt và gói 10 một lượt (tối đa 15 phù, 4.200 kim cương mỗi ngày, trên mức kim cương miễn phí một ngày nên người không nạp không chạm trần), Phe lẻ 3 và gói 10 một.",
+      "feature": "shop",
+      "refresh": { "kind": "daily" },
+      "pool": [
+        { "id": "thienthu_1", "item": "phu_thienthu", "qty": 1, "price": { "item": "kimcuong", "qty": 300 }, "limit": 5 },
+        { "id": "thienthu_10", "item": "phu_thienthu", "qty": 10, "price": { "item": "kimcuong", "qty": 2700 }, "limit": 1 },
+        { "id": "phe_1", "item": "phu_phe", "qty": 1, "price": { "item": "kimcuong", "qty": 360 }, "limit": 3 },
+        { "id": "phe_10", "item": "phu_phe", "qty": 10, "price": { "item": "kimcuong", "qty": 3240 }, "limit": 1 }
+      ]
+    },
+    {
+      "id": "tap_hoa",
+      "feature": "shop",
+      "refresh": { "kind": "hours", "hours": [5, 12, 19] },
+      "manual": { "item": "kimcuong", "costs": [50, 50, 100, 100, 200] },
+      "slots": 8,
+      "pool": [
+        { "id": "exp_nho", "item": "kinhnghiem", "qty": 2000, "price": { "item": "vang", "qty": 10000 }, "limit": 3, "weight": 30 },
+        { "id": "exp_lon", "item": "kinhnghiem", "qty": 10000, "price": { "item": "kimcuong", "qty": 60 }, "limit": 1, "weight": 10 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 5, "price": { "item": "vang", "qty": 20000 }, "limit": 2, "weight": 20, "minStage": 30 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 10, "price": { "item": "vang", "qty": 10000 }, "limit": 3, "weight": 25, "minStage": 10 },
+        { "id": "manh_r", "shard": "R", "qty": 5, "price": { "item": "vang", "qty": 15000 }, "limit": 1, "weight": 15 },
+        { "id": "manh_sr", "shard": "SR", "qty": 3, "price": { "item": "kimcuong", "qty": 90 }, "limit": 1, "weight": 8 },
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 1, "price": { "item": "kimcuong", "qty": 120 }, "limit": 1, "weight": 6 },
+        { "id": "vang_tui", "item": "vang", "qty": 30000, "price": { "item": "kimcuong", "qty": 80 }, "limit": 1, "weight": 10 },
+        { "id": "bui", "item": "bui_tinhluyen", "qty": 20, "price": { "item": "vang", "qty": 8000 }, "limit": 2, "weight": 10, "minStage": 10 },
+        { "id": "linh_thuc", "item": "linh_thuc", "qty": 60, "price": { "item": "vang", "qty": 10000 }, "limit": 2, "weight": 15, "minStage": 55 }
+      ]
+    },
+    {
+      "id": "cho_den",
+      "feature": "shop",
+      "refresh": { "kind": "daily" },
+      "manual": { "item": "kimcuong", "costs": [50, 100, 200] },
+      "slots": 6,
+      "discount": [0.2, 0.6],
+      "pool": [
+        { "id": "manh_ssr", "shard": "SSR", "qty": 5, "price": { "item": "kimcuong", "qty": 400 }, "limit": 1, "weight": 12 },
+        { "id": "manh_sr", "shard": "SR", "qty": 10, "price": { "item": "kimcuong", "qty": 300 }, "limit": 1, "weight": 18 },
+        { "id": "phu_thienthu", "item": "phu_thienthu", "qty": 1, "price": { "item": "kimcuong", "qty": 300 }, "limit": 1, "weight": 10 },
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 3, "price": { "item": "kimcuong", "qty": 240 }, "limit": 1, "weight": 12 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "kimcuong", "qty": 500 }, "limit": 1, "weight": 4, "minStage": 60 },
+        { "id": "su_thi", "equip": { "tier": "max", "rarity": "epic" }, "qty": 1, "price": { "item": "kimcuong", "qty": 400 }, "limit": 1, "weight": 8, "minStage": 10 },
+        { "id": "manh_van_nang_sr", "item": "manh_sr", "qty": 5, "price": { "item": "kimcuong", "qty": 200 }, "limit": 1, "weight": 10 },
+        { "id": "exp_bao", "item": "kinhnghiem", "qty": 50000, "price": { "item": "kimcuong", "qty": 200 }, "limit": 1, "weight": 12 },
+        { "id": "dotpha_hop", "item": "da_dotpha", "qty": 30, "price": { "item": "kimcuong", "qty": 200 }, "limit": 1, "weight": 10, "minStage": 30 },
+        { "id": "manh_linhthu", "pet": "active", "qty": 5, "price": { "item": "kimcuong", "qty": 250 }, "limit": 1, "weight": 8, "minStage": 55 }
+      ]
+    },
+    {
+      "id": "manh_tuong",
+      "feature": "shop",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "ssr_1", "shard": "SSR", "qty": 5, "price": { "item": "manh_ssr", "qty": 10 }, "limit": 6 },
+        { "id": "ssr_2", "shard": "SSR", "qty": 5, "price": { "item": "manh_ssr", "qty": 10 }, "limit": 6 },
+        { "id": "sr_1", "shard": "SR", "qty": 5, "price": { "item": "manh_sr", "qty": 10 }, "limit": 6 },
+        { "id": "sr_2", "shard": "SR", "qty": 5, "price": { "item": "manh_sr", "qty": 10 }, "limit": 6 },
+        { "id": "r_1", "shard": "R", "qty": 5, "price": { "item": "manh_r", "qty": 10 }, "limit": 6 },
+        { "id": "r_2", "shard": "R", "qty": 5, "price": { "item": "manh_r", "qty": 10 }, "limit": 6 }
+      ]
+    },
+    {
+      "id": "xuong_ren",
+      "feature": "equipment",
+      "refresh": { "kind": "none" },
+      "pool": [
+        { "id": "chon_bo_hiem", "equip": { "tier": "max", "rarity": "rare", "choose": true }, "qty": 1, "price": { "item": "bui_tinhluyen", "qty": 200 }, "limit": 0 },
+        { "id": "chon_bo_su_thi", "equip": { "tier": "max", "rarity": "epic", "choose": true }, "qty": 1, "price": { "item": "bui_tinhluyen", "qty": 500 }, "limit": 0 },
+        { "id": "chon_bo_truyen_thuyet", "equip": { "tier": "max", "rarity": "legendary", "choose": true }, "qty": 1, "price": { "item": "bui_tinhluyen", "qty": 1500 }, "limit": 0, "minStage": 60 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 10, "price": { "item": "bui_tinhluyen", "qty": 20 }, "limit": 0 }
+      ]
+    },
+    {
+      "id": "trang_thien_thu",
+      "$comment": "Trang Thiên Thư (xu_thap) chỉ có từ tháp: tháp chính 10 mỗi tầng cộng rương mốc, Tháp Phe 15 mỗi tầng. Theo bảng leo của đội mẫu ngày N (test/tower.test.ts của data), từ ngày 7 tới ngày 30 thu khoảng 1.500 mỗi tuần; mua sạch cửa hàng một tuần tốn 2.580 (tính cả Mảnh Bảo Vật bày từ ải 300), khoảng 1,75 tuần thu nhập, nên người chơi phải chọn món, test giữ tỷ lệ trong 1 đến 2. Giá theo món: Đá Đột Phá 6 Trang mỗi viên, chỗ bù chính cho các mốc đột phá; kinh nghiệm và Đá Cường Hóa rẻ vì treo máy đã cho nhiều; Phù Phe 300 và 5 Mảnh Vạn Năng SSR 400 là món hiếm; Linh Thức Tỉnh 500 (từ ải 2-30) đắt nhất vì thức tỉnh cần 20 viên. Mảnh Bảo Vật (mở cùng tính năng artifact ải 300): 10 mảnh 140 Trang, tối đa 3 gói mỗi tuần; cộng 2 gói ở Vảy Boss là 50 mảnh mỗi tuần, đủ mở Bảo Vật đầu tiên (artifacts.json unlock) ngay tuần đầu và đưa một Bảo Vật lên cấp 10 trong khoảng 3,7 tuần.",
+      "feature": "tower",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "dotpha", "item": "da_dotpha", "qty": 20, "price": { "item": "xu_thap", "qty": 120 }, "limit": 4 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "xu_thap", "qty": 80 }, "limit": 3 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_thap", "qty": 80 }, "limit": 3 },
+        { "id": "phu_phe", "item": "phu_phe", "qty": 1, "price": { "item": "xu_thap", "qty": 300 }, "limit": 1 },
+        { "id": "manh_ssr", "item": "manh_ssr", "qty": 5, "price": { "item": "xu_thap", "qty": 400 }, "limit": 1 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "xu_thap", "qty": 500 }, "limit": 1, "minStage": 60 },
+        { "id": "manh_baovat", "item": "manh_baovat", "qty": 10, "price": { "item": "xu_thap", "qty": 140 }, "limit": 3, "minStage": 300 }
+      ]
+    },
+    {
+      "id": "gach_cong",
+      "$comment": "Gạch Cổng (xu_thuthanh) chỉ có từ Giữ Cổng Thiên Thư (Bản Vẽ, bộ Gánh Team). Thu nhập của người chơi đúng đường cong, mỗi ngày 2 vé vào độ khó lời nhất: khoảng 580 đến 680 mỗi tuần từ ngày 2 tới ngày 30 (pnpm --filter @nxt/data gate --income); mua sạch một tuần tốn 750 (trước ải 150), 890, 990, rồi 1.130 từ ải 270 vì Bản Vẽ bậc cao bày thêm theo ải, tức khoảng 1,1 đến 1,8 tuần thu nhập, nên phải chọn món, test/gate.test.ts giữ tỷ lệ trong 1 đến 2. Bản Vẽ là món chính: bậc 3 mở cùng cửa hàng, bậc 4 từ ải 150, bậc 5 từ ải 210, bậc 6 từ ải 270 (bậc trang bị mở ở chương sau ải đó), giá tăng theo bậc. Trang bị Sử Thi bộ Gánh Team 360 là món đắt nhất: bộ cố định (equip.set ganhteam), người chơi chỉ chọn ô hoặc để ngẫu nhiên. Id món giữ chon_bo_su_thi để lượt mua của kỳ đang chạy không lệch. Đá Cường Hóa và Đá Đột Phá là món lót.",
+      "feature": "gate",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "ban_ve_t3", "item": "ban_ve_t3", "qty": 1, "price": { "item": "xu_thuthanh", "qty": 50 }, "limit": 3 },
+        { "id": "ban_ve_t4", "item": "ban_ve_t4", "qty": 1, "price": { "item": "xu_thuthanh", "qty": 70 }, "limit": 2, "minStage": 150 },
+        { "id": "ban_ve_t5", "item": "ban_ve_t5", "qty": 1, "price": { "item": "xu_thuthanh", "qty": 100 }, "limit": 1, "minStage": 210 },
+        { "id": "ban_ve_t6", "item": "ban_ve_t6", "qty": 1, "price": { "item": "xu_thuthanh", "qty": 140 }, "limit": 1, "minStage": 270 },
+        { "id": "chon_bo_su_thi", "equip": { "tier": "max", "rarity": "epic", "set": "ganhteam", "choose": true }, "qty": 1, "price": { "item": "xu_thuthanh", "qty": 360 }, "limit": 1 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_thuthanh", "qty": 40 }, "limit": 3 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_thuthanh", "qty": 60 }, "limit": 2 }
+      ]
+    },
+    {
+      "id": "danh_vong",
+      "$comment": "Danh Vọng (xu_dautruong) chỉ có từ Đấu trường (mảnh SSR cố định, Linh Thức Tỉnh). Thu nhập (pnpm --filter @nxt/data arena, bảng mùa): mỗi trận thắng 35, thua 15 (arena.json fight), 5 vé mỗi ngày với tỷ lệ thắng thực tế khoảng 55% cộng thưởng mùa chia tuần ra khoảng 900 đến 1.000 mỗi tuần; mua sạch một tuần tốn 1.620, khoảng 1,9 tuần thu nhập (857 mỗi tuần ở Bạch Kim), nên phải chọn món, test/arena.test.ts giữ tỷ lệ trong 1 đến 2. Mảnh Vạn Năng SSR là món chính và rẻ nhất trong các cửa hàng theo chế độ (60 mỗi mảnh, Vảy Boss 70, Trang Thiên Thư 80), tối đa 10 mảnh mỗi tuần; Linh Thức Tỉnh 450 (giữa Vảy Boss 400 và Trang Thiên Thư 500); Đá Đột Phá và kinh nghiệm là món lót. Mảnh Linh Thú đang mang (món pet active) 5 mảnh mỗi lượt, 2 lượt mỗi tuần, là nguồn mảnh chọn con của người không nạp như bảng cân bằng pets.json đã tính (scripts/pet-lib.ts PET_F2P_SOURCES); để tổng mua sạch giữ 1.620, kinh nghiệm còn 1 lượt. Tinh Thể Siêu Việt 240, một viên mỗi tuần: 8 viên mỗi mùa, cộng thưởng mùa Bạch Kim 5 là 13 viên, đủ Siêu Việt 1 (20 viên, progression.json transcend) sau khoảng 1,5 mùa.",
+      "feature": "arena",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "manh_ssr", "item": "manh_ssr", "qty": 5, "price": { "item": "xu_dautruong", "qty": 300 }, "limit": 2 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "xu_dautruong", "qty": 450 }, "limit": 1 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_dautruong", "qty": 60 }, "limit": 3 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "xu_dautruong", "qty": 50 }, "limit": 1 },
+        { "id": "tinh_sieuviet", "item": "tinh_sieuviet", "qty": 1, "price": { "item": "xu_dautruong", "qty": 240 }, "limit": 1 },
+        { "id": "manh_linhthu", "pet": "active", "qty": 5, "price": { "item": "xu_dautruong", "qty": 50 }, "limit": 2 }
+      ]
+    },
+    {
+      "id": "vay_boss",
+      "$comment": "Vảy Boss (xu_boss) chỉ có từ Săn Boss (Linh Thức Tỉnh, Bảo Vật). Người chơi đúng đường cong thu khoảng 970 đến 1.180 Vảy mỗi tuần từ chương 4 tới chương 10 (pnpm --filter @nxt/data boss --income); mua sạch một tuần tốn 1.480 trước ải 300 và 1.730 từ ải 300 (thêm Mảnh Bảo Vật), khoảng 1,25 đến 1,55 tuần thu nhập (chương 10 khoảng 1,7), nên phải chọn món, test/bosses.test.ts giữ tỷ lệ trong 1 đến 2. Linh Thức Tỉnh 400 (rẻ hơn Trang Thiên Thư 500, vì Săn Boss là nguồn Linh Thức Tỉnh chính), tối đa 2 mỗi tuần: mua cả hai tốn khoảng 0,7 tuần thu nhập. 5 Mảnh Vạn Năng SSR 350. Đá Đột Phá, Đá Cường Hóa là món lót. Mảnh Bảo Vật (mở cùng tính năng artifact ải 300): 10 mảnh 125 Vảy, tối đa 2 gói mỗi tuần, rẻ hơn Trang Thiên Thư một chút vì thu nhập Vảy thấp hơn; cùng 3 gói của Trang Thiên Thư là 50 mảnh mỗi tuần.",
+      "feature": "world_boss",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "xu_boss", "qty": 400 }, "limit": 2 },
+        { "id": "manh_ssr", "item": "manh_ssr", "qty": 5, "price": { "item": "xu_boss", "qty": 350 }, "limit": 1 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_boss", "qty": 60 }, "limit": 3 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_boss", "qty": 50 }, "limit": 3 },
+        { "id": "manh_baovat", "item": "manh_baovat", "qty": 10, "price": { "item": "xu_boss", "qty": 125 }, "limit": 2, "minStage": 300 }
+      ]
+    },
+    {
+      "id": "cong_duc",
+      "$comment": "Cửa hàng Bang (Tinh Thể Siêu Việt, mảnh SR). Tiền xu_bang (Công Đức) chỉ có từ bang; chỉ mua được khi đang ở bang (guild.json shop, reducers/shops.ts của core kiểm state.guild.id), tính năng mở cùng Cửa hàng vì vào bang không cần ải. Thu nhập của thành viên chăm không nạp khoảng 1.050 đến 1.100 mỗi tuần (cách tính ở $comment của guild.json); mua sạch một tuần tốn 1.230, khoảng 1,15 tuần thu nhập, test packages/data/test/guild.test.ts giữ tỷ lệ trong 1 đến 2. Tinh Thể Siêu Việt là món chính: 250 một viên, tối đa 2 mỗi tuần (Danh Vọng 240 một viên mỗi tuần), hai viên tốn khoảng nửa tuần thu nhập. Mảnh SR: 5 Mảnh Vạn Năng SR 80 (tối đa 2) và 10 mảnh riêng một tướng SR chọn tất định mỗi tuần 120 (tối đa 2), rẻ hơn Tạp Hóa (3 mảnh SR 90 kim cương). Đá Đột Phá, kinh nghiệm là món lót như các cửa hàng theo chế độ khác.",
+      "feature": "shop",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "tinh_sieuviet", "item": "tinh_sieuviet", "qty": 1, "price": { "item": "xu_bang", "qty": 250 }, "limit": 2 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "xu_bang", "qty": 80 }, "limit": 2 },
+        { "id": "manh_sr_rieng", "shard": "SR", "qty": 10, "price": { "item": "xu_bang", "qty": 120 }, "limit": 2 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_bang", "qty": 60 }, "limit": 3 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "xu_bang", "qty": 50 }, "limit": 3 }
+      ]
+    },
+    {
+      "id": "tinh_ban",
+      "$comment": "Tiệm Tình Bạn (friends.json shop): tiền Tim chỉ có từ bạn bè (quà mỗi ngày và được mượn tướng). Người đều 30 bạn thu khoảng 231 Tim mỗi tuần (cách tính ở $comment của friends.json); mua sạch một tuần tốn 460 Tim, khoảng 2 tuần thu nhập, nên phải chọn món, test packages/data/test/friends.test.ts giữ tỷ lệ trong 1,6 đến 2,4. Người 10 bạn chỉ đủ phù và một ít mảnh. Phù Chiêu Mộ Thường là món chính: 30 Tim một tờ, tối đa 5 mỗi tuần (Tạp Hóa bán 120 kim cương một tờ, có ngày không bày). 5 Mảnh Vạn Năng SR 60 (tối đa 3), 10 Mảnh Vạn Năng R 25 (tối đa 4) cho đội SR, R của người mới. 20.000 kinh nghiệm 20 (tối đa 2) là món lót. Xu Mê Cung: 40 xu giá 30 Tim, một lần mỗi tuần, chỉ là món lót; mua sạch tiệm thành 500 Tim, khoảng 2,2 tuần thu nhập. Vé Công Tác (expeditions.json rush): 25 Tim một vé, tối đa 2 mỗi tuần, cho một lượt Đi Công Tác về ngay; mua sạch tiệm thành 550 Tim, khoảng 2,4 tuần thu nhập.",
+      "feature": "friends",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 1, "price": { "item": "tim", "qty": 30 }, "limit": 5 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "tim", "qty": 60 }, "limit": 3 },
+        { "id": "manh_r", "item": "manh_r", "qty": 10, "price": { "item": "tim", "qty": 25 }, "limit": 4 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "tim", "qty": 20 }, "limit": 2 },
+        { "id": "xu_mecung", "item": "xu_mecung", "qty": 40, "price": { "item": "tim", "qty": 30 }, "limit": 1 },
+        { "id": "ve_congtac", "item": "ve_congtac", "qty": 1, "price": { "item": "tim", "qty": 25 }, "limit": 2 }
+      ]
+    },
+    {
+      "id": "me_cung",
+      "$comment": "MECUNG_COMMENT",
+      "feature": "maze",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "manh_ssr", "item": "manh_ssr", "qty": 5, "price": { "item": "xu_mecung", "qty": 300 }, "limit": 2 },
+        { "id": "ssr_rieng", "shard": "SSR", "qty": 5, "price": { "item": "xu_mecung", "qty": 200 }, "limit": 1 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "xu_mecung", "qty": 450 }, "limit": 1 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_mecung", "qty": 60 }, "limit": 3 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_mecung", "qty": 50 }, "limit": 2 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "xu_mecung", "qty": 50 }, "limit": 2 },
+        { "id": "binhkhi", "item": "tinh_binhkhi", "qty": 10, "price": { "item": "xu_mecung", "qty": 100 }, "limit": 3 }
+      ]
+    },
+    {
+      "id": "bang_chien",
+      "$comment": "Tiệm Bang Chiến (guildwar.json shop): tiền huy_bangchien chỉ có từ Bang chiến. Người đánh đủ 8 lượt mỗi tuần, góp khoảng 4 sao, thắng nửa số tuần thu khoảng 390 Huy Chương mỗi tuần (cách tính ở $comment của guildwar.json); mua sạch một tuần tốn 560, khoảng 1,4 tuần thu nhập (1 tuần với bang thắng chăm, 2 tuần với bang thua lười), test packages/data/test/guildwar.test.ts giữ tỷ lệ trong 1 đến 2. Tinh Thể Siêu Việt 180, một viên mỗi tuần: nguồn phụ của bang, ít hơn cửa hàng Công Đức (2 viên) nên bang vẫn là nguồn chính và nhịp Siêu Việt chỉ nhanh thêm khoảng một phần tư cho người đánh Bang chiến đều. Mảnh SR: 5 Mảnh Vạn Năng SR 50 (tối đa 2) và 10 mảnh riêng một tướng SR chọn tất định mỗi tuần 80. Linh Thức Tỉnh 150, một viên mỗi tuần (ít, Săn Boss vẫn là nguồn chính). 10 Đá Đột Phá 25 (tối đa 2) là món lót. Vật liệu Binh Khí thêm vào cuối pool.",
+      "feature": "guild_war",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "tinh_sieuviet", "item": "tinh_sieuviet", "qty": 1, "price": { "item": "huy_bangchien", "qty": 180 }, "limit": 1 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "huy_bangchien", "qty": 50 }, "limit": 2 },
+        { "id": "manh_sr_rieng", "shard": "SR", "qty": 10, "price": { "item": "huy_bangchien", "qty": 80 }, "limit": 1 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "huy_bangchien", "qty": 150 }, "limit": 1 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "huy_bangchien", "qty": 25 }, "limit": 2 },
+        { "id": "binhkhi", "item": "tinh_binhkhi", "qty": 5, "price": { "item": "huy_bangchien", "qty": 20 }, "limit": 1 }
+      ]
+    },
+    {
+      "id": "du_doan",
+      "$comment": "Tiệm Dự Đoán (summit.json shop): tiền xu_dudoan phát 100 mỗi ngày game (trần 500), đoán trúng Giải Đỉnh Cao nhận lại gấp đôi. Người vào game mỗi ngày, đoán đều, trúng khoảng một nửa thu khoảng 700 xu mỗi tuần (cách tính ở $comment của summit.json); mua sạch một tuần tốn 780 xu, khoảng 1,11 tuần thu nhập nên mua được phần lớn tiệm, người đoán giỏi (trúng 65%) mua sạch; test packages/data/test/summit.test.ts giữ tỷ lệ trong 1 đến 1,3. Bot người không nạp 49 ngày (packages/core/test/bot/vong-tuan.test.ts) mua gần sạch mỗi tuần: trung bình seed 1 tới 4 kim cương kiếm tuần 1 tới 4 lệch +2,1% và cả 7 tuần +9,8% so với gốc, không có tiệm là +6,1% và +9,7%, nên tiệm không đổi thu nhập kim cương (dao động do đường đi của bot). Chỉ quà nhỏ, không kim cương, mảnh SR hay SSR, phù quý: xu phát miễn phí cho mọi người mở ải 75 nên không được thành nguồn tài nguyên quý. Phù Chiêu Mộ Thường 120 (tối đa 2) là món chính, 10 Mảnh Vạn Năng R 50 (tối đa 3), 20.000 vàng 50 (tối đa 3), 10 Đá Đột Phá 60 (tối đa 1), 30 Đá Cường Hóa 50 (tối đa 2), 20.000 kinh nghiệm 40 (tối đa 2) là món lót.",
+      "feature": "summit",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 1, "price": { "item": "xu_dudoan", "qty": 120 }, "limit": 2 },
+        { "id": "manh_r", "item": "manh_r", "qty": 10, "price": { "item": "xu_dudoan", "qty": 50 }, "limit": 3 },
+        { "id": "vang", "item": "vang", "qty": 20000, "price": { "item": "xu_dudoan", "qty": 50 }, "limit": 3 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_dudoan", "qty": 60 }, "limit": 1 },
+        { "id": "cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_dudoan", "qty": 50 }, "limit": 2 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "xu_dudoan", "qty": 40 }, "limit": 2 }
+      ]
+    },
+    {
+      "id": "nhan_su",
+      "$comment": "Phòng Nhân Sự (retire.json): tiền tro_cap (Trợ Cấp Thôi Việc) chỉ có từ phân rã mảnh R thừa, cho tướng R nghỉ việc và thưởng đủ sao, 1 mảnh ra 1 Trợ Cấp. Thu nhập đều tay của người không nạp khoảng 400 mỗi tuần khi mọi tướng R đã đủ sao (mảnh R thừa 300 đến 450 mỗi tuần theo bot 49 ngày); mua sạch một tuần tốn 685, khoảng 1,7 tuần thu nhập, nên phải chọn món, test packages/data/test/retire.test.ts giữ tỷ lệ trong 1,5 đến 2,5. Mảnh SSR tự chọn (choose: người mua chọn tướng SSR không giới hạn banner) là món chính và đắt nhất: 5 mảnh 200 Trợ Cấp (40 mảnh R một mảnh SSR), một lượt mỗi tuần. Bot người không nạp tích khoảng 80 đến 124 mảnh SSR quy đổi mỗi tuần ở tuần 2 tới 7 (trung bình 4 seed, hai lần đo 770 và 1.080 sau 7 tuần), nên 5 mảnh mỗi tuần nhanh thêm khoảng 4 đến 6%, không vượt đích 5 đến 10%; hai lượt mỗi tuần là 12%, vượt đích nên không cho. 10 mảnh SR tự chọn 100 (một lượt), Phù Chiêu Mộ Thường 60 (hai lượt, Tiệm Tình Bạn 30 Tim), 5 Mảnh Vạn Năng SR 50 (hai lượt), 10 Đá Đột Phá 30 (ba lượt), 20.000 kinh nghiệm 25 (ba lượt) là món lót. Không bán Mảnh Vạn Năng SSR.",
+      "feature": "shop",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "ssr_chon", "shard": "SSR", "choose": true, "qty": 5, "price": { "item": "tro_cap", "qty": 200 }, "limit": 1 },
+        { "id": "sr_chon", "shard": "SR", "choose": true, "qty": 10, "price": { "item": "tro_cap", "qty": 100 }, "limit": 1 },
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 1, "price": { "item": "tro_cap", "qty": 60 }, "limit": 2 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "tro_cap", "qty": 50 }, "limit": 2 },
+        { "id": "dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "tro_cap", "qty": 30 }, "limit": 3 },
+        { "id": "exp", "item": "kinhnghiem", "qty": 20000, "price": { "item": "tro_cap", "qty": 25 }, "limit": 3 }
+      ]
+    },
+    {
+      "id": "tiem_vang",
+      "feature": "gold_shop",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "manh_ssr", "item": "manh_ssr", "qty": 5, "price": { "item": "vang", "qty": 1000000 }, "limit": 1 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "vang", "qty": 200000 }, "limit": 2 },
+        { "id": "phu_thuong", "item": "phu_thuong", "qty": 1, "price": { "item": "vang", "qty": 150000 }, "limit": 3 },
+        { "id": "manh_linhthu", "pet": "active", "qty": 5, "price": { "item": "vang", "qty": 200000 }, "limit": 2 },
+        { "id": "linh_thucthinh", "item": "linh_thucthinh", "qty": 1, "price": { "item": "vang", "qty": 1200000 }, "limit": 1, "minStage": 360 },
+        { "id": "binhkhi", "item": "tinh_binhkhi", "qty": 10, "price": { "item": "vang", "qty": 400000 }, "limit": 2, "minStage": 360 },
+        { "id": "manh_ssr_them", "item": "manh_ssr", "qty": 5, "price": { "item": "vang", "qty": 3000000 }, "limit": 1, "minStage": 450 },
+        { "id": "manh_sr_them", "item": "manh_sr", "qty": 5, "price": { "item": "vang", "qty": 500000 }, "limit": 2, "minStage": 450 }
+      ]
+    },
+    {
+      "id": "tiem_meme",
+      "feature": "meme_shop",
+      "refresh": { "kind": "none" },
+      "pool": [
+        { "id": "mat_ma", "item": "stk_mat_ma", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "tinh_ca", "item": "stk_tinh_ca", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "biet_truoc", "item": "stk_biet_truoc", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "nghe_ro", "item": "stk_nghe_ro", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "xin_anh_em", "item": "stk_xin_anh_em", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "o_roi_sao", "item": "stk_o_roi_sao", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "cuoi_xiu", "item": "stk_cuoi_xiu", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "an_chua", "item": "stk_an_chua", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "thien_tai", "item": "stk_thien_tai", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "doi_roi", "item": "stk_doi_roi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "can_loi", "item": "stk_can_loi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "boc_khoi", "item": "stk_boc_khoi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "them_chen", "item": "stk_them_chen", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "duyet", "item": "stk_duyet", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "toat_mo_hoi", "item": "stk_toat_mo_hoi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "chien_luon", "item": "stk_chien_luon", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "de_chi", "item": "stk_de_chi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "de_tinh", "item": "stk_de_tinh", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "dien_co_phep", "item": "stk_dien_co_phep", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "cho_xin", "item": "stk_cho_xin", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "tan_ca_chua", "item": "stk_tan_ca_chua", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "tha_tim", "item": "stk_tha_tim", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "tra_no", "item": "stk_tra_no", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "ngai_qua", "item": "stk_ngai_qua", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "khong_doi", "item": "stk_khong_doi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "noi_that", "item": "stk_noi_that", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "mac_lua", "item": "stk_mac_lua", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "lon_roi", "item": "stk_lon_roi", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "tui_than", "item": "stk_tui_than", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "mach_sep", "item": "stk_mach_sep", "qty": 1, "price": { "item": "meme_ticket", "qty": 1 }, "limit": 1 },
+        { "id": "chao_dang_hop", "item": "chao_dang_hop", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "chao_moi_tra", "item": "chao_moi_tra", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "chao_do_luong", "item": "chao_do_luong", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "chao_khoe_doi", "item": "chao_khoe_doi", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "chao_ngu_trua", "item": "chao_ngu_trua", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "chao_no_mon", "item": "chao_no_mon", "qty": 1, "price": { "item": "meme_ticket", "qty": 2 }, "limit": 1 },
+        { "id": "co_tra_sua", "item": "co_tra_sua", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "co_ca_kho", "item": "co_ca_kho", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "co_choi_cun", "item": "co_choi_cun", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "co_tan_ca", "item": "co_tan_ca", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "co_banh_chung", "item": "co_banh_chung", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "co_meo_luoi", "item": "co_meo_luoi", "qty": 1, "price": { "item": "meme_ticket", "qty": 4 }, "limit": 1 },
+        { "id": "khung_tre_dan", "item": "khung_tre_dan", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 },
+        { "id": "khung_giay_note", "item": "khung_giay_note", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 },
+        { "id": "khung_ca_phe", "item": "khung_ca_phe", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 },
+        { "id": "khung_chieu_hoa", "item": "khung_chieu_hoa", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 },
+        { "id": "khung_day_dien", "item": "khung_day_dien", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 },
+        { "id": "khung_tem_phat", "item": "khung_tem_phat", "qty": 1, "price": { "item": "meme_ticket", "qty": 6 }, "limit": 1 }
+      ]
+    },
+    {
+      "id": "can_nao",
+      "feature": "duel",
+      "refresh": { "kind": "none" },
+      "pool": [
+        { "id": "de_nghi", "item": "stk_de_nghi", "qty": 1, "price": { "item": "hc_cannao", "qty": 30 }, "limit": 1 },
+        { "id": "dau_dau", "item": "stk_dau_dau", "qty": 1, "price": { "item": "hc_cannao", "qty": 30 }, "limit": 1 },
+        { "id": "chin_thang", "item": "stk_chin_thang", "qty": 1, "price": { "item": "hc_cannao", "qty": 30 }, "limit": 1 },
+        { "id": "doi_hang", "item": "stk_doi_hang", "qty": 1, "price": { "item": "hc_cannao", "qty": 30 }, "limit": 1 },
+        { "id": "co_mai_xuan", "item": "co_mai_xuan", "qty": 1, "price": { "item": "hc_cannao", "qty": 80 }, "limit": 1 },
+        { "id": "co_sen_ha", "item": "co_sen_ha", "qty": 1, "price": { "item": "hc_cannao", "qty": 80 }, "limit": 1 },
+        { "id": "co_cuc_thu", "item": "co_cuc_thu", "qty": 1, "price": { "item": "hc_cannao", "qty": 80 }, "limit": 1 },
+        { "id": "co_truc_dong", "item": "co_truc_dong", "qty": 1, "price": { "item": "hc_cannao", "qty": 80 }, "limit": 1 },
+        { "id": "khung_co_vay", "item": "khung_co_vay", "qty": 1, "price": { "item": "hc_cannao", "qty": 120 }, "limit": 1 },
+        { "id": "khung_giay_nhap", "item": "khung_giay_nhap", "qty": 1, "price": { "item": "hc_cannao", "qty": 120 }, "limit": 1 },
+        { "id": "khung_nep_nhan", "item": "khung_nep_nhan", "qty": 1, "price": { "item": "hc_cannao", "qty": 120 }, "limit": 1 },
+        { "id": "khung_dong_ho_cat", "item": "khung_dong_ho_cat", "qty": 1, "price": { "item": "hc_cannao", "qty": 120 }, "limit": 1 }
+      ]
+    },
+    {
+      "id": "cho_phien",
+      "feature": "market",
+      "refresh": { "kind": "weekly" },
+      "pool": [
+        { "id": "gio_qua", "item": "gio_qua_que", "qty": 1, "price": { "item": "xu_cho", "qty": 40 }, "limit": 10 },
+        { "id": "manh_sr", "item": "manh_sr", "qty": 5, "price": { "item": "xu_cho", "qty": 180 }, "limit": 3 },
+        { "id": "da_dotpha", "item": "da_dotpha", "qty": 10, "price": { "item": "xu_cho", "qty": 120 }, "limit": 3 },
+        { "id": "da_cuonghoa", "item": "da_cuonghoa", "qty": 30, "price": { "item": "xu_cho", "qty": 110 }, "limit": 2 },
+        { "id": "bui_tinhluyen", "item": "bui_tinhluyen", "qty": 20, "price": { "item": "xu_cho", "qty": 70 }, "limit": 2 },
+        { "id": "ve_vang", "item": "ve_vang", "qty": 1, "price": { "item": "xu_cho", "qty": 80 }, "limit": 2 },
+        { "id": "ve_kinhnghiem", "item": "ve_kinhnghiem", "qty": 1, "price": { "item": "xu_cho", "qty": 80 }, "limit": 2 },
+        { "id": "ve_ren", "item": "ve_ren", "qty": 1, "price": { "item": "xu_cho", "qty": 80 }, "limit": 2 },
+        { "id": "kinhnghiem", "item": "kinhnghiem", "qty": 10000, "price": { "item": "xu_cho", "qty": 60 }, "limit": 5 }
+      ]
+    }
+  ]
+}

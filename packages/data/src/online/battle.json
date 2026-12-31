@@ -1,0 +1,6 @@
+{
+  "sessionMs": 600000,
+  "maxInputs": 400,
+  "durationEps": 0.001,
+  "scoreEps": 0.5
+}

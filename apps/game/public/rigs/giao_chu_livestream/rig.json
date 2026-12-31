@@ -1,0 +1,157 @@
+{
+ "id": "giao_chu_livestream",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    45.28,
+    13.25
+   ],
+   "pos": [
+    -45.53,
+    -113.41
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    40.3,
+    13.56
+   ],
+   "pos": [
+    45.74,
+    -115.12
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    89.0,
+    175.98
+   ],
+   "pos": [
+    19.46,
+    -127.99
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    45.84,
+    21.95
+   ],
+   "pos": [
+    -81.16,
+    -139.34
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    29.38,
+    2.03
+   ],
+   "pos": [
+    -17.47,
+    65.69
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    86.67,
+    170.47
+   ],
+   "pos": [
+    1.21,
+    -162.56
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    23.62,
+    13.73
+   ],
+   "pos": [
+    37.46,
+    -139.45
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    7.58,
+    7.15
+   ],
+   "pos": [
+    10.31,
+    53.19
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    39.14,
+    284.24
+   ],
+   "pos": [
+    58.4,
+    18.22
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontArm",
+  "torso",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "dao_si_vo_dang",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    53.45,
+    15.06
+   ],
+   "pos": [
+    -63.02,
+    -130.38
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    34.9,
+    14.99
+   ],
+   "pos": [
+    53.95,
+    -128.79
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    128.59,
+    190.6
+   ],
+   "pos": [
+    13.21,
+    -127.27
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    54.1,
+    19.56
+   ],
+   "pos": [
+    -95.42,
+    -150.66
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    33.55,
+    0.53
+   ],
+   "pos": [
+    -20.55,
+    61.95
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    86.29,
+    166.13
+   ],
+   "pos": [
+    -5.94,
+    -167.7
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    26.46,
+    14.93
+   ],
+   "pos": [
+    64.8,
+    -151.98
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    26.75,
+    24.33
+   ],
+   "pos": [
+    20.67,
+    81.57
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    31.22,
+    330.99
+   ],
+   "pos": [
+    46.34,
+    10.27
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontArm",
+  "torso",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

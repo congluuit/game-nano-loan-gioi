@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "chests.json",
+  "description": "Rương: mở ra thưởng cố định (fixed) hoặc quay bảng trọng số (pool) rolls lần.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "rolls"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^ruong_[a-z0-9_]+$" },
+      "rolls": { "type": "integer", "minimum": 1 },
+      "fixed": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["item", "qty"],
+          "properties": { "item": { "type": "string" }, "qty": { "type": "integer", "minimum": 1 } }
+        }
+      },
+      "pool": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["item", "qty", "weight"],
+          "properties": {
+            "item": { "type": "string" },
+            "qty": {
+              "oneOf": [
+                { "type": "integer", "minimum": 1 },
+                { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 }
+              ]
+            },
+            "weight": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

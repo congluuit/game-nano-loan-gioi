@@ -1,0 +1,227 @@
+{
+  "name": "Cổng Thiên Thư",
+  "states": [
+    "gate_0.webp",
+    "gate_1.webp",
+    "gate_2.webp"
+  ],
+  "stateThresholds": [
+    0.6,
+    0.3
+  ],
+  "size": [
+    720,
+    334
+  ],
+  "anchor": [
+    0.5,
+    1.0
+  ],
+  "anchorPx": [
+    360,
+    334
+  ],
+  "display": {
+    "width": 720,
+    "height": 334,
+    "anchorY": 1236
+  },
+  "archTopPx": 3,
+  "hpBar": {
+    "cx": 0.5,
+    "y": -0.051,
+    "w": 0.62,
+    "h": 0.035
+  },
+  "debris": {
+    "image": "debris.webp",
+    "size": [
+      640,
+      480
+    ],
+    "cell": 160,
+    "frames": [
+      {
+        "name": "page",
+        "cell": [
+          0,
+          0,
+          160,
+          160
+        ],
+        "trim": [
+          4,
+          6,
+          152,
+          148
+        ]
+      },
+      {
+        "name": "page_torn",
+        "cell": [
+          160,
+          0,
+          160,
+          160
+        ],
+        "trim": [
+          164,
+          4,
+          151,
+          152
+        ]
+      },
+      {
+        "name": "page_crumpled",
+        "cell": [
+          320,
+          0,
+          160,
+          160
+        ],
+        "trim": [
+          327,
+          4,
+          146,
+          152
+        ]
+      },
+      {
+        "name": "paper_strip",
+        "cell": [
+          480,
+          0,
+          160,
+          160
+        ],
+        "trim": [
+          484,
+          21,
+          152,
+          118
+        ]
+      },
+      {
+        "name": "plank",
+        "cell": [
+          0,
+          160,
+          160,
+          160
+        ],
+        "trim": [
+          4,
+          183,
+          152,
+          113
+        ]
+      },
+      {
+        "name": "brush_handle",
+        "cell": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "trim": [
+          164,
+          186,
+          152,
+          107
+        ]
+      },
+      {
+        "name": "brush_tip",
+        "cell": [
+          320,
+          160,
+          160,
+          160
+        ],
+        "trim": [
+          324,
+          165,
+          152,
+          150
+        ]
+      },
+      {
+        "name": "wood_chip",
+        "cell": [
+          480,
+          160,
+          160,
+          160
+        ],
+        "trim": [
+          484,
+          177,
+          152,
+          126
+        ]
+      },
+      {
+        "name": "book_red",
+        "cell": [
+          0,
+          320,
+          160,
+          160
+        ],
+        "trim": [
+          8,
+          324,
+          143,
+          152
+        ]
+      },
+      {
+        "name": "book_open",
+        "cell": [
+          160,
+          320,
+          160,
+          160
+        ],
+        "trim": [
+          164,
+          336,
+          152,
+          128
+        ]
+      },
+      {
+        "name": "book_small",
+        "cell": [
+          320,
+          320,
+          160,
+          160
+        ],
+        "trim": [
+          334,
+          324,
+          131,
+          152
+        ]
+      },
+      {
+        "name": "seal_chip",
+        "cell": [
+          480,
+          320,
+          160,
+          160
+        ],
+        "trim": [
+          491,
+          324,
+          137,
+          152
+        ]
+      }
+    ]
+  },
+  "note": "Ảnh vẽ trên khung 720 px, neo tâm đáy (anchor 0.5, 1). display là cỡ đề xuất trên sân logic 720x1280: đáy Cổng ở anchorY, GATE_POS.y 1110 nằm trong thân Cổng. stateThresholds: phần máu dưới 0.6 dùng gate_1, dưới 0.3 dùng gate_2. hpBar tính theo phần của ảnh (cx, y là tâm ngang và mép trên; w, h theo bề ngang, bề cao ảnh)."
+}

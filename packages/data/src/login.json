@@ -1,0 +1,41 @@
+{
+  "week": [
+    {"day": 1, "reward": [{ "item": "phu_thienthu", "qty": 3 }]},
+    {"day": 2, "reward": [{ "item": "vang", "qty": 30000 },{ "item": "kinhnghiem", "qty": 3000 }]},
+    {"day": 3, "reward": [], "hero": "truong_phi"},
+    {"day": 4, "reward": [{ "item": "kimcuong", "qty": 100 },{ "item": "da_dotpha", "qty": 10 }]},
+    {"day": 5, "reward": [{ "item": "phu_thuong", "qty": 2 },{ "item": "vang", "qty": 50000 }]},
+    {"day": 6, "reward": [{ "item": "kinhnghiem", "qty": 10000 },{ "item": "da_cuonghoa", "qty": 30 }]},
+    {"day": 7, "reward": [], "hero": "truong_lieu"}
+  ],
+  "month": [
+    {"day": 1, "reward": [{ "item": "vang", "qty": 30000 }]},
+    {"day": 2, "reward": [{ "item": "kinhnghiem", "qty": 5000 }]},
+    {"day": 3, "reward": [{ "item": "kimcuong", "qty": 30 }]},
+    {"day": 4, "reward": [{ "item": "da_dotpha", "qty": 10 }]},
+    {"day": 5, "reward": [{ "item": "da_cuonghoa", "qty": 20 }]},
+    {"day": 6, "reward": [{ "item": "phu_thuong", "qty": 1 }]},
+    {"day": 7, "reward": [{ "item": "phu_thienthu", "qty": 1 },{ "item": "kimcuong", "qty": 50 }]},
+    {"day": 8, "reward": [{ "item": "kinhnghiem", "qty": 5000 }]},
+    {"day": 9, "reward": [{ "item": "kimcuong", "qty": 30 }]},
+    {"day": 10, "reward": [{ "item": "da_dotpha", "qty": 10 }]},
+    {"day": 11, "reward": [{ "item": "da_cuonghoa", "qty": 20 }]},
+    {"day": 12, "reward": [{ "item": "phu_thuong", "qty": 1 }]},
+    {"day": 13, "reward": [{ "item": "vang", "qty": 30000 }]},
+    {"day": 14, "reward": [{ "item": "phu_thienthu", "qty": 1 },{ "item": "kimcuong", "qty": 50 }]},
+    {"day": 15, "reward": [{ "item": "kimcuong", "qty": 30 }]},
+    {"day": 16, "reward": [{ "item": "da_dotpha", "qty": 10 }]},
+    {"day": 17, "reward": [{ "item": "da_cuonghoa", "qty": 20 }]},
+    {"day": 18, "reward": [{ "item": "phu_thuong", "qty": 1 }]},
+    {"day": 19, "reward": [{ "item": "vang", "qty": 30000 }]},
+    {"day": 20, "reward": [{ "item": "kinhnghiem", "qty": 5000 }]},
+    {"day": 21, "reward": [{ "item": "phu_thienthu", "qty": 1 },{ "item": "kimcuong", "qty": 50 }]},
+    {"day": 22, "reward": [{ "item": "da_dotpha", "qty": 10 }]},
+    {"day": 23, "reward": [{ "item": "da_cuonghoa", "qty": 20 }]},
+    {"day": 24, "reward": [{ "item": "phu_thuong", "qty": 1 }]},
+    {"day": 25, "reward": [{ "item": "vang", "qty": 30000 }]},
+    {"day": 26, "reward": [{ "item": "kinhnghiem", "qty": 5000 }]},
+    {"day": 27, "reward": [{ "item": "kimcuong", "qty": 30 }]},
+    {"day": 28, "reward": [], "pick": ["tu_ma_y", "na_tra", "thach_sanh"]}
+  ]
+}

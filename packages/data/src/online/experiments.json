@@ -1,0 +1,28 @@
+{
+  "$comment": "Thử nghiệm A/B mặc định. Admin tab Thử nghiệm sửa enabled, startAt, endAt (ms epoch, null là không giới hạn), round và weight của từng biến thể, ghi vào KV live:experiments đè lên bản này, không cần deploy. Danh sách biến thể và tham số (skip, minPrice) chỉ đổi ở đây vì client và server cùng đọc. Chia nhóm: bucket = băm(playerId:id:round) mod buckets, biến thể theo trọng số cộng dồn; nhóm đã chia lưu D1 experiment_assignments nên đổi trọng số chỉ ảnh hưởng người chưa chia, tăng round là chia lại tất cả. Biến thể đầu tiên phải là control. tutorial: skip là id bước trong apps/game/src/story/tutorial.ts bị bỏ qua. first_topup_price: minPrice là tổng nạp (VND) để mở Nạp Đầu, control không ghi thì theo products.json firstTopup.minPrice; server quyết khi cấp gói.",
+  "buckets": 10000,
+  "experiments": {
+    "tutorial": {
+      "name": "Tutorial gốc hay rút gọn",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "round": 1,
+      "variants": [
+        { "id": "control", "weight": 50, "note": "10 bước gốc" },
+        { "id": "ngan", "weight": 50, "skip": ["pin_demo", "formation_lit"], "note": "8 bước: bỏ xem quảng cáo chơi mẫu và bước xếp Trường Xà Trận" }
+      ]
+    },
+    "first_topup_price": {
+      "name": "Mức nạp mở Nạp Đầu",
+      "enabled": false,
+      "startAt": null,
+      "endAt": null,
+      "round": 1,
+      "variants": [
+        { "id": "control", "weight": 50, "note": "Theo products.json (25.000 đ, gói rẻ nhất)" },
+        { "id": "cao", "weight": 50, "minPrice": 50000, "note": "Nạp đủ 50.000 đ mới mở" }
+      ]
+    }
+  }
+}

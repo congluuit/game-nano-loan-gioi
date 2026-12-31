@@ -1,0 +1,213 @@
+{
+ "frames": {
+  "weapon": {
+   "frame": {
+    "x": 3,
+    "y": 3,
+    "w": 88,
+    "h": 383
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 88,
+    "h": 383
+   },
+   "sourceSize": {
+    "w": 88,
+    "h": 383
+   }
+  },
+  "torso": {
+   "frame": {
+    "x": 97,
+    "y": 3,
+    "w": 224,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 224,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 224,
+    "h": 255
+   }
+  },
+  "head": {
+   "frame": {
+    "x": 327,
+    "y": 3,
+    "w": 149,
+    "h": 191
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 149,
+    "h": 191
+   },
+   "sourceSize": {
+    "w": 149,
+    "h": 191
+   }
+  },
+  "backLeg": {
+   "frame": {
+    "x": 3,
+    "y": 392,
+    "w": 110,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 110,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 110,
+    "h": 144
+   }
+  },
+  "frontLeg": {
+   "frame": {
+    "x": 119,
+    "y": 392,
+    "w": 111,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 111,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 111,
+    "h": 140
+   }
+  },
+  "backFore": {
+   "frame": {
+    "x": 236,
+    "y": 392,
+    "w": 77,
+    "h": 118
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 77,
+    "h": 118
+   },
+   "sourceSize": {
+    "w": 77,
+    "h": 118
+   }
+  },
+  "backArm": {
+   "frame": {
+    "x": 319,
+    "y": 392,
+    "w": 82,
+    "h": 115
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 82,
+    "h": 115
+   },
+   "sourceSize": {
+    "w": 82,
+    "h": 115
+   }
+  },
+  "frontArm": {
+   "frame": {
+    "x": 407,
+    "y": 392,
+    "w": 47,
+    "h": 113
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 47,
+    "h": 113
+   },
+   "sourceSize": {
+    "w": 47,
+    "h": 113
+   }
+  },
+  "frontFore": {
+   "frame": {
+    "x": 3,
+    "y": 542,
+    "w": 102,
+    "h": 83
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 102,
+    "h": 83
+   },
+   "sourceSize": {
+    "w": 102,
+    "h": 83
+   }
+  },
+  "frontCap": {
+   "frame": {
+    "x": 111,
+    "y": 542,
+    "w": 39,
+    "h": 63
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 39,
+    "h": 63
+   },
+   "sourceSize": {
+    "w": 39,
+    "h": 63
+   }
+  }
+ },
+ "meta": {
+  "image": "atlas.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 1024
+  },
+  "scale": "1"
+ }
+}

@@ -1,0 +1,147 @@
+/* Màn và cổng Điều khoản (tông Sơn Thủy). Lớp riêng tiền tố lg-; lớp kit (paper, panel,
+   seg, btn-*) chỉ dùng, không đè. Văn bản trên giấy sương chữ mực 15 px, dòng thưa để đọc lâu không mỏi trên 390x844. */
+
+.lg-screen { display: flex; flex: 1; min-height: 0; flex-direction: column; padding: 0 12px 12px; }
+
+.lg-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 0 12px 12px;
+}
+.lg-gate-title { padding-top: 8px; padding-bottom: 4px; font-size: 26px; text-align: center; }
+
+.lg-view { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: 8px; }
+
+/* Câu mở đầu của cổng nằm trên phần sương sáng của night-bg: chữ mực, quầng giấy nhẹ cho dễ đọc. */
+.lg-intro {
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--color-inkbrown);
+  text-align: center;
+  text-shadow: 0 0 6px rgb(238 241 234 / 0.9), 0 0 2px rgb(238 241 234 / 0.9);
+}
+
+/* Nhãn tuổi: dấu triện son vuông, chữ ngà; bên cạnh là mô tả và câu cảnh báo. */
+.lg-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-panel);
+  box-shadow: 0 3px 0 var(--color-outline);
+}
+.lg-badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-son-deep);
+  border-radius: 6px;
+  background: var(--color-son);
+  box-shadow: inset 0 0 0 2px rgb(238 243 236 / 0.35);
+  font-family: var(--font-display, inherit);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--color-cream);
+  letter-spacing: -0.5px;
+}
+.lg-rating-note { font-size: 12px; font-weight: 700; line-height: 1.3; color: var(--color-muted); }
+.lg-warning { margin-top: 3px; font-size: 13px; font-weight: 800; line-height: 1.3; color: var(--color-gold); }
+
+.lg-tabs .seg { width: 100%; }
+.lg-tabs .seg > button { flex: 1; padding: 6px 0; font-size: 15px; }
+
+/* Tờ văn bản: cuộn trong tờ, phần đầu và khung đồng ý đứng yên. */
+.lg-doc {
+  flex: 1;
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px 14px;
+  outline: none;
+}
+.lg-doc:focus-visible { box-shadow: 0 0 0 2px var(--color-ngoc); }
+.lg-doc-title { font-size: 19px; font-weight: 900; line-height: 1.25; margin-bottom: 6px; }
+.lg-sec + .lg-sec { margin-top: 12px; }
+.lg-sec-title { font-size: 16px; font-weight: 900; line-height: 1.3; margin-bottom: 4px; }
+.lg-sec-no { margin-right: 6px; color: var(--color-son-deep); }
+.lg-p { font-size: 15px; font-weight: 600; line-height: 1.55; }
+.lg-p + .lg-p { margin-top: 6px; }
+.lg-meta { margin-top: 14px; font-size: 12px; font-weight: 700; color: var(--color-inkmuted); }
+.lg-meta + .lg-meta { margin-top: 2px; }
+.lg-draft { color: var(--color-son-deep); }
+
+/* Khung đồng ý trên đá mực. */
+.lg-form { padding: 10px 12px 12px; }
+.lg-birth { display: flex; align-items: center; gap: 10px; }
+.lg-label { flex: 1; font-size: 15px; font-weight: 800; color: var(--color-cream); }
+.lg-input {
+  width: 108px;
+  padding: 6px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: #f8faf6;
+  color: var(--color-inkbrown);
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+.lg-input::placeholder { font-size: 14px; font-weight: 700; color: var(--color-inkmuted); }
+.lg-input:focus { border-color: var(--color-ngoc-deep); box-shadow: 0 0 0 2px var(--color-ngoc); }
+.lg-input:disabled { background: var(--color-paper-2); color: var(--color-inkmuted); }
+.lg-age { margin-top: 5px; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.lg-age.is-ok { color: var(--color-muted); }
+.lg-age.is-bad { color: #f08a78; }
+
+.lg-check {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 9px;
+  text-align: left;
+}
+.lg-box {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-paper);
+  box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.12);
+}
+.lg-check.is-on .lg-box { background: var(--color-ngoc); }
+/* Dấu tick vẽ bằng viền (không dùng ký tự). */
+.lg-check.is-on .lg-box::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 1px;
+  width: 7px;
+  height: 13px;
+  border: solid #0c231d;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+.lg-check-text { font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--color-cream); }
+
+.lg-accepted {
+  padding: 10px 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-panel);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-align: center;
+}

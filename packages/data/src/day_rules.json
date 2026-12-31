@@ -1,0 +1,97 @@
+{
+  "$comment": "Luật ngày: Săn Boss (boss) và Phó bản (dungeon) mỗi thứ trong tuần game một luật, phần tử 0 là thứ Hai. modifiers là luật trận của sim (side 0 là phe ta), boost cộng chỉ số cho tướng phe ta đúng vai (role) hoặc đúng phe (faction). Đo bằng packages/data/scripts/day-rules.ts: trung bình bảy ngày lệch dưới vài phần trăm so với không luật, từng ngày lệch có chủ đích để đội hợp luật có lợi.",
+  "boss": [
+    {
+      "id": "boss_hop_dau_tuan",
+      "name": "Họp Đầu Tuần",
+      "desc": "Phe ta chưa tung tuyệt kỹ được trong 8 giây đầu, sau đó tuyệt kỹ mạnh thêm 30%.",
+      "modifiers": [{ "kind": "ultLock", "side": 0, "until": 8 }, { "kind": "ultPower", "side": 0, "pct": 0.3 }]
+    },
+    {
+      "id": "boss_nap_nang_luong",
+      "name": "Nạp Năng Lượng",
+      "desc": "Cứ 6 giây phe ta được 15 nộ, nhưng boss đánh đau hơn 20%.",
+      "modifiers": [{ "kind": "ragePulse", "side": 0, "every": 6, "value": 15 }, { "kind": "stat", "side": 1, "stat": "atk", "value": 0.2 }]
+    },
+    {
+      "id": "boss_giap_gai",
+      "name": "Giáp Gai",
+      "desc": "Boss phản lại 12% sát thương nhận vào. Pháp sư phe ta được thêm 15% công.",
+      "modifiers": [{ "kind": "thorns", "side": 1, "pct": 0.12 }],
+      "boost": [{ "role": "mage", "bonus": [{ "stat": "atk", "value": 0.15 }] }]
+    },
+    {
+      "id": "boss_khoi_doc",
+      "name": "Khói Độc",
+      "desc": "Cứ 6 giây phe ta mất 3% máu. Tướng hồi máu phe ta được thêm 25% công.",
+      "modifiers": [{ "kind": "hazard", "side": 0, "every": 6, "pct": 0.03 }],
+      "boost": [{ "role": "healer", "bonus": [{ "stat": "atk", "value": 0.25 }] }]
+    },
+    {
+      "id": "boss_tang_ca",
+      "name": "Tăng Ca",
+      "desc": "Cứ 8 giây phe ta cộng thêm 4% công, đánh càng lâu càng đau.",
+      "modifiers": [{ "kind": "escalate", "side": 0, "every": 8, "stat": "atk", "value": 0.04 }, { "kind": "stat", "side": 0, "stat": "atk", "value": -0.08 }]
+    },
+    {
+      "id": "boss_xa_lan",
+      "name": "Xáp Lá Cà",
+      "desc": "Đỡ đòn phe ta thêm 25% máu, chiến binh thêm 12% công, đánh xa phe ta giảm 8% công.",
+      "boost": [
+        { "role": "tank", "bonus": [{ "stat": "hp", "value": 0.25 }] },
+        { "role": "warrior", "bonus": [{ "stat": "atk", "value": 0.12 }] },
+        { "role": "mage", "bonus": [{ "stat": "atk", "value": -0.08 }] },
+        { "role": "support", "bonus": [{ "stat": "atk", "value": -0.08 }] }
+      ]
+    },
+    {
+      "id": "boss_ngay_nghi",
+      "name": "Ngày Nghỉ",
+      "desc": "Không có luật thêm, đánh như thường."
+    }
+  ],
+  "dungeon": [
+    {
+      "id": "dg_ngay_phe_tam_quoc",
+      "name": "Ngày Tam Quốc",
+      "desc": "Tướng phe Tam Quốc phe ta thêm 12% công và máu.",
+      "boost": [{ "faction": "tamquoc", "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "hp", "value": 0.12 }] }]
+    },
+    {
+      "id": "dg_ngay_phe_giang_ho",
+      "name": "Ngày Giang Hồ",
+      "desc": "Tướng phe Giang Hồ phe ta thêm 12% công và máu.",
+      "boost": [{ "faction": "giangho", "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "hp", "value": 0.12 }] }]
+    },
+    {
+      "id": "dg_ngay_phe_luong_son",
+      "name": "Ngày Lương Sơn",
+      "desc": "Tướng phe Lương Sơn phe ta thêm 12% công và máu.",
+      "boost": [{ "faction": "luongson", "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "hp", "value": 0.12 }] }]
+    },
+    {
+      "id": "dg_ngay_phe_than_ma",
+      "name": "Ngày Thần Ma",
+      "desc": "Tướng phe Thần Ma phe ta thêm 12% công và máu.",
+      "boost": [{ "faction": "thanma", "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "hp", "value": 0.12 }] }]
+    },
+    {
+      "id": "dg_ngay_phe_dat_viet",
+      "name": "Ngày Đất Việt",
+      "desc": "Tướng phe Đất Việt phe ta thêm 12% công và máu.",
+      "boost": [{ "faction": "datviet", "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "hp", "value": 0.12 }] }]
+    },
+    {
+      "id": "dg_cam_hoi_mau",
+      "name": "Cắt Ngân Sách Y Tế",
+      "desc": "Cả hai phe không hồi máu được. Phe ta thêm 20% công để bù.",
+      "modifiers": [{ "kind": "noHeal" }, { "kind": "stat", "side": 0, "stat": "atk", "value": 0.2 }]
+    },
+    {
+      "id": "dg_nap_no",
+      "name": "Nộ Khí Ngập Tràn",
+      "desc": "Cứ 5 giây cả hai phe được 12 nộ, tuyệt kỹ bay liên tục.",
+      "modifiers": [{ "kind": "ragePulse", "side": 0, "every": 5, "value": 12 }, { "kind": "ragePulse", "side": 1, "every": 5, "value": 12 }]
+    }
+  ]
+}

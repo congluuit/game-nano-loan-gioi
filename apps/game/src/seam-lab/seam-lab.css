@@ -1,0 +1,40 @@
+:root {
+  --bg: #15191c;
+  --panel: #20262a;
+  --line: #36404a;
+  --text: #e6e2d8;
+  --muted: #9aa3a8;
+  --accent: #7fb8a4;
+  --warn: #e2a35c;
+  --bad: #d9665b;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, sans-serif; }
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.bar label { display: inline-flex; gap: 6px; align-items: center; }
+.progress { height: 4px; background: #11151a; }
+#bar { height: 100%; width: 0; background: var(--accent); transition: width 0.15s; }
+#summary { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+#summary b { color: var(--text); }
+.filters { display: flex; gap: 14px; padding: 6px 12px; border-bottom: 1px solid var(--line); }
+.chk { display: inline-flex; gap: 6px; align-items: center; }
+main { flex: 1; overflow: auto; padding: 0 12px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+th, td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+th { position: sticky; top: 0; background: var(--panel); color: var(--accent); font-weight: 600; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #1d2429; }
+td.num { font-variant-numeric: tabular-nums; }
+td.sev { font-variant-numeric: tabular-nums; color: var(--warn); }
+td img { display: block; max-height: 110px; max-width: 160px; background: #0d1013; border: 1px solid var(--line); border-radius: 3px; }
+.k-lo_thung { color: var(--bad); }
+.k-roi_manh { color: var(--warn); }
+.k-lech_khop { color: #b9a5e6; }
+.muted, .hint { color: var(--muted); }
+.hint { font-size: 12px; margin: 6px 12px 12px; }
+input, select, button { background: #2b3338; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font: inherit; }
+input[type="checkbox"] { padding: 0; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }

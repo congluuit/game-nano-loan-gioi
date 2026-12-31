@@ -1,0 +1,140 @@
+{
+  "slots": [
+    { "id": "weapon", "name": "Vũ Khí", "main": "atk" },
+    { "id": "armor", "name": "Giáp", "main": "hp" },
+    { "id": "helmet", "name": "Mũ", "main": "def" },
+    { "id": "boots", "name": "Giày", "main": "spd" }
+  ],
+  "sets": [
+    {
+      "id": "vanphong",
+      "name": "Văn Phòng",
+      "color": "#4fb8ff",
+      "desc": "Đồ nghề dân công sở. Mặc vào là thấy deadline, nhưng nộ lên rất nhanh.",
+      "two": { "desc": "+10% hồi nộ", "bonus": [{ "stat": "rageGain", "value": 0.1 }] },
+      "four": {
+        "desc": "Vào trận có sẵn 30 nộ",
+        "passive": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "self", "value": 30 }] }],
+        "scoreAs": [{ "stat": "atk", "value": 0.05 }],
+        "needsUlt": true
+      },
+      "pieces": {
+        "weapon": { "name": "Sổ Chấm Công", "desc": "Đập ai người đó tự nhận đi muộn." },
+        "armor": { "name": "Ghế Xoay", "desc": "Xoay một vòng là né được nửa cuộc họp." },
+        "helmet": { "name": "Thẻ Nhân Viên", "desc": "Đeo trước trán cho bảo vệ khỏi hỏi." },
+        "boots": { "name": "Dép Lê", "desc": "Đi họp, đi ăn, đi đánh trận đều một đôi." }
+      }
+    },
+    {
+      "id": "phongbat",
+      "name": "Phông Bạt",
+      "color": "#ffd23f",
+      "desc": "Bên ngoài lấp lánh, bên trong cũng lấp lánh nốt vì là đồ thuê.",
+      "two": { "desc": "+8% chí mạng", "bonus": [{ "stat": "crit", "value": 0.08 }] },
+      "four": {
+        "desc": "Sát thương chí mạng +25%",
+        "passive": [{ "kind": "critDamage", "value": 0.25 }],
+        "scoreAs": [{ "stat": "atk", "value": 0.1 }]
+      },
+      "pieces": {
+        "weapon": { "name": "Gậy Tự Sướng", "desc": "Chụp xong mới đánh, đánh xong chụp tiếp." },
+        "armor": { "name": "Áo Hàng Hiệu Thuê", "desc": "Trả trước ba ngày. Dính máu là mất cọc." },
+        "helmet": { "name": "Kính Râm Trong Nhà", "desc": "Không thấy đường nhưng thấy mình ngầu." },
+        "boots": { "name": "Giày Độn Đế", "desc": "Cao thêm một tấc, tự tin thêm một trượng." }
+      }
+    },
+    {
+      "id": "treomay",
+      "name": "Treo Máy",
+      "color": "#5fe08a",
+      "desc": "Bộ đồ của người tin rằng nằm im cũng là một chiến thuật.",
+      "two": { "desc": "+12% máu", "bonus": [{ "stat": "hp", "value": 0.12 }] },
+      "four": {
+        "desc": "Mỗi 4 giây hồi 2% máu",
+        "passive": [{ "kind": "everyNSeconds", "seconds": 4, "effects": [{ "kind": "heal", "target": "self", "mult": 0, "pctMaxHp": 0.02 }] }],
+        "scoreAs": [{ "stat": "hp", "value": 0.33 }]
+      },
+      "pieces": {
+        "weapon": { "name": "Chuột Hết Pin", "desc": "Không bấm được nhưng ném thì vẫn đau." },
+        "armor": { "name": "Chăn Bông Cả Ngày", "desc": "Đắp vào là trận tự đánh, mình tự ngủ." },
+        "helmet": { "name": "Gối Ôm Chữ U", "desc": "Đội lên đầu cho tiện ngủ gật giữa trận." },
+        "boots": { "name": "Dép Tổ Ong", "desc": "Thoáng chân, bền bỉ, treo máy cả tháng không hỏng." }
+      }
+    },
+    {
+      "id": "chuyenviec",
+      "name": "Chuyển Việc",
+      "color": "#ff8a3d",
+      "desc": "Đồ của người ra đi nhanh hơn thông báo nghỉ việc.",
+      "two": { "desc": "+10% tốc", "bonus": [{ "stat": "spd", "value": 0.1 }] },
+      "four": {
+        "desc": "Đòn thường có 20% đánh thêm một đòn",
+        "passive": [{ "kind": "extraAttack", "chance": 0.2 }],
+        "scoreAs": [{ "stat": "atk", "value": 0.12 }]
+      },
+      "pieces": {
+        "weapon": { "name": "CV Bìa Cứng", "desc": "Mười trang thành tích, phang một phát là nhớ." },
+        "armor": { "name": "Vest Phỏng Vấn", "desc": "Mặc đúng một lần, lần nào cũng là lần đầu." },
+        "helmet": { "name": "Mũ Bảo Hiểm Xe Ôm", "desc": "Sáng công ty này, chiều công ty khác." },
+        "boots": { "name": "Giày Chạy Deadline", "desc": "Chạy nhanh tới mức bỏ lại cả lương tháng cuối." }
+      }
+    },
+    {
+      "id": "danghi",
+      "name": "Đa Nghi",
+      "color": "#b56cff",
+      "desc": "Bộ đồ của người nghi cả cái bóng của mình. Tào Tháo rất thích.",
+      "two": { "desc": "+8% né", "bonus": [{ "stat": "dodge", "value": 0.08 }] },
+      "four": {
+        "desc": "Né thành công thì +10 nộ",
+        "passive": [{ "kind": "onDodge", "effects": [{ "kind": "rage", "target": "self", "value": 10 }] }],
+        "scoreAs": [{ "stat": "atk", "value": 0.04 }],
+        "needsUlt": true
+      },
+      "pieces": {
+        "weapon": { "name": "Quạt Che Mặt", "desc": "Che mặt mình, quạt mặt người, nghi cả hai." },
+        "armor": { "name": "Áo Khoác Hai Mặt", "desc": "Lộn trái lộn phải, địch không biết đánh ai." },
+        "helmet": { "name": "Nón Che Mắt", "desc": "Không ai thấy mắt, nên không ai đoán được ý." },
+        "boots": { "name": "Giày Đi Ngược", "desc": "Dấu chân chỉ một đằng, người đi một nẻo." }
+      }
+    },
+    {
+      "id": "ganhteam",
+      "name": "Gánh Team",
+      "color": "#ff4f6d",
+      "desc": "Bộ đồ của người cả đội dựa vào, kể cả lúc cả đội đang AFK.",
+      "two": { "desc": "+10% thủ", "bonus": [{ "stat": "def", "value": 0.1 }] },
+      "four": {
+        "desc": "Gánh 8% sát thương thay đồng đội cùng cột",
+        "passive": [{ "kind": "columnAllyDamageShare", "pct": 0.08 }],
+        "scoreAs": [{ "stat": "def", "value": 0.29 }]
+      },
+      "pieces": {
+        "weapon": { "name": "Đòn Gánh", "desc": "Một đầu gánh team, một đầu gánh hậu quả." },
+        "armor": { "name": "Áo Đồng Phục Đội", "desc": "Cỡ XXL cho vừa cả phần việc của đồng đội." },
+        "helmet": { "name": "Băng Đô Đội Trưởng", "desc": "Đội vào là thấy trách nhiệm, tháo ra vẫn thấy." },
+        "boots": { "name": "Giày Cõng Bạn", "desc": "Đế dày gấp đôi vì lúc nào cũng chở thêm một người." }
+      }
+    },
+    {
+      "id": "napdau",
+      "name": "Nạp Đầu",
+      "color": "#ff4fd8",
+      "desc": "Quà nạp lần đầu, chỉ có trong sự kiện. Lấp lánh vì được rắc kim tuyến thật.",
+      "event": true,
+      "two": { "desc": "+6% công và máu", "bonus": [{ "stat": "atk", "value": 0.06 }, { "stat": "hp", "value": 0.06 }] },
+      "four": {
+        "desc": "Tuyệt kỹ đầu tiên trong trận +30% sát thương",
+        "passive": [{ "kind": "firstUltBonus", "mult": 1.3 }],
+        "scoreAs": [{ "stat": "atk", "value": 0.03 }],
+        "needsUlt": true
+      },
+      "pieces": {
+        "weapon": { "name": "Thẻ Cào Mệnh Giá Lớn", "desc": "Cào ra mã nạp, cào trúng địch ra máu." },
+        "armor": { "name": "Áo Khoác VIP", "desc": "Có tên mình thêu sau lưng, chữ to hơn cả mình." },
+        "helmet": { "name": "Vương Miện Quà Nạp", "desc": "Đội lên là được gọi bằng đại gia trong ba giây." },
+        "boots": { "name": "Giày Có Đèn", "desc": "Mỗi bước nháy bảy màu, địch chói mắt mà né." }
+      }
+    }
+  ]
+}

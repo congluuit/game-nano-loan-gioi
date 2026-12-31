@@ -1,0 +1,43 @@
+/* Banner Tuần ở màn Chiêu Mộ. Tông Sơn Thủy: chữ ngà trên đá mực, viền mực 2px,
+   môi khối 3px, không quầng sáng. Màu bậc lấy .rar-* của summon.css. */
+
+.wkb-cap { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--color-cream); }
+.wkb-cap-ur { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: 14px; line-height: 1.15; }
+.wkb-cap-ur b { font-size: 15px; font-weight: 800; }
+.wkb-cap-ssr { line-height: 1.25; }
+.wkb-tag {
+  padding: 0 5px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--grad-ur);
+  color: var(--color-cream);
+  text-shadow: 0 1px 0 var(--color-outline);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.wkb-faction { font-size: 11px; font-weight: 800; }
+
+/* Ô "Tuần sau" */
+.wkb-next { padding: 6px 8px 8px; }
+.wkb-next-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.wkb-hint { font-size: 10.5px; font-weight: 700; line-height: 1.25; text-align: right; color: var(--color-muted); }
+.wkb-next-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 5px; }
+.wkb-next-row.is-multi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wkb-week {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-ink) 70%, var(--color-panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ur) 35%, transparent);
+}
+.wkb-face { width: 46px; flex: none; border-radius: 8px; border-width: 2px; }
+.wkb-when { font-size: 9.5px; font-weight: 800; color: var(--color-muted); }
+.wkb-name { font-size: 14px; font-weight: 800; line-height: 1.15; }
+.wkb-ssr, .wkb-open { font-size: 10px; font-weight: 700; line-height: 1.25; color: var(--color-cream); }
+.wkb-open { color: var(--color-muted); }
+.wkb-open b { color: var(--color-cream); }

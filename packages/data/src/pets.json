@@ -1,0 +1,138 @@
+{
+  "$comment": "Linh Thú. Hàm đọc ở pets.ts, công thức Công ở @nxt/sim petAtk. Chiêu dùng Effect có sẵn của sim; vfx của chiêu là id chiêu, timeline ở apps/game/src/battle/vfx/skills/pets.json. Số đo cân bằng ở $balance, cách đo ở scripts/pet-lib.ts, in bảng (trong packages/data): node scripts/run.mjs scripts/pet.ts --sim 8 --win.",
+  "$balance": "Nguồn và tiến trình đo bằng bot (packages/core/test/bot/bot.ts nuôi Linh Thú theo nguồn thật, pnpm simulate --days 60 --seeds 1,2,3, con mang Hao Thiên Khuyển): mở ngày 1 hoặc 2 (ải 55). Người không nạp đủ 5 sao ngày 43, 43, 43 (seed 1, 2, 3, vào game 02/11/2026), vào game 16/11/2026 ngày 43 (seed 1 của vong-tuan.test); các lượt đo trước Phase 49 ra ngày 29 tới 49, trung bình khoảng ngày 40. Nằm trong tuần 6 tới đầu tuần 7 như mục tiêu nên không đổi số. Thẻ Tháng ngày 38, 36, 35; nạp vừa ngày 36, 35, 29 (mua thêm ô Linh Thú ở Chợ Đen). Mảnh con đang mang người không nạp 2,40 tới 2,59 mỗi ngày cả 60 ngày: Tiệm Đấu Trường đủ 10 mảnh mỗi tuần (90 trong 60 ngày), ấp 54 đến 63 (miễn phí mỗi ngày, Trứng, thưởng ấp 10); Trứng 20 đến 28 tới ngày 42 (mốc 500 nhiệm vụ tuần hụt sau ải 300, cộng Tuần Linh Thú), nên PET_F2P_SOURCES là 4 Trứng và 10 mảnh tiệm mỗi tuần, mô hình 2,81 mảnh mỗi ngày, đủ 5 sao ngày 41. Mức người không nạp ở bot: ngày 14 hai sao cấp 60, ngày 30 bốn sao cấp 100, ngày 42 bốn sao cấp 100 (thiếu vài mảnh, đủ 5 sao ngày 43), ngày 60 năm sao cấp 120; mẫu đo trận của pet-lib vẫn là ngày 14 hai sao cấp 60 (trần sao 2), ngày 30 bốn sao cấp 100, ngày 42 năm sao cấp 115. Phần trong trận đo 06/11/2026 (task data-pet, scripts/pet-lib.ts, 8 hạt giống, 6 đội mẫu soi gương, hai bên cùng mang) ở đúng ba mẫu đó: Công Linh Thú ngang Công trung bình một tướng cùng mốc (ngày 30: 14.300 tới 17.200, tướng 17.300). Giá trị Linh Thú chia giá trị đội (sát thương; Kim Quy là hồi cộng khiên dùng được) ngày 14, 30, 42: Hổ Báo 7,3, 8,7, 9,3%; Thần Điêu 8,3, 9,3, 9,5%; Cóc Ngậm Xu 8,5, 9,5, 10,2%; Hao Thiên Khuyển 8,3, 9,4, 10,8%; Kim Quy 5,4, 10,3, 12,2% (ngày 14 hồi bị kẹp máu nhưng thắng ngang con khác). Có Linh Thú đánh đội không Linh Thú: thắng 65 tới 90%. Lực chiến petPower chia lực chiến đội 8,1 tới 11,7%. Trận soi gương dài 55 tới 79 giây nên mỗi con tung 5 tới 7 lần; trận chiến dịch khoảng 16 giây chỉ 1 tới 2 lần, giá trị ở đó chủ yếu là lần tung đầu (first) và hào quang.",
+  "feature": "pet",
+  "order": ["ho_bao", "than_dieu", "coc_vang", "hao_thien_khuyen", "kim_quy"],
+  "growth": { "levelRate": 0.085, "starMult": [1, 1.15, 1.32, 1.52, 1.75] },
+  "maxStar": 5,
+  "levelCapByStar": [40, 60, 80, 100, 120],
+  "unlockShards": 30,
+  "starShards": [15, 25, 30, 40],
+  "levelCost": { "food": "linh_thuc", "base": 10, "step": 3, "goldBase": 500, "goldStep": 120 },
+  "starter": { "level": 1, "star": 1 },
+  "hatch": { "egg": "trung_linhthu", "diamondPrice": 150, "freePerDay": 1, "shardsMin": 2, "shardsMax": 5, "tenBonusActive": 5 },
+  "nest": { "food": "linh_thuc", "perHour": 30, "capHours": 12 },
+  "powerPerAtk": 1.8,
+  "pets": {
+    "ho_bao": {
+      "id": "ho_bao", "name": "Hổ Báo", "title": "Hổ báo trường mẫu giáo Tam Quốc", "faction": "tamquoc", "tint": "#c98a52", "atk": 1150,
+      "skill": {
+        "id": "pet_ho_bao", "name": "Hổ Gầm Trường Bản", "sub": "gầm một phát, hàng trước quên mặc giáp", "vfx": "pet_ho_bao", "anim": "cast", "cast": 0.6,
+        "color": "#e0884a", "cooldown": 10, "first": 5,
+        "effects": [
+          { "kind": "damage", "target": "frontRow", "mult": 4.2 },
+          { "kind": "buff", "target": "prev", "stat": "def", "value": -0.12, "turns": 3 }
+        ]
+      },
+      "upgrades": [
+        { "star": 3, "desc": "Gầm có tập luyện: sát thương +20%.", "mult": 1.2 },
+        { "star": 5, "desc": "Gầm có vang: thêm làm chậm 20% trong 3 giây.", "effects": [
+          { "kind": "damage", "target": "frontRow", "mult": 4.2 },
+          { "kind": "buff", "target": "prev", "stat": "def", "value": -0.12, "turns": 3 },
+          { "kind": "slow", "target": "prev", "pct": 0.2, "seconds": 3 }
+        ] }
+      ],
+      "aura": [
+        { "star": 2, "desc": "Khí thế hổ báo: cả đội Công +3%.", "bonus": [ { "stat": "atk", "value": 0.03 } ] },
+        { "star": 4, "desc": "Hổ báo tới già: cả đội Công thêm +3%.", "bonus": [ { "stat": "atk", "value": 0.03 } ] }
+      ],
+      "quote": "Gầm thì tôi lo, cắn thì để anh Trương Phi."
+    },
+    "than_dieu": {
+      "id": "than_dieu", "name": "Thần Điêu", "title": "Đại hiệp hàng không, chở khách không lấy tiền", "faction": "giangho", "tint": "#8f9bb5", "atk": 1100,
+      "skill": {
+        "id": "pet_than_dieu", "name": "Điêu Sà Cuồng Phong", "sub": "cánh vỗ một cái, hàng sau bay về quê", "vfx": "pet_than_dieu", "anim": "cast", "cast": 0.7,
+        "color": "#9fc0e0", "cooldown": 11, "first": 6,
+        "effects": [
+          { "kind": "damage", "target": "backRow", "mult": 3.5 },
+          { "kind": "knock", "target": "prev", "distance": 60 }
+        ]
+      },
+      "upgrades": [
+        { "star": 3, "desc": "Sà thấp hơn: sát thương +20%.", "mult": 1.2 },
+        { "star": 5, "desc": "Gió cuốn bay cả nộ: hàng sau mất 15 nộ.", "effects": [
+          { "kind": "damage", "target": "backRow", "mult": 3.5 },
+          { "kind": "knock", "target": "prev", "distance": 60 },
+          { "kind": "rageDrain", "target": "prev", "value": 15 }
+        ] }
+      ],
+      "aura": [
+        { "star": 2, "desc": "Gió dưới cánh: cả đội Tốc +3%.", "bonus": [ { "stat": "spd", "value": 0.03 } ] },
+        { "star": 4, "desc": "Lượn như chim: cả đội Né +2%.", "bonus": [ { "stat": "dodge", "value": 0.02 } ] }
+      ],
+      "quote": "Dương Quá đi đâu tôi bay đó. Tiền xăng ai trả?"
+    },
+    "coc_vang": {
+      "id": "coc_vang", "name": "Cóc Ngậm Xu", "title": "Thủ quỹ Lương Sơn, sổ sách mất tích", "faction": "luongson", "tint": "#a8a35a", "atk": 1000,
+      "skill": {
+        "id": "pet_coc_vang", "name": "Mưa Xu Chia Đều", "sub": "không ai giàu lên, chỉ ai cũng đau", "vfx": "pet_coc_vang", "anim": "cast", "cast": 0.6,
+        "color": "#d6b45c", "cooldown": 10, "first": 5,
+        "effects": [
+          { "kind": "damage", "target": "allEnemies", "mult": 1.5 },
+          { "kind": "rage", "target": "allAllies", "value": 12 }
+        ]
+      },
+      "upgrades": [
+        { "star": 3, "desc": "Xu mệnh giá cao: sát thương +20%.", "mult": 1.2 },
+        { "star": 5, "desc": "Chia thêm hoa hồng: đồng đội được 18 nộ.", "effects": [
+          { "kind": "damage", "target": "allEnemies", "mult": 1.5 },
+          { "kind": "rage", "target": "allAllies", "value": 18 }
+        ] }
+      ],
+      "aura": [
+        { "star": 2, "desc": "Lì xì đầu trận: cả đội Nộ hồi +4%.", "bonus": [ { "stat": "rageGain", "value": 0.04 } ] },
+        { "star": 4, "desc": "Có của ăn của để: cả đội Máu +3%.", "bonus": [ { "stat": "hp", "value": 0.03 } ] }
+      ],
+      "quote": "Cướp của nhà giàu, chia cho nhà mình trước."
+    },
+    "hao_thien_khuyen": {
+      "id": "hao_thien_khuyen", "name": "Hao Thiên Khuyển", "title": "Chó nhà Nhị Lang, sủa ra nhật thực", "faction": "thanma", "tint": "#8a83a8", "atk": 1200,
+      "skill": {
+        "id": "pet_hao_thien_khuyen", "name": "Thiên Cẩu Thực Nguyệt", "sub": "đứa nào gáy to nhất thì cắn đứa đó", "vfx": "pet_hao_thien_khuyen", "anim": "cast", "cast": 0.55,
+        "color": "#a796e0", "cooldown": 11, "first": 6,
+        "effects": [
+          { "kind": "damage", "target": "highestAtkEnemy", "mult": 5.2 },
+          { "kind": "dispel", "target": "prev", "what": "buff", "count": 1 },
+          { "kind": "markTarget", "target": "prev", "pct": 0.12, "seconds": 5 }
+        ]
+      },
+      "upgrades": [
+        { "star": 3, "desc": "Răng mới làm: sát thương +20%.", "mult": 1.2 },
+        { "star": 5, "desc": "Cắn hai miếng: xóa 2 hiệu ứng có lợi.", "effects": [
+          { "kind": "damage", "target": "highestAtkEnemy", "mult": 5.2 },
+          { "kind": "dispel", "target": "prev", "what": "buff", "count": 2 },
+          { "kind": "markTarget", "target": "prev", "pct": 0.12, "seconds": 5 }
+        ] }
+      ],
+      "aura": [
+        { "star": 2, "desc": "Mắt chó thần: cả đội Bạo +2%.", "bonus": [ { "stat": "crit", "value": 0.02 } ] },
+        { "star": 4, "desc": "Cả xóm cùng sủa: cả đội Công +3%.", "bonus": [ { "stat": "atk", "value": 0.03 } ] }
+      ],
+      "quote": "Trăng tôi còn cắn được, buff của bạn nhằm nhò gì."
+    },
+    "kim_quy": {
+      "id": "kim_quy", "name": "Kim Quy", "title": "Thần Rùa, nhận giữ đồ không hẹn ngày trả", "faction": "datviet", "tint": "#7f9c7a", "atk": 1050,
+      "skill": {
+        "id": "pet_kim_quy", "name": "Mai Rùa Hộ Quốc", "sub": "chậm mà chắc, chắc mà hơi lâu", "vfx": "pet_kim_quy", "anim": "cast", "cast": 0.7,
+        "color": "#7fc4a0", "cooldown": 12, "first": 5,
+        "effects": [
+          { "kind": "shield", "target": "allAllies", "mult": 0.09, "seconds": 6 },
+          { "kind": "heal", "target": "lowestHpAllies3", "mult": 0.055 }
+        ]
+      },
+      "upgrades": [
+        { "star": 3, "desc": "Mai dày thêm một lớp: khiên và hồi +20%.", "mult": 1.2 },
+        { "star": 5, "desc": "Rùa cõng cả đội: đồng đội giảm 10% sát thương nhận vào trong 4 giây.", "effects": [
+          { "kind": "shield", "target": "allAllies", "mult": 0.09, "seconds": 6 },
+          { "kind": "heal", "target": "lowestHpAllies3", "mult": 0.055 },
+          { "kind": "status", "target": "allAllies", "status": "reduce", "seconds": 4, "value": 0.1 }
+        ] }
+      ],
+      "aura": [
+        { "star": 2, "desc": "Da rùa: cả đội Thủ +3%.", "bonus": [ { "stat": "def", "value": 0.03 } ] },
+        { "star": 4, "desc": "Sống lâu như rùa: cả đội Máu +3%.", "bonus": [ { "stat": "hp", "value": 0.03 } ] }
+      ],
+      "quote": "Gươm mượn thì phải trả, rùa mượn thì thôi khỏi."
+    }
+  }
+}

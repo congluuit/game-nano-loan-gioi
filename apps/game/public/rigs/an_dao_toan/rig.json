@@ -1,0 +1,157 @@
+{
+ "id": "an_dao_toan",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    44.15,
+    14.78
+   ],
+   "pos": [
+    -48.38,
+    -124.92
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    40.7,
+    14.72
+   ],
+   "pos": [
+    46.42,
+    -124.41
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    115.48,
+    206.74
+   ],
+   "pos": [
+    16.14,
+    -118.67
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    41.35,
+    10.24
+   ],
+   "pos": [
+    -96.28,
+    -156.18
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    30.3,
+    1.45
+   ],
+   "pos": [
+    -12.76,
+    67.88
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    89.02,
+    160.71
+   ],
+   "pos": [
+    -12.83,
+    -180.62
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    22.72,
+    22.15
+   ],
+   "pos": [
+    57.73,
+    -151.65
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    9.65,
+    20.44
+   ],
+   "pos": [
+    14.2,
+    53.38
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    11.41,
+    184.97
+   ],
+   "pos": [
+    68.77,
+    12.33
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

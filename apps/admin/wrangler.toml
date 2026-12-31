@@ -1,0 +1,11 @@
+# Cloudflare Pages cho trang admin. Deploy: pnpm --filter @nxt/admin deploy:staging
+# (project nxt-admin-staging, https://nxt-admin-staging.pages.dev). Trang gọi cùng origin /v1/admin/*, Pages Function
+# functions/v1/admin/[[path]].ts chuyển tiếp sang API_URL. Cloudflare Access đặt theo KIEN_THUC.md chương 6.
+name = "nxt-admin-staging"
+# Production: project nxt-admin, API_URL https://game.example.com, cấu hình ở tools/launch/admin-production.toml, deploy bằng
+# deploy.bat (tools/launch/deploy.mjs). Không đặt [env.production] ở đây: Pages coi nhánh main của nxt-admin-staging là production.
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+[vars]
+API_URL = "https://nxt-api-staging.example.workers.dev"

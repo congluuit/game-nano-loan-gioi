@@ -1,0 +1,63 @@
+{
+  "size": 1000,
+  "snapshotMs": 300000,
+  "showTop": 100,
+  "around": 3,
+  "mailBatch": 25,
+  "mailExpireDays": 14,
+  "boards": {
+    "arena": { "period": "season", "mode": "set", "settle": false },
+    "tower": { "period": "forever", "mode": "max" },
+    "gate": {
+      "period": "week",
+      "mode": "max",
+      "mail": {
+        "title": "Thưởng hạng Giữ Cổng tuần {period}",
+        "body": "Tuần này bạn giữ Cổng hạng {rank} toàn server. Gạch đây, xây tiếp đi."
+      },
+      "rewards": [
+        { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "xu_thuthanh", "qty": 300 }] },
+        { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "xu_thuthanh", "qty": 200 }] },
+        { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 150 }, { "item": "xu_thuthanh", "qty": 150 }] },
+        { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "xu_thuthanh", "qty": 100 }] },
+        { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "xu_thuthanh", "qty": 80 }] },
+        { "upTo": 1000, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "xu_thuthanh", "qty": 50 }] }
+      ]
+    },
+    "boss": { "period": "day", "mode": "max" },
+    "campaign": { "period": "forever", "mode": "max" },
+    "power": { "period": "forever", "mode": "max" },
+    "endless": {
+      "period": "endless",
+      "mode": "max",
+      "mail": {
+        "title": "Thưởng hạng Ải Vô Tận mùa {period}",
+        "body": "Mùa này bạn leo tới hạng {rank}. Nghỉ chân một chút, mùa mới lại từ tầng 1."
+      },
+      "rewards": [
+        { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 10 }] },
+        { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 450 }, { "item": "phu_thienthu", "qty": 7 }] },
+        { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "phu_thienthu", "qty": 5 }] },
+        { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "phu_thienthu", "qty": 3 }] },
+        { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 120 }, { "item": "phu_thienthu", "qty": 2 }] },
+        { "upTo": 1000, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "phu_thienthu", "qty": 1 }] }
+      ]
+    },
+    "duel": {
+      "period": "week",
+      "mode": "max",
+      "mail": {
+        "title": "Thưởng hạng Giải Cân Não tuần {period}",
+        "body": "Tuần này bạn đứng hạng {rank} ở Giải Cân Não. Uống miếng nước cho nguội đầu rồi tuần sau tính tiếp."
+      },
+      "rewards": [
+        { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "hc_cannao", "qty": 30 }] },
+        { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 150 }, { "item": "hc_cannao", "qty": 25 }] },
+        { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "hc_cannao", "qty": 20 }] },
+        { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "hc_cannao", "qty": 15 }] },
+        { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 40 }, { "item": "hc_cannao", "qty": 10 }] },
+        { "upTo": 1000, "reward": [{ "item": "kimcuong", "qty": 20 }, { "item": "hc_cannao", "qty": 5 }] }
+      ]
+    }
+  }
+}

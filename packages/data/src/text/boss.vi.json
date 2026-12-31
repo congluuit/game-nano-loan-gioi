@@ -1,0 +1,50 @@
+{
+  "$comment": "Chữ Săn Boss. Luật viết bosses khóa là id boss trong bosses.json, weekday đúng thứ của rotation. milestones theo chỉ số mốc của bosses.json (10, 20, 30, 50, 70, 100%). Tên pha, câu đổi pha và quote của từng boss nằm trong heroes/monsters.json (phases[].name, phases[].line, quote). Không có chỗ trống mẫu câu: số sát thương, phần trăm do màn hình hiện.",
+  "name": "Săn Boss",
+  "tagline": "Mỗi ngày một boss, máu đo theo sức đội. Bào bao nhiêu nhận bấy nhiêu.",
+  "noTicket": "Hết Vé Săn Boss hôm nay. Mai boss vẫn đứng đó, vé thì mới.",
+  "defeated": "Boss hôm nay gục rồi. Để nó nằm yên tới mai.",
+  "tips": [
+    "Boss đứng một mình. Dồn người đánh mạnh nhất vào đội.",
+    "Trận chỉ 60 giây. Thêm người đánh lời hơn thêm người hồi.",
+    "Máu boss giữ qua các lượt trong ngày. Lượt sau đánh tiếp.",
+    "Gần cuối boss nổi điên, đánh nhanh và đau hơn. Cần đỡ đòn cứng.",
+    "Hết giờ không phải thua. Sát thương đã bào vẫn tính đủ."
+  ],
+  "bosses": {
+    "yeu_quai_giat_lag": { "intro": "Thứ Hai nào cũng giật lag. Hôm nay nó có hẳn hình hài.", "weekday": "Thứ Hai" },
+    "thang_dem_nguoi": { "intro": "Sếp vào một mình. Báo cáo của nó ghi ba nghìn người.", "weekday": "Thứ Ba" },
+    "dai_bang_tinh": { "intro": "Chuyên cắp người lên núi. Vé chiều về thì không bán.", "weekday": "Thứ Tư" },
+    "chan_tinh": { "intro": "Miếu có wifi. Mật khẩu là một mâm lễ.", "weekday": "Thứ Năm" },
+    "ho_canh_duong_cuong": { "intro": "Biển dưới đồi ghi ba bát không qua. Hổ thì không biết chữ.", "weekday": "Thứ Sáu" },
+    "xe_keo_nguoc": { "intro": "Chỉ có số lùi. Đứng xa mấy cũng bị kéo về bãi.", "weekday": "Thứ Bảy" },
+    "chot_rut": { "intro": "Chủ tịch Hội Nhà Phát Hành Láo. Rút sai thì nạp lại.", "weekday": "Chủ Nhật" }
+  },
+  "milestones": ["Gãi Ngứa", "Trầy Da", "Sứt Mẻ", "Lung Lay", "Quỳ Gối", "Nằm Sàn"],
+  "result": {
+    "kill": [
+      "Boss gục. Mai nó dậy, nhưng hôm nay là của sếp.",
+      "Gục hẳn. Boss xin nghỉ phép tới hết ngày.",
+      "Boss nằm sàn. Lần này không phải lỗi hiển thị.",
+      "Hạ boss trong ngày. Hội Nhà Phát Hành Láo đang họp gấp."
+    ],
+    "timeUp": [
+      "Hết giờ. Boss còn đứng, nhưng đứng không vững.",
+      "Sáu mươi giây hết. Sát thương đã ghi sổ, không mất.",
+      "Hết giờ. Boss thở phào, còn máu thì không hồi.",
+      "Còi hết giờ. Lượt sau đánh tiếp chỗ còn lại."
+    ],
+    "lose": [
+      "Cả đội ngã. Sát thương đã bào vẫn được tính.",
+      "Đội nằm hết. Boss mệt hơn nó tỏ ra đấy.",
+      "Ngã cả đội. Đổi người đỡ đòn rồi vào lại.",
+      "Đội về nghỉ. Máu boss mất là mất, không hoàn."
+    ]
+  },
+  "record": [
+    "Kỷ lục mới. Boss sẽ nhớ mặt sếp.",
+    "Kỷ lục mới. Số thật, không ai đếm hộ.",
+    "Lượt mạnh nhất từ trước tới giờ. Ghi vào sổ.",
+    "Kỷ lục mới. Thằng Đếm Người cũng không dám thêm số không."
+  ]
+}

@@ -1,0 +1,238 @@
+/* Màn Chiến dịch: nền chương mờ tối sau cả màn, hàng đầu viết trên trời của
+   tranh tiểu thế giới (ChapterWorld, kiểu ở chapter-world.css), khung xem trước ải dưới tranh, danh sách rương chương. Tông Sơn
+   Thủy. Token màu và lớp chung ở styles.css. */
+
+/* Nền chương */
+/* Khung ScreenShell, tranh chương phủ cả màn (cả dưới hàng tiền và tiêu đề). isolation để lớp tranh z-index -1
+   nằm trên nền khung mà dưới mọi chữ, nút. */
+.cmp-shell { isolation: isolate; }
+.cmp-bg.cmp-bg-full { z-index: -1; }
+.cmp-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(110% 60% at 50% 0%, color-mix(in srgb, var(--cmp-tint, var(--color-panel-3)) 70%, transparent) 0%, transparent 65%),
+    radial-gradient(90% 50% at 0% 100%, color-mix(in srgb, var(--cmp-tint, var(--color-panel-3)) 45%, transparent) 0%, transparent 70%),
+    var(--color-ink);
+}
+.cmp-bg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.62) saturate(0.4);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.cmp-bg-img.is-loaded { opacity: 1; }
+/* Lớp vân giấy, màn mực lam và lớp ám màu chương phủ lên nền (nền trận cũ tông tím nâu) để hợp tông và nút, chữ nổi. */
+.cmp-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    var(--tex-grain) 0 0 / 256px 256px,
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 55%, transparent) 0%, color-mix(in srgb, var(--color-ink) 15%, transparent) 30%, color-mix(in srgb, var(--color-ink) 15%, transparent) 70%, color-mix(in srgb, var(--color-ink) 60%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--cmp-tint, var(--color-panel-3)) 34%, transparent), color-mix(in srgb, var(--cmp-tint, var(--color-panel-3)) 34%, transparent));
+}
+
+/* Đầu màn */
+/* Hàng đầu nằm trên trời sương của tranh (12% trên): hai núm đổi chương hai bên, giữa là dấu "Chương x / y" (mở danh
+   sách), tên chương thư pháp và vạch tiến độ mảnh. Chữ dưới 16px không viền, đổ bóng mềm cho dễ đọc. */
+.cmp-head { position: relative; }
+.cmp-shell.is-elite .cmp-head { padding: 4px 10px 6px; }
+.cmp-head-nav {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  align-items: start;
+  justify-items: center;
+  gap: 6px;
+}
+.cmp-head-nav > .gb, .cmp-head-nav > .cmp-nav-next { margin-top: 6px; }
+.cmp-head-mid { display: flex; min-width: 0; width: 100%; flex-direction: column; align-items: center; }
+.cmp-title {
+  max-width: 100%;
+  margin-top: 1px;
+  font-size: 22px;
+  line-height: 1.05;
+  text-align: center;
+}
+.cmp-prog { display: flex; width: 78%; align-items: center; gap: 6px; margin-top: 3px; }
+.cmp-prog-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(10, 12, 24, 0.55);
+  box-shadow: 0 0 0 1px rgba(10, 12, 24, 0.5);
+}
+.cmp-prog-bar > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, var(--color-gold-deep), var(--color-gold)); }
+.cmp-prog .cmp-progress { font-size: 10.5px; line-height: 1; }
+/* vạch tiến độ chia 10 đốt theo mốc, ba rương tí hon ở chỗ ải rương (10, 20, 30). */
+.cmp-prog { cursor: pointer; }
+.cmp-prog-track { position: relative; flex: 1; display: flex; align-items: center; height: 12px; }
+.cmp-prog-track .cmp-prog-bar { isolation: isolate; }
+.cmp-prog-track .cmp-prog-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(10, 12, 24, 0.8) calc(10% - 1px) 10%);
+}
+.cmp-prog-chest {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 8px;
+  translate: -50% -50%;
+  border-radius: 2px 2px 3px 3px;
+  background: linear-gradient(180deg, #b48a5a 0 42%, #2a1d14 42% 52%, #8a6a44 52%);
+  box-shadow: 0 0 0 1px rgba(10, 12, 24, 0.85);
+}
+.cmp-prog-chest:last-child { translate: -90% -50%; }
+.cmp-prog-chest.is-ready { background: linear-gradient(180deg, var(--color-gold) 0 45%, var(--color-gold-deep) 45%); box-shadow: 0 0 0 1px rgba(10, 12, 24, 0.85), 0 0 6px color-mix(in srgb, var(--color-gold) 70%, transparent); }
+.cmp-prog-chest.is-claimed { opacity: 0.45; filter: grayscale(1); }
+/* Thân màn: tranh rộng bằng khung ở đầu, khung xem trước ải dưới. Tinh Anh: tranh tông đêm nằm sau, EliteTab cuộn ở trên. */
+.cmp-shell.is-story .cmp-body { padding-bottom: 4px; }
+/* Tranh bắt đầu dưới hàng đầu (tên chương không đè mốc son), mờ dần xuống đáy. */
+.cmp-elite-world { position: absolute; left: 0; right: 0; top: 64px; z-index: -1; pointer-events: none; opacity: 0.9; }
+.cmp-elite-world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--color-ink) 85%, transparent) 100%);
+}
+/* Danh sách ba rương chương (chạm rương chưa sẵn sàng). */
+.cmp-chest-list { display: flex; flex-direction: column; gap: 6px; }
+.cmp-chest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+.cmp-chest-row-img { width: 40px; flex: none; }
+.cmp-chest-row.is-claimed .cmp-chest-row-img { opacity: 0.5; filter: grayscale(1); }
+.cmp-chest-row-state { flex: none; font-size: 11px; font-weight: 800; color: var(--color-inkmuted); }
+.cmp-chest-row.is-ready .cmp-chest-row-state { color: var(--color-son-deep); }
+.cmp-nav-next { position: relative; display: inline-flex; }
+.cmp-nav-next.is-locked .gb { opacity: 0.6; }
+.cmp-nav-next .cmp-lock { position: absolute; right: -3px; bottom: -2px; margin: 0; pointer-events: none; }
+.cmp-lock { width: 12px; height: 14px; margin-right: 2px; }
+.cmp-intro {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(238, 243, 236, 0.88);
+  text-shadow: 0 1px 3px rgba(11, 17, 16, 0.9);
+}
+.cmp-progress {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-muted);
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(11, 17, 16, 0.9);
+}
+.cmp-hint {
+  padding: 10px 16px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+  text-shadow: 0 1px 3px rgba(11, 17, 16, 0.9);
+}
+
+/* Khung xem trước ải */
+.cmp-sheet { animation: rise 0.28s cubic-bezier(0.2, 1, 0.3, 1) both; }
+/* Đầu khung gọn một hàng: số ải và nhãn bên trái, chân dung địch 36px bên phải (sao, cấp đè góc); nút Đóng góc. */
+/* Khung đè 24px lên dải tối 8% đáy tranh (dưới mốc 1) để tranh và khung (kể cả hai dòng mốc, rương kế) vừa 390x844 không cuộn. */
+.cmp-sheet { position: relative; z-index: 2; }
+.cmp-shell.is-story .cw + .cmp-sheet { margin-top: -24px; }
+.cmp-sheet .gb-corner { top: -10px; right: -8px; }
+.cmp-sheet-top { display: flex; align-items: center; gap: 8px; padding-right: 22px; }
+.cmp-sheet-id { display: flex; min-width: 0; flex: none; flex-direction: column; align-items: flex-start; }
+.cmp-enemies { display: flex; min-width: 0; flex: 1; justify-content: flex-end; gap: 4px; }
+.cmp-enemy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 38px;
+  min-width: 0;
+  flex: 0 1 38px;
+}
+.cmp-enemy .portrait { width: 100%; border-radius: 10px; }
+.cmp-enemy.is-boss .portrait { border-color: var(--color-son-deep); box-shadow: 0 0 0 2px var(--color-son), inset 0 0 0 2px color-mix(in srgb, var(--color-son) 80%, transparent); }
+.cmp-enemy-lv {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-top-right-radius: 7px;
+  background: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 13px;
+}
+.cmp-enemy-star {
+  position: absolute;
+  right: -2px;
+  top: -4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-ink) 80%, transparent);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 12px;
+  color: var(--color-gold);
+}
+/* Chữ phía địch (tên boss, lực chiến địch, tên chương Tinh Anh) trên đá mực: son pha ngà cho đủ tương phản. */
+.cmp-foe { color: color-mix(in srgb, var(--color-son) 62%, var(--color-cream)); }
+.cmp-lock path, .cmp-lock rect { stroke: var(--color-outline); }
+.cmp-lock .cmp-lock-in { stroke: var(--color-muted); }
+.cmp-lock rect { fill: var(--color-muted); }
+
+/* Nút Ải kế ở hàng đáy gọn lại để hai tab Cốt truyện, Tinh Anh đủ chỗ một dòng (số ải kế đã có ở khung xem trước). */
+.cmp-shell .shell-action .gb-an { --h: 48px; font-size: 19px; }
+.cmp-shell .shell-tab { flex: 1 0 auto; padding: 0 8px; }
+@media (max-width: 379px) {
+  .cmp-shell .shell-action .gb-an { --h: 44px; font-size: 17px; --padL: 2px; --padR: 2px; }
+  .cmp-shell .shell-tab { padding: 0 6px; font-size: 12.5px; }
+}
+/* Hàng thưởng của khung xem trước: nhãn một dòng; Mượn tướng (khi có) đứng cạnh kéo co lực chiến. */
+.cmp-reward-h { font-size: 10px; font-weight: 800; line-height: 1.2; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+.cmp-sheet .fr-borrow-btn { padding-inline: 8px; }
+.cmp-sheet .cmp-fight { flex: none; padding-inline: 18px; }
+.cmp-tug-row { display: flex; align-items: center; gap: 8px; }
+/* Có nút Mượn tướng thì bỏ nhãn Ta, Địch (màu và icon kiếm đã phân hai bên) để hai số lực chiến không bị cắt ở 360. */
+.cmp-tug-row:has(.fr-borrow-btn) .pw-tug-side { display: none; }
+.cmp-tug-row .pw-tug { margin: 0; }
+
+/* Dòng mốc, dòng rương kế dưới khung xem trước, ô Vượt Ải ở góc tranh */
+.cmp-node-lines { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; padding-top: 5px; border-top: 1px dashed color-mix(in srgb, var(--color-muted) 45%, transparent); }
+.cmp-node-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.cmp-node-h { font-size: 11px; font-weight: 800; color: var(--color-muted); white-space: nowrap; }
+.cmp-chest-line { display: flex; align-items: center; gap: 6px; min-width: 0; text-align: left; font-size: 11.5px; font-weight: 800; color: var(--color-cream); }
+.cmp-chest-line img { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.cmp-chest-line span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-chest-line.is-ready { color: var(--color-gold); }
+.cmp-board-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 58px;
+  padding: 5px 7px 4px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-gold) 55%, transparent), 0 3px 8px rgba(10, 12, 24, 0.5);
+}
+.cmp-board-tile:active { translate: 0 1px; }
+.cmp-board-name { font-family: var(--font-brush, inherit); font-size: 16px; line-height: 1.2; color: var(--color-gold); }
+.cmp-board-rank { font-size: 10px; font-weight: 800; line-height: 1.1; color: var(--color-cream); white-space: nowrap; }

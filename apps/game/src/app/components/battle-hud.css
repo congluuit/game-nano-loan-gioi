@@ -1,0 +1,201 @@
+/* HUD trận tối giản. Đỉnh: đồng hồ chữ thư pháp kẹp hai vệt mực, máu tổng hai phe mảnh
+   sát dưới. Góc trái: nút tạm dừng tròn và tên ải nhỏ. Góc dưới phải: nút tròn tốc độ (đĩa son) và Tự động (đĩa mực).
+   Đáy: hàng chân dung, lớp is-compact ở .hud-foot thu thành dải mảnh (chân dung nhỏ, chấm nộ). Lớp thẻ .hud-card gốc ở
+   app/styles.css; file này chỉ thêm và ghi đè theo khung chứa, không đổi className của thẻ (sync gắn lớp bằng classList).
+   Chỉ đổi transform, opacity, max-width; chuyển động tắt khi prefers-reduced-motion. */
+
+/* Đỉnh */
+.hud-clock-wrap {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hud-clock {
+  display: flex;
+  align-items: center;
+  height: 34px;
+}
+.hud-smear {
+  width: 60px;
+  height: 28px;
+  margin: 0 -14px;
+  fill: rgba(11, 17, 16, 0.86);
+  stroke: rgba(11, 17, 16, 0.6);
+}
+/* Vệt mực phải lật bằng -scale-x-100 (transform) nên tự thành lớp vẽ riêng, đứng sau ô giờ trong DOM thì đè lên số cuối.
+   z-index đưa chữ giờ lên trên cả hai vệt; min-width đủ cho "10:00" để chữ không tràn quá phần mực đậm. */
+.hud-timer {
+  position: relative;
+  z-index: 1;
+  min-width: 60px;
+  padding: 0 2px;
+  text-align: center;
+  font-family: var(--font-brush-xl);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--color-cream);
+  -webkit-text-stroke: 4px var(--color-outline);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 0 rgba(11, 17, 16, 0.6));
+}
+.hud-timer.is-hunt { font-size: 30px; }
+.hud-timer.text-lose { color: color-mix(in srgb, var(--color-son) 55%, var(--color-cream)); }
+
+/* Máu tổng hai phe: hai thanh mảnh gặp nhau dưới đồng hồ, ta trái, địch phải. Rãnh mực mờ, không viền. */
+.hud-team {
+  display: flex;
+  gap: 3px;
+  width: min(46vw, 196px);
+  margin-top: 4px;
+}
+.hud-team .hud-team-bar {
+  flex: 1;
+  height: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(11, 17, 16, 0.55);
+  box-shadow: none;
+}
+.hud-team .hud-team-bar > .bar-fill { box-shadow: none; }
+
+.hud-stage {
+  padding: 2px 6px 2px 0;
+  color: var(--color-cream);
+  filter: drop-shadow(0 1px 0 rgba(11, 17, 16, 0.85));
+}
+.hud-stage .title-brush { -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; }
+
+/* Nút tròn */
+.hud-round {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--color-outline);
+  color: var(--color-cream);
+  box-shadow: 0 3px 0 rgba(11, 17, 16, 0.7);
+  transition: transform 0.12s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.hud-round:active { transform: scale(0.92); }
+.hud-round-text {
+  font-family: var(--font-brush-xl);
+  font-size: 19px;
+  line-height: 1;
+  -webkit-text-stroke: 3px var(--color-outline);
+  paint-order: stroke fill;
+}
+.hud-pause {
+  width: 34px;
+  height: 34px;
+  background: rgba(14, 20, 19, 0.72);
+  border-color: rgba(238, 243, 236, 0.35);
+  box-shadow: none;
+}
+/* Tốc độ: đĩa son, x2 x3 thêm vành ngà mảnh. */
+.hud-speed {
+  background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--color-son) 80%, var(--color-cream)), var(--color-son) 55%, var(--color-son-deep));
+}
+.hud-speed.is-fast { box-shadow: 0 3px 0 rgba(11, 17, 16, 0.7), inset 0 0 0 2px rgba(239, 221, 168, 0.75); }
+.hud-round-lock { position: absolute; right: -3px; bottom: -2px; line-height: 0; }
+/* Tự động: đĩa mực; bật thì vành ngọc và chữ ngà, tắt thì chữ mờ. */
+.hud-auto {
+  background: radial-gradient(circle at 38% 32%, var(--color-panel-3), var(--color-inkbrown) 60%, var(--color-ink));
+  color: rgba(238, 243, 236, 0.55);
+}
+.hud-auto.is-on {
+  color: var(--color-cream);
+  box-shadow: 0 3px 0 rgba(11, 17, 16, 0.7), inset 0 0 0 2px var(--color-ngoc);
+}
+.hud-auto-text { font-size: 13px; line-height: 0.95; text-align: center; }
+
+/* Hàng chân dung */
+.hud-foot { padding-top: 8px; }
+.hud-foot:not(.is-compact) { background: linear-gradient(to top, rgba(14, 20, 19, 0.72), transparent); }
+.hud-foot .hud-card { transition: transform 0.18s cubic-bezier(0.2, 1.6, 0.4, 1), max-width 0.22s ease-out, filter 0.3s; }
+
+/* Dải mảnh: chân dung nhỏ không nhãn cấp, máu 3 px, nộ 2 px, chấm nộ góc phải sáng khi đầy. */
+.hud-foot.is-compact .hud-row { gap: 4px; }
+.hud-foot.is-compact .hud-card { max-width: 32px; }
+.hud-foot.is-compact .hud-card.is-ready { transform: translateY(-2px); }
+.hud-foot.is-compact .hud-level,
+.hud-foot.is-compact .hud-ready-tag { display: none; }
+.hud-foot.is-compact .hud-card .portrait { border-width: 1.5px; border-radius: 8px; }
+.hud-foot.is-compact .hud-card-hp { height: 3px; margin-top: 2px; border-width: 0; }
+.hud-foot.is-compact .hud-card-rage { height: 2px; margin-top: 1px; border-width: 0; }
+.hud-foot.is-compact .hud-card > .hud-ready {
+  inset: -3px -3px auto auto;
+  width: 9px;
+  height: 9px;
+  aspect-ratio: auto;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: none;
+  z-index: 2;
+}
+.hud-foot.is-compact .hud-card.is-ready > .hud-ready { animation: none; opacity: 1; }
+.hud-foot.is-compact .hud-dead-tag { font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-foot .hud-card,
+  .hud-round { transition: none; }
+}
+
+/* Thẻ chân dung HUD trong khung bậc (HeroFrame). Nhãn cấp đè góc dưới trái khung. Bậc 3, 4 khi chưa đầy nộ chỉ còn
+   vòng lửa dịu (không vệt sáng, hạt, quầng tia); đầy nộ (is-ready) thì bùng đủ. Gục: tắt VFX, khung xám. */
+.hud-frame .hud-level { left: 8%; bottom: 8%; }
+.hud-card:not(.is-ready) .hud-frame .hf-front,
+.hud-card:not(.is-ready) .hud-frame .hf-corona { display: none; }
+.hud-card:not(.is-ready) .hud-frame .hf-back.hf-t3,
+.hud-card:not(.is-ready) .hud-frame .hf-back.hf-t4 { opacity: 0.45; }
+.hud-card.is-dead .hud-frame .hf-back,
+.hud-card.is-dead .hud-frame .hf-front { display: none; }
+.hud-card.is-dead .hud-frame .hf-img { filter: grayscale(1) brightness(0.6); }
+/* Dải mảnh (chân dung 32 px): chỉ thẻ đầy nộ có vòng VFX. */
+.hud-foot.is-compact .hud-card:not(.is-ready) .hud-frame .hf-back { display: none; }
+
+/* Liên trảm: thư pháp son viền mực góc trên phải sân, dưới dải đỉnh. Ẩn (opacity 0) tới khi BattleHud chạy Web Animation dập
+   140% về 100%, giữ 0,9 giây rồi tan. */
+.hud-streak {
+  right: 10px;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 58px);
+  opacity: 0;
+  transform-origin: 70% 50%;
+  white-space: nowrap;
+  font-family: var(--font-brush-xl);
+  line-height: 1;
+  color: color-mix(in srgb, var(--color-son) 82%, var(--color-cream));
+  -webkit-text-stroke: 5px var(--color-outline);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.7));
+}
+.hud-streak-k { font-size: 24px; }
+.hud-streak-n { font-size: 34px; color: var(--color-cream); }
+
+/* Chân dung gục: hai vết nứt mực chéo đè lên chân dung xám, dập một lần 0,3 giây khi vừa gục (lớp is-dead do sync gắn). */
+.hud-card .hud-dead-tag::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4 L22 20 L18 28 L34 38 L30 46 L44 60 M60 8 L44 22 L48 30 L36 38' stroke='%23e9e3d0' stroke-opacity='.7' stroke-width='6'/%3E%3Cpath d='M6 4 L22 20 L18 28 L34 38 L30 46 L44 60 M60 8 L44 22 L48 30 L36 38' stroke='%230b1110' stroke-width='3'/%3E%3Cpath d='M22 20 L30 16 M34 38 L42 40' stroke='%230b1110' stroke-width='1.8'/%3E%3Cpath d='M7 5 L22 20 L18 28 L34 38' stroke='%23c8402c' stroke-opacity='.7' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.hud-card.is-dead .hud-dead-tag::before { animation: hud-crack 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes hud-crack {
+  0% { opacity: 0; transform: scale(1.3); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.hud-foot.is-compact .hud-card .hud-dead-tag::before { inset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-card.is-dead .hud-dead-tag::before { animation: none; }
+}
+.motion-off .hud-card.is-dead .hud-dead-tag::before { animation: none; }

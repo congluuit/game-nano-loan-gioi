@@ -1,0 +1,794 @@
+{
+  "$comment": "Lễ hằng năm (holidays.ts; Ngày Độc Thân 11/11 khuôn số như Halloween nhưng 5 ngày nên thắng trận 3 điểm, Ấn Thiên Mệnh 2 để tổng Ấn cả năm còn chỗ cho lễ). Mỗi lễ: kind solar (month, day dương lịch) hoặc lunar (dates[năm] = 'MM-DD' dương lịch của ngày lễ, sinh bằng scripts/lunar.ts theo thuật toán âm lịch Hồ Ngọc Đức, múi giờ +7), before là số ngày mở sớm trước ngày lễ, days là số ngày chạy (mở và đóng lúc 05:00 giờ Việt Nam). expandHolidays trải mỗi lễ thành sự kiện cố định id <lễ>_<năm> cho 2026 đến 2040, bỏ lượt mở trước from (ngày ra mắt, các lễ năm 2026 trước đó đã qua). Lễ qua năm (Noel và Năm Mới) đặt theo năm bắt đầu. Xu riêng mỗi lễ (Điện Ảnh 30/4 và 2/9 chung xu_dien_anh nhưng là hai lễ riêng), dư khi lượt hết quá graceDays tự đổi coinGold vàng mỗi xu qua thư. Cân giá trị (test holidays-balance.test.ts): một lễ chơi trọn (mọi ô đăng nhập, mọi mốc, xu tiêu vào món lời nhất) khoảng 1,5 đến 2 lần một sự kiện tuần (sự kiện tuần chơi trọn khoảng 580 kim cương quy đổi); cửa hàng lễ bán ít Ấn Thiên Mệnh (Tết 5, lễ khác 3 mỗi lượt). Tết giữ đúng lịch tet_2027 đã công bố (03/02 tới). Giọng: Tết, Trung Thu nghiêm túc vừa phải; 30/4 và 2/9 dùng chủ đề điện ảnh, caption clip, không đùa về ngày lễ. Thêm Thứ Sáu Đen (kind nth_weekday: month, weekday 0 Chủ Nhật tới 6 thứ Bảy, nth 1 tới 4 hoặc -1 là lần cuối; thứ Sáu thứ tư tháng 11, 3 ngày, mọi cửa hàng giảm 15% và làm mới miễn phí 1 lần, chỉ cửa hàng trong game), Quốc tế Phụ nữ 8/3, Thiếu nhi 1/6 (giọng nhẹ nhàng), Đoan Ngọ 5/5 âm, Thất Tịch 7/7 âm (dates sinh bằng scripts/lunar.ts). Ngày Độc Thân thêm luật đội một người (battle_end win true team 1 cộng thêm 5 điểm). Đua Top (board) ở Tết, Trung Thu, Noel: thưởng hạng chỉ kim cương, phù, vàng, hạng 1 dưới 1.200 kim cương quy đổi. Boss Sự Kiện (boss) ở Tết (Ngưu Ma Vương đứng thay Niên Thú tới khi có rig riêng), Trung Thu (hội nói phét của Chú Cuội), Halloween (Bạch Cốt Tinh), Noel (Thằng Đếm Người): máu chung gốc Tết 150 triệu, Noel 120 triệu, Halloween 60 triệu, Trung Thu 40 triệu (ghép: boss đầu đội có máu bossMaxHpAt như Săn Boss, bot đo người không nạp bào 0,1 tới 0,9 triệu mỗi lượt; API nhân máu gốc theo số người đánh Boss thế giới hôm trước chia 20, nên cả máy chủ hạ boss vào khoảng hai phần ba thời gian lễ; đo lại bằng bot 98 ngày có Mùa 2, 13 bot gồm người không nạp vào 02/11, 16/11, 28/12 và người nạp vừa: một người đánh đủ 3 lượt bào trung bình 2,6 triệu mỗi ngày ở Noel, 2,95 triệu ở Tết, nên máu cũ Noel 120 triệu hạ trong 2,3 ngày trên 9, Tết 150 triệu trong 2,5 ngày trên 14; nay Noel 300 triệu (20 x 2,6 triệu x 6 ngày), Tết 550 triệu (20 x 2,95 triệu x 9,3 ngày); Trung Thu, Halloween chưa đổi vì xa và đội mạnh lên theo mùa, Trung Thu đang bào 0% vì Chú Cuội đầu đội có máu bossMaxHpAt mà nội tại hồi 6% máu tối đa ở cột giữa, báo cáo), 3 lượt mỗi ngày, 1 điểm mỗi 1% máu tối đa bào được, mốc máu chung nhỏ. Tết, Trung Thu, Noel bớt quà đăng nhập (bỏ Phù Thiên Thư ở ô cuối) để có chỗ cho bảng điểm và mốc boss mà vẫn dưới 2 lần sự kiện tuần (test holidays-balance tính cả mốc boss). Trần Ấn Thiên Mệnh cả năm: trước là dưới 3 tuần vòng tuần cho 7 lễ; 12 lễ thì lễ 3 ngày tối đa 2 Ấn (Thứ Sáu Đen, Đoan Ngọ 1; Phụ nữ, Thất Tịch 2; Thiếu nhi 5 ngày 2), cả năm 30, dưới 4 tuần vòng tuần (32), tức dưới 8% nguồn Ấn cả năm của vòng tuần, giữ ý là Ấn chủ yếu đến từ vòng tuần. Lễ Ông Công Ông Táo (ong_tao, 23 tháng Chạp theo scripts/lunar.ts chapToSolar, mở trước 1 ngày, 4 ngày, Xu Cá Chép, mốc là trang báo cáo, cửa hàng bán mảnh Ông Táo và 2 Ấn); Thứ Sáu Đen còn 1 ngày, mọi cửa hàng giảm 50% và làm mới miễn phí 1 lần, bỏ bảng điểm và cửa hàng xu, quà đăng nhập là Túi Mua Sắm; Thất Tịch còn 1 Ấn để Ấn từ lễ cả năm giữ 30. Lễ nào ra lễ nấy: gift là quà lễ (chest qua_<lễ>, rương ở chests.json mở ra đúng giá trị phần món chung nó thay: ô kim cương ở đăng nhập và mốc boss đổi thẳng sang quà cùng giá; lễ chỉ có một ô 60 kim cương thì chia hai hộp 30, một ở ô đó, một cộng vào mốc điểm đầu), nên giá trị chơi trọn mỗi lễ không đổi; bossHeroes là boss đầu đội hợp lễ (Tết Niên Thú cùng Hồng Hài Nhi, Trư Bát Giới; Noel Ông Già Tuyết Hàng Nhái cùng Xe Kéo Ngược, Bot Đếm Tim; Trung Thu Chú Cuội cùng Hằng Nga, Thằng Bờm; Halloween giữ Bạch Cốt Tinh). Luật chủ đề lễ ở validateHolidays. Mùa 2 con-lai: Boss Sự Kiện tính phần bào là tổng máu bị trừ qua các đòn (core eventBossDamage), hồi máu của đội boss không xóa phần đã bào, vì Trung Thu bào 0% (Chú Cuội giữ đầu đội, máu bossMaxHpAt khoảng 7 triệu, hồi 6% máu tối đa mỗi 4 giây ở cột giữa, Hằng Nga hồi 3% máu tối đa). Đo lại 9 bot (người không nạp vào 02/11 và 16/11, người nạp vừa, ngày 42 tới 98): Trung Thu mỗi lượt bằng Noel (tỷ lệ trung bình 1,02), Noel, Halloween không đổi (đội không hồi máu), Tết tăng trung bình 15% (Trư Bát Giới, Hồng Hài Nhi có hồi). Nên Trung Thu 40 triệu lên 350 triệu (20 x 2,64 triệu x 6,7 ngày trên 10), Tết 550 lên 630 triệu (giữ điểm hạ cũ); gần lễ Trung Thu 2027 đo lại vì đội mạnh lên theo mùa. Chỉnh (mua2.test.ts): đội mạnh hơn sau nên máu con đầu đội nhân boss.hpMult, Noel 1,3 và Tết 1,2; Tết 630 lên 730 triệu, Noel giữ 300 triệu. Lễ tháng 5 và 7 (để tháng nào cũng có lễ): Ngày Của Mẹ (ngay_me, nth_weekday Chủ Nhật thứ hai tháng 5, mở trước 2 ngày, 5 ngày, xu Cẩm Chướng, quà Túi Đồ Mẹ Gửi; điểm từ nhận nhiệm vụ, quét phó bản, thắng trận) và Lễ Hội Mùa Hè (mua_he, dương lịch 15/7, mở trước 2 ngày, 5 ngày, xu Que Kem, quà Ba Lô Đi Biển; điểm từ mini game, leo tháp, thắng trận). Khuôn số như Thiếu nhi và Độc Thân (đăng nhập 240 xu, mốc 40, 100, 180, chơi trọn khoảng 1.007 kim cương quy đổi), không trùng ngày lễ khác (Điện Ảnh 30/4 đóng 05/5, Đoan Ngọ sớm nhất 27/5, Thất Tịch sớm nhất 01/8). Hai lễ này KHÔNG bán Ấn Thiên Mệnh: Ấn từ lễ cả năm đã đúng 30 (giữ ý là Ấn chủ yếu đến từ vòng tuần, không bớt Ấn của lễ cũ), ô Ấn thay bằng 30 Đá Cường Hóa giá 60 xu; test cho phép đúng hai lễ này có cửa hàng mà không có Ấn.",
+  "from": "2026-11-02",
+  "holidays": [
+    {
+      "id": "tet",
+      "kind": "lunar",
+      "before": 3,
+      "days": 14,
+      "coin": "xu_tet",
+      "coinGold": 50,
+      "gift": "qua_tet",
+      "bossHeroes": ["nien_thu"],
+      "dates": {
+        "2026": "02-17", "2027": "02-06", "2028": "01-26", "2029": "02-13", "2030": "02-02", "2031": "01-23", "2032": "02-11", "2033": "01-31",
+        "2034": "02-19", "2035": "02-08", "2036": "01-28", "2037": "02-15", "2038": "02-04", "2039": "01-24", "2040": "02-12"
+      },
+      "game": {
+        "kind": "loto",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_tet", "qty": 20, "daily": 4},
+        "small": [{"item": "vang", "qty": 2000}],
+        "big": [[{"item": "phu_thuong", "qty": 1}], [{"item": "manh_sr", "qty": 2}], [{"item": "kimcuong", "qty": 200}]]
+      },
+      "event": {
+        "kind": "login",
+        "art": "tet",
+        "login": [
+          [{ "item": "qua_tet", "qty": 1 }],
+          [{ "item": "xu_tet", "qty": 100 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_tet", "qty": 100 }],
+          [{ "item": "qua_tet", "qty": 1 }],
+          [{ "item": "xu_tet", "qty": 100 }],
+          [{ "item": "vang", "qty": 30000 }]
+        ],
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 },
+            { "event": "gacha_pulled", "points": 2 }
+          ],
+          "milestones": [
+            { "at": 150, "reward": [{ "item": "xu_tet", "qty": 50 }] },
+            { "at": 500, "reward": [{ "item": "da_dotpha", "qty": 10 }] }
+          ]
+        },
+        "board": {
+          "rewards": [
+            { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 500 }, { "item": "phu_thienthu", "qty": 2 }] },
+            { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 350 }, { "item": "phu_thienthu", "qty": 1 }] },
+            { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 250 }] },
+            { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 120 }] },
+            { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 80 }] },
+            { "upTo": 1000, "reward": [{ "item": "vang", "qty": 50000 }] }
+          ]
+        },
+        "boss": {
+          "team": ["nien_thu", "hong_hai_nhi", "tru_bat_gioi"],
+          "hp": 730000000, "hpMult": 1.2,
+          "fightsPerDay": 3,
+          "pointsPerPct": 1,
+          "milestones": [
+            { "pct": 10, "reward": [{ "item": "kimcuong", "qty": 30 }] },
+            { "pct": 30, "reward": [{ "item": "vang", "qty": 30000 }] },
+            { "pct": 60, "reward": [{ "item": "da_cuonghoa", "qty": 20 }] },
+            { "pct": 100, "reward": [{ "item": "qua_tet", "qty": 1 }] }
+          ]
+        },
+        "shop": {
+          "currency": "xu_tet",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_tet", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_tet", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_tet", "qty": 40 }], "limit": 5 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_tet", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_tet", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dien_anh_30_4",
+      "kind": "solar",
+      "month": 4,
+      "day": 30,
+      "before": 2,
+      "days": 7,
+      "coin": "xu_dien_anh",
+      "coinGold": 50,
+      "gift": "qua_dien_anh",
+      "game": {
+        "kind": "ghep_tranh",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}, {"event": "boss_fought", "points": 1}, {"event": "event_boss_fought", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_dien_anh", "qty": 20, "daily": 4},
+        "small": [{"item": "phu_thuong", "qty": 1}],
+        "big": [[{"item": "kimcuong", "qty": 150}]],
+        "set": "thang_tu",
+        "perBag": 1
+      },
+      "event": {
+        "kind": "points",
+        "art": "le_dien_anh_30_4",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 },
+            { "event": "arena_fought", "points": 3 },
+            { "event": "clip_exported", "points": 15 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_dien_anh", "qty": 60 }, { "item": "qua_dien_anh", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 180, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_dien_anh", "qty": 80 }],
+          [{ "item": "qua_dien_anh", "qty": 1 }],
+          [{ "item": "xu_dien_anh", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_dien_anh", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_dien_anh",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_dien_anh", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 40 }], "limit": 3 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_dien_anh", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dien_anh_2_9",
+      "kind": "solar",
+      "month": 9,
+      "day": 2,
+      "before": 2,
+      "days": 7,
+      "coin": "xu_dien_anh",
+      "coinGold": 50,
+      "gift": "qua_dien_anh",
+      "game": {
+        "kind": "ghep_tranh",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}, {"event": "boss_fought", "points": 1}, {"event": "event_boss_fought", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_dien_anh", "qty": 20, "daily": 4},
+        "small": [{"item": "phu_thuong", "qty": 1}],
+        "big": [[{"item": "kimcuong", "qty": 150}]],
+        "set": "thang_chin",
+        "perBag": 1
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_dien_anh_2_9",
+        "login": [
+          [{ "item": "xu_dien_anh", "qty": 80 }],
+          [{ "item": "qua_dien_anh", "qty": 2 }],
+          [{ "item": "xu_dien_anh", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_dien_anh", "qty": 140 }],
+          [{ "item": "da_cuonghoa", "qty": 30 }],
+          [{ "item": "phu_thienthu", "qty": 1 }]
+        ],
+        "shop": {
+          "currency": "xu_dien_anh",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_dien_anh", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 40 }], "limit": 3 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_dien_anh", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_dien_anh", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "trung_thu",
+      "kind": "lunar",
+      "before": 6,
+      "days": 10,
+      "coin": "xu_trung_thu",
+      "coinGold": 50,
+      "gift": "qua_trung_thu",
+      "bossHeroes": ["chu_cuoi", "hang_nga"],
+      "dates": {
+        "2026": "09-25", "2027": "09-15", "2028": "10-03", "2029": "09-22", "2030": "09-12", "2031": "10-01", "2032": "09-19", "2033": "09-08",
+        "2034": "09-26", "2035": "09-16", "2036": "10-04", "2037": "09-24", "2038": "09-13", "2039": "10-02", "2040": "09-20"
+      },
+      "game": {
+        "kind": "loto",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_trung_thu", "qty": 20, "daily": 4},
+        "small": [{"item": "vang", "qty": 2000}],
+        "big": [[{"item": "phu_thuong", "qty": 1}], [{"item": "kimcuong", "qty": 200}]]
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_trung_thu",
+        "login": [
+          [{ "item": "xu_trung_thu", "qty": 75 }],
+          [{ "item": "qua_trung_thu", "qty": 1 }],
+          [{ "item": "xu_trung_thu", "qty": 75 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_trung_thu", "qty": 75 }],
+          [{ "item": "vang", "qty": 10000 }],
+          [{ "item": "xu_trung_thu", "qty": 75 }],
+          [{ "item": "qua_trung_thu", "qty": 1 }]
+        ],
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 },
+            { "event": "puzzle_solved", "filter": { "first": true }, "points": 10 }
+          ],
+          "milestones": [
+            { "at": 120, "reward": [{ "item": "xu_trung_thu", "qty": 50 }] },
+            { "at": 400, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "board": {
+          "rewards": [
+            { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 400 }, { "item": "phu_thienthu", "qty": 1 }] },
+            { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 300 }] },
+            { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 200 }] },
+            { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+            { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 60 }] },
+            { "upTo": 1000, "reward": [{ "item": "vang", "qty": 30000 }] }
+          ]
+        },
+        "boss": {
+          "team": ["chu_cuoi", "hang_nga", "thang_bom"],
+          "hp": 350000000,
+          "fightsPerDay": 3,
+          "pointsPerPct": 1,
+          "milestones": [
+            { "pct": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+            { "pct": 50, "reward": [{ "item": "vang", "qty": 20000 }] },
+            { "pct": 100, "reward": [{ "item": "qua_trung_thu", "qty": 1 }] }
+          ]
+        },
+        "shop": {
+          "currency": "xu_trung_thu",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_trung_thu", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_trung_thu", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_trung_thu", "qty": 40 }], "limit": 3 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_trung_thu", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_trung_thu", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "halloween",
+      "kind": "solar",
+      "month": 10,
+      "day": 31,
+      "before": 6,
+      "days": 7,
+      "coin": "xu_halloween",
+      "coinGold": 50,
+      "gift": "qua_halloween",
+      "bossHeroes": ["bach_cot_tinh"],
+      "event": {
+        "kind": "points",
+        "art": "le_halloween",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 },
+            { "event": "elite_cleared", "points": 5 },
+            { "event": "boss_fought", "points": 10 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_halloween", "qty": 60 }, { "item": "qua_halloween", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 180, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "boss": {
+          "team": ["bach_cot_tinh", "tieu_yeu_tuan_nui", "linh_quang_cao_chot"],
+          "hp": 60000000,
+          "fightsPerDay": 3,
+          "pointsPerPct": 1,
+          "milestones": [
+            { "pct": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+            { "pct": 50, "reward": [{ "item": "vang", "qty": 20000 }] },
+            { "pct": 100, "reward": [{ "item": "qua_halloween", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_halloween", "qty": 80 }],
+          [{ "item": "qua_halloween", "qty": 1 }],
+          [{ "item": "xu_halloween", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_halloween", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_halloween",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_halloween", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_halloween", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_halloween", "qty": 40 }], "limit": 3 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_halloween", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_halloween", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "doc_than",
+      "kind": "solar",
+      "month": 11,
+      "day": 11,
+      "before": 1,
+      "days": 5,
+      "coin": "xu_doc_than",
+      "coinGold": 50,
+      "gift": "qua_doc_than",
+      "event": {
+        "kind": "points",
+        "art": "le_doc_than",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 3 },
+            { "event": "battle_end", "filter": { "win": true, "team": 1 }, "points": 5 },
+            { "event": "tower_floor", "points": 5 },
+            { "event": "arena_fought", "points": 5 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_doc_than", "qty": 60 }, { "item": "qua_doc_than", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 180, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_doc_than", "qty": 80 }],
+          [{ "item": "qua_doc_than", "qty": 1 }],
+          [{ "item": "xu_doc_than", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_doc_than", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_doc_than",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_doc_than", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_doc_than", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_doc_than", "qty": 40 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_doc_than", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_doc_than", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "noel",
+      "kind": "solar",
+      "month": 12,
+      "day": 24,
+      "before": 0,
+      "days": 9,
+      "coin": "xu_noel",
+      "coinGold": 50,
+      "gift": "qua_noel",
+      "bossHeroes": ["ong_gia_tuyet_nhai"],
+      "event": {
+        "kind": "login",
+        "art": "le_noel",
+        "login": [
+          [{ "item": "qua_noel", "qty": 1 }],
+          [{ "item": "xu_noel", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_noel", "qty": 80 }],
+          [{ "item": "da_cuonghoa", "qty": 30 }],
+          [{ "item": "xu_noel", "qty": 80 }],
+          [{ "item": "kimcuong", "qty": 50 }],
+          [{ "item": "xu_noel", "qty": 60 }],
+          [{ "item": "vang", "qty": 30000 }]
+        ],
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 },
+            { "event": "chest_opened", "points": 3 }
+          ],
+          "milestones": [
+            { "at": 120, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 400, "reward": [{ "item": "qua_noel", "qty": 1 }, { "item": "kimcuong", "qty": 20 }] }
+          ]
+        },
+        "board": {
+          "rewards": [
+            { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 400 }, { "item": "phu_thienthu", "qty": 1 }] },
+            { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 300 }] },
+            { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 200 }] },
+            { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+            { "upTo": 100, "reward": [{ "item": "kimcuong", "qty": 60 }] },
+            { "upTo": 1000, "reward": [{ "item": "vang", "qty": 30000 }] }
+          ]
+        },
+        "boss": {
+          "team": ["ong_gia_tuyet_nhai", "xe_keo_nguoc", "bot_dem_tim"],
+          "hp": 300000000,
+          "hpMult": 1.3,
+          "fightsPerDay": 3,
+          "pointsPerPct": 1,
+          "milestones": [
+            { "pct": 10, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+            { "pct": 50, "reward": [{ "item": "vang", "qty": 20000 }] },
+            { "pct": 100, "reward": [{ "item": "kimcuong", "qty": 30 }] }
+          ]
+        },
+        "shop": {
+          "currency": "xu_noel",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_noel", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_noel", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_noel", "qty": 40 }], "limit": 3 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_noel", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_noel", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thu_sau_den",
+      "kind": "nth_weekday",
+      "month": 11,
+      "weekday": 5,
+      "nth": 4,
+      "before": 0,
+      "days": 1,
+      "coin": "xu_thu_sau_den",
+      "coinGold": 50,
+      "gift": "qua_thu_sau_den",
+      "event": {
+        "kind": "login",
+        "art": "le_thu_sau_den",
+        "boosts": [
+          { "kind": "shop_discount", "shop": "*", "pct": 50, "maxSaved": 600 },
+          { "kind": "shop_free_refresh", "shop": "*", "count": 1 }
+        ],
+        "login": [
+          [{ "item": "qua_thu_sau_den", "qty": 1 }]
+        ]
+      }
+    },
+    {
+      "id": "phu_nu",
+      "kind": "solar",
+      "month": 3,
+      "day": 8,
+      "before": 1,
+      "days": 3,
+      "coin": "xu_phu_nu",
+      "coinGold": 50,
+      "gift": "qua_phu_nu",
+      "event": {
+        "kind": "login",
+        "art": "le_phu_nu",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 3 },
+            { "event": "puzzle_solved", "filter": { "first": true }, "points": 10 }
+          ],
+          "milestones": [
+            { "at": 30, "reward": [{ "item": "xu_phu_nu", "qty": 80 }, { "item": "qua_phu_nu", "qty": 1 }] },
+            { "at": 80, "reward": [{ "item": "manh_dieu_thuyen", "qty": 3 }] },
+            { "at": 150, "reward": [{ "item": "manh_tam", "qty": 5 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_phu_nu", "qty": 120 }],
+          [{ "item": "qua_phu_nu", "qty": 1 }],
+          [{ "item": "xu_phu_nu", "qty": 120 }]
+        ],
+        "shop": {
+          "currency": "xu_phu_nu",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_phu_nu", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_phu_nu", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_phu_nu", "qty": 40 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_phu_nu", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_phu_nu", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "thieu_nhi",
+      "kind": "solar",
+      "month": 6,
+      "day": 1,
+      "before": 1,
+      "days": 5,
+      "coin": "xu_thieu_nhi",
+      "coinGold": 50,
+      "gift": "qua_thieu_nhi",
+      "game": {
+        "kind": "ca_ngua",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_thieu_nhi", "qty": 20, "daily": 4},
+        "small": [{"item": "vang", "qty": 2000}],
+        "big": [[{"item": "kimcuong", "qty": 30}], [{"item": "phu_thuong", "qty": 1}], [{"item": "manh_sr", "qty": 2}], [{"item": "kimcuong", "qty": 200}]],
+        "chest": [{"item": "da_dotpha", "qty": 2}],
+        "board": { "rewards": [
+          {"upTo": 1, "reward": [{"item": "kimcuong", "qty": 300}]},
+          {"upTo": 3, "reward": [{"item": "kimcuong", "qty": 200}]},
+          {"upTo": 10, "reward": [{"item": "kimcuong", "qty": 150}]},
+          {"upTo": 50, "reward": [{"item": "kimcuong", "qty": 80}]},
+          {"upTo": 100, "reward": [{"item": "kimcuong", "qty": 50}]},
+          {"upTo": 1000, "reward": [{"item": "vang", "qty": 20000}]}
+        ] }
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_thieu_nhi",
+        "points": {
+          "rules": [
+            { "event": "minigame_played", "points": 5 },
+            { "event": "puzzle_solved", "filter": { "first": true }, "points": 10 },
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_thieu_nhi", "qty": 60 }, { "item": "qua_thieu_nhi", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "manh_hong_hai_nhi", "qty": 3 }] },
+            { "at": 180, "reward": [{ "item": "manh_thanh_giong", "qty": 5 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_thieu_nhi", "qty": 80 }],
+          [{ "item": "qua_thieu_nhi", "qty": 1 }],
+          [{ "item": "xu_thieu_nhi", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_thieu_nhi", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_thieu_nhi",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_thieu_nhi", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_thieu_nhi", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_thieu_nhi", "qty": 40 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_thieu_nhi", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_thieu_nhi", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "doan_ngo",
+      "kind": "lunar",
+      "before": 1,
+      "days": 3,
+      "coin": "xu_doan_ngo",
+      "coinGold": 50,
+      "gift": "qua_doan_ngo",
+      "dates": {
+        "2026": "06-19", "2027": "06-09", "2028": "05-28", "2029": "06-16", "2030": "06-05", "2031": "06-24", "2032": "06-12", "2033": "06-01",
+        "2034": "06-20", "2035": "06-10", "2036": "05-30", "2037": "06-18", "2038": "06-07", "2039": "05-27", "2040": "06-14"
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_doan_ngo",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 3 },
+            { "event": "elite_cleared", "points": 5 },
+            { "event": "dungeon_cleared", "points": 5 }
+          ],
+          "milestones": [
+            { "at": 30, "reward": [{ "item": "xu_doan_ngo", "qty": 80 }, { "item": "qua_doan_ngo", "qty": 1 }] },
+            { "at": 80, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 150, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_doan_ngo", "qty": 120 }],
+          [{ "item": "qua_doan_ngo", "qty": 1 }],
+          [{ "item": "xu_doan_ngo", "qty": 120 }]
+        ],
+        "shop": {
+          "currency": "xu_doan_ngo",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_doan_ngo", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_doan_ngo", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_doan_ngo", "qty": 40 }], "limit": 1 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_doan_ngo", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_doan_ngo", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "that_tich",
+      "kind": "lunar",
+      "before": 1,
+      "days": 3,
+      "coin": "xu_that_tich",
+      "coinGold": 50,
+      "gift": "qua_that_tich",
+      "dates": {
+        "2026": "08-19", "2027": "08-08", "2028": "08-26", "2029": "08-16", "2030": "08-05", "2031": "08-24", "2032": "08-12", "2033": "08-01",
+        "2034": "08-20", "2035": "08-10", "2036": "08-28", "2037": "08-17", "2038": "08-07", "2039": "08-26", "2040": "08-14"
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_that_tich",
+        "points": {
+          "rules": [
+            { "event": "friend_heart_sent", "points": 3 },
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 }
+          ],
+          "milestones": [
+            { "at": 30, "reward": [{ "item": "xu_that_tich", "qty": 80 }, { "item": "qua_that_tich", "qty": 1 }] },
+            { "at": 80, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 150, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_that_tich", "qty": 120 }],
+          [{ "item": "qua_that_tich", "qty": 1 }],
+          [{ "item": "xu_that_tich", "qty": 120 }]
+        ],
+        "shop": {
+          "currency": "xu_that_tich",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_that_tich", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_that_tich", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_that_tich", "qty": 40 }], "limit": 1 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_that_tich", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_that_tich", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ong_tao",
+      "kind": "lunar",
+      "before": 1,
+      "days": 4,
+      "coin": "xu_ong_tao",
+      "coinGold": 50,
+      "gift": "qua_ong_tao",
+      "dates": {
+        "2026": "02-10", "2027": "01-30", "2028": "01-19", "2029": "02-06", "2030": "01-26", "2031": "01-16", "2032": "02-04", "2033": "01-23",
+        "2034": "02-11", "2035": "01-31", "2036": "01-20", "2037": "02-07", "2038": "01-27", "2039": "01-17", "2040": "02-05"
+      },
+      "game": {
+        "kind": "ghep_tranh",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}, {"event": "boss_fought", "points": 1}, {"event": "event_boss_fought", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_ong_tao", "qty": 20, "daily": 4},
+        "small": [{"item": "manh_sr", "qty": 1}, {"item": "vang", "qty": 5000}],
+        "big": [[{"item": "kimcuong", "qty": 100}]],
+        "set": "ong_tao",
+        "perBag": 2
+      },
+      "event": {
+        "kind": "points",
+        "art": "le_ong_tao",
+        "points": {
+          "rules": [
+            { "event": "battle_end", "filter": { "win": true }, "points": 3 },
+            { "event": "quest_claimed", "points": 3 },
+            { "event": "boss_fought", "points": 10 }
+          ],
+          "milestones": [
+            { "at": 30, "reward": [{ "item": "qua_ong_tao", "qty": 2 }] },
+            { "at": 80, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 150, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_ong_tao", "qty": 140 }],
+          [{ "item": "qua_ong_tao", "qty": 1 }],
+          [{ "item": "xu_ong_tao", "qty": 120 }],
+          [{ "item": "phu_thuong", "qty": 1 }]
+        ],
+        "shop": {
+          "currency": "xu_ong_tao",
+          "goods": [
+            { "id": "manh_ong_tao", "reward": [{ "item": "manh_ong_tao", "qty": 5 }], "cost": [{ "item": "xu_ong_tao", "qty": 200 }], "limit": 1 },
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_ong_tao", "qty": 200 }], "limit": 1 },
+            { "id": "an_thienmenh", "reward": [{ "item": "an_thienmenh", "qty": 1 }], "cost": [{ "item": "xu_ong_tao", "qty": 40 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_ong_tao", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_ong_tao", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ngay_me",
+      "kind": "nth_weekday",
+      "month": 5,
+      "weekday": 0,
+      "nth": 2,
+      "before": 2,
+      "days": 5,
+      "coin": "xu_ngay_me",
+      "coinGold": 50,
+      "gift": "qua_ngay_me",
+      "event": {
+        "kind": "login",
+        "art": "le_ngay_me",
+        "points": {
+          "rules": [
+            { "event": "quest_claimed", "points": 3 },
+            { "event": "dungeon_cleared", "points": 5 },
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_ngay_me", "qty": 60 }, { "item": "qua_ngay_me", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "da_dotpha", "qty": 10 }] },
+            { "at": 180, "reward": [{ "item": "phu_thienthu", "qty": 1 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_ngay_me", "qty": 80 }],
+          [{ "item": "qua_ngay_me", "qty": 1 }],
+          [{ "item": "xu_ngay_me", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_ngay_me", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_ngay_me",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_ngay_me", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_ngay_me", "qty": 200 }], "limit": 1 },
+            { "id": "da_cuonghoa", "reward": [{ "item": "da_cuonghoa", "qty": 30 }], "cost": [{ "item": "xu_ngay_me", "qty": 60 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_ngay_me", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_ngay_me", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mua_he",
+      "kind": "solar",
+      "month": 7,
+      "day": 15,
+      "before": 2,
+      "days": 5,
+      "coin": "xu_mua_he",
+      "coinGold": 50,
+      "gift": "qua_mua_he",
+      "game": {
+        "kind": "ca_ngua",
+        "turns": {"rules": [{"event": "quest_claimed", "points": 1}], "daily": 6, "start": 3},
+        "buy": {"item": "xu_mua_he", "qty": 20, "daily": 4},
+        "small": [{"item": "vang", "qty": 2000}],
+        "big": [[{"item": "kimcuong", "qty": 30}], [{"item": "phu_thuong", "qty": 1}], [{"item": "manh_sr", "qty": 2}], [{"item": "kimcuong", "qty": 200}]],
+        "chest": [{"item": "da_dotpha", "qty": 2}],
+        "board": { "rewards": [
+          {"upTo": 1, "reward": [{"item": "kimcuong", "qty": 300}]},
+          {"upTo": 3, "reward": [{"item": "kimcuong", "qty": 200}]},
+          {"upTo": 10, "reward": [{"item": "kimcuong", "qty": 150}]},
+          {"upTo": 50, "reward": [{"item": "kimcuong", "qty": 80}]},
+          {"upTo": 100, "reward": [{"item": "kimcuong", "qty": 50}]},
+          {"upTo": 1000, "reward": [{"item": "vang", "qty": 20000}]}
+        ] }
+      },
+      "event": {
+        "kind": "login",
+        "art": "le_mua_he",
+        "points": {
+          "rules": [
+            { "event": "minigame_played", "points": 5 },
+            { "event": "tower_floor", "points": 5 },
+            { "event": "battle_end", "filter": { "win": true }, "points": 2 }
+          ],
+          "milestones": [
+            { "at": 40, "reward": [{ "item": "xu_mua_he", "qty": 60 }, { "item": "qua_mua_he", "qty": 1 }] },
+            { "at": 100, "reward": [{ "item": "da_cuonghoa", "qty": 40 }] },
+            { "at": 180, "reward": [{ "item": "manh_ssr", "qty": 5 }] }
+          ]
+        },
+        "login": [
+          [{ "item": "xu_mua_he", "qty": 80 }],
+          [{ "item": "qua_mua_he", "qty": 1 }],
+          [{ "item": "xu_mua_he", "qty": 80 }],
+          [{ "item": "phu_thuong", "qty": 1 }],
+          [{ "item": "xu_mua_he", "qty": 80 }]
+        ],
+        "shop": {
+          "currency": "xu_mua_he",
+          "goods": [
+            { "id": "phu_thienthu", "reward": [{ "item": "phu_thienthu", "qty": 1 }], "cost": [{ "item": "xu_mua_he", "qty": 200 }], "limit": 1 },
+            { "id": "manh_ssr", "reward": [{ "item": "manh_ssr", "qty": 5 }], "cost": [{ "item": "xu_mua_he", "qty": 200 }], "limit": 1 },
+            { "id": "da_cuonghoa", "reward": [{ "item": "da_cuonghoa", "qty": 30 }], "cost": [{ "item": "xu_mua_he", "qty": 60 }], "limit": 2 },
+            { "id": "da_dotpha", "reward": [{ "item": "da_dotpha", "qty": 10 }], "cost": [{ "item": "xu_mua_he", "qty": 80 }], "limit": 2 },
+            { "id": "phu_thuong", "reward": [{ "item": "phu_thuong", "qty": 1 }], "cost": [{ "item": "xu_mua_he", "qty": 50 }], "limit": 2 }
+          ]
+        }
+      }
+    }
+  ]
+}

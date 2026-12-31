@@ -1,0 +1,319 @@
+/* Bộ chọn máy chủ (ServerPicker.tsx) và trang Máy chủ (pages/Servers.tsx). Dùng biến màu của admin.css. */
+
+:root {
+  --crowd-free: #2f8a4c;
+  --crowd-busy: #c39a1c;
+  --crowd-full: #b8412f;
+  --crowd-off: #8a958f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --crowd-free: #5cc27c;
+    --crowd-busy: #e0bf4f;
+    --crowd-full: #e57a66;
+    --crowd-off: #7d8a84;
+  }
+}
+
+.server-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.server-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.server-pick select {
+  min-width: 220px;
+  max-width: 100%;
+  font: inherit;
+  font-weight: 400;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.server-bar small {
+  flex: 1 1 240px;
+}
+.server-bar-link {
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.crowd-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--crowd-off);
+  flex: none;
+}
+.crowd-dot.free {
+  background: var(--crowd-free);
+}
+.crowd-dot.busy {
+  background: var(--crowd-busy);
+}
+.crowd-dot.full {
+  background: var(--crowd-full);
+}
+.crowd-dot.soon {
+  background: transparent;
+  border: 2px solid var(--crowd-busy);
+}
+
+/* Thanh nhân vật trên sức chứa. */
+.cap {
+  min-width: 150px;
+}
+.cap-bar {
+  height: 8px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.cap-bar i {
+  display: block;
+  height: 100%;
+  background: var(--crowd-off);
+}
+.cap-bar.free i {
+  background: var(--crowd-free);
+}
+.cap-bar.busy i {
+  background: var(--crowd-busy);
+}
+.cap-bar.full i {
+  background: var(--crowd-full);
+}
+
+.servers-table td {
+  vertical-align: top;
+}
+.servers-table .st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.servers-table > tbody > tr.editing > td {
+  background: var(--accent-soft);
+}
+.server-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 16px;
+  margin-top: 10px;
+}
+.server-edit .wide {
+  grid-column: 1 / -1;
+}
+.server-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 190px;
+  max-width: 230px;
+}
+.server-actions button {
+  padding: 3px 9px;
+  font-size: 12.5px;
+}
+.servers-table > tbody > tr > td:first-child {
+  min-width: 220px;
+}
+.servers-table .perk-line {
+  max-width: 280px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Gộp, xóa sạch, đóng, Dò rác, Việc nền */
+
+.server-actions button.danger-text {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.server-actions button.danger-text:disabled {
+  color: var(--muted);
+  border-color: var(--line);
+}
+.server-actions button.on {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.servers-table .op-line {
+  color: var(--warn);
+  font-weight: 600;
+  max-width: 220px;
+}
+.ok-text {
+  color: var(--ok);
+}
+
+/* Khung thao tác dưới dòng máy chủ. */
+.server-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Bảng máy chủ rộng, cuộn ngang: khung bám mép trái vùng cuộn và không rộng quá màn. */
+  position: sticky;
+  left: 8px;
+  max-width: min(1100px, calc(100vw - 300px));
+  box-sizing: border-box;
+}
+.server-panel.danger {
+  border-color: var(--danger);
+  border-left-width: 4px;
+}
+.server-panel h3,
+.server-panel h4,
+.server-panel p {
+  margin: 0;
+}
+.server-panel h4 {
+  margin-top: 6px;
+}
+.server-panel .row .field {
+  min-width: 280px;
+}
+.op-steps {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.type-id {
+  max-width: 360px;
+}
+.type-id b {
+  color: var(--danger);
+}
+
+/* Xem trước gộp. */
+.merge-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.merge-preview .table {
+  margin-top: 0;
+}
+.merge-sides {
+  max-width: 720px;
+}
+.merge-sides tbody th {
+  width: 110px;
+}
+.op-block {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  background: var(--panel-2);
+}
+.op-block ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+.op-block.err {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.op-block.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.op-block.ok {
+  background: var(--accent-soft);
+  color: var(--ok);
+}
+
+/* Việc nền. */
+.op-card {
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.op-card.running,
+.op-card.waiting {
+  border-color: var(--accent);
+}
+.op-card.failed {
+  border-color: var(--danger);
+}
+.op-card.leftovers {
+  border-color: var(--warn);
+}
+.op-card .bar {
+  margin: 0;
+}
+.op-card .bar.inner {
+  height: 5px;
+}
+.op-card .bar.inner i {
+  background: var(--crowd-busy);
+}
+.op-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.op-wait {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-radius: 4px;
+}
+.op-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+}
+.op-counts span {
+  background: var(--panel-2);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.leftovers {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--ink);
+}
+.ops-table td {
+  vertical-align: top;
+}
+.servers-table > tbody > tr > td:nth-child(2) {
+  min-width: 130px;
+}
+.op-card + h3 {
+  margin-top: 14px;
+}

@@ -1,0 +1,132 @@
+{
+  "$comment": "VIP. exp là điểm VIP tích lũy (vật phẩm vip_exp, 1 điểm mỗi 1.000 VND nạp). perks cộng dồn từ các mốc thấp hơn: speed2, speed3 mở x2, x3 không cần qua ải; skip bỏ qua trận bất kỳ; idleHours cộng trần treo máy; quickExtra thêm lượt nhận nhanh (giá như lượt cuối bảng). reward là quà mốc nhận một lần (claim_vip). gate là mốc ải mở tốc độ và bỏ qua khi chưa có VIP: x2 khi đã qua speed2Stage (hết chương 1), x3 khi qua speed3Stage (hết chương 4), bỏ qua trận đã thắng một lần. Dò số (core-entitlements): quà mốc cộng dồn quy ra kim cương không quá 40% số kim cương đã mua ở VIP 1, 2, không quá 25% từ VIP 3, khoảng 8% ở VIP 10 (test packages/data/test/monetize-balance.test.ts).",
+  "gate": {
+    "speed2Stage": 30,
+    "speed3Stage": 120
+  },
+  "levels": [
+    {
+      "level": 1,
+      "exp": 25,
+      "perks": {
+        "speed2": true
+      },
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "exp": 100,
+      "perks": {},
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 150
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "exp": 300,
+      "perks": {
+        "speed3": true
+      },
+      "reward": [
+        {
+          "item": "phu_thienthu",
+          "qty": 1
+        },
+        {
+          "item": "kimcuong",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "exp": 600,
+      "perks": {},
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "exp": 1000,
+      "perks": {
+        "skip": true,
+        "idleHours": 4
+      },
+      "reward": [
+        {
+          "item": "manh_ssr",
+          "qty": 10
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "exp": 2000,
+      "perks": {},
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 1000
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "exp": 3500,
+      "perks": {},
+      "reward": [
+        {
+          "item": "phu_thienthu",
+          "qty": 5
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "exp": 5000,
+      "perks": {
+        "quickExtra": 1
+      },
+      "reward": [
+        {
+          "item": "linh_thucthinh",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "exp": 8000,
+      "perks": {},
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 2000
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "exp": 12000,
+      "perks": {},
+      "reward": [
+        {
+          "item": "manh_ssr",
+          "qty": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$comment": "Luồng người mới. lineup: đội của save mới, hai tướng khởi đầu (economy.starter.heroes) đứng sẵn ô. guests: tướng khách cốt truyện tự vào đội ở ải from đến to (số thứ tự toàn chiến dịch), không thuộc về người chơi, cấp cố định, sao khởi điểm theo bậc; đứng ô cell, ô đó có người thì lấy ô trống đầu tiên trong fallback; người chơi đã có tướng đó trong đội thì khách không vào; đội đủ 5 thì khách sau không vào. Mạch: ải 1 và 2 (tutorial) có Lữ Bố, Gia Cát Lượng, Lưu Bị đánh cùng; Lưu Bị theo tới ải 5 rồi đi tìm hai em; ải 6 đến 9 hai tướng đầu tự gánh; ải 10 (boss nhỏ) Lưu Bị quay lại giúp; qua ải 10 mở Chiêu Mộ, lượt Thiên Thư đầu chắc SSR (banners.json firstPull).",
+  "lineup": [
+    { "heroId": "tru_bat_gioi", "cell": 1 },
+    { "heroId": "vo_tong", "cell": 0 }
+  ],
+  "guests": [
+    { "heroId": "lu_bo", "from": 1, "to": 2, "level": 8, "cell": 2 },
+    { "heroId": "gia_cat_luong", "from": 1, "to": 2, "level": 8, "cell": 6 },
+    { "heroId": "luu_bi", "from": 1, "to": 5, "level": 6, "cell": 7 },
+    { "heroId": "luu_bi", "from": 10, "to": 10, "level": 10, "cell": 7 }
+  ],
+  "fallback": [7, 6, 8, 4, 3, 5, 2, 0, 1]
+}

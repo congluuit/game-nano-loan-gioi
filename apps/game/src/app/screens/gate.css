@@ -1,0 +1,429 @@
+/* Màn Giữ Cổng Thiên Thư. Lớp riêng dùng tiền tố gt-. Tông Sơn Thủy theo kit.
+   Nền: night-bg của App và lớp dot-grid; quầng sương ngọc sau Cổng vẽ bằng gradient. Chỗ cho tranh nền riêng sau này:
+   public/ui/gate/screen/bg_gate.webp (.prompt.txt), chưa sinh nên chưa gắn để khỏi lỗi 404. */
+
+.gt-screen {
+  background-image:
+    radial-gradient(85% 32% at 50% 24%, rgba(150, 205, 185, 0.22) 0%, rgba(150, 205, 185, 0) 70%),
+    var(--tex-grain),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.05) 0%, rgba(14, 20, 19, 0.38) 45%, rgba(14, 20, 19, 0.6) 100%);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+}
+
+/* Câu giới thiệu nằm ở nửa trên sáng của nền sương: đặt trên dải mực mờ để chữ ngà đọc được trên mọi nền. */
+.gt-tagline {
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  margin: -2px auto 0;
+  padding: 2px 10px 3px;
+  border-radius: 10px;
+  background: rgba(14, 20, 19, 0.58);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(238, 243, 236, 0.92);
+}
+
+/* Cảnh Cổng */
+.gt-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 4px -4px 0;
+  padding-top: 6px;
+}
+/* Bóng mực dưới chân Cổng cho Cổng tiếp đất (như bóng trong trận, battle/Gate.ts). Ảnh đã chỉnh sáng đêm khi xuất
+   Bỏ quầng đèn cam hai bên và bóng đổ cứng vì làm Cổng trông như dán lên nền. */
+.gt-scene::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 100%;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(12, 18, 17, 0.78) 0%, rgba(12, 18, 17, 0.45) 55%, rgba(12, 18, 17, 0) 100%);
+}
+.gt-gate {
+  position: relative;
+  z-index: 1;
+  /* Tường sách chạy hết bề ngang, bị cắt ở hai mép ảnh: cho tràn sát mép cảnh để không lộ chỗ cắt. */
+  width: 100%;
+  height: auto;
+}
+.gt-scene.is-locked .gt-gate { filter: saturate(0.3) brightness(0.6); }
+/* Biển "Cổng chưa mở": tờ giấy dán chéo, viền son. */
+.gt-lockboard {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 14px 6px;
+  border: 3px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 2.5px var(--color-son), 0 4px 0 rgba(6, 10, 9, 0.8);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-son-deep);
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+/* Dải vé và cửa hàng */
+.gt-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+.gt-bar-cell {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 7px;
+}
+
+.gt-run {
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 2px dashed rgba(200, 64, 44, 0.7);
+  border-radius: 8px;
+  background: rgba(14, 20, 19, 0.6);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e6a08c;
+}
+
+/* Đội */
+.gt-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.gt-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+}
+.gt-card .hcard-row { width: 100%; max-width: 64px; }
+.gt-card-lv {
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-cream);
+}
+/* Ô trống: khung giấy cũ viền đứt, cùng tỉ lệ thẻ. */
+.gt-card.is-empty { padding-bottom: 13px; }
+.gt-card-hole {
+  display: grid;
+  width: 100%;
+  max-width: 64px;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  border: 2px dashed rgba(180, 194, 184, 0.45);
+  border-radius: 9px;
+  background: rgba(12, 18, 17, 0.45);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+
+/* Lời khuyên: tờ giấy, mỗi dòng có nhãn mức. */
+.gt-advice {
+  padding: 4px 8px 6px;
+}
+.gt-advice-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1px;
+}
+.gt-advice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.gt-advice-row + .gt-advice-row { border-top: 1px dashed rgba(28, 40, 38, 0.25); }
+.gt-lv {
+  flex: none;
+  margin-top: 1px;
+  padding: 0 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.gt-lv.is-warn { color: var(--color-son-deep); background: rgba(200, 64, 44, 0.12); }
+.gt-lv.is-tip { color: var(--color-gold-deep); background: rgba(216, 187, 114, 0.18); }
+.gt-lv.is-good { color: var(--color-ngoc-deep); background: rgba(79, 179, 148, 0.18); }
+
+/* Thẻ độ khó */
+.gt-diffs {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+/* Mỗi độ khó một màu dấu: Thường ngọc, Khó kim nhũ, Ác Mộng son. */
+.gt-diff { --dc: var(--color-ngoc); --dc-deep: var(--color-ngoc-deep); }
+.gt-diff-1 { --dc: var(--color-gold); --dc-deep: var(--color-gold-deep); }
+.gt-diff-2 { --dc: var(--color-son); --dc-deep: var(--color-son-deep); }
+.gt-diff {
+  position: relative;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-paper);
+  background-image: radial-gradient(130% 95% at 50% 40%, rgba(248, 251, 247, 0) 55%, rgba(86, 104, 98, 0.16) 100%), var(--tex-paper);
+  background-size: 100% 100%, 320px 320px;
+  box-shadow: inset 0 0 0 1.5px rgba(248, 251, 247, 0.55), 0 3px 0 rgba(6, 10, 9, 0.65);
+  color: var(--color-inkbrown);
+}
+.gt-diff.is-open { box-shadow: inset 0 0 0 2.5px var(--dc), 0 3px 0 rgba(6, 10, 9, 0.65); }
+.gt-diff.is-locked { background-color: #c9d3cb; }
+.gt-diff.is-locked .gt-diff-head { opacity: 0.78; }
+.gt-diff-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px 7px 7px;
+  text-align: left;
+}
+/* Dấu triện tên độ khó: ô vuông màu độ khó, chữ bút lông ngà. */
+.gt-seal {
+  display: grid;
+  flex: none;
+  width: 54px;
+  height: 46px;
+  place-items: center;
+  padding: 0 3px;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 8px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dc) 88%, #f4f8f1), var(--dc-deep));
+  box-shadow: inset 0 0 0 2px rgba(244, 248, 241, 0.35), 0 2px 0 rgba(6, 10, 9, 0.6);
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+  color: #f4f8f1;
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  transform: rotate(-3deg);
+}
+.gt-diff.is-locked .gt-seal { filter: grayscale(0.8) brightness(0.85); }
+.gt-diff-desc {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-inkmuted);
+}
+.gt-diff-rec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.gt-diff-rec b { color: var(--color-gold-deep); }
+.gt-diff-lock {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-son-deep);
+}
+.gt-mult {
+  flex: none;
+  align-self: flex-start;
+  padding: 0 5px;
+  border: 1.5px solid var(--dc-deep);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+  color: var(--dc-deep);
+}
+/* Nấc sóng. */
+.gt-pips {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.gt-pip {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid rgba(28, 40, 38, 0.6);
+  border-radius: 2px;
+  background: rgba(180, 194, 184, 0.35);
+}
+.gt-pip.is-boss { width: 11px; height: 11px; border-color: var(--color-son-deep); border-radius: 3px; }
+.gt-pip.is-on { border-color: var(--color-ngoc-deep); background: var(--color-ngoc); }
+.gt-pip.is-boss.is-on { border-color: var(--color-outline); background: var(--color-son); }
+
+.gt-diff-body {
+  padding: 0 9px 9px;
+}
+.gt-box-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-inkmuted);
+}
+
+/* Xem trước trận. */
+.gt-preview {
+  padding: 4px 7px 6px;
+  border: 1.5px solid rgba(28, 40, 38, 0.45);
+  border-radius: 8px;
+  background: rgba(180, 194, 184, 0.32);
+  box-shadow: inset 0 2px 0 rgba(28, 40, 38, 0.14);
+}
+.gt-preview.is-empty { font-size: 12px; font-weight: 700; color: var(--color-inkmuted); text-align: center; }
+.gt-foes {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  margin-top: 3px;
+}
+.gt-foe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.gt-foe .gt-foe-face { width: 38px; border-radius: 9px; }
+.gt-foe.is-boss .gt-foe-face { width: 46px; box-shadow: 0 0 0 2px var(--color-son); }
+.gt-foe-lv {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-top-right-radius: 7px;
+  background: rgba(14, 20, 19, 0.85);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+.gt-foe-tag {
+  margin-top: 2px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--color-son);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 13px;
+  color: #f4f8f1;
+}
+.gt-foe-sep {
+  width: 2px;
+  height: 34px;
+  margin: 0 2px 8px;
+  border-radius: 2px;
+  background: rgba(28, 40, 38, 0.3);
+}
+.gt-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-inkmuted);
+}
+.gt-facts b { color: var(--color-inkbrown); }
+
+/* Bậc thưởng theo điểm. */
+.gt-rewards { margin-top: 6px; }
+.gt-tier {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding: 1px 6px;
+  border-radius: 7px;
+}
+.gt-tier + .gt-tier { margin-top: 1px; }
+.gt-tier:nth-child(odd) { background: rgba(180, 194, 184, 0.2); }
+.gt-tier.is-reached .gt-tier-score { color: var(--color-ngoc-deep); }
+.gt-tier.is-best { background: rgba(79, 179, 148, 0.22); box-shadow: inset 0 0 0 1.5px rgba(29, 97, 80, 0.6); }
+.gt-tier-score {
+  flex: none;
+  width: 78px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-inkmuted);
+}
+.gt-tier-score b { color: inherit; font-weight: 800; }
+.gt-tier.is-reached .gt-tier-score b { color: var(--color-ngoc-deep); }
+.gt-tier-items {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1px 8px;
+}
+.gt-tier-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.gt-cost {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(60, 20, 16, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Bảng xếp hạng (chỗ trống) */
+.gt-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 8px 10px 9px;
+  border: 2px dashed rgba(180, 194, 184, 0.45);
+  border-radius: 12px;
+  background: rgba(12, 18, 17, 0.45);
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-shop { transition: none; }
+}
+
+/* Ô bảng xếp hạng thành nút mở Leaderboard (viền liền, chữ ngà, nhấn lún nhẹ). */
+.gt-board.is-open {
+  width: 100%;
+  border-style: solid;
+  border-color: var(--color-outline);
+  background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+  box-shadow: inset 0 0 0 1.5px rgba(216, 187, 114, 0.35), 0 3px 0 var(--color-outline);
+  color: var(--color-cream);
+  text-align: center;
+}
+.gt-board.is-open > span + span { color: var(--color-muted); }
+.gt-board.is-open:active { transform: translateY(2px); box-shadow: inset 0 0 0 1.5px rgba(216, 187, 114, 0.35), 0 1px 0 var(--color-outline); }

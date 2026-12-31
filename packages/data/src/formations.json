@@ -1,0 +1,41 @@
+[
+  {
+    "id": "truong_xa",
+    "name": "Trường Xà Trận",
+    "sub": "xếp hàng ngang như xếp hàng mua trà sữa",
+    "shapes": [[0, 1, 2], [3, 4, 5], [6, 7, 8]],
+    "bonus": [{ "stat": "spd", "value": 0.1 }]
+  },
+  {
+    "id": "tam_tai",
+    "name": "Tam Tài Trận",
+    "sub": "ba người một cột, đứng sau lưng nhau cho chắc",
+    "shapes": [[0, 3, 6], [1, 4, 7], [2, 5, 8]],
+    "bonus": [{ "stat": "def", "value": 0.12 }],
+    "live": { "kind": "guard", "pct": 0.3 },
+    "liveDesc": "người đứng trước trong cột đỡ 30% sát thương cho người phía sau"
+  },
+  {
+    "id": "nhan_hanh",
+    "name": "Nhạn Hành Trận",
+    "sub": "chữ V, bay như nhạn, né như người yêu cũ",
+    "shapes": [[0, 2, 4], [3, 5, 7]],
+    "bonus": [{ "stat": "dodge", "value": 0.08 }]
+  },
+  {
+    "id": "luong_nghi",
+    "name": "Lưỡng Nghi Trận",
+    "sub": "hai góc chéo, âm dương cân bằng",
+    "shapes": [[0, 8], [2, 6]],
+    "bonus": [{ "stat": "crit", "value": 0.08 }],
+    "live": { "kind": "echo", "rage": 30 },
+    "liveDesc": "một góc tung tuyệt kỹ, góc kia được 30 nộ"
+  },
+  {
+    "id": "ngu_hanh",
+    "name": "Ngũ Hành Trận",
+    "sub": "hình chữ thập, đủ năm người mới bật",
+    "shapes": [[1, 3, 4, 5, 7]],
+    "bonus": [{ "stat": "rageGain", "value": 0.2 }]
+  }
+]

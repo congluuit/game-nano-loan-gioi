@@ -1,0 +1,30 @@
+{
+  "$comment": "Kỹ năng bang. Mỗi người tự học bằng Công Đức (xu_bang) của mình, cấp kỹ năng không vượt cấp bang hiện tại (học ở bang cấp 3 thì tối đa cấp 3), hiệu lực khi đang ở trong một bang (rời bang thì tắt, vào bang khác bật lại, cấp giữ nguyên). Bảy kỹ năng theo vai cộng phần trăm máu (vai đỡ đòn, hỗ trợ, hồi máu, khống chế) hoặc công (chiến binh, sát thủ, pháp sư) cho tướng đúng vai, 0,5% mỗi cấp, tối đa 6 cấp là 3%: nhỏ hơn bậc đầu Thiên Thư Lục (1% mỗi 100 điểm, tối đa 30%) và chỉ một vai, để không ai phải vào bang mới đánh nổi. Hai kỹ năng tiện ích cộng 1% vàng hoặc kinh nghiệm mỗi lần nhận treo máy (kể cả nhận nhanh), tối đa 5 cấp là 5%. Giá: kỹ năng vai 100, 200, 300, 450, 600, 800 (2.450 mỗi kỹ năng), tiện ích 150, 300, 450, 600, 800; học hết cả chín khoảng 21.750 Công Đức, khoảng 20 tuần thu nhập của thành viên chăm (1.050 đến 1.100 mỗi tuần, guild.json) nếu không mua tiệm, nên là mục tiêu dài cạnh tiệm Công Đức. Đo bằng bot: scripts/guild-skills-probe.ts.",
+  "skills": [
+    { "id": "mat_day", "kind": "role", "role": "tank", "stat": "hp", "per": 0.005, "max": 6 },
+    { "id": "dam_sep", "kind": "role", "role": "warrior", "stat": "atk", "per": 0.005, "max": 6 },
+    { "id": "deadline", "kind": "role", "role": "assassin", "stat": "atk", "per": 0.005, "max": 6 },
+    { "id": "slide_dep", "kind": "role", "role": "mage", "stat": "atk", "per": 0.005, "max": 6 },
+    { "id": "pha_ca_phe", "kind": "role", "role": "support", "stat": "hp", "per": 0.005, "max": 6 },
+    { "id": "cao_dan", "kind": "role", "role": "healer", "stat": "hp", "per": 0.005, "max": 6 },
+    { "id": "hop_dai", "kind": "role", "role": "control", "stat": "hp", "per": 0.005, "max": 6 },
+    { "id": "luong_13", "kind": "idle", "item": "vang", "per": 0.01, "max": 5 },
+    { "id": "hoc_lom", "kind": "idle", "item": "kinhnghiem", "per": 0.01, "max": 5 }
+  ],
+  "costs": {
+    "role": [100, 200, 300, 450, 600, 800],
+    "idle": [150, 300, 450, 600, 800]
+  },
+  "currency": "xu_bang",
+  "text": {
+    "mat_day": { "name": "Tâm Pháp Mặt Dày", "desc": "Tướng đỡ đòn thêm máu. Bị chửi cỡ nào cũng chịu được." },
+    "dam_sep": { "name": "Quyền Đấm Sếp", "desc": "Chiến binh thêm công. Tập trong mơ, đánh ngoài đời." },
+    "deadline": { "name": "Ám Sát Deadline", "desc": "Sát thủ thêm công. Xong việc trước giờ nộp năm phút." },
+    "slide_dep": { "name": "Pháp Thuật Slide Đẹp", "desc": "Pháp sư thêm công. Chữ to, màu nhiều, sếp gật đầu." },
+    "pha_ca_phe": { "name": "Bí Kíp Pha Cà Phê", "desc": "Tướng hỗ trợ thêm máu. Cả phòng tỉnh táo nhờ một người." },
+    "cao_dan": { "name": "Y Thuật Cao Dán", "desc": "Tướng hồi máu thêm máu. Đau đâu dán đó, khỏi hỏi." },
+    "hop_dai": { "name": "Thuật Họp Dài", "desc": "Tướng khống chế thêm máu. Họp ba tiếng vẫn còn sức chốt việc." },
+    "luong_13": { "name": "Lương Tháng Mười Ba", "desc": "Thêm Đồng Xu Vàng mỗi lần nhận treo máy." },
+    "hoc_lom": { "name": "Học Lỏm Đồng Nghiệp", "desc": "Thêm kinh nghiệm mỗi lần nhận treo máy." }
+  }
+}

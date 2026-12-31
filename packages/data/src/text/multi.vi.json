@@ -1,0 +1,80 @@
+{
+  "$comment": "Lượt ba đội thắng 2 trên 3 ở Đấu trường và Bang chiến. Đọc qua t('multi.<khóa>').",
+  "name": "Ba Trận",
+  "team": "Đội {n}",
+  "round": "Trận {n}",
+  "score": "Tỉ số {a} : {b}",
+  "rule_arena": "Từ hạng {n} trở lên, mỗi lượt đánh ba trận bằng ba đội khác nhau. Thắng hai trận là lấy ghế, vẫn tốn một vé.",
+  "rule_war": "Vòng cuối mùa: mỗi lượt đánh ba trận bằng ba đội khác nhau. Thắng 2 : 0 lấy {s} sao, thắng 2 : 1 lấy {c} sao.",
+  "side": { "attack": "Ba đội tấn công", "defense": "Ba đội phòng thủ" },
+  "edit": "Xếp ba đội",
+  "filled": "Có {n} tướng do quân sư tự điền vào chỗ trống.",
+  "short": "Chưa đủ tướng cho ba đội, đang đánh một đội như thường.",
+  "form": {
+    "title_attack": "Xếp ba đội tấn công",
+    "title_defense": "Xếp ba đội phòng thủ",
+    "note": "Một tướng chỉ đứng ở một đội. Chỗ trống tự điền tướng mạnh nhất còn rảnh khi vào trận.",
+    "campaign": "Đội 1 trống, đang dùng đội chiến dịch.",
+    "empty": "Đội {n} trống, vào trận sẽ tự điền tướng còn rảnh.",
+    "in_team": "Đội {n}",
+    "in_team_note": "{name} đang ở Đội {n}.",
+    "move": "Chuyển sang đây",
+    "move_full": "Đội {n} đủ người, gỡ một tướng trước đã.",
+    "moved": "{name} đã sang Đội {n}.",
+    "auto_done": "Đã chia ba đội, đội yếu nhất được {power} lực chiến.",
+    "auto_same": "Ba đội đang chia tốt nhất rồi.",
+    "back_arena": "Về Đấu trường",
+    "back_war": "Về Bang chiến"
+  },
+  "code": {
+    "copy": "Chép cả ba",
+    "copied": "Đã chép mã của {n} đội.",
+    "found": "Thấy mã của {n} đội.",
+    "target": "Xếp vào ba đội, thay các đội đang có.",
+    "dup": "{names} có ở đội trước rồi, bỏ khỏi đội sau.",
+    "done": "Đã xếp {n} tướng vào ba đội.",
+    "use": "Chép ba đội"
+  },
+  "wait": {
+    "win": "Thắng trận {n}",
+    "lose": "Thua trận {n}",
+    "lead": "Thắng thêm một trận nữa là xong.",
+    "behind": "Thua thêm trận nữa là hết lượt.",
+    "tie": "Đang hòa. Trận cuối quyết định.",
+    "left": "Vào trận kế trong {time}, quá giờ thì cả lượt tính thua.",
+    "next": "Vào trận {n}",
+    "later": "Nghỉ chút đã"
+  },
+  "end": {
+    "win": "Thắng cả lượt",
+    "lose": "Thua cả lượt",
+    "win_line": "Công chia đều ba đội, giấy khen chỉ in ba tờ.",
+    "lose_line": "Đối thủ đông người giỏi hơn. Về chia lại ca trực.",
+    "podium": "Ba người gánh cả lượt",
+    "podium_unit": "sát thương",
+    "rank": "Hạng {a} lên hạng {b}",
+    "rank_same": "Vẫn giữ hạng {a}",
+    "stars": "Lấy {n} sao, bang thêm {g} sao.",
+    "detail": "Số liệu trận cuối",
+    "replay": "Xem lại trận cuối",
+    "again": "Khiêu chiến tiếp",
+    "confirming": "Đang chờ trọng tài chốt kết quả",
+    "resend": "Gửi lại",
+    "void": "Lượt này không được tính"
+  },
+  "resume": {
+    "title": "Đang dở lượt với {name}",
+    "left": "Còn {time} để vào trận {n}",
+    "go": "Đánh tiếp",
+    "broken": "Rời trận giữa chừng nên lượt với {name} tính thua. Mở lượt mới là sổ ghi lại.",
+    "expired": "Nghỉ quá lâu nên lượt với {name} tính thua."
+  },
+  "quit": {
+    "title": "Bỏ lượt đang dở?",
+    "body": "Sếp đang {a} : {b} với {name}. Mở lượt mới thì lượt này tính thua.",
+    "go": "Bỏ lượt cũ",
+    "stay": "Đánh nốt"
+  },
+  "history": { "score": "Ba trận {a} : {b}", "left": "bỏ dở" },
+  "quick_block": "Đánh nốt lượt ba trận đang dở đã"
+}

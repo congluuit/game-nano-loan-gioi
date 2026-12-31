@@ -1,0 +1,220 @@
+{
+  "$comment": "Mê Cung mở rộng. eventWeight là trọng số ô Sự Kiện Chữ trong bản đồ có mùa; event.hpFloor là máu thấp nhất sự kiện trừ tới; event.relicFull là xu đền khi hết chỗ di vật; gold của sự kiện tính theo thưởng ải đang đứng. explore: điểm Thanh Thám Hiểm theo loại ô, loss là điểm mỗi trận thua. seasons xoay vòng theo lịch mùa chung (season.json): thêm mùa thì nối vào cuối, không đổi id mùa đã ra.",
+  "eventWeight": 22,
+  "event": {"hpFloor": 0.1, "relicFull": 40, "foeRageMax": 60},
+  "explore": {
+    "points": {"battle": 10, "elite": 15, "boss": 30, "chest": 5, "spring": 5, "merchant": 5, "relic": 5, "camp": 5, "event": 5},
+    "loss": 10,
+    "marks": [
+      {"at": 30, "reward": [{"item": "xu_mecung", "qty": 20}]},
+      {"at": 80, "reward": [{"item": "da_cuonghoa", "qty": 20}]},
+      {"at": 140, "reward": [{"item": "xu_mecung", "qty": 40}, {"item": "kimcuong", "qty": 10}]},
+      {"at": 190, "reward": [{"item": "da_dotpha", "qty": 5}, {"item": "kimcuong", "qty": 10}]},
+      {"at": 250, "reward": [{"item": "xu_mecung", "qty": 60}, {"item": "kimcuong", "qty": 20}]}
+    ]
+  },
+  "seasonBoss": [{"item": "xu_mecung", "qty": 160}, {"item": "kimcuong", "qty": 10}, {"item": "meme_ticket", "qty": 1}],
+  "seasons": [
+    {
+      "id": "ham_xe",
+      "power": 1.4,
+      "bg": 1,
+      "rules": [{"kind": "hazard", "every": 9, "pct": 0.03}],
+      "boss": [{"kind": "rowSlow", "side": 0, "row": 0, "pct": 0.25}],
+      "relics": [
+        {"id": "khau_trang_vai", "icon": "armor", "rarity": 1, "heal": 0.06, "bonus": [{"stat": "hp", "value": 0.08}]},
+        {"id": "ve_gui_xe", "icon": "fan", "rarity": 1, "bonus": [{"stat": "spd", "value": 0.05}, {"stat": "dodge", "value": 0.03}]},
+        {"id": "coi_xe_may", "icon": "drum", "rarity": 2, "modifiers": [{"kind": "ragePulse", "side": 0, "every": 7, "value": 10}]},
+        {
+          "id": "nap_cong",
+          "icon": "talisman",
+          "rarity": 2,
+          "modifiers": [{"kind": "rowSlow", "side": 1, "row": 0, "pct": 0.3}],
+          "bonus": [{"stat": "atk", "value": 0.06}]
+        },
+        {"id": "xe_may_doc", "icon": "weapon", "rarity": 3, "bonus": [{"stat": "atk", "value": 0.16}, {"stat": "spd", "value": 0.12}]}
+      ]
+    },
+    {
+      "id": "san_thuong",
+      "power": 1.15,
+      "bg": 2,
+      "rules": [
+        {"kind": "ultLock", "side": 0, "until": 10},
+        {"kind": "ultLock", "side": 1, "until": 10},
+        {"kind": "ultPower", "side": 0, "pct": 0.25},
+        {"kind": "ultPower", "side": 1, "pct": 0.25}
+      ],
+      "boss": [{"kind": "hazard", "side": 0, "every": 8, "pct": 0.03}],
+      "relics": [
+        {"id": "ao_khoac_gio", "icon": "armor", "rarity": 1, "bonus": [{"stat": "def", "value": 0.12}, {"stat": "dodge", "value": 0.03}]},
+        {"id": "day_phoi_do", "icon": "fan", "rarity": 1, "bonus": [{"stat": "spd", "value": 0.04}, {"stat": "hp", "value": 0.05}]},
+        {"id": "cuc_phat_song", "icon": "mirror", "rarity": 2, "rage": 30, "bonus": [{"stat": "rageGain", "value": 0.1}]},
+        {"id": "loa_canh_bao", "icon": "drum", "rarity": 2, "modifiers": [{"kind": "ultPower", "side": 1, "pct": -0.25}]},
+        {
+          "id": "lan_can_kinh",
+          "icon": "talisman",
+          "rarity": 3,
+          "modifiers": [{"kind": "hazard", "side": 1, "every": 7, "pct": 0.035}, {"kind": "thorns", "side": 0, "pct": 0.1}]
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "may_in",
+      "choices": [
+        {"outcomes": [{"w": 60, "fx": {"xu": 40}}, {"w": 40, "fx": {"hp": -0.08}}]},
+        {"cost": 20, "outcomes": [{"w": 1, "fx": {"relic": 1}}]},
+        {"outcomes": [{"w": 1, "fx": {"rage": 10}}]}
+      ]
+    },
+    {
+      "id": "thang_may",
+      "choices": [{"outcomes": [{"w": 1, "fx": {"hp": -0.06, "rage": 20}}]}, {"outcomes": [{"w": 50, "fx": {"rage": 15}}, {"w": 50, "fx": {"foeRage": 20}}]}]
+    },
+    {
+      "id": "ket_sat",
+      "choices": [{"outcomes": [{"w": 55, "fx": {"xu": 60}}, {"w": 45, "fx": {"foeRage": 30}}]}, {"outcomes": [{"w": 1, "fx": {"gold": 1}}]}]
+    },
+    {"id": "suat_com", "choices": [{"outcomes": [{"w": 1, "fx": {"hp": 0.4, "who": "weak"}}]}, {"outcomes": [{"w": 1, "fx": {"hp": 0.1}}]}]},
+    {
+      "id": "wifi_khach",
+      "choices": [
+        {"outcomes": [{"w": 50, "fx": {"rage": 30}}, {"w": 50, "fx": {"rage": -15}}]},
+        {"cost": 15, "outcomes": [{"w": 1, "fx": {"rage": 20}}]},
+        {"outcomes": [{"w": 1, "fx": {"hp": 0.05}}]}
+      ]
+    },
+    {
+      "id": "hop_gap",
+      "choices": [
+        {"outcomes": [{"w": 1, "fx": {"hp": 0.14, "foeRage": 20}}]},
+        {"outcomes": [{"w": 60, "fx": {"xu": 30}}, {"w": 40, "fx": {"hp": -0.2, "who": "strong"}}]}
+      ]
+    },
+    {
+      "id": "ghe_xoay",
+      "choices": [{"outcomes": [{"w": 70, "fx": {"hp": 0.1}}, {"w": 30, "fx": {"hp": -0.06}}]}, {"outcomes": [{"w": 1, "fx": {"xu": 35, "rage": -10}}]}]
+    },
+    {
+      "id": "hop_sua",
+      "choices": [
+        {"outcomes": [{"w": 65, "fx": {"hp": 0.35, "who": "weak"}}, {"w": 35, "fx": {"hp": -0.1, "who": "weak"}}]},
+        {"cost": 20, "outcomes": [{"w": 1, "fx": {"hp": 0.45, "who": "weak"}}]},
+        {"outcomes": [{"w": 1, "fx": {"rage": 10}}]}
+      ]
+    },
+    {"id": "chau_cay", "choices": [{"outcomes": [{"w": 1, "fx": {"hp": -0.05, "relic": 1}}]}, {"outcomes": [{"w": 1, "fx": {"xu": 20}}]}]},
+    {
+      "id": "xin_chu_ky",
+      "choices": [
+        {"outcomes": [{"w": 1, "fx": {"hp": -0.12, "relic": 2}}]},
+        {"outcomes": [{"w": 50, "fx": {"relic": 2}}, {"w": 50, "fx": {"foeRage": 40}}]},
+        {"outcomes": [{"w": 1, "fx": {"rage": 10}}]}
+      ]
+    },
+    {
+      "id": "cham_cong",
+      "choices": [{"outcomes": [{"w": 60, "fx": {"gold": 1.5}}, {"w": 40, "fx": {"xu": -25}}]}, {"outcomes": [{"w": 1, "fx": {"rage": 10}}]}]
+    },
+    {
+      "id": "bac_bao_ve",
+      "choices": [{"cost": 25, "outcomes": [{"w": 1, "fx": {"hp": 0.16}}]}, {"outcomes": [{"w": 60, "fx": {"rage": 25}}, {"w": 40, "fx": {"hp": -0.08}}]}]
+    },
+    {
+      "id": "san_uot",
+      "choices": [
+        {"outcomes": [{"w": 1, "fx": {"hp": -0.04, "xu": 30}}]},
+        {"outcomes": [{"w": 50, "fx": {"rage": 30}}, {"w": 50, "fx": {"hp": -0.2, "who": "strong"}}]}
+      ]
+    },
+    {
+      "id": "sinh_nhat",
+      "choices": [{"outcomes": [{"w": 1, "fx": {"hp": 0.12}}]}, {"need": "relic", "outcomes": [{"w": 1, "fx": {"loseRelic": true, "relic": 3}}]}]
+    },
+    {
+      "id": "giay_vun",
+      "choices": [
+        {"outcomes": [{"w": 45, "fx": {"relic": 1}}, {"w": 35, "fx": {"xu": 35}}, {"w": 20, "fx": {"hp": -0.1}}]},
+        {"outcomes": [{"w": 1, "fx": {"xu": 22}}]}
+      ]
+    },
+    {
+      "id": "micro_mo",
+      "choices": [{"outcomes": [{"w": 1, "fx": {"rage": 25}}]}, {"outcomes": [{"w": 60, "fx": {"xu": 50}}, {"w": 40, "fx": {"foeRage": 25}}]}]
+    },
+    {
+      "id": "vong_quay",
+      "choices": [
+        {"cost": 30, "outcomes": [{"w": 40, "fx": {"xu": 80}}, {"w": 30, "fx": {"relic": 2}}, {"w": 30, "fx": {"hp": 0.05}}]},
+        {"outcomes": [{"w": 1, "fx": {"xu": 18}}]}
+      ]
+    },
+    {
+      "id": "phong_y_te",
+      "choices": [
+        {"need": "fallen", "outcomes": [{"w": 1, "fx": {"revive": 0.4}}]},
+        {"outcomes": [{"w": 1, "fx": {"hp": 0.1}}]},
+        {"cost": 35, "outcomes": [{"w": 1, "fx": {"hp": 0.22}}]}
+      ]
+    },
+    {
+      "id": "day_cap",
+      "choices": [{"outcomes": [{"w": 55, "fx": {"rage": 30}}, {"w": 45, "fx": {"hp": -0.08}}]}, {"outcomes": [{"w": 1, "fx": {"xu": 22}}]}]
+    },
+    {
+      "id": "sach_lam_giau",
+      "choices": [{"outcomes": [{"w": 1, "fx": {"relic": 1, "rage": -20}}]}, {"outcomes": [{"w": 1, "fx": {"hp": 0.14, "rage": -15}}]}]
+    },
+    {
+      "id": "giao_hang",
+      "choices": [{"outcomes": [{"w": 50, "fx": {"relic": 2}}, {"w": 50, "fx": {"xu": -30}}]}, {"outcomes": [{"w": 1, "fx": {"xu": 25}}]}]
+    },
+    {
+      "id": "nhan_vien_thang",
+      "choices": [{"outcomes": [{"w": 1, "fx": {"rage": 20}}]}, {"outcomes": [{"w": 65, "fx": {"gold": 1.5}}, {"w": 35, "fx": {"foeRage": 20}}]}]
+    },
+    {
+      "id": "cay_nuoc",
+      "choices": [{"outcomes": [{"w": 50, "fx": {"hp": 0.2}}, {"w": 50, "fx": {"hp": -0.08}}]}, {"outcomes": [{"w": 1, "fx": {"hp": 0.08}}]}]
+    },
+    {
+      "id": "kiem_ke",
+      "choices": [
+        {"need": "relic", "outcomes": [{"w": 1, "fx": {"loseRelic": true, "xu": 90}}]},
+        {"need": "relic", "outcomes": [{"w": 1, "fx": {"loseRelic": true, "relic": 2}}]},
+        {"outcomes": [{"w": 1, "fx": {"foeRage": 15}}]}
+      ]
+    },
+    {"id": "gian_co", "choices": [{"outcomes": [{"w": 1, "fx": {"hp": 0.16, "rage": -20}}]}, {"outcomes": [{"w": 1, "fx": {"rage": 12}}]}]},
+    {
+      "id": "goc_khuat",
+      "choices": [{"outcomes": [{"w": 60, "fx": {"gold": 2}}, {"w": 40, "fx": {"hp": -0.08}}]}, {"outcomes": [{"w": 1, "fx": {"rage": 10}}]}]
+    },
+    {
+      "id": "may_ban_nuoc",
+      "choices": [
+        {"cost": 20, "outcomes": [{"w": 75, "fx": {"rage": 40}}, {"w": 25, "fx": {"rage": 10}}]},
+        {"outcomes": [{"w": 50, "fx": {"xu": 40}}, {"w": 50, "fx": {"hp": -0.15, "who": "strong"}}]},
+        {"outcomes": [{"w": 1, "fx": {"hp": 0.05}}]}
+      ]
+    },
+    {
+      "id": "thuc_tap",
+      "choices": [
+        {"outcomes": [{"w": 1, "fx": {"hp": -0.05, "relic": 1}}]},
+        {"outcomes": [{"w": 1, "fx": {"xu": 20}}]},
+        {"outcomes": [{"w": 50, "fx": {"hp": 0.15}}, {"w": 50, "fx": {"xu": -20}}]}
+      ]
+    },
+    {
+      "id": "den_nhap_nhay",
+      "choices": [{"outcomes": [{"w": 60, "fx": {"xu": 40}}, {"w": 40, "fx": {"foeRage": 25}}]}, {"outcomes": [{"w": 1, "fx": {"hp": -0.04, "gold": 1}}]}]
+    },
+    {
+      "id": "phong_van",
+      "choices": [{"outcomes": [{"w": 55, "fx": {"gold": 1.5}}, {"w": 45, "fx": {"rage": -15}}]}, {"outcomes": [{"w": 1, "fx": {"hp": 0.12, "foeRage": 10}}]}]
+    }
+  ]
+}

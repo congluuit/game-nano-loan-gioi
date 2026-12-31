@@ -1,0 +1,1175 @@
+{
+  "$comment": "Chữ Độ thân mật tướng: mỗi tướng 5 câu thoại mở theo bậc 1 đến 5 và 2 mẩu tiểu sử riêng mở ở bậc 2 và bậc 4.",
+  "heroes": {
+    "gia_cat_luong": {
+      "lines": [
+        "Sếp mới hả? Tôi đã tính trước sếp sẽ chạm vào tôi, chỉ không tính được sếp chạm hơi mạnh tay.",
+        "Hôm nay tôi soạn sẵn ba cẩm nang cho sếp. Cái thứ ba ghi: nhớ ăn sáng.",
+        "Tam cố thảo lư là chuyện xưa. Sếp ghé tôi lần thứ ba trăm rồi, tôi tính hết nổi.",
+        "Sếp biết không, quạt lông này là để che lúc tôi cười. Dạo này phải phẩy nhiều.",
+        "Cả đời tôi tính trước mọi chuyện, chỉ không tính được có ngày coi sếp như người nhà. Gió đông về rồi, sếp."
+      ],
+      "bios": [
+        "Gia Cát Lượng có một bảng tính tên là Kế Hoạch Năm Năm, bản mới nhất đã lên tới phiên bản chín mươi tám.",
+        "Đêm nào ông cũng ra sân xem sao đoán vận, thật ra là xem lại đồng hồ báo thức đã đặt chưa."
+      ]
+    },
+    "tao_thao": {
+      "lines": [
+        "Sếp chạm vào tôi có ý gì? Nói trước, tôi ghi lại hết rồi đấy.",
+        "Hôm nay tôi chỉ nghi sếp có hai lần. Tiến bộ lớn đấy, sếp nên khen.",
+        "Sếp đưa tôi trà à? Để tôi cho người thử trước. Thói quen thôi, không phải nghi sếp đâu.",
+        "Tôi đã bỏ sếp ra khỏi danh sách theo dõi. Chuyển sang danh sách bạn thân rồi.",
+        "Anh hùng trong thiên hạ chỉ có sếp với tôi. Câu này cả đời tôi nói hai lần, lần này là thật lòng."
+      ],
+      "bios": [
+        "Tào Tháo ngủ mở một mắt, nhưng ít ai biết mắt kia đang lướt điện thoại xem ai vừa nhắc tên mình.",
+        "Ông đổi mật khẩu mỗi ngày, mật khẩu hiện tại chỉ có ông và cái gối ông ôm ngủ là biết."
+      ]
+    },
+    "lu_bo": {
+      "lines": [
+        "Chào sếp. Lữ Bố, hồ sơ dài, kinh nghiệm phong phú, từng làm cho nhiều nơi. Đừng hỏi nhiều.",
+        "Sếp đối tốt thế này, tôi hơi sợ. Lần nào được đối tốt tôi cũng chuyển việc.",
+        "Xích Thố hỏi sao dạo này tôi về muộn. Tôi bảo đang làm cho một sếp tử tế, nó không tin.",
+        "Sếp ơi, tôi đã gỡ hồ sơ khỏi mọi trang tuyển dụng. Thật đấy, có chụp màn hình làm bằng.",
+        "Họ nào tôi cũng từng nhận, giờ chỉ muốn một nhà là nhà của sếp. Lần này tôi ký hợp đồng trọn đời."
+      ],
+      "bios": [
+        "Lữ Bố giữ một tập danh thiếp dày, mỗi tấm in một chức danh khác nhau, tấm nào cũng ghi Phó Tổng.",
+        "Mỗi tối ông chải lông cho Xích Thố đúng một trăm lần, đếm sai một lần là chải lại từ đầu."
+      ]
+    },
+    "luu_bi": {
+      "lines": [
+        "Sếp là sếp mới ạ? Tôi xúc động quá, cho tôi xin một tờ khăn giấy.",
+        "Hôm nay tôi chỉ khóc hai lần, một lần vì vui, một lần vì hết khăn giấy.",
+        "Sếp có cần tôi đến nhà ba lần không? Tôi quen việc này lắm.",
+        "Sếp ơi, tôi mở một nhóm chat kết nghĩa, có sẵn chỗ cho sếp ngay dưới hai em tôi.",
+        "Không cầu sinh cùng ngày, chỉ cầu online cùng giờ. Sếp nhận lời thì tôi khóc tiếp đây."
+      ],
+      "bios": [
+        "Lưu Bị từng bán giày cỏ, nên giờ nhìn giày ai ông cũng nhận xét đường khâu rất có tâm.",
+        "Ông có hẳn một ngăn tủ để khăn giấy, chia ba loại: khóc vui, khóc buồn và khóc dự phòng."
+      ]
+    },
+    "chu_du": {
+      "lines": [
+        "Chu Du, đô đốc. Sếp chạm nhẹ thôi, tóc tôi vừa vuốt.",
+        "Sếp nghe thử khúc đàn này, sai một nốt là tôi biết, sai hai nốt là tôi quay đầu lại.",
+        "Hôm nay không ai nhắc tên ông quạt lông cạnh tôi. Một ngày rất đẹp.",
+        "Trời sinh Du rồi sinh Lượng, nhưng trời cũng sinh ra sếp. Vậy là tôi vẫn lời.",
+        "Sếp là người duy nhất không bao giờ đem tôi ra so với ai. Vì sếp, tôi đốt cả biển thuyền cũng được."
+      ],
+      "bios": [
+        "Chu Du có một danh sách những người không được xếp đứng cạnh mình, danh sách chỉ có đúng một tên.",
+        "Trước mỗi trận ông soi gương ba lần, lần thứ tư là để chắc Tiểu Kiều không thấy ông soi."
+      ]
+    },
+    "quan_vu": {
+      "lines": [
+        "Quan mỗ chào sếp. Có việc gì xin nói gọn, tôi còn đọc Xuân Thu dở trang.",
+        "Năm ải tháng này tôi qua đủ rồi. Sếp có ải nào khó thì giao thêm.",
+        "Râu tôi hôm nay mượt hẳn, vì sếp cho nghỉ một buổi. Đa tạ sếp.",
+        "Tôi xưa nay chỉ trung với một đại ca. Giờ thì ghi thêm sếp vào trang hai.",
+        "Vườn đào có ba người, nhưng ghế thì tôi kê thêm một cái. Sếp ngồi đi, rượu còn ấm."
+      ],
+      "bios": [
+        "Quan Vũ gội râu bằng dầu gội riêng, chai nào cũng dán nhãn tên để Trương Phi khỏi dùng nhầm.",
+        "Tối nào ông cũng đọc Xuân Thu, nhưng kẹp giữa sách là một cuốn truyện tranh Trương Phi cho mượn."
+      ]
+    },
+    "tu_ma_y": {
+      "lines": [
+        "Chào sếp. Tôi chờ được, sếp cứ bận việc khác trước.",
+        "Tôi chờ sếp ghé ba ngày rồi. Chờ là sở trường, tôi không trách.",
+        "Sếp biết bí quyết thắng là gì không? Ngủ đủ, ăn đều, sống lâu hơn đối thủ.",
+        "Sếp ơi, tôi không còn đếm ngày đối thủ nghỉ hưu nữa. Giờ tôi đếm ngày sếp ghé chơi.",
+        "Tôi nhẫn cả đời, riêng với sếp thì khỏi cần nhẫn. Có gì tôi nói luôn: sếp tốt lắm."
+      ],
+      "bios": [
+        "Tư Mã Ý từng giả ốm để tránh một buổi họp, diễn đạt tới mức thầy thuốc bắt ông nằm nghỉ thật một tuần.",
+        "Ông nuôi một con rùa tên là Kế Hoạch Dài Hạn, hai bên từng thi xem ai đi chậm hơn và ông thắng."
+      ]
+    },
+    "truong_phi": {
+      "lines": [
+        "Sếp hả! Chào sếp! Xin lỗi, tôi không biết nói nhỏ!",
+        "Hôm qua tôi thì thầm với sếp mà cả server nghe. Tôi đang tập rồi!",
+        "Sếp cho tôi uống một chén thôi. Một chén thôi, thề trên cầu Trường Bản.",
+        "Đại ca tôi khóc, nhị ca tôi vuốt râu, còn tôi thì hét. Hét là vì quý sếp đấy!",
+        "Sếp là người thứ tư trong vườn đào! Tôi hét to cho cả Thiên Thư biết luôn!"
+      ],
+      "bios": [
+        "Trương Phi viết thư pháp rất đẹp, nét chữ mềm như lụa, ai xem cũng không tin là của ông.",
+        "Ông từng thử nói thầm một lần, cả doanh trại tưởng có báo động và chạy ra sân xếp hàng."
+      ]
+    },
+    "trieu_van": {
+      "lines": [
+        "Triệu Vân, giao hàng tận nơi. Sếp cần gì cứ đặt đơn.",
+        "Hôm nay tôi giao bảy đơn, đơn nào cũng còn nóng. Sếp đánh giá năm sao giúp nhé.",
+        "Sếp yên tâm, trăm vạn quân tôi còn qua được, kẹt xe chưa là gì.",
+        "Đơn của sếp tôi luôn ưu tiên, kể cả khi sếp chỉ đặt một cốc trà đá.",
+        "Bảy lần vào ra giữa trận địch để cứu một người. Vì sếp, tôi sẵn sàng làm lần thứ tám."
+      ],
+      "bios": [
+        "Triệu Vân có một cuốn sổ chấm điểm khách hàng, nhưng ai cũng được năm sao vì ông ngại chấm thấp.",
+        "Có lần khách ghi nhầm địa chỉ, ông vẫn giao xong rồi quay lại giao đúng chỗ, không lấy thêm đồng nào."
+      ]
+    },
+    "dieu_thuyen": {
+      "lines": [
+        "Chào sếp. Sếp đang mâu thuẫn với ai không ạ? Tôi hỏi theo thói quen nghề.",
+        "Nhóm của sếp đoàn kết quá, tôi chưa có việc làm. Hơi buồn mà cũng hơi vui.",
+        "Sếp ngồi đi, tôi pha trà. Hôm nay tư vấn tâm lý cho sếp không tính phí.",
+        "Người ta bảo tôi chia rẽ cha con. Thật ra tôi chỉ muốn hai người họ bớt ồn.",
+        "Tôi chuyên làm người khác xa nhau, vậy mà lại thân với sếp. Kế này tôi không bày, tự thành đấy."
+      ],
+      "bios": [
+        "Điêu Thuyền ngắm trăng lâu tới mức trăng ngại trốn vào mây, Hằng Nga đã gửi thư nhờ cô ngắm ít thôi.",
+        "Cô giữ một cuốn sổ ghi ai giận ai trong cả server, sổ có khóa, chìa giấu trong búi tóc."
+      ]
+    },
+    "hoa_da": {
+      "lines": [
+        "Hoa Đà, thầy thuốc. Sếp có chỗ nào đau không? Trừ đầu ra, tôi không khám đầu.",
+        "Sếp ngồi nhiều quá rồi. Đứng dậy tập Ngũ Cầm Hí với tôi, bắt đầu từ con hổ.",
+        "Hôm nay tôi kê cho sếp một đơn: ngủ sớm, uống nước, bớt quay gacha lúc nửa đêm.",
+        "Nói nhỏ sếp nghe, tôi chỉ khám đầu cho người tôi tin. Giờ có thêm sếp.",
+        "Tôi chữa được trăm bệnh, riêng cái bệnh quý sếp thì xin để nguyên. Không cần thuốc."
+      ],
+      "bios": [
+        "Hoa Đà tập Ngũ Cầm Hí mỗi sáng, tới động tác con khỉ thì Tôn Ngộ Không đứng xem và chấm bảy điểm.",
+        "Ông sợ nhất ai gọi tới hỏi khám đầu, nên đã đổi nhạc chuông thành tiếng chim hót cho đỡ giật mình."
+      ]
+    },
+    "hua_chu": {
+      "lines": [
+        "Hứa Chử. Canh cửa. Sếp vào đi.",
+        "Sếp đi đâu tôi đứng sau. Sếp dừng thì tôi cũng dừng.",
+        "Hôm nay tôi mặc áo. Vì sếp bảo trời lạnh. Tôi nghe sếp.",
+        "Tôi không giỏi nói. Nhưng ai làm gì sếp thì tôi giỏi đứng chắn.",
+        "Thừa tướng bảo tôi thật thà như đất. Đất thì không đi đâu cả. Tôi ở với sếp."
+      ],
+      "bios": [
+        "Hứa Chử ăn sáng một nồi cháo, ăn trưa hai nồi, bữa tối thì Trư Bát Giới đã đặt chỗ ngồi cạnh từ trước.",
+        "Ông nuôi một con mèo nhỏ ở doanh trại, ai hỏi thì ông bảo đó là hổ con đang tập việc."
+      ]
+    },
+    "hoang_cai": {
+      "lines": [
+        "Lão tướng Hoàng Cái chào sếp. Có kế gì cần người chịu đòn, cứ gọi tôi.",
+        "Sếp đừng lo, vết roi này là kỷ niệm Xích Bích. Không phải sếp đánh.",
+        "Chiều nay họp quan trọng, sáng tôi đã tự véo mình ba cái cho tỉnh.",
+        "Sếp ơi, lần đầu tôi đi họp mà không cần đau trước. Có sếp ở đó là đủ yên tâm.",
+        "Cả đời tôi trá hàng một lần, còn theo sếp là thật. Thật hơn cả trận lửa năm ấy."
+      ],
+      "bios": [
+        "Hoàng Cái xin thuyền chở rơm để trá hàng, rơm thừa ông mang về đan chiếu, tới giờ vẫn bán được.",
+        "Hộp sơ cứu của ông to hơn thùng binh khí, phần lớn băng gạc dành cho những lần tự làm mình đau."
+      ]
+    },
+    "tieu_kieu": {
+      "lines": [
+        "Chào sếp. Sếp nghe nhạc có hay gõ nhịp không? Tôi hỏi để ghi chép.",
+        "Hôm nay sếp đi đúng nhịp. Tôi không ghi tên sếp vào sổ đâu.",
+        "Tôi tập một bài mới, tên là Sếp Đến Muộn. Nhịp chậm, nhưng nghe rất thương.",
+        "Anh Du bắt lỗi nốt, tôi bắt lỗi nhịp. Còn sếp thì chẳng lỗi nào, lạ thật.",
+        "Khúc sáo hay nhất tôi để dành cho sếp. Sếp nghe mà khóc thì tôi cũng ghi vào sổ, sổ kỷ niệm."
+      ],
+      "bios": [
+        "Tiểu Kiều có một cuốn sổ ghi tên người đánh lệch nhịp, riêng Trương Phi chiếm mười hai trang.",
+        "Cô và chị Đại Kiều nhắn tin cho nhau bằng nốt nhạc, ai cầm được điện thoại cũng không đọc nổi."
+      ]
+    },
+    "truong_lieu": {
+      "lines": [
+        "Trương Liêu. Sếp đừng sợ, tôi chỉ đáng sợ với trẻ con Giang Đông.",
+        "Hôm nay tôi dỗ được ba đứa nín khóc. Phụ huynh chấm năm sao, sếp xem thử.",
+        "Sếp mất ngủ à? Tôi đọc tên mình cho sếp nghe, hiệu quả hơn hát ru.",
+        "Sếp biết không, tôi rất thích trẻ con. Chỉ là chúng nó chưa biết thôi.",
+        "Cả Giang Đông sợ tôi, riêng sếp thì không. Vậy mới biết sếp là người nhà."
+      ],
+      "bios": [
+        "Trương Liêu có một tủ kẹo to ở doanh trại, toàn để dành cho trẻ con, nhưng chưa đứa nào dám tới lấy.",
+        "Ông tập cười hiền trước gương mỗi tối, tới giờ chỉ có con mèo nhà là tin ông hiền thật."
+      ]
+    },
+    "luc_ton": {
+      "lines": [
+        "Chào sếp, em là Lục Tốn, thực tập sinh. Vâng, vẫn đang thực tập.",
+        "Sếp giao việc gì em cũng làm. Trừ pha cà phê, lần trước em làm cháy bếp.",
+        "Sếp là người đầu tiên đọc hết hồ sơ của em. Kể cả trang có trận hỏa công.",
+        "Sếp ơi, em lên chính thức chưa ạ? Không cần đâu, sếp nhớ tên em là vui rồi.",
+        "Người ta coi thường em cả đời, riêng sếp thì tin. Em thắp sáng bảy trăm dặm đường về cho sếp."
+      ],
+      "bios": [
+        "Lục Tốn có một cái bật lửa khắc chữ Thực Tập Sinh, quà đồng nghiệp tặng sau trận Di Lăng.",
+        "Anh viết nhật ký mỗi tối, dòng đầu luôn là hôm nay lại bị gọi là cậu bé, dòng cuối là kệ đi."
+      ]
+    },
+    "ma_toc": {
+      "lines": [
+        "Chào sếp, Mã Tốc đây. Binh thư tôi thuộc làu, chỉ có chọn chỗ là hơi kém.",
+        "Sếp định đóng trại ở đâu? Đừng hỏi tôi, cứ chọn ngược với ý tôi là được.",
+        "Hôm nay tôi đi leo núi. Chỉ leo thôi, không đóng quân, sếp yên tâm.",
+        "Sếp là người duy nhất không nhắc chuyện cái núi. Tôi ghi ơn cả đời.",
+        "Nếu được chọn lại chỗ đứng, tôi chọn đứng cạnh sếp. Chỗ này chắc chắn có nước."
+      ],
+      "bios": [
+        "Mã Tốc lưu cả trăm tấm ảnh núi đẹp trong máy, ai hỏi thì ông bảo ảnh đó của người khác gửi.",
+        "Ông học lại toàn bộ binh thư, lần này gạch chân thật đậm một dòng: đóng quân gần nguồn nước."
+      ]
+    },
+    "duong_tang": {
+      "lines": [
+        "A Di Đà Phật, chào sếp. Bần tăng xin nói đôi lời, chỉ khoảng một tiếng thôi.",
+        "Hôm nay bần tăng nói ngắn được một câu. Câu đó là chào sếp. Rất mừng.",
+        "Sếp ăn chay với bần tăng một bữa nhé? Bát Giới hứa tới, nhưng mang theo đồ ăn riêng.",
+        "Nói thật với sếp, bần tăng biết đường đi Tây Thiên. Chỉ là thích đi bộ ngắm cảnh.",
+        "Tám mươi mốt nạn bần tăng vượt được nhờ học trò. Nạn thứ tám mươi hai là xa sếp, mong đừng gặp."
+      ],
+      "bios": [
+        "Đường Tăng ghi âm lại mọi bài giảng của mình, tổng cộng đủ nghe liền ba năm không lặp bài nào.",
+        "Thầy sợ chuột hơn sợ yêu quái, vì yêu quái còn chịu nghe giảng, chuột thì chạy mất."
+      ]
+    },
+    "tru_bat_gioi": {
+      "lines": [
+        "Sếp à? Chào sếp. Sếp có mang theo gì ăn không, hỏi xã giao thôi.",
+        "Treo máy cùng tôi một lát không sếp? Đây là thiền, không phải lười.",
+        "Hôm nay tôi chia cho sếp nửa cái bánh bao. Nửa to hơn đấy, sếp nhớ cho.",
+        "Sếp ơi, sư huynh mắng tôi suốt, chỉ sếp là khen. Tôi định giảm cân để báo đáp, từ mai.",
+        "Cả đời tôi chỉ nghĩ tới ăn, giờ nghĩ thêm tới sếp. Hai thứ đó tôi không bỏ được."
+      ],
+      "bios": [
+        "Trư Bát Giới giấu đồ ăn vặt ở chín chỗ trong hành lý, Sa Tăng biết tám chỗ và lặng lẽ không nói.",
+        "Hồi còn trên trời ông từng gửi thư lên cung trăng, tới giờ chỉ nhận được thư trả lời tự động báo đang trực đêm."
+      ]
+    },
+    "ton_ngo_khong": {
+      "lines": [
+        "Lão Tôn chào sếp. Sếp có việc gì khó không? Việc dễ thì đừng gọi.",
+        "Hôm nay lão Tôn chỉ phá có một thứ. Là kỷ lục tăng ca, không tính.",
+        "Sếp cần gì, lão Tôn nhổ một sợi lông biến ra luôn. Trừ tiền lương, phép đó không có.",
+        "Vòng kim cô trên đầu nặng thật, nhưng sếp chưa niệm chú lần nào. Lão Tôn ghi nhận.",
+        "Mười vạn tám nghìn dặm lão Tôn lộn một cái là tới. Nhưng ở cạnh sếp thì lão chẳng muốn đi đâu."
+      ],
+      "bios": [
+        "Tôn Ngộ Không cất Kim Cô Bổng trong tai, mỗi lần đeo tai nghe bị cộm lại phải thu gậy nhỏ hơn nữa.",
+        "Hoa Quả Sơn có một nhóm chat của cả đàn khỉ, ông là quản trị viên và đã tắt thông báo năm trăm năm."
+      ]
+    },
+    "na_tra": {
+      "lines": [
+        "Na Tra đây. Sếp giao việc gì? Tôi nhận ba việc, lương một suất cũng được.",
+        "Sếp nhìn ba cái đầu của tôi đi, đầu nào cũng chào sếp, mỗi đầu một kiểu.",
+        "Hôm nay tôi cho một tay nghỉ phép. Năm tay còn lại vẫn làm đủ việc.",
+        "Bánh xe lửa của tôi chạy nhanh lắm, nhưng sếp gọi là tôi phanh ngay. Phanh còn mới.",
+        "Sếp là người đầu tiên bảo tôi nghỉ đi. Ba cái đầu của tôi cùng gật, lần đầu đồng ý với nhau."
+      ],
+      "bios": [
+        "Na Tra có sáu cái tay nhưng vẫn hay quên ví, vì tay nào cũng tưởng tay kia đã cầm.",
+        "Cậu vẫn giữ vòng Càn Khôn từ hồi bé, ai hỏi thì bảo là đồ kỷ niệm, thật ra là để gãi lưng."
+      ]
+    },
+    "nhi_lang_than": {
+      "lines": [
+        "Nhị Lang Thần. Bảy mươi ba phép biến hóa. Hơn con khỉ một phép, sếp ghi nhớ giùm.",
+        "Hôm nay tôi không nhắc chuyện con khỉ. À, vừa nhắc rồi.",
+        "Con mắt thứ ba của tôi thấy sếp đang mệt. Nghỉ chút đi, để tôi canh.",
+        "Hao Thiên Khuyển quý sếp lắm, nó sủa ai cũng được trừ sếp. Đó là khen đấy.",
+        "Phép thứ bảy mươi ba là gì, chỉ sếp được biết: là biết quý người tốt với mình."
+      ],
+      "bios": [
+        "Nhị Lang Thần đeo kính râm ba tròng, tròng giữa đặt làm riêng, đắt hơn hai tròng kia cộng lại.",
+        "Ông dắt Hao Thiên Khuyển đi dạo mỗi sáng, nhưng toàn bị con chó dắt ngược về phía hàng bánh nướng."
+      ]
+    },
+    "bach_cot_tinh": {
+      "lines": [
+        "Chào sếp. Đây là nick chính, sếp đừng nhầm với hai nick kia.",
+        "Hôm nay tôi lên nick phụ số hai để chào sếp, nick đó lịch sự hơn.",
+        "Sếp nhận ra tôi giữa ba bản rồi đấy. Sếp có hỏa nhãn kim tinh à?",
+        "Tôi xóa bớt một nick phụ rồi. Với sếp thì không cần diễn nhiều thế.",
+        "Ba lần biến hóa chưa lần nào thật lòng. Riêng câu này thì thật: tôi quý sếp."
+      ],
+      "bios": [
+        "Bạch Cốt Tinh có ba tủ quần áo cho ba nick, giặt riêng ba máy, phơi riêng ba dây.",
+        "Bà sợ nhất gặp con khỉ lúc mới ngủ dậy, vì khi đó chính bà cũng không biết mình đang ở nick nào."
+      ]
+    },
+    "khuong_tu_nha": {
+      "lines": [
+        "Lão Khương chào sếp. Sếp đi câu không? Lưỡi câu thẳng, cá tự nguyện.",
+        "Tôi tám mươi tuổi mới đi làm, nên sếp đừng vội, chuyện gì cũng chưa muộn.",
+        "Hôm nay Phong Thần Bảng của tôi không có tên sếp. Tên sếp ở trang danh dự.",
+        "Sếp biết không, tôi câu bằng lưỡi thẳng vì sợ cá đau. Đừng kể ai nhé.",
+        "Cả đời tôi ngồi đợi đúng người tới. Đợi tám mươi năm, nhưng là sếp thì đáng đợi."
+      ],
+      "bios": [
+        "Khương Tử Nha nuôi một con cá trong cái hồ nhỏ sau nhà, nó là con duy nhất từng cắn lưỡi câu thẳng của ông.",
+        "Ông viết tên mọi người vào Phong Thần Bảng bằng bút chì, để còn tẩy đi khi họ xin lỗi."
+      ]
+    },
+    "hong_hai_nhi": {
+      "lines": [
+        "Ê sếp. Con nhà có tiếng đây, nhưng thành tích là tự đốt ra nhé.",
+        "Bố gọi tôi về ăn cơm. Tôi bảo đang họp với sếp, nghe oai hơn.",
+        "Sếp lạnh không? Tôi phun một hơi lửa sưởi cho, nhỏ thôi, thật nhỏ.",
+        "Sếp ơi, đừng kể với bố là tôi được khen. Ông ấy sẽ khoe cả Hỏa Diệm Sơn.",
+        "Ở nhà lúc nào cũng ồn, ở cạnh sếp mới thấy yên. Lửa của tôi từ giờ để sưởi cho sếp."
+      ],
+      "bios": [
+        "Hồng Hài Nhi sợ đúng một thứ là bài tập về nhà, vì giấy cứ cháy trước khi cậu viết xong.",
+        "Cậu giấu một con gấu bông chống cháy dưới gối, quà mẹ tặng, ai nhìn thấy là cậu lườm cho đỏ mặt."
+      ]
+    },
+    "nguu_ma_vuong": {
+      "lines": [
+        "Ngưu Ma Vương, trưởng phòng hàng trước. Sếp cần húc ai cứ nói.",
+        "Sếp nhắn giùm bà nhà tôi là tôi đang làm việc. Thật đấy, có sếp làm chứng.",
+        "Da tôi dày, nhưng lòng thì mỏng. Sếp khen một câu là tôi cảm động.",
+        "Hồi trước tôi kết nghĩa với con khỉ. Giờ muốn kết nghĩa thêm với sếp, sếp hiền hơn.",
+        "Cả đời tôi húc mà không biết lùi. Vì sếp, tôi học được lùi một bước nhường đường."
+      ],
+      "bios": [
+        "Ngưu Ma Vương vào quán nào cũng gọi món chay, vì gọi món bò thì ông thấy kỳ kỳ.",
+        "Ông có một cuốn sổ ghi ngày kỷ niệm với vợ, viết chữ thật to vì sợ quên, vậy mà vẫn quên."
+      ]
+    },
+    "thai_thuong_lao_quan": {
+      "lines": [
+        "Lão Quân chào sếp. Phòng nghiên cứu luôn mở, nhưng đừng sờ vào lò.",
+        "Hôm nay kim đan hao hụt hai viên. Sếp có thấy con khỉ nào đi qua không?",
+        "Lò bát quái của tôi giờ dùng để nướng khoai. Sếp ăn thử một củ nhé.",
+        "Sếp đừng nói với ai, tôi luyện đan toàn ra kẹo. Ngon, nhưng không tác dụng gì.",
+        "Tiên đan trường sinh tôi chưa luyện xong, nhưng có sếp thì ngày nào cũng thấy trẻ ra."
+      ],
+      "bios": [
+        "Thái Thượng Lão Quân cưỡi trâu xanh đi làm, trâu đi chậm nên ông chưa bao giờ đúng giờ mà vẫn có lý do.",
+        "Ông có một cuốn sổ hao hụt kim đan, cột lý do lần nào cũng ghi đúng một chữ: khỉ."
+      ]
+    },
+    "sa_tang": {
+      "lines": [
+        "Chào sếp. Sư phụ bị bắt rồi. À không, hôm nay chưa, tôi quen miệng.",
+        "Hành lý của cả đoàn tôi gánh. Sếp có gì nặng cứ đưa thêm.",
+        "Hôm nay sư phụ không bị bắt, tôi rảnh nên ghé chào sếp lâu hơn.",
+        "Sếp là người đầu tiên hỏi tôi có mệt không. Tôi phải đặt gánh xuống để nghĩ.",
+        "Tôi ít nói, ai cũng quên tôi. Vậy mà sếp nhớ. Sư phụ bị bắt tôi cũng không bỏ sếp."
+      ],
+      "bios": [
+        "Sa Tăng tự làm một bảng chấm công, đếm số lần sư phụ bị bắt, tới giờ đã sang tập thứ ba.",
+        "Đêm nào ông cũng đếm lại hành lý rồi mới ngủ, có hôm thừa một món, hóa ra Bát Giới đang nằm ngủ trên đống đồ."
+      ]
+    },
+    "tho_dia": {
+      "lines": [
+        "Thổ Địa chào sếp. Sếp lạc đường à? Tôi thuộc hết bản đồ.",
+        "Hôm nay không ai gõ gậy gọi tôi lên. Tôi tự lên, để chào sếp.",
+        "Sếp muốn đi đâu, tôi chỉ đường tắt. Đường này chỉ người quen mới biết.",
+        "Ở dưới đất lâu, tôi quen nói chuyện với giun. Sếp là người đầu tiên chịu nghe tôi lâu thế.",
+        "Đất này rộng, nhưng chỗ tôi muốn giữ nhất là chỗ sếp đứng. Có ai đụng vào là tôi biết."
+      ],
+      "bios": [
+        "Thổ Địa đội một cái mũ có lót đệm, vì chui lên chui xuống nhiều quá nên đã cụng đầu mấy trăm lần.",
+        "Ông thuộc mọi con đường nhưng đi đâu cũng muộn, vì gặp ai cũng dừng lại hỏi han chuyện nhà."
+      ]
+    },
+    "bach_long_ma": {
+      "lines": [
+        "Chào sếp. Tôi là rồng, chỉ làm thêm nghề chở người. Nhớ cho.",
+        "Sếp cần đưa đón không? Tôi chạy êm, chỉ hơi dỗi khi bị gọi là ngựa.",
+        "Hôm nay tôi hóa lại rồng mười phút. Sếp có thấy không? Đẹp chứ?",
+        "Sếp ngồi lên lưng tôi thì được, người khác thì không. Đây là đặc quyền.",
+        "Cha tôi là Long Vương, nhưng người tôi muốn chở suốt đời là sếp. Rồng làm thêm cũng có lòng."
+      ],
+      "bios": [
+        "Bạch Long Mã giữ một tấm ảnh hồi còn là rồng trong ví, ai hỏi đường là cậu khoe ảnh trước rồi mới chỉ.",
+        "Cậu ăn cỏ cho đúng vai, nhưng đêm nào cũng lén ra suối bắt cá, rồng thì vẫn là rồng."
+      ]
+    },
+    "dat_ky": {
+      "lines": [
+        "Chào sếp. Kênh của tôi đang đông khách, sếp xếp hàng giúp nhé.",
+        "Khương Tử Nha vừa báo cáo kênh tôi lần thứ một trăm. Sếp có định báo cáo không?",
+        "Hôm nay tôi tắt bình luận để nói chuyện riêng với sếp. Hiếm lắm đấy.",
+        "Chín cái đuôi của tôi, tám cái để quay video. Một cái để quạt cho sếp.",
+        "Cả thiên hạ mê tôi vì phép, chỉ sếp là quý tôi vì tôi. Câu này không có phép gì đâu."
+      ],
+      "bios": [
+        "Đát Kỷ chải chín cái đuôi mỗi sáng mất đúng một tiếng, nên lịch họp buổi sáng của nàng luôn bắt đầu muộn.",
+        "Nàng có một nick ẩn danh chuyên vào kênh của Khương Tử Nha bấm thích, ông lão chưa bao giờ biết."
+      ]
+    },
+    "luc_nhi_mi_hau": {
+      "lines": [
+        "Chào sếp. Hàng chính hãng, bản gốc. Tôi, không phải con khỉ kia.",
+        "Sếp xem cây gậy này, giống y bản thật, chỉ khác cái tem.",
+        "Sáu tai tôi nghe được sếp nói trước khi sếp mở miệng. Sếp định khen tôi đúng không?",
+        "Nói nhỏ sếp nghe, đôi khi tôi cũng không chắc mình là bản gốc hay bản sao.",
+        "Cả đời tôi làm bản sao của người khác. Ở cạnh sếp, lần đầu tôi thấy mình là chính mình."
+      ],
+      "bios": [
+        "Lục Nhĩ Mi Hầu nghe được tiếng ngáy của cả server, đêm nào cũng bịt được bốn tai, hai tai còn lại đành chịu.",
+        "Hắn có một hộp tem chính hãng tự in, dán lên mọi thứ, kể cả hộp cơm trưa."
+      ]
+    },
+    "thiet_phien_cong_chua": {
+      "lines": [
+        "Chào sếp. Quạt không cho mượn. Hỏi để làm gì thì cũng không cho.",
+        "Lão Ngưu nhà tôi có làm chỗ sếp không? Nhắn ông ấy về ăn cơm giùm.",
+        "Hôm nay tôi nấu dư một suất. Sếp ăn đi, chồng tôi còn treo máy ở đâu chưa về.",
+        "Quạt này sếp được mượn một lần. Chỉ một lần, và nhớ trả đúng hạn.",
+        "Cả đời tôi không cho ai mượn quạt. Sếp thì khác, sếp mượn gì tôi cũng đưa, trừ chồng."
+      ],
+      "bios": [
+        "Thiết Phiến Công Chúa dùng quạt ba tiêu để phơi đồ, một cái là khô, hai cái là quần áo bay sang Hỏa Diệm Sơn.",
+        "Nàng giữ một cuốn sổ ghi những ngày chồng về nhà ăn cơm, sổ rất mỏng nhưng nàng vẫn giữ cẩn thận."
+      ]
+    },
+    "tieu_yeu_tuan_nui": {
+      "lines": [
+        "Báo cáo sếp, ca tuần ổn, không có gì lạ. Có sếp là lạ nhất.",
+        "Hôm nay tôi tuần ba mươi ải, gõ thanh la tới mỏi tay. Sếp nghe có hay không?",
+        "Đại vương không biết tên tôi. Sếp thì biết. Tôi xúc động gõ thêm một hồi.",
+        "Ca đêm lạnh lắm sếp ạ, nhưng nghĩ tới sếp đang ngủ ngon là tôi đi tuần vui hơn.",
+        "Tôi là yêu cấp thấp nhất núi, nhưng được sếp coi là người nhà. Tôi tuần cả đời cho sếp."
+      ],
+      "bios": [
+        "Tiểu Yêu Tuần Núi khắc tên mình sau mặt thanh la, vì sợ không ai nhớ.",
+        "Cậu mơ một ngày được lên yêu quái cấp trung, có ghế ngồi và được nghỉ trưa đủ nửa tiếng."
+      ]
+    },
+    "hang_nga": {
+      "lines": [
+        "Chào sếp. Tôi trực đêm, ban ngày hơi buồn ngủ, sếp thông cảm.",
+        "Trăng tròn đúng lịch, lương thì chưa. Sếp có lịch trả lương không?",
+        "Thỏ Ngọc giã cho sếp một mẻ thuốc, vị bạc hà. Nó tự chọn vị đấy.",
+        "Gốc đa bên cạnh có chú Cuội. Chú bảo quen sếp từ lâu, tôi biết chú nói dối nhưng vẫn vui.",
+        "Cung trăng xa và lạnh lắm. Từ khi có sếp, đêm trực nào tôi cũng thấy ấm hơn."
+      ],
+      "bios": [
+        "Hằng Nga đặt báo thức lúc trăng lên, nhưng Thỏ Ngọc hay tắt đi vì muốn nàng ngủ thêm năm phút.",
+        "Nàng trồng một chậu rau thơm trên cung trăng, rau mọc chậm vì đất ít, Thỏ Ngọc ăn nhanh vì thích."
+      ]
+    },
+    "than_cong_bao": {
+      "lines": [
+        "Đạo hữu xin dừng bước. À, sếp đấy à. Sếp cũng xin dừng bước.",
+        "Sếp có muốn vào tuyến dưới của tôi không? Hoa hồng hậu hĩnh.",
+        "Tôi vừa lên hạng kim cương trong hệ thống. Sếp mừng cho tôi một câu được không?",
+        "Nói thật sếp, tôi mời ai cũng bị từ chối. Sếp từ chối mà vẫn ở lại nghe, tôi nhớ ơn.",
+        "Cả đời tôi bảo người ta dừng bước. Riêng sếp, tôi mong sếp cứ đi, và cho tôi đi cùng."
+      ],
+      "bios": [
+        "Thân Công Báo nhét danh thiếp trong mọi túi áo, có lần phát cho cả cái cây vì tưởng là đạo hữu.",
+        "Tuyến dưới của hắn hiện có đúng hai người, một là con hạc, hai là chính hắn bằng nick phụ."
+      ]
+    },
+    "thai_bach_kim_tinh": {
+      "lines": [
+        "Thái Bạch Kim Tinh, phòng nhân sự. Sếp ký giúp tôi tờ thư mời này.",
+        "Hôm nay tôi tuyển được ba người. Ô mức lương vẫn để trống, thỏa thuận sau.",
+        "Sếp thấy chức Bật Mã Ôn hợp với ai không? Tôi còn trống một ghế.",
+        "Tôi làm tuyển dụng nghìn năm, sếp là người đầu tiên tôi không muốn mời đi đâu khác.",
+        "Ai tôi cũng mời thử việc. Riêng sếp, tôi xin được thử việc làm người nhà, lương thỏa thuận."
+      ],
+      "bios": [
+        "Thái Bạch Kim Tinh vẫn giữ một tập thư mời in sẵn từ thời Ngộ Không, tới giờ dùng chưa hết.",
+        "Ông hiền tới mức từng mời cả con yêu quái đang đánh mình vào làm, và nó đồng ý luôn."
+      ]
+    },
+    "vo_tong": {
+      "lines": [
+        "Võ Tòng. Sếp có rượu không? Không có cũng được, tôi không say đâu.",
+        "Hôm nay tôi gặp một con mèo to, suýt nhầm. May mà nó chạy trước.",
+        "Mười tám bát rượu là chuyện cũ. Giờ tôi uống trà với sếp, ba chén là đủ.",
+        "Sếp đừng sợ tôi, chưa say thì tôi hiền lắm. Mà ngồi với sếp thì tôi chẳng cần say.",
+        "Tay không tôi đánh được hổ, nhưng không đánh được nỗi nhớ anh em. Có sếp rồi, tôi đỡ nhớ."
+      ],
+      "bios": [
+        "Võ Tòng trải một tấm thảm da hổ ở nhà, ai hỏi là kể chuyện đánh hổ, thật ra ông mua ở chợ phiên.",
+        "Ông làm bánh nướng rất khéo, công thức học từ người anh cả, nhưng chỉ làm lúc không ai nhìn."
+      ]
+    },
+    "lo_tri_tham": {
+      "lines": [
+        "Lỗ Trí Thâm chào sếp! Sân nhà sếp có cây nào cần nhổ không?",
+        "Hôm nay tôi chưa nhổ cây nào. Chỉ nhổ nhầm một cột cờ.",
+        "Sếp uống trà không? Tôi pha bằng ấm to, to cỡ cái chuông chùa.",
+        "Tôi ồn ào, nhưng sếp không chê. Thôi thì cây trong sân sếp tôi để yên hết.",
+        "Ai làm khó sếp thì cứ chỉ tôi cái cây gần nhất. Nhổ xong tôi trồng lại, vì sếp là người tử tế."
+      ],
+      "bios": [
+        "Lỗ Trí Thâm có một vườn cây nhỏ, toàn cây ông từng nhổ rồi thấy áy náy nên mang về trồng lại.",
+        "Ông ngáy to tới mức cả chùa tỉnh dậy sớm, ai cũng tưởng chuông báo giờ đã đánh."
+      ]
+    },
+    "lam_xung": {
+      "lines": [
+        "Lâm Xung, giáo đầu cũ. Sếp đối xử thế nào thì tôi nhịn thế ấy, nhưng có hạn thôi.",
+        "Sếp đừng hẹn tôi vào đêm tuyết. Tôi có kỷ niệm không vui.",
+        "Hôm nay sếp không giao việc oan nào. Tôi ghi vào sổ những điều tốt.",
+        "Sếp cũ hãm hại tôi, sếp mới thì mời tôi trà. Tôi hơi khó quen, nhưng đang tập.",
+        "Cả đời tôi nhịn sếp. Giờ gặp được sếp không cần nhịn, tôi muốn ở lại lâu thật lâu."
+      ],
+      "bios": [
+        "Lâm Xung giữ một cái áo bông cũ từ đêm tuyết miếu Sơn Thần, mùa đông nào cũng giặt rồi phơi rất cẩn thận.",
+        "Ông dạy võ miễn phí cho trẻ con trong trại, chỉ có một điều kiện là phải lễ phép với người lớn."
+      ]
+    },
+    "ngo_dung": {
+      "lines": [
+        "Ngô Dụng, quân sư Lương Sơn. Không phải Khổng Minh. Sếp ghi chú giùm.",
+        "Hôm nay có ba người gọi tôi là Khổng Minh. Sếp gọi đúng tên, tôi cảm ơn.",
+        "Quạt lông của tôi là tôi mua trước, sếp nhé. Ông kia mới là người bắt chước.",
+        "Tôi bày kế cả đời, kế hay nhất là giữ sếp ở lại đội. Đùa thôi, sếp tự ở lại đấy chứ.",
+        "Người ta nhớ tôi vì giống người khác. Sếp nhớ tôi vì tôi là Ngô Dụng. Thế là đủ."
+      ],
+      "bios": [
+        "Ngô Dụng từng đi dạy học trước khi lên núi, học trò cũ gặp lại vẫn đòi ông chấm bài.",
+        "Ông có hai cái quạt, một cái để phẩy, một cái để che mặt mỗi khi bị gọi nhầm tên."
+      ]
+    },
+    "yen_thanh": {
+      "lines": [
+        "Chào sếp, Yến Thanh đây. Thổi sáo, bắn nỏ hay đấu vật? Việc gì tôi cũng biết một chút.",
+        "Hôm nay tôi học thêm một tài lẻ: pha trà. Sếp uống thử chén đầu.",
+        "Hồ sơ của tôi dài thêm một trang. Trang đó ghi: được sếp khen.",
+        "Tôi biết nhiều nghề, nhưng nghề làm người thân của sếp thì mới học. Học nhanh lắm.",
+        "Ai cũng nghĩ tôi giỏi đủ thứ. Chỉ sếp biết tôi giỏi nhất là ở lại. Tôi ở đây, sếp."
+      ],
+      "bios": [
+        "Yến Thanh có hình xăm hoa rất đẹp sau lưng, nhưng anh ngại khoe nên toàn mặc áo cổ cao.",
+        "Anh viết một bản danh sách tài lẻ, dòng cuối ghi mục tiêu: học cách ngồi yên năm phút."
+      ]
+    },
+    "ly_quy": {
+      "lines": [
+        "Lý Quỳ! Sếp! Đánh ai? Nói nhanh!",
+        "Sếp đưa tôi bản kế hoạch à? Tôi nhận. Tôi chưa mở, nhưng tôi nhận.",
+        "Hôm nay tôi đọc được nửa trang kế hoạch. Sếp thấy tôi tiến bộ chưa!",
+        "Tôi không giỏi nghĩ, nhưng sếp nghĩ hộ tôi rồi. Sếp chỉ đâu tôi xông đó.",
+        "Đại ca dặn tôi bớt nóng. Với sếp tôi không nóng, tôi chỉ thấy ấm. Lạ thật!"
+      ],
+      "bios": [
+        "Lý Quỳ rất thương mẹ, lần nào về quê cũng cõng mẹ đi một vòng làng, hai cái búa thì để ở nhà.",
+        "Anh sợ nước, ai rủ đi thuyền là anh tìm cớ đi bộ đường vòng, kể cả khi vòng mất ba ngày."
+      ]
+    },
+    "hoa_vinh": {
+      "lines": [
+        "Hoa Vinh chào sếp. Tôi nhắm con nhạn thứ ba, còn hạn nộp báo cáo thì hơi trượt.",
+        "Hôm nay tôi nộp báo cáo đúng hạn. Sếp đừng ngạc nhiên quá, tôi cũng ngạc nhiên.",
+        "Sếp chỉ một mục tiêu đi, tôi bắn trúng ngay. Hạn nộp thì xin thêm một ngày.",
+        "Mũi tên tôi chưa trượt lần nào. Riêng lần đầu sếp cười với tôi, tôi lúng túng bắn trượt.",
+        "Tôi nhắm cái gì cũng trúng. Lần này tôi nhắm ở lại bên sếp lâu dài, chắc cũng trúng."
+      ],
+      "bios": [
+        "Hoa Vinh tập bắn mỗi sáng, nhạn trong vùng đã quen mặt ông, cứ thấy là bay xếp hàng tránh.",
+        "Ông dán lịch nhắc hạn nộp báo cáo lên cánh cung, tới giờ vẫn chưa đọc lần nào."
+      ]
+    },
+    "tong_giang": {
+      "lines": [
+        "Tống Giang chào sếp. Có giấy chiêu an nào cần ký không, tôi ký đẹp lắm.",
+        "Hôm nay tôi giúp được năm người đúng lúc. Người thứ sáu là sếp, xin mời.",
+        "Sếp có đói không? Tôi mời. Tôi mời tất cả mọi người, quen rồi.",
+        "Sếp ơi, ghế trại chủ tôi mời Lư huynh mãi không nhận. Hay sếp ngồi thử?",
+        "Cả đời tôi giúp người đúng lúc. Lúc tôi cần nhất thì có sếp. Ân này tôi xin ghi nhớ."
+      ],
+      "bios": [
+        "Tống Giang có một quyển sổ ghi tên những ai từng mời mình ăn, nhưng chưa dùng bao giờ vì ông luôn trả tiền trước.",
+        "Chữ ký của ông có ba phiên bản: cho giấy tờ thường, cho giấy chiêu an và cho giấy mời ăn tiệc."
+      ]
+    },
+    "cong_ton_thang": {
+      "lines": [
+        "Công Tôn Thắng chào sếp. Dự báo hôm nay: nắng. Độ tin cậy ba phần mười.",
+        "Sếp mang ô theo nhé. Tôi dự báo nắng, nên khả năng cao là mưa.",
+        "Hôm nay tôi gọi gió đúng giờ. Gió tới muộn năm phút, nhưng vẫn tới.",
+        "Sếp là người duy nhất tin dự báo của tôi. Ba phần mười đúng ấy, tôi dành hết cho sếp.",
+        "Trời đổi thất thường, sếp thì không. Có sếp tôi chẳng cần xem sao vẫn biết ngày mai đẹp."
+      ],
+      "bios": [
+        "Công Tôn Thắng có một cuốn sổ ghi những lần dự báo đúng, sổ mỏng tới mức ông dùng làm thẻ đánh dấu sách.",
+        "Ông về quê thăm mẹ rất đều, lần nào đi cũng bảo trời sẽ nắng, và lần nào về cũng ướt."
+      ]
+    },
+    "thoi_thien": {
+      "lines": [
+        "Thời Thiên chào sếp. Đồ sếp để quên đâu tôi giữ hộ, không mất đâu.",
+        "Sếp có thấy mất cái bút không? Tôi đang giữ hộ, trả lại đây.",
+        "Hôm nay tôi không giữ hộ ai cái gì. Tay hơi buồn, nhưng tôi kìm được.",
+        "Chuyện con gà năm ấy, sếp đừng nhắc. Nó tự đi theo tôi, tôi thề.",
+        "Cả đời tôi cầm nhầm đồ người khác. Tình anh em với sếp là thứ đầu tiên tôi giữ mà không cần lén."
+      ],
+      "bios": [
+        "Thời Thiên có một hộp đồ thất lạc, trong đó có cả cái mũ của Tống Giang, ông ấy vẫn chưa biết.",
+        "Anh nuôi một con gà trống ở trại, đặt tên là Lời Xin Lỗi, sáng nào cũng gáy đúng giờ."
+      ]
+    },
+    "ton_nhi_nuong": {
+      "lines": [
+        "Tôn Nhị Nương, quán bánh bao dốc Thập Tự. Sếp ăn thử. Đừng hỏi nhân.",
+        "Hôm nay tôi đổi công thức. Vẫn không nói nhân gì, nhưng thơm hơn.",
+        "Sếp ăn bánh bao của tôi ba lần rồi mà vẫn khỏe. Sếp đúng là người hiếm.",
+        "Nói riêng sếp, nhân là thịt heo băm với nấm hương. Đừng nói ra, mất bí ẩn của quán.",
+        "Ai tới quán tôi cũng run. Sếp tới thì ngồi lâu, ăn hết, còn khen. Từ nay quán này là của sếp."
+      ],
+      "bios": [
+        "Tôn Nhị Nương nấu món chay rất giỏi, nhưng chẳng ai dám thử vì quán đã nổi tiếng theo kiểu khác.",
+        "Bà nhớ tên từng khách quen và món họ hay gọi, khách quen lâu nhất là Võ Tòng, người đầu tiên dám ăn hết."
+      ]
+    },
+    "co_dai_tau": {
+      "lines": [
+        "Cố Đại Tẩu. Qua ải thì gọi một món. Sếp cũng vậy.",
+        "Sếp gọi rượu hay trà? Gọi trà thì tôi nhìn sếp lâu hơn một chút.",
+        "Hôm nay quán đông, nhưng ghế của sếp tôi vẫn giữ, không ai được ngồi.",
+        "Tôi khỏe hơn khối hảo hán, nhưng được sếp hỏi han là tôi cũng mềm lòng.",
+        "Quán này mở cho cả Lương Sơn, nhưng từ giờ có một bàn ghi tên sếp. Ăn bao nhiêu tôi đãi."
+      ],
+      "bios": [
+        "Cố Đại Tẩu bưng một lúc mười bát canh không đổ giọt nào, bí quyết là không bao giờ nhìn xuống.",
+        "Bà có một sổ ghi nợ của khách, ai thật sự khó khăn thì bà xé trang đó đi và bảo là chuột gặm."
+      ]
+    },
+    "lu_tuan_nghia": {
+      "lines": [
+        "Lư Tuấn Nghĩa chào sếp. Nếu sếp tới mời làm trại chủ thì xin từ chối trước.",
+        "Hôm nay Tống huynh mời tôi lần thứ một trăm lẻ chín. Tôi vẫn giữ phong độ từ chối.",
+        "Sếp đừng gửi thơ cho tôi, tôi bị lừa một lần bằng thơ rồi.",
+        "Tôi không thích ghế cao, chỉ thích chỗ có người đáng tin. Chỗ sếp là được.",
+        "Ghế trại chủ tôi từ chối cả trăm lần. Ghế cạnh sếp thì tôi ngồi luôn, không cần mời."
+      ],
+      "bios": [
+        "Lư Tuấn Nghĩa có một tập thư từ chối viết sẵn, chỉ cần điền ngày, Tống Giang đã nhận gần đủ cả tập.",
+        "Ông đánh côn giỏi nhất Hà Bắc, nhưng ở nhà thì thua Yến Thanh mọi ván cờ, và thua rất vui."
+      ]
+    },
+    "doi_tong": {
+      "lines": [
+        "Đới Tông, giao hàng hỏa tốc. Sếp chưa đặt mà hàng tới rồi đây.",
+        "Hôm nay tôi chạy tám trăm dặm. Mười dặm cuối là chạy về chào sếp.",
+        "Sếp gửi gì tôi cũng giao. Chỉ đừng gửi kèm thịt nướng, đang buộc bùa tôi phải ăn chay.",
+        "Bùa ở chân giúp tôi chạy nhanh. Nhưng chạy về phía sếp thì không cần bùa.",
+        "Tôi chạy khắp thiên hạ, chỗ nào cũng chỉ ghé qua. Chỗ sếp là nơi tôi muốn dừng lại."
+      ],
+      "bios": [
+        "Đới Tông có lần buộc bùa vào chân rồi quên tháo, đi chợ xong lỡ chạy sang tận huyện bên.",
+        "Ông thèm thịt nướng suốt đời vì bùa bắt ăn chay, hôm nào được nghỉ là ngồi nhìn bếp nướng cho đỡ nhớ."
+      ]
+    },
+    "ho_tam_nuong": {
+      "lines": [
+        "Hỗ Tam Nương. Sếp đứng hàng nào? Đừng đứng hàng sau, tôi kéo lên đấy.",
+        "Hôm nay tôi kéo được bảy người lạc hàng. Sếp không lạc, tôi khen.",
+        "Dây của tôi trói được tướng nhà nghề. Sếp muốn tôi trói ai, nói nhỏ thôi.",
+        "Tôi ít cười, nhưng sếp kể chuyện vui quá. Lần sau báo trước để tôi chuẩn bị.",
+        "Cả đời tôi kéo người khác về hàng. Sếp thì kéo tôi về với đội. Tôi ghi nhớ."
+      ],
+      "bios": [
+        "Hỗ Tam Nương cuộn dây thừng đẹp tới mức thủy quân Lương Sơn xin học, nàng dạy rất nghiêm và chấm điểm từng vòng.",
+        "Nàng nuôi một con ngựa trắng, tối nào cũng chải bờm và kể chuyện trong ngày, con ngựa nghe hết."
+      ]
+    },
+    "an_dao_toan": {
+      "lines": [
+        "An Đạo Toàn, thầy thuốc. Sếp chìa tay ra, tôi bắt mạch thử.",
+        "Mạch sếp ổn, chỉ hơi nhanh. Chắc do vừa mở gacha.",
+        "Hôm nay tôi châm cho Lý Quỳ một kim, anh ấy ngồi yên được năm phút. Kỷ lục.",
+        "Phòng khám của tôi ngay sau quán bánh bao. Bệnh nhân đông, sếp hiểu vì sao rồi đấy.",
+        "Tôi chữa được thân, còn lòng thì phải nhờ người. Ở với sếp, lòng tôi khỏe hẳn."
+      ],
+      "bios": [
+        "An Đạo Toàn quen tay bắt mạch cả người đang chào mình, nên ai bắt tay ông cũng nhận luôn một đơn thuốc.",
+        "Ông sợ kim châm, chuyện này chỉ người nhà biết, vì ông toàn châm cho người khác chứ chưa để ai châm mình."
+      ]
+    },
+    "truong_thanh": {
+      "lines": [
+        "Trương Thanh chào sếp. Chuyên gia ném đá, đúng nghĩa đen.",
+        "Hôm nay tôi ném mười viên, trúng mười. Viên thứ mười một tôi giữ làm kỷ niệm.",
+        "Sếp có bị ai ném đá trên mạng không? Chỉ tôi, tôi ném lại, chính xác.",
+        "Tôi sưu tầm đá đẹp. Viên đẹp nhất tôi tặng sếp, không ném.",
+        "Tôi chưa từng ném trượt, nhưng có một thứ tôi không bao giờ ném đi, là tình anh em với sếp."
+      ],
+      "bios": [
+        "Trương Thanh có một tủ kính trưng đá, viên nào cũng dán nhãn ngày ném và tên người bị trúng.",
+        "Anh từng thi ném thia lia với Hoa Vinh, viên đá nảy chín lần trên mặt nước, Hoa Vinh tự xin thua."
+      ]
+    },
+    "nguy_quan_tu": {
+      "lines": [
+        "Chào sếp. Tôi là minh chủ võ lâm, đạo đức có thừa, sếp cứ tin tôi.",
+        "Hôm nay tôi giúp ba người khi có người nhìn, một người khi không ai nhìn. Sếp tính đi.",
+        "Sếp có đang quay không? Không à? Thôi thì tôi vẫn giúp, coi như tập.",
+        "Nói thật với sếp, tôi diễn mệt lắm. Ở cạnh sếp tôi được nghỉ diễn.",
+        "Cả đời tôi tốt cho người khác xem. Với sếp, tôi tốt thật lòng, không cần ai nhìn."
+      ],
+      "bios": [
+        "Ngụy Quân Tử có một tủ toàn áo trắng, mỗi cái ứng với một kiểu bài phát biểu đạo đức khác nhau.",
+        "Ông lén nuôi một con chó hoang sau núi, ngày nào cũng cho ăn mà chưa kể với ai, vì lúc ấy chẳng có ai nhìn."
+      ]
+    },
+    "kiem_khach_huong_noi": {
+      "lines": [
+        "Chào. Sếp.",
+        "Hôm nay. Trời đẹp.",
+        "Sếp nói. Tôi nghe.",
+        "Đông người. Mệt. Có sếp. Đỡ.",
+        "Hôm nay. Nói nhiều. Vì sếp. Quý sếp lắm."
+      ],
+      "bios": [
+        "Kiếm Khách Hướng Nội có một cuốn nhật ký rất dày, anh viết rất nhiều, chỉ là không bao giờ nói ra.",
+        "Anh nuôi một chậu xương rồng tên là Đồng Đội, ngày nào cũng tâm sự với nó cả tiếng đồng hồ."
+      ]
+    },
+    "lao_dien_nui_sau": {
+      "lines": [
+        "Ai đấy? Sếp à? Lão chửi cả GM đấy, sếp cẩn thận.",
+        "Hôm nay lão luyện công theo lịch mới. Đứng bằng một tay, ăn cơm bằng chân.",
+        "Sếp lên núi chơi với lão không? Lão hứa chửi nhẹ thôi.",
+        "Nói nhỏ sếp, lão chửi cả server vì chẳng ai lên núi thăm. Giờ có sếp lên rồi.",
+        "Lão sống một mình sau núi lâu lắm. Có sếp, lão thấy núi bớt xa, đời bớt điên."
+      ],
+      "bios": [
+        "Lão Điên Núi Sau trồng một luống cà chua rất đẹp, ai tới xin là lão mắng, rồi tặng cả rổ.",
+        "Lão thuộc tên mọi con chim trên núi, sáng nào cũng điểm danh từng con, vắng con nào là lão đi tìm."
+      ]
+    },
+    "bang_chu_an_xin": {
+      "lines": [
+        "Bang chủ Cái Bang chào sếp. Sếp có dư chút gì không? Hỏi theo nghề thôi.",
+        "Hôm nay bang tôi xin được năm cái bánh. Chia cho sếp một cái.",
+        "Cái bát này tôi dùng ba mươi năm rồi. Sếp đừng chê, đồ gia truyền đấy.",
+        "Tôi xin cả đời, nhưng với sếp thì tôi muốn cho. Sếp nhận chút lòng thành đi.",
+        "Cả bang theo tôi vì miếng ăn. Tôi theo sếp vì cái tình. Cái này không xin được đâu."
+      ],
+      "bios": [
+        "Bang Chủ Ăn Xin có một khoản tiết kiệm khá dày, toàn dùng để mua gạo phát cho cả bang mỗi mùa đông.",
+        "Ông nấu nồi cháo ngon nhất giang hồ, nhưng chỉ nấu cho những ai từng chia cơm cho ông lúc khó."
+      ]
+    },
+    "ni_co_nga_mi": {
+      "lines": [
+        "A Di Đà Phật, chào sếp. Tâm tịnh, việc nhiều, sếp cứ giao.",
+        "Hôm nay gặp ba lỗi game, lỗi nào cũng tự lặng. Sếp đừng lo.",
+        "Sếp đang nóng giận à? Ngồi xuống uống chén trà, rồi hẵng đánh tiếp.",
+        "Sư phụ dạy giữ tâm như nước. Nói riêng sếp, có hôm nước cũng sôi.",
+        "Tôi giữ tâm tịnh giữa đủ loại ồn. Riêng chỗ có sếp, lòng tôi tự an, khỏi phải giữ."
+      ],
+      "bios": [
+        "Ni Cô Nga Mi tưới cây trong chùa mỗi sáng, cây nào yếu cô đặt tên để dỗ, giờ cả vườn cây đều có tên.",
+        "Cô rất thích đồ ngọt, trong tay áo lúc nào cũng có gói kẹo lạc, ai buồn là cô chia một viên."
+      ]
+    },
+    "cong_tu_si_tinh": {
+      "lines": [
+        "Chào sếp. Tôi đang chờ một người, sếp đứng tránh tầm nhìn giúp nhé.",
+        "Hôm nay là ngày thứ ba nghìn sáu trăm tôi chờ. Sếp ghé chơi cho đỡ buồn.",
+        "Sếp có người thương chưa? Tôi có sẵn mười bài thơ, cho sếp mượn một bài.",
+        "Chờ lâu quá tôi quên cả mặt người ta rồi. Sếp đừng kể ai, giữ thể diện cho tôi.",
+        "Tôi chờ mười năm một người chưa tới. Hóa ra người hay ghé thăm tôi nhất là sếp. Tình bạn này khỏi chờ."
+      ],
+      "bios": [
+        "Công Tử Si Tình mang theo một cái ghế gấp đi khắp nơi, chỗ nào đứng chờ được là mở ra ngồi.",
+        "Chàng viết thư tình mỗi ngày nhưng chưa gửi bức nào, tủ thư giờ chật tới mức phải thuê thêm kho."
+      ]
+    },
+    "tieu_luu_manh": {
+      "lines": [
+        "Ê sếp! Sếp cần cãi gì không? Tôi cãi thuê, giá hữu nghị.",
+        "Hôm nay tôi cãi thắng ông hàng cá. Ông ấy quên luôn mình đang bán cá.",
+        "Sếp có bị ai chê không? Đưa tên đây, mười phút là người ta xin lỗi.",
+        "Nói thật sếp, tôi cãi nhiều vì hồi nhỏ chẳng ai nghe tôi nói. Sếp chịu nghe, tôi ngại ghê.",
+        "Tôi cãi thắng cả chợ, nhưng không cãi lại được sếp. Thôi chịu thua, làm anh em với sếp luôn."
+      ],
+      "bios": [
+        "Tiểu Lưu Manh Miệng Lưỡi lén đi học thêm môn văn, cô giáo khen lập luận chặt, chỉ trừ điểm vì cãi cả đề bài.",
+        "Sáng nào cậu cũng phụ bà cụ bán rau đầu chợ mà không lấy tiền, ai hỏi thì cậu cãi là tình cờ đi ngang."
+      ]
+    },
+    "hoa_thuong_thieu_lam": {
+      "lines": [
+        "A Di Đà Phật. Sếp gõ thử vào bần tăng đi, nghe keng là đúng hàng thật.",
+        "Hôm nay bần tăng tập Kim Chung, có con ruồi đậu vào cũng kêu keng.",
+        "La Hán Trận còn mỗi bần tăng. Sếp đứng vào cho đủ hai người được không?",
+        "Bần tăng cứng ngoài nhưng mềm trong. Nói riêng sếp thôi, đừng gõ vào chỗ mềm.",
+        "Mười tám vị La Hán đi hết, chỉ còn bần tăng. Giờ có sếp, trận lại có hai người, ấm lắm."
+      ],
+      "bios": [
+        "Hòa Thượng Thiếu Lâm luyện Kim Chung kỹ tới mức đi qua cửa tự động mà cửa không nhận ra là người.",
+        "Ông giữ tấm ảnh chụp chung với mười tám vị La Hán trong túi áo, tối nào cũng lấy ra nhìn rồi mỉm cười."
+      ]
+    },
+    "dao_si_vo_dang": {
+      "lines": [
+        "Đạo Sĩ Võ Đang chào sếp. Chậm thôi, việc gì rồi cũng tới.",
+        "Sếp giục tôi à? Tôi mỉm cười. Mỉm cười là câu trả lời.",
+        "Sáng nay tôi tập Thái Cực, một chiêu hết hai mươi phút. Rất đúng tiến độ.",
+        "Lấy nhu thắng cương là lối sống. Nói riêng sếp, có hôm tôi cũng muốn cương một chút.",
+        "Tôi chậm cả đời, nhưng thân với sếp thì nhanh lắm. Đạo trời khó hiểu thật."
+      ],
+      "bios": [
+        "Đạo Sĩ Võ Đang pha một ấm trà mất đúng một canh giờ, khách nào chờ được thì ông coi là tri kỷ.",
+        "Ông lén mê trò xếp hình, chơi rất chậm, nhưng chưa thua ván nào."
+      ]
+    },
+    "nu_hiep_lai_nhai": {
+      "lines": [
+        "Chào sếp, tôi là Nữ Hiệp Lải Nhải, giới thiệu ngắn thôi, mà ngắn thì phải kể từ hồi nhỏ.",
+        "Hôm nay tôi nói chuyện với Đường Tăng. Chưa ai dứt. Sếp gọi giúp tôi một tiếng.",
+        "Sếp ơi, tôi sắp tới ý chính rồi. Chờ tôi kể nốt đoạn mở đầu đã.",
+        "Tôi nói nhiều vì sợ im lặng. Sếp ngồi im cạnh tôi mà tôi lại thấy yên, lạ ghê.",
+        "Cả đời chưa tới được ý chính. Hôm nay nói luôn: quý sếp. Xong. Tôi đi lau nước mắt."
+      ],
+      "bios": [
+        "Nữ Hiệp Lải Nhải từng thắng một trận chỉ bằng cách giải thích luật đấu cho đối thủ, đối thủ ngủ gật.",
+        "Cô viết thư rất ngắn, thư nào cũng chỉ một dòng, vì điều gì muốn nói cô đã nói hết bằng miệng."
+      ]
+    },
+    "tieu_su_mat_hang": {
+      "lines": [
+        "Tiêu sư chào sếp. Sếp cầm gì trong tay thế? À, đồ của sếp. Thôi.",
+        "Hôm nay tôi đi đúng giờ. Hàng thì vẫn đang tìm.",
+        "Sếp có thấy thùng hàng màu nâu nào không? Không thấy à. Vậy cũng được.",
+        "Tôi chưa giao trọn chuyến nào, nhưng sếp vẫn tin. Lần sau tôi buộc dây chặt hơn.",
+        "Mất bao nhiêu hàng tôi cũng chịu, chỉ không muốn mất sếp. Chuyến này tôi áp tiêu tới cùng."
+      ],
+      "bios": [
+        "Tiêu Sư Mất Hàng có một tấm bản đồ đánh dấu chỗ mất từng thùng, giờ nó chi chít hơn cả bản đồ kho báu.",
+        "Ông chưa kể với ai, thùng hàng cuối cùng thật ra là quà sinh nhật ông định mang về tặng mẹ."
+      ]
+    },
+    "tieu_nhi_rot_ruou": {
+      "lines": [
+        "Dạ, chào sếp! Sếp dùng gì ạ? Trà đá, rượu nhạt hay chuyện giang hồ?",
+        "Hôm nay khách bàn ba kể chuyện hay lắm. Sếp ngồi xuống em kể lại cho.",
+        "Khăn trên vai em giặt rồi, sếp đừng ngại. Em lau bàn cho sếp trước.",
+        "Em nghe hết chuyện giang hồ, nhưng chuyện của sếp thì em giữ kín. Nghề có đạo.",
+        "Em rót cho cả thiên hạ, chưa ai rót lại cho em. Hôm nay sếp rót, em cầm chén mà run."
+      ],
+      "bios": [
+        "Tiểu Nhị Rót Rượu nhớ tên và món quen của mọi khách, nhưng hay quên chính mình đã ăn trưa chưa.",
+        "Cậu đang để dành tiền mở một quán nhỏ của riêng mình, tên quán nghĩ xong rồi, chỉ chưa đủ tiền thuê chỗ."
+      ]
+    },
+    "thich_khach_phong_bat": {
+      "lines": [
+        "Chào sếp. Khoan, sếp đứng lệch sang trái chút, ánh sáng đẹp hơn.",
+        "Hôm nay tôi tìm được góc đẹp nhất ải. Tiếc là trận đã xong.",
+        "Sếp cần ảnh đại diện không? Tôi chụp miễn phí, chỉ xin được đứng chung khung.",
+        "Nói nhỏ sếp, tôi tạo dáng nhiều vì sợ người ta không nhìn thấy mình.",
+        "Góc đẹp nào tôi cũng chụp, nhưng tấm ảnh tôi giữ là tấm có sếp. Không cần ánh sáng."
+      ],
+      "bios": [
+        "Thích Khách Phông Bạt giắt gương nhỏ ở mười chỗ trên người, chỗ nào cũng kịp soi trước khi ra tay.",
+        "Album của anh có hai nghìn tấm ảnh, một nghìn chín trăm tấm là cùng một dáng, chỉ khác màu áo."
+      ]
+    },
+    "kiem_thanh_ve_huu": {
+      "lines": [
+        "Lão phu về hưu rồi. Sếp đợi tôi uống xong chén trà đã, rồi nói.",
+        "Rau sau nhà tôi lên mầm rồi. Hôm nào sếp rảnh ghé tưới giúp.",
+        "Sổ lương hưu vẫn chưa tìm thấy. Thôi, làm cho sếp thêm vài năm cũng được.",
+        "Tôi treo kiếm vì chán đánh nhau. Giờ cầm lại vì sếp, thấy cũng không tệ.",
+        "Về hưu tưởng hết chuyện, ai ngờ gặp được sếp. Rau với trà vẫn đó, giờ có thêm người ngồi cùng."
+      ],
+      "bios": [
+        "Kiếm Thánh Về Hưu dùng cây kiếm cũ làm cọc chống luống cà chua, nó là cái cọc vững nhất vườn.",
+        "Ông vẫn tập kiếm mỗi sáng, chỉ là giờ dùng cái chổi tre, vì kiếm còn đang bận chống cà chua."
+      ]
+    },
+    "giao_chu_livestream": {
+      "lines": [
+        "Chào sếp, chào cả nhà đang xem! Sếp thả tim giúp bản giáo chủ cái nào.",
+        "Hôm nay kênh có ba nghìn người xem. Hai nghìn chín trăm là đệ tử bị bắt ngồi xem.",
+        "Sếp vào kênh tôi đi, tôi ghim bình luận của sếp lên đầu.",
+        "Tắt máy quay đi, nói thật với sếp nhé, tôi sợ nhất là lúc kênh không ai xem.",
+        "Nghìn người xem không bằng một người ở lại. Sếp ở lại suốt, bản giáo chủ cảm ơn sếp."
+      ],
+      "bios": [
+        "Giáo Chủ Ma Giáo Livestream luyện ma công trước đèn vòng, chiêu nào lên hình không đẹp là ông luyện lại.",
+        "Ông giấu một cuốn sổ ghi tên những người xem đầu tiên, sổ chỉ có ba tên và ông thuộc lòng cả ba."
+      ]
+    },
+    "lang_bam_giang_ho": {
+      "lines": [
+        "Thuốc gia truyền đây sếp! Trị cả lỗi hiển thị. Ba phần là kẹo, phần còn lại là niềm tin.",
+        "Hôm nay tôi bán được hai lọ. Người mua quay lại, khen kẹo ngon.",
+        "Sếp có mệt không? Uống viên này. Không khỏi thì ít ra cũng ngọt miệng.",
+        "Nói riêng sếp, ba đời nhà tôi chưa chữa khỏi ai, nhưng cũng chưa làm ai ốm thêm.",
+        "Thuốc của tôi không chữa được gì, vậy mà sếp vẫn uống cho tôi vui. Bệnh quý sếp thì tôi mắc nặng rồi."
+      ],
+      "bios": [
+        "Lang Băm Giang Hồ thật ra đã học xong một khóa sơ cứu, nhưng giấu bằng vì sợ khách tưởng ông là thầy thuốc thật.",
+        "Lọ thuốc gia truyền của ông gồm đường phèn, gừng và rất nhiều lời quảng cáo."
+      ]
+    },
+    "mon_do_gac_cong": {
+      "lines": [
+        "Chào sếp. Sếp vào cổng nào ạ? Cổng nào em cũng gác.",
+        "Hôm nay sư phụ đi ngang, nhìn em một cái. Mười năm mới được nhìn, em vui.",
+        "Em tự học võ bằng cách xem người ta tập qua khe cửa. Sếp đừng mách sư phụ.",
+        "Sếp là người đầu tiên hỏi em có muốn học chiêu không. Em muốn lắm, sếp ạ.",
+        "Mười năm gác cổng chưa ai mở cửa cho em. Sếp mở rồi. Từ giờ cổng nào em cũng gác cho sếp."
+      ],
+      "bios": [
+        "Môn Đồ Gác Cổng thuộc tên và tính nết mọi người ra vào môn phái, kể cả con mèo của chưởng môn.",
+        "Cậu có một cái chổi dùng đã mười năm, quét sân giỏi tới mức lá rụng xuống cũng ngại nằm lâu."
+      ]
+    },
+    "dai_hiep_doi_no": {
+      "lines": [
+        "Đại hiệp đòi nợ chào sếp. Sếp không nợ gì tôi, tôi kiểm tra sổ rồi.",
+        "Hôm nay tôi gõ cửa mười nhà, mở được một. Người mở là sếp.",
+        "Nợ năm nào trả năm đó. Riêng sếp tôi cho khất, không tính lãi.",
+        "Nói nhỏ sếp, có mấy nhà nghèo quá tôi xé sổ luôn rồi. Đừng kể, mất uy.",
+        "Cả đời tôi đi đòi nợ. Còn ân tình sếp cho tôi thì tôi xin nợ mãi, không bao giờ trả hết."
+      ],
+      "bios": [
+        "Đại Hiệp Đòi Nợ dùng cái bàn tính gỗ của ông nội, gẩy nhanh tới mức con nợ nghe tiếng là tự mang tiền ra.",
+        "Anh chỉ nợ đúng một người là bà bán xôi đầu ngõ, khoản nợ từ năm lên mười, anh cố tình chưa trả để còn cớ ghé thăm."
+      ]
+    },
+    "chu_cuoi": {
+      "lines": [
+        "Chào sếp. Tôi chưa nói dối ai bao giờ. Câu này là thật, thật đấy.",
+        "Hôm nay cây đa mọc thêm một cành. Tôi nói thật, sếp lên cung trăng mà xem.",
+        "Sếp nghe chuyện không? Chuyện thật một nửa, nửa còn lại vui hơn.",
+        "Nói thật với sếp, ngồi gốc đa một mình buồn lắm. Câu này tôi không nói dối.",
+        "Tôi nói dối cả đời, nhưng quý sếp là thật. Lời tôi sếp cứ chia đôi, riêng câu này giữ nguyên."
+      ],
+      "bios": [
+        "Chú Cuội đếm lá đa mỗi đêm cho đỡ buồn, đếm tới đâu lại kể sai với Hằng Nga để có chuyện mà nói.",
+        "Chú vẫn nhớ lời vợ dặn năm xưa, ngày nào cũng tưới gốc đa bằng nước giếng sạch, chưa sót hôm nào."
+      ]
+    },
+    "thanh_giong": {
+      "lines": [
+        "Chào sếp. Tôi ít nói, nhưng có giặc thì cứ gọi tôi.",
+        "Cả làng góp bảy nong cơm ba nong cà. Sếp góp thêm cốc trà đá, tôi ghi nhớ.",
+        "Hôm nay tôi ăn đầu trận xong sớm. Sếp đừng giục, tôi vẫn đang lớn.",
+        "Ngựa sắt của tôi phun lửa, nhưng sếp vuốt bờm là nó hiền như mèo.",
+        "Ba năm không nói, câu đầu tiên là xin đi đánh giặc. Câu tôi muốn nói nhất bây giờ là cảm ơn sếp."
+      ],
+      "bios": [
+        "Thánh Gióng vẫn hay ghé bụi tre đầu làng, giờ không để nhổ mà để chặt vài cây đan rổ tặng các bà trong xóm.",
+        "Ngài sợ nhất mẹ hỏi con ăn no chưa, vì lần nào trả lời cũng kéo theo thêm ba nong cơm nữa."
+      ]
+    },
+    "thach_sanh": {
+      "lines": [
+        "Thạch Sanh chào sếp. Sếp đói không? Niêu cơm này ăn mãi không hết.",
+        "Hôm nay tôi lại bị nhận vơ công. Không sao, sếp biết là được.",
+        "Sếp nghe đàn không? Tôi gảy một khúc vui, không phải khúc kể tội.",
+        "Tôi hiền nên hay bị lừa. Gặp sếp, lần đầu tôi không phải lo chuyện đó.",
+        "Niêu cơm thần ăn không hết, nhưng ngon nhất vẫn là bữa ăn chung với sếp. Mời sếp thêm bát nữa."
+      ],
+      "bios": [
+        "Thạch Sanh vẫn vào rừng kiếm củi mỗi sáng dù chẳng còn cần, chỉ để ghé gốc đa cũ chào một câu.",
+        "Chàng hay ngồi một mình gảy đàn cho cây rừng nghe, cây nào lớn nhanh chàng tin là nhờ nghe nhạc."
+      ]
+    },
+    "tam": {
+      "lines": [
+        "Chào sếp. Có gì cần làm, sếp cứ nói, Tấm làm được.",
+        "Hôm nay Tấm nhặt thóc xong sớm, có chim sẻ giúp. Sếp có cần nhặt gì không?",
+        "Tấm têm cho sếp một miếng trầu cánh phượng. Không ăn thì để ngắm cũng vui.",
+        "Ngày xưa Tấm khóc thì có Bụt hiện lên. Giờ Tấm buồn thì có sếp hỏi han, ấm lòng như nhau.",
+        "Tấm hóa chim, hóa cây, hóa quả thị, đi một vòng xa lắm. Giờ chỉ muốn ở đây làm người nhà của sếp."
+      ],
+      "bios": [
+        "Tấm vẫn nuôi một con cá bống trong chậu, sáng nào cũng gọi bống bống bang bang rồi mới đi làm.",
+        "Cô cất một đôi hài thêu trong tủ, chưa bao giờ mang ra ngoài, vì sợ chim lại tha mất một chiếc."
+      ]
+    },
+    "son_tinh": {
+      "lines": [
+        "Sơn Tinh chào sếp. Tăng ca là chuyện thường, năm nào tôi cũng đắp núi.",
+        "Lịch năm nay Thủy Tinh gửi rồi. Tôi đắp núi trước ba tháng.",
+        "Sếp lên núi Tản Viên chơi không? Đường hơi dốc, nhưng nước không lên tới.",
+        "Nói riêng sếp, tôi với Thủy Tinh cãi nhau qua lịch, nhưng năm nào cũng gửi lời chúc Tết.",
+        "Núi tôi đắp cao bao nhiêu cũng được, nhưng chỗ vững nhất là bên sếp. Sếp cứ dựa vào tôi."
+      ],
+      "bios": [
+        "Sơn Tinh có một bộ sưu tập xẻng đắp núi, mỗi năm một cái, cái nào cũng khắc năm và mực nước.",
+        "Ông vẫn giữ tờ danh sách sính lễ năm ấy, voi chín ngà, gà chín cựa, ngựa chín hồng mao, lồng trong khung kính."
+      ]
+    },
+    "thuy_tinh": {
+      "lines": [
+        "Thủy Tinh chào sếp. Tôi tới hơi muộn, quen rồi.",
+        "Lịch dâng nước năm nay tôi gửi cả server rồi. Sếp nhận được chưa?",
+        "Hôm nay tôi tới đúng giờ. Sếp ghi nhận giúp, chuyện hiếm có.",
+        "Nói nhỏ sếp, năm nào tôi cũng hẹn lần sau. Thật ra là để có cớ gặp lại anh Sơn.",
+        "Cả đời tôi chậm một bước. Lần này tôi tới sớm để ở cạnh sếp, không để lỡ nữa."
+      ],
+      "bios": [
+        "Thủy Tinh đặt ba cái đồng hồ báo thức, cái nào cũng chỉnh sớm mười phút, vậy mà vẫn muộn.",
+        "Ông nuôi một đàn cá cảnh dưới thủy cung, đặt tên theo từng năm dâng nước, giờ đông như cả một trường học."
+      ]
+    },
+    "trang_quynh": {
+      "lines": [
+        "Trạng Quỳnh chào sếp. Đố sếp, cái gì càng lấy đi càng to? Cái hố. Chào sếp lần nữa.",
+        "Hôm nay tôi đố Hệ Thống, nó xin gợi ý ba lần. Sếp muốn thử không?",
+        "Sếp đố tôi một câu đi. Tôi hứa giả vờ nghĩ lâu cho sếp vui.",
+        "Nói riêng sếp, có câu đố tôi cũng không biết đáp án. Tôi chỉ giỏi nói như là biết.",
+        "Đố sếp, cái gì càng chia càng nhiều? Là niềm vui khi có sếp. Câu này không phải mẹo."
+      ],
+      "bios": [
+        "Trạng Quỳnh có một cuốn sổ ghi các câu đố đã dùng, mỗi câu kèm tên người bị đố và vẻ mặt lúc ấy.",
+        "Ông nghĩ nhanh nói nhanh, nhưng chọn quán ăn thì mất cả buổi, vì quán nào cũng đố lại ông."
+      ]
+    },
+    "mai_an_tiem": {
+      "lines": [
+        "Mai An Tiêm chào sếp. Ăn dưa không? Quả nào cũng có tên tôi.",
+        "Hôm nay tôi khắc tên lên ba trăm quả dưa. Sếp lấy một quả, tôi khắc tên sếp.",
+        "Đảo hoang ngày xưa buồn lắm, nhưng có hạt dưa là có hy vọng. Sếp giống hạt dưa ấy.",
+        "Nói nhỏ sếp, tôi không thích ăn dưa lắm. Trồng nhiều quá nên ngán.",
+        "Ngày xưa tôi thả dưa trôi cho người ta tìm thấy mình. Giờ khỏi thả nữa, sếp tìm thấy rồi."
+      ],
+      "bios": [
+        "Mai An Tiêm có con dao khắc dưa riêng, chữ khắc đẹp tới mức có người mua dưa chỉ để giữ cái vỏ.",
+        "Ông vẫn nhớ đàn chim trên đảo năm xưa đã mang hạt dưa tới, năm nào cũng chừa riêng cho chúng một ruộng."
+      ]
+    },
+    "lang_lieu": {
+      "lines": [
+        "Lang Liêu chào sếp. Sếp ăn bánh chưng không? Ở đây Tết quanh năm.",
+        "Hôm nay tôi gói năm mươi cái bánh. Lạt buộc hơi lệch, sếp đừng để ý.",
+        "Sếp thích bánh giầy hay bánh chưng? Thôi lấy cả hai, tròn vuông cho đủ.",
+        "Tôi nghèo nhất nhà, quà chỉ có bánh. Nhưng sếp nhận bánh mà vui, vậy là tôi giàu rồi.",
+        "Bánh vuông là đất, bánh tròn là trời. Còn sếp là người tôi muốn mời về ăn Tết mãi."
+      ],
+      "bios": [
+        "Lang Liêu gói bánh nhắm mắt cũng vuông, nhưng buộc lạt thì vẫn phải nhờ trẻ con trong làng giữ hộ một đầu.",
+        "Chàng có một mảnh ruộng nếp riêng, sáng nào cũng ra hỏi thăm từng khóm lá dong như hỏi thăm người quen."
+      ]
+    },
+    "luc_van_tien": {
+      "lines": [
+        "Lục Vân Tiên chào sếp. Có chuyện gì bất bình không? Tôi đang rảnh.",
+        "Hôm nay tôi gặp năm chuyện bất bình. Bốn chuyện là lỗi game, đã báo cáo.",
+        "Sếp có bị ai bắt nạt không? Nói tôi nghe, tôi chưa tha ai bao giờ.",
+        "Nói nhỏ sếp, có hôm tôi bất bình chỉ vì xếp hàng mua bánh mì bị chen ngang.",
+        "Thấy chuyện bất bình tôi chẳng tha. Thấy sếp tốt với mình thì tôi chẳng quên. Cả đời không quên."
+      ],
+      "bios": [
+        "Lục Vân Tiên có một cuốn sổ ghi chuyện bất bình, chuyện nào xong thì khoanh tròn, sổ vẫn còn rất nhiều trang trống.",
+        "Chàng đọc sách tới khuya nên sáng nào cũng dậy muộn, nhưng hễ có chuyện là xỏ giày nhanh hơn ai hết."
+      ]
+    },
+    "coc_kien_troi": {
+      "lines": [
+        "Cóc chào sếp. Có gì cần kiện không? Cóc đang rảnh, đơn in sẵn rồi.",
+        "Hôm nay Cóc kiện bộ phận chăm sóc khách hàng. Họ trả lời nhanh quá, Cóc hơi tiếc.",
+        "Sếp nghe Cóc nghiến răng không? Đó là Cóc đang vui đấy.",
+        "Cóc nhỏ lắm, đi kiện trời phải rủ cả đoàn. Giờ có sếp, Cóc thấy mình to hơn.",
+        "Cóc kiện được cả trời, nhưng có một lá đơn Cóc không bao giờ viết: đơn xin rời đội của sếp."
+      ],
+      "bios": [
+        "Cóc Kiện Trời có một tủ hồ sơ cao hơn người, Cóc phải trèo lên mới lấy được đơn ở ngăn trên cùng.",
+        "Cóc sợ nhất bị gọi nhầm là ếch, nghe tới là nghiến răng, thế là trời lại đổ một trận mưa."
+      ]
+    },
+    "so_dua": {
+      "lines": [
+        "Sọ Dừa chào sếp. Lớp vỏ này là đồ bảo hộ, sếp đừng gõ.",
+        "Hôm nay đàn dê nghe tôi thổi sáo, con nào cũng ngủ ngon. Sếp nghe thử không?",
+        "Sếp có muốn biết bên trong vỏ có gì không? Có một người rất biết lắng nghe.",
+        "Nói nhỏ sếp, tôi giữ vỏ không phải vì ngại. Mà vì bên trong mát.",
+        "Người ta nhìn tôi qua cái vỏ. Sếp thì nhìn tôi qua tấm lòng. Hôm nay tôi cởi vỏ chào sếp một lần."
+      ],
+      "bios": [
+        "Sọ Dừa đánh bóng lớp vỏ mỗi tối bằng dầu dừa, ai hỏi thì bảo là bảo dưỡng định kỳ.",
+        "Cậu đặt tên cho từng con dê trong đàn, con nào lạc là cậu thổi đúng bài riêng của nó để gọi về."
+      ]
+    },
+    "lac_long_quan": {
+      "lines": [
+        "Lạc Long Quân chào sếp. Xin lỗi, nhóm chat gia đình đang nổ thông báo.",
+        "Hôm nay năm mươi đứa dưới biển hỏi thăm sếp. Năm mươi tin nhắn, tôi trả lời dần.",
+        "Sếp có muốn vào nhóm chat gia đình không? Trăm người, nhưng ai cũng hiền.",
+        "Nói riêng sếp, tôi đặt tên đủ trăm đứa con mà vẫn hay gọi nhầm. Đừng kể nhé.",
+        "Nhà tôi trăm người con, giờ thêm một người nhà nữa là sếp. Biển với núi đều mở cửa đón sếp."
+      ],
+      "bios": [
+        "Lạc Long Quân có một cuốn sổ ghi ngày sinh của cả trăm người con, sinh cùng một ngày nên chỉ cần đúng một dòng.",
+        "Nhớ Âu Cơ thì ông ra bãi biển nhìn lên núi, Âu Cơ nhớ ông thì đứng trên núi nhìn xuống, hai người vẫy tay đúng giờ."
+      ]
+    },
+    "au_co": {
+      "lines": [
+        "Âu Cơ chào sếp. Họp phụ huynh trăm đứa nên hơi bận, sếp chờ chút nhé.",
+        "Hôm nay năm mươi đứa trên núi đòi ăn xôi. Tôi nấu một nồi to bằng cái đồi.",
+        "Sếp ăn tối chưa? Nhà tôi đông, thêm một bát cũng không ai để ý.",
+        "Nói nhỏ sếp, nuôi năm mươi đứa trên núi mệt lắm. Có sếp hỏi han, tôi nhẹ lòng hẳn.",
+        "Nhà tôi trăm đứa, ngồi đâu cũng chật. Nhưng chỗ của sếp, tôi để sẵn từ lâu rồi."
+      ],
+      "bios": [
+        "Âu Cơ thuộc lòng tên năm mươi đứa con theo mình lên núi, đứa nào hay trốn ngủ trưa bà đều biết chỗ.",
+        "Bà dệt một tấm khăn rất dài, mỗi đứa con thêu một đoạn, tới giờ vẫn chưa xong vì đứa út cứ thêu lại."
+      ]
+    },
+    "anh_khoai": {
+      "lines": [
+        "Anh Khoai chào sếp. Sếp có thấy phú ông đâu không? Ông ấy còn nợ một lời hứa.",
+        "Hôm nay tôi đếm tre, đủ trăm đốt rồi. Phú ông vẫn chưa xuất hiện.",
+        "Khắc nhập, khắc nhập. Tôi ghép cho sếp một cái ghế tre, ngồi êm lắm.",
+        "Nói riêng sếp, tôi đi làm thuê cả đời, chưa ai trả công đúng hẹn như sếp.",
+        "Tôi chờ phú ông giữ lời mãi. Sếp chưa hứa gì mà đã giữ lời. Khắc nhập, tôi theo sếp luôn."
+      ],
+      "bios": [
+        "Anh Khoai dựng cây tre trăm đốt ở góc nhà, ai tới chơi cũng xin anh hô khắc xuất cho xem.",
+        "Anh vẫn tập câu thần chú mỗi tối, nhưng hay đọc lẫn, có hôm dính luôn cái chổi vào tay mình."
+      ]
+    },
+    "ly_thong": {
+      "lines": [
+        "Lý Thông chào sếp. Thành tích nào của đội cũng có tôi góp phần, ít hay nhiều thôi.",
+        "Hôm nay tôi ghi tên mình vào ba bản báo cáo. Một bản là thật.",
+        "Sếp đừng nhìn tôi thế. Lần này tôi làm thật, không nhận vơ.",
+        "Nói riêng sếp, tôi đang tập nói câu việc này người khác làm. Khó lắm.",
+        "Cả đời tôi nhận công người khác. Riêng tình nghĩa với sếp, tôi tự vun từng chút, không nhận vơ."
+      ],
+      "bios": [
+        "Lý Thông có một con dấu khắc tên mình, đóng lên mọi giấy tờ đi qua tay, kể cả giấy gói xôi.",
+        "Tết nào hắn cũng lén gửi Thạch Sanh một hộp bánh, không ghi tên người gửi, lần đầu hắn làm mà không nhận."
+      ]
+    },
+    "thang_bom": {
+      "lines": [
+        "Bờm chào sếp. Sếp mang gì tới đổi quạt? Không phải xôi thì thôi.",
+        "Hôm nay phú ông mang Đồng Xu Vàng ra đổi, Bờm lắc. Mang kim cương, Bờm vẫn lắc.",
+        "Sếp có nắm xôi không? Có thì Bờm cho sếp mượn quạt mười phút.",
+        "Nói nhỏ sếp, cái quạt mo này cũ lắm rồi, nhưng là quà của bà Bờm. Không đổi.",
+        "Bờm lắc đầu với cả thiên hạ. Gặp sếp thì Bờm gật, không cần xôi. À, có xôi thì càng tốt."
+      ],
+      "bios": [
+        "Thằng Bờm có một bảng xếp hạng các hàng xôi trong làng, hàng nào đứng đầu được Bờm quạt mát miễn phí.",
+        "Bờm cất quạt mo trong hộp gỗ có khóa, chìa buộc vào cổ, đi ngủ cũng không tháo."
+      ]
+    },
+    "ong_tao": {
+      "lines": [
+        "Ông Táo chào sếp. Báo cáo cuối năm của sếp tôi đang viết, viết tốt thôi.",
+        "Hôm nay cá chép lại trễ chuyến. Tôi ngồi bếp đợi, tiện nấu nồi canh.",
+        "Sếp nấu ăn có hay cháy nồi không? Tôi ghi nhẹ thôi, không ai đọc đâu.",
+        "Nói riêng sếp, báo cáo năm nay tôi toàn khen. Thiên Đình hỏi sao dễ thế, tôi bảo vì sếp tốt.",
+        "Kiềng ba chân vững vì có đủ ba. Từ giờ tính thêm sếp một chân, tôi yên tâm đứng mãi."
+      ],
+      "bios": [
+        "Ông Táo chọn cá chép theo màu vảy cho hợp năm, có năm chọn lâu quá nên hai mươi bốn mới lên tới trời.",
+        "Ông có một ngăn kéo đầy bản nháp báo cáo, bản nào cũng gạch đi những câu chê, chỉ để lại câu khen."
+      ]
+    }
+  }
+}

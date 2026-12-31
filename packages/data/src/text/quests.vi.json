@@ -1,0 +1,255 @@
+{
+  "daily": {
+    "d_idle": { "name": "Lĩnh lương ngủ gật", "desc": "Nhận rương treo máy. Ngủ cũng là làm." },
+    "d_battle": { "name": "Họp giao ban", "desc": "Đánh {n} trận bất kỳ, thua cũng tính" },
+    "d_stage": { "name": "Chạy chỉ tiêu ải", "desc": "Thắng {n} ải Chiến dịch cho kịp chỉ tiêu" },
+    "d_gacha": { "name": "Thử vận may", "desc": "Chiêu mộ một lượt. Tỷ lệ ghi trên bao bì." },
+    "d_level": { "name": "Đào tạo nhân sự", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ" },
+    "d_login": { "name": "Chấm công", "desc": "Nhận quà lịch đăng nhập hôm nay" },
+    "d_enhance": { "name": "Bảo trì thiết bị", "desc": "Cường hóa trang bị một lần. Gõ nhẹ thôi." },
+    "d_dungeon": { "name": "Đi kho lấy hàng", "desc": "Đánh hoặc càn quét phó bản tài nguyên {n} lần. Kho không tự đi." }
+  },
+  "achievements": {
+    "a_stage": {
+      "name": "Thâm niên công tác",
+      "desc": "Qua tới ải thứ {n} của Chiến dịch",
+      "tiers": ["Hết Thử Việc", "Nhân Viên Chính Thức", "Trưởng Phòng Vượt Ải", "Phá Đảo Thiên Thư", "Gỡ Bản Cập Nhật"]
+    },
+    "a_heroes": {
+      "name": "Phòng nhân sự",
+      "desc": "Sở hữu {n} tướng khác nhau",
+      "tiers": ["Có Team Rồi", "Sếp Nhỏ Có Lính", "Giám Đốc Nhân Sự", "Trùm Tuyển Dụng"]
+    },
+    "a_damage": {
+      "name": "Năng suất lao động",
+      "desc": "Gây tổng cộng {n} sát thương trong mọi trận",
+      "tiers": ["Đấm Nhẹ Cho Vui", "Đấm Có Tâm", "Đấm Ra Số Liệu", "Tay To Hơn Server"]
+    },
+    "a_flawless": {
+      "name": "Không ai nghỉ phép",
+      "desc": "Thắng {n} trận mà không tướng nào bị hạ",
+      "tiers": ["Đủ Quân Số", "Không Ai Xin Nghỉ", "Bảo Hiểm Trọn Đời"]
+    },
+    "a_clips": {
+      "name": "Truyền thông nội bộ",
+      "desc": "Xuất {n} clip trận đấu ở Rạp chiếu",
+      "tiers": ["Lên Sóng Lần Đầu", "Có Người Xem Thật", "Đạo Diễn Phông Bạt"]
+    },
+    "a_gacha": {
+      "name": "Quỹ chiêu mộ",
+      "desc": "Chiêu mộ tổng cộng {n} lượt",
+      "tiers": ["Tin Vào Tỷ Lệ", "Đã Đọc Điều Khoản", "Tín Đồ Tỷ Lệ Vàng"]
+    },
+    "a_level": {
+      "name": "Đào tạo bài bản",
+      "desc": "Lên tổng cộng {n} cấp cho các tướng",
+      "tiers": ["Kèm Cặp Tân Binh", "Huấn Luyện Viên Trưởng", "Thầy Của Các Tướng"]
+    },
+    "a_enhance": {
+      "name": "Phòng kỹ thuật",
+      "desc": "Cường hóa trang bị tổng cộng {n} cấp",
+      "tiers": ["Biết Cầm Búa", "Thợ Gõ Ca Đêm", "Lò Rèn Biết Đi"]
+    },
+    "a_star": {
+      "name": "Thăng chức",
+      "desc": "Lên sao cho tướng {n} lần",
+      "tiers": ["Có Sao Rồi", "Sao Đầy Túi", "Người Hái Sao Trời"]
+    },
+    "a_tower": {
+      "name": "Leo thang sự nghiệp",
+      "desc": "Qua tổng cộng {n} tầng Tháp. Thang máy hỏng, leo bộ",
+      "tiers": ["Đi Thang Bộ", "Không Cần Thang Máy", "Ngồi Tầng Thượng"]
+    },
+    "a_puzzle": {
+      "name": "Giải đố giờ nghỉ trưa",
+      "desc": "Giải câu đố đủ {n} ngày. Nghỉ trưa mà não vẫn chạy",
+      "tiers": ["Đọc Kỹ Đề", "Chuyên Gia Mẹo Vặt", "Bộ Não Phòng Ban"]
+    },
+    "a_gate": {
+      "name": "Bảo vệ tòa nhà",
+      "desc": "Đánh {n} lượt Giữ Cổng, thua cũng tính. Cổng còn là còn lương",
+      "tiers": ["Trực Ca Đêm", "Bảo Vệ Có Thẻ", "Cổng Không Đổ"]
+    },
+    "a_arena": {
+      "name": "Đấu khẩu phòng họp",
+      "desc": "Thắng {n} trận Đấu trường. Cãi thắng sếp cũng tính",
+      "tiers": ["Cãi Thắng Một Lần", "Họp Là Phải Thắng", "Vua Phòng Họp"]
+    },
+    "a_boss": {
+      "name": "Đòi lương sếp lớn",
+      "desc": "Đánh Săn Boss {n} lượt. Sếp chưa trả lương thì gõ tiếp",
+      "tiers": ["Gõ Cửa Phòng Sếp", "Sếp Nhớ Mặt Rồi", "Ác Mộng Của Sếp"]
+    },
+    "a_duel": {
+      "name": "Cân não có lương",
+      "desc": "Thắng trọn {n} lượt Giải Cân Não. Nghĩ nhiều hơn cả lúc xin nghỉ phép",
+      "tiers": ["Não Vẫn Còn Nguội", "Tờ Nháp Biết Đi", "Trưởng Phòng Tính"]
+    }
+  },
+  "company": {
+    "cty_01_01": { "name": "Báo danh ở vườn đào", "desc": "Qua ải 1-3 Chiến dịch (ải thứ {n}). Lưu Bị đang thiếu người kết nghĩa." },
+    "cty_01_02": { "name": "Bồi dưỡng tân binh", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Lương chưa tăng, cấp thì có." },
+    "cty_01_03": { "name": "Thử ca ngủ gật", "desc": "Nhận rương treo máy một lần. Công ty khuyến khích ngủ có lương." },
+    "cty_01_04": { "name": "Tuyển người theo quảng cáo", "desc": "Chiêu mộ một lượt. Ra ai thì người đó thành em kết nghĩa." },
+    "cty_01_05": { "name": "Trấn an Tào Tháo nghi mạng", "desc": "Qua ải 1-10 (ải thứ {n}). Tào Tháo vẫn nghi đường truyền." },
+    "cty_01_06": { "name": "Mài lại kiếm cùn", "desc": "Cường hóa trang bị một lần. Kiếm kết nghĩa phải sáng." },
+    "cty_01_07": { "name": "Đề bạt tổ trưởng", "desc": "Có một tướng đạt cấp {n}. Ai cấp cao nhất làm tổ trưởng." },
+    "cty_01_08": { "name": "Chạy doanh số tháng đầu", "desc": "Thắng {n} trận bất kỳ. Trận thua không tính vào doanh số." },
+    "cty_01_09": { "name": "Giải trình với Chu Du", "desc": "Qua ải 1-20 (ải thứ {n}). Chu Du đổ tại ping, mình thì không." },
+    "cty_01_10": { "name": "Cắt hợp đồng Lữ Bố Mập", "desc": "Qua ải 1-30 (ải thứ {n}), hạ boss chương. Anh ấy không mập, máy mập." },
+
+    "cty_02_01": { "name": "Đọc patch note trang một", "desc": "Qua ải 2-5 (ải thứ {n}). Còn tám mươi trang nữa." },
+    "cty_02_02": { "name": "Mở quà thỉnh kinh", "desc": "Nhận một rương mốc chương ở màn Chiến dịch. Kinh chưa có, quà thì có." },
+    "cty_02_03": { "name": "Tập huấn sau bản vá", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Bản vá nerf thì mình tự buff." },
+    "cty_02_04": { "name": "Xin thêm một sao đánh giá", "desc": "Lên sao cho tướng một lần. Năm sao mới được khen." },
+    "cty_02_05": { "name": "Đợi Ngộ Không tải xong", "desc": "Qua ải 2-10 (ải thứ {n}). Thanh tải vẫn đứng ở 99%." },
+    "cty_02_06": { "name": "Tuyển đệ tử dự phòng", "desc": "Chiêu mộ {n} lượt. Đường Tăng cần người thay khi khỉ còn đang tải." },
+    "cty_02_07": { "name": "Dọn kho Hoa Quả Sơn", "desc": "Phân rã {n} trang bị. Đồ cũ đem nấu lại thành đá." },
+    "cty_02_08": { "name": "Đào tạo người cõng sư phụ", "desc": "Có một tướng đạt cấp {n}. Phải đủ khỏe để cõng cả bản vá." },
+    "cty_02_09": { "name": "Báo lỗi Đại Bàng rớt mạng", "desc": "Qua ải 2-20 (ải thứ {n}). Đại Bàng Tinh rớt mạng, không trả lời thư." },
+    "cty_02_10": { "name": "Đóng phiếu lỗi Giật Lag", "desc": "Qua ải 2-30 (ải thứ {n}), hạ Yêu Quái Giật Lag. Đánh lúc nó đứng hình." },
+
+    "cty_03_01": { "name": "Kiểm kê 36 cái ghế", "desc": "Qua ải 3-5 (ải thứ {n}). Đếm đi đếm lại vẫn thiếu bảy mươi hai." },
+    "cty_03_02": { "name": "Không để ai bị xóa", "desc": "Thắng {n} trận mà không tướng nào bị hạ. Ở Lương Sơn, ngã là mất ghế." },
+    "cty_03_03": { "name": "Huấn luyện hảo hán", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Hảo hán bây giờ cũng cần chứng chỉ." },
+    "cty_03_04": { "name": "Mời Lữ Bố rời ghế", "desc": "Qua ải 3-10 (ải thứ {n}). Ghế này có tên người khác rồi." },
+    "cty_03_05": { "name": "Rèn lại binh khí trại", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Lò rèn Lương Sơn chạy ba ca." },
+    "cty_03_06": { "name": "Chứng minh năng lực", "desc": "Cả đội gây {n} sát thương trong một trận. Số đẹp thì khỏi bị xóa." },
+    "cty_03_07": { "name": "Tuyển bù chỗ trống", "desc": "Sở hữu {n} tướng. Ghế trống phủ vải nhìn buồn lắm." },
+    "cty_03_08": { "name": "Bầu đầu lĩnh mới", "desc": "Có một tướng đạt cấp {n}. Cấp cao thì được ngồi gần Tống Giang." },
+    "cty_03_09": { "name": "Từ chối Chu Du ghế 37", "desc": "Qua ải 3-20 (ải thứ {n}). Chỉ có 36 ghế, xin lỗi Đô Đốc." },
+    "cty_03_10": { "name": "Đánh thức Võ Tòng", "desc": "Qua ải 3-30 (ải thứ {n}), hạ Võ Tòng Say Xỉn. Nhớ giấu rượu trước." },
+
+    "cty_04_01": { "name": "Lên sóng buổi đầu", "desc": "Qua ải 4-5 (ải thứ {n}). Bật đèn, chỉnh mic, chưa ai xem." },
+    "cty_04_02": { "name": "Chạy chỉ tiêu tương tác", "desc": "Thắng {n} trận bất kỳ. Mỗi trận thắng là một tim thật." },
+    "cty_04_03": { "name": "Gộp đồ làm quà tặng", "desc": "Hợp nhất ra một món trang bị ở màn Trang bị. Ba món cũ thành một món xịn." },
+    "cty_04_04": { "name": "Từ chối tim Ngộ Không", "desc": "Qua ải 4-10 (ải thứ {n}). Ngộ Không lộn nhào xin tim, đừng cho." },
+    "cty_04_05": { "name": "Mời khách mời nổi tiếng", "desc": "Chiêu mộ {n} lượt. Khách mời không đòi cát xê. Chắc vậy." },
+    "cty_04_06": { "name": "Tăng hạng kênh", "desc": "Lên sao cho tướng {n} lần. Sao thật, không mua." },
+    "cty_04_07": { "name": "Làm hồ sơ năng lực", "desc": "Đạt {n} điểm Lục ở Thiên Thư Lục. Hồ sơ dày thì tim tự đến." },
+    "cty_04_08": { "name": "Đào tạo người dẫn chính", "desc": "Có một tướng đạt cấp {n}. Tống Giang đọc quảng cáo không xuể." },
+    "cty_04_09": { "name": "Bóc phốt Tào Tháo mua tim", "desc": "Qua ải 4-20 (ải thứ {n}). Tim ảo chạm vào là vỡ." },
+    "cty_04_10": { "name": "Kiểm toán chín triệu tim", "desc": "Qua ải 4-30 (ải thứ {n}), hạ Ngụy Quân Tử Minh Chủ. Tim thật đếm bằng tay được." },
+
+    "cty_05_01": { "name": "Nghe Cuội kể lần một", "desc": "Qua ải 5-5 (ải thứ {n}). Ghi biên bản, chưa tin vội." },
+    "cty_05_02": { "name": "Lớp chống tin đồn", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Cấp cao thì khó bị lừa hơn." },
+    "cty_05_03": { "name": "Mở rương gốc đa", "desc": "Nhận {n} rương mốc chương ở màn Chiến dịch. Rương thật, Cuội không giữ hộ." },
+    "cty_05_04": { "name": "Kiểm chứng Thánh Gióng", "desc": "Qua ải 5-10 (ải thứ {n}). Lớn như thổi, nhưng thổi thật." },
+    "cty_05_05": { "name": "Đắp đê chống nước giả", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Nước giả cũng phải đề phòng." },
+    "cty_05_06": { "name": "Đánh một trận nói thật", "desc": "Cả đội gây {n} sát thương trong một trận. Số này không phải Cuội báo." },
+    "cty_05_07": { "name": "Tìm nhân chứng", "desc": "Sở hữu {n} tướng. Đông người làm chứng thì Cuội khó chối." },
+    "cty_05_08": { "name": "Đề bạt người nói thật", "desc": "Có một tướng đạt cấp {n}. Ứng viên tên Cuội không được nộp đơn." },
+    "cty_05_09": { "name": "Đính chính tin cho Lữ Bố", "desc": "Qua ải 5-20 (ải thứ {n}). Lữ Bố lại tin lời Cuội, cần giải thích." },
+    "cty_05_10": { "name": "Lấy lời khai Cuội Boss", "desc": "Qua ải 5-30 (ải thứ {n}), hạ Cuội Cấp Độ Boss. Lần này anh ấy nói thật." },
+
+    "cty_06_01": { "name": "Đổi mật khẩu wifi miếu", "desc": "Qua ải 6-5 (ải thứ {n}). Mật khẩu là tên Thạch Sanh, Lý Thông đổi mất rồi." },
+    "cty_06_02": { "name": "Chiến dịch không tai tiếng", "desc": "Thắng {n} trận mà không tướng nào bị hạ. Đừng cho Lý Thông cớ đăng bài." },
+    "cty_06_03": { "name": "Gỡ đồ nhận vơ", "desc": "Phân rã {n} trang bị. Đồ nhận vơ thì trả về thành đá." },
+    "cty_06_04": { "name": "Ngắt wifi miễn phí", "desc": "Qua ải 6-10 (ải thứ {n}). Cuội phát wifi nhưng không có mạng." },
+    "cty_06_05": { "name": "Ghi công đúng người", "desc": "Lên sao cho tướng {n} lần. Sao của ai thì ghi tên người đó." },
+    "cty_06_06": { "name": "Duyệt bài hai sếp lớn", "desc": "Thắng {n} ải boss (ải 10, 20, 30 của mỗi chương). Sếp lớn duyệt bài lâu." },
+    "cty_06_07": { "name": "Tuyển người kiểm duyệt", "desc": "Chiêu mộ {n} lượt. Cần người đọc bài trước Chằn Tinh." },
+    "cty_06_08": { "name": "Nâng hạng tác giả gốc", "desc": "Có một tướng đạt cấp {n}. Cấp cao thì khó bị nhận vơ." },
+    "cty_06_09": { "name": "Đòi công cho Thạch Sanh", "desc": "Qua ải 6-20 (ải thứ {n}). Bài đăng phải đúng tên tác giả." },
+    "cty_06_10": { "name": "Khiếu nại Chằn Tinh", "desc": "Qua ải 6-30 (ải thứ {n}), hạ Chằn Tinh Kiểm Duyệt. Đơn của Cóc vẫn xếp số 81." },
+
+    "cty_07_01": { "name": "Đọc kỹ hợp đồng con hổ", "desc": "Qua ải 7-5 (ải thứ {n}). Điều khoản một: cấm đánh hổ." },
+    "cty_07_02": { "name": "Chạy chỉ tiêu lượt thích", "desc": "Thắng {n} trận bất kỳ. Hổ được trả bằng lượt thích, mình thì không." },
+    "cty_07_03": { "name": "Tập thể lực qua đồi", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Ba bát rồi vẫn phải qua đồi." },
+    "cty_07_04": { "name": "Đưa Võ Tòng về quán", "desc": "Qua ải 7-10 (ải thứ {n}). Võ Tòng chưa say đủ, cứ đòi đánh." },
+    "cty_07_05": { "name": "Gộp ba bát thành một", "desc": "Hợp nhất ra {n} món trang bị ở màn Trang bị. Gộp bát rượu thì không được." },
+    "cty_07_06": { "name": "Cập nhật hồ sơ linh vật", "desc": "Đạt {n} điểm Lục ở Thiên Thư Lục. Hổ có hồ sơ, mình cũng phải có." },
+    "cty_07_07": { "name": "Gầm to hơn con hổ", "desc": "Cả đội gây {n} sát thương trong một trận. Hổ gầm ra lượt thích, mình gầm ra số." },
+    "cty_07_08": { "name": "Tuyển đại sứ thay hổ", "desc": "Có một tướng đạt cấp {n}. Ứng viên không được ghét người say." },
+    "cty_07_09": { "name": "Thu hồi biển quảng cáo", "desc": "Qua ải 7-20 (ải thứ {n}). Lý Quỳ chặt rồi, Thời Thiên đang giữ hộ." },
+    "cty_07_10": { "name": "Thanh lý hợp đồng hổ", "desc": "Qua ải 7-30 (ải thứ {n}), hạ Hổ Đại Sứ Thương Hiệu. Hổ về chế độ hổ." },
+
+    "cty_08_01": { "name": "Gỡ lưỡi câu thẳng", "desc": "Qua ải 8-5 (ải thứ {n}). Khương Tử Nha câu view, không câu cá." },
+    "cty_08_02": { "name": "Đánh bóng bảng tên", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Lên bảng bằng công, không bằng nạp." },
+    "cty_08_03": { "name": "Mở rộng biên chế", "desc": "Sở hữu {n} tướng. Bảng Phong Thần cần đủ tên thật." },
+    "cty_08_04": { "name": "Soi bảng cùng Nhị Lang", "desc": "Qua ải 8-10 (ải thứ {n}). Con mắt thứ ba thấy hết tài khoản phụ." },
+    "cty_08_05": { "name": "Phong thần bằng thực lực", "desc": "Lên sao cho tướng {n} lần. Sao này không bán trong cửa hàng." },
+    "cty_08_06": { "name": "Báo cáo không tổn thất", "desc": "Thắng {n} trận mà không tướng nào bị hạ. Tự đếm, đừng nhờ Thằng Đếm Người." },
+    "cty_08_07": { "name": "Chiêu mộ có ghi sổ", "desc": "Chiêu mộ {n} lượt. Mỗi lượt ghi sổ, không ai nhân mười." },
+    "cty_08_08": { "name": "Lên hạng không cần nạp", "desc": "Có một tướng đạt cấp {n}. Cấp này cày bằng tay." },
+    "cty_08_09": { "name": "Xếp lại hạng Na Tra", "desc": "Qua ải 8-20 (ải thứ {n}). Na Tra nạp đầu, đánh thì chưa chắc." },
+    "cty_08_10": { "name": "Đếm lại người xem", "desc": "Qua ải 8-30 (ải thứ {n}), hạ Thằng Đếm Người. Tám người là tám người." },
+
+    "cty_09_01": { "name": "Đỡ đòn hộ Hoàng Cái", "desc": "Qua ải 9-5 (ải thứ {n}). Đòn thứ một trăm lẻ một để mình chịu." },
+    "cty_09_02": { "name": "Tập huấn chống tua ngược", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Cấp đã lên thì không tua lại được." },
+    "cty_09_03": { "name": "Ngồi chờ như Tư Mã Ý", "desc": "Nhận rương treo máy {n} lần. Chờ cũng là một chiến thuật." },
+    "cty_09_04": { "name": "Bắt mũi tên bay lùi", "desc": "Qua ải 9-10 (ải thứ {n}). Tên bắn đi rồi tự bay về túi." },
+    "cty_09_05": { "name": "Tháo xích chiến thuyền", "desc": "Phân rã {n} trang bị. Tháo xích kiểu này không cần xem quảng cáo." },
+    "cty_09_06": { "name": "Đốt một lần cho xong", "desc": "Cả đội gây {n} sát thương trong một trận. Cháy một lần, đừng để tua lại." },
+    "cty_09_07": { "name": "Lưu bản ghi chống tua", "desc": "Đạt {n} điểm Lục ở Thiên Thư Lục. Đã ghi vào Lục thì không lùi được." },
+    "cty_09_08": { "name": "Đề bạt người không lùi", "desc": "Có một tướng đạt cấp {n}. Cứ tiến lên, số lùi hỏng rồi." },
+    "cty_09_09": { "name": "Chặn gió đông thổi ngược", "desc": "Qua ải 9-20 (ải thứ {n}). Gió đông vừa đổi hướng lần thứ chín." },
+    "cty_09_10": { "name": "Tháo số lùi Xe Kéo", "desc": "Qua ải 9-30 (ải thứ {n}), hạ Xe Kéo Ngược. Xích Bích kết thúc thật." },
+
+    "cty_10_01": { "name": "Trình thẻ ở sảnh Hội", "desc": "Qua ải 10-5 (ải thứ {n}). Bảo vệ hỏi ba lần vẫn chưa cho lên." },
+    "cty_10_02": { "name": "Leo cầu thang bộ", "desc": "Thắng {n} trận bất kỳ. Thang máy chỉ đi xuống, đành leo." },
+    "cty_10_03": { "name": "Nộp hồ sơ thăng chức", "desc": "Lên sao cho tướng {n} lần. Lên tầng thượng phải có sao." },
+    "cty_10_04": { "name": "Nhắc Kiếm Khách bật cam", "desc": "Qua ải 10-10 (ải thứ {n}). Kiếm Khách tắt cam, đánh xong vẫn tắt." },
+    "cty_10_05": { "name": "Bảo trì trước trận cuối", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Tầng thượng không có lò rèn." },
+    "cty_10_06": { "name": "Họp toàn thể nhân viên", "desc": "Sở hữu {n} tướng. Lên tầng thượng phải đi đông." },
+    "cty_10_07": { "name": "Tuyển đội đặc nhiệm", "desc": "Chiêu mộ {n} lượt. Rút đúng thì cứu được, rút sai thì chiêu mộ tiếp." },
+    "cty_10_08": { "name": "Bổ nhiệm giám đốc dự án", "desc": "Có một tướng đạt cấp {n}. Cấp thì tối đa, lương thì chưa." },
+    "cty_10_09": { "name": "Phỏng vấn trưởng phòng PR", "desc": "Qua ải 10-20 (ải thứ {n}). Ngụy Quân Tử vẫn nhận lương Hội." },
+    "cty_10_10": { "name": "Rút chốt Chủ Tịch", "desc": "Qua ải 10-30 (ải thứ {n}), hạ Chốt Rút Chủ Tịch. Rút đúng một lần, khỏi nạp lại." },
+
+    "cty_11_01": { "name": "Nhận phiếu tự chấm KPI", "desc": "Qua ải 11-5 (ải thứ {n}). Phiếu dày ba mươi trang, tự chấm mình mười điểm." },
+    "cty_11_02": { "name": "Tự đánh giá năng lực", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Ghi vào phiếu: tiến bộ vượt bậc." },
+    "cty_11_03": { "name": "Ngủ trưa có chấm công", "desc": "Nhận rương treo máy {n} lần. Máy chấm công vẫn ghi là đang làm." },
+    "cty_11_04": { "name": "Đổi bình ga Lò Bát Quái", "desc": "Qua ải 11-10 (ải thứ {n}). Lão Quân xin gia hạn hóa đơn tiền ga." },
+    "cty_11_05": { "name": "Đánh bóng giáp dự tiệc", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Tất niên thì giáp phải bóng." },
+    "cty_11_06": { "name": "Đủ công không đi muộn", "desc": "Thắng {n} trận không mất tướng nào. Đủ công mới có thưởng Tết." },
+    "cty_11_07": { "name": "Nộp hồ sơ thành tích", "desc": "Đạt {n} điểm Lục ở Thiên Thư Lục. Hồ sơ dày thì KPI đẹp." },
+    "cty_11_08": { "name": "Truy lĩnh lương Bật Mã Ôn", "desc": "Có một tướng đạt cấp {n}. Năm trăm năm lương, tính theo cấp." },
+    "cty_11_09": { "name": "Ký hợp đồng cho Na Tra", "desc": "Qua ải 11-20 (ải thứ {n}). Thực tập mãi rồi, ký cho người ta có lương." },
+    "cty_11_10": { "name": "Tắt máy chấm công", "desc": "Qua ải 11-30 (ải thứ {n}), hạ Nhị Lang Thần Máy Chấm Công. Đi vệ sinh không còn bị trừ lương." },
+
+    "cty_12_01": { "name": "Đọc lịch nước dâng", "desc": "Qua ải 12-5 (ải thứ {n}). Thủy Tinh dán lịch lên từng gốc cây." },
+    "cty_12_02": { "name": "Tuyển người tát nước", "desc": "Chiêu mộ {n} lượt. Nước lên đúng lịch, người phải đủ trước lịch." },
+    "cty_12_03": { "name": "Đổ đồ cũ đắp đê", "desc": "Phân rã {n} trang bị. Đồ không dùng thì đắp đê giúp Sơn Tinh." },
+    "cty_12_04": { "name": "Mua vé đò của Cuội", "desc": "Qua ải 12-10 (ải thứ {n}). Vé ghi khởi hành đúng giờ, Cuội nói vậy." },
+    "cty_12_05": { "name": "Cá chép chưa hóa rồng", "desc": "Lên sao cho tướng {n} lần. Cá chép chưa hóa rồng thì mình hóa sao." },
+    "cty_12_06": { "name": "Đào mương thoát nước", "desc": "Cả đội gây {n} sát thương trong một trận. Mương sâu thì nước rút nhanh." },
+    "cty_12_07": { "name": "Chạy lũ theo ca", "desc": "Thắng {n} trận bất kỳ. Ca sáng chạy lũ, ca chiều chạy tiếp." },
+    "cty_12_08": { "name": "Dọn nhà lên núi cao", "desc": "Có một tướng đạt cấp {n}. Cấp càng cao càng khó ngập." },
+    "cty_12_09": { "name": "Đọc kỹ hợp đồng Sơn Tinh", "desc": "Qua ải 12-20 (ải thứ {n}). Điều khoản tài trợ in bằng chữ của GM." },
+    "cty_12_10": { "name": "Xin dời lũ sau Tết", "desc": "Qua ải 12-30 (ải thứ {n}), hạ Thủy Tinh Dâng Nước Đúng Lịch. Lịch năm sau xin dời qua rằm tháng Giêng." },
+
+    "cty_13_01": { "name": "Gọi thợ sửa điều hòa", "desc": "Qua ải 13-5 (ải thứ {n}). Thợ hẹn tới sau Tết, nóng thì chịu." },
+    "cty_13_02": { "name": "Tập chịu nóng", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Ai chịu nóng giỏi thì lên trước." },
+    "cty_13_03": { "name": "Chế quạt từ đồ cũ", "desc": "Hợp nhất trang bị {n} lần. Quạt Ba Tiêu chưa có mã thì tự chế." },
+    "cty_13_04": { "name": "Lì xì sớm cho Hồng Hài Nhi", "desc": "Qua ải 13-10 (ải thứ {n}). Mới tháng Chạp đã giơ tay đòi." },
+    "cty_13_05": { "name": "Đứng đông cho mát", "desc": "Sở hữu {n} tướng. Đứng đông thì che nắng cho nhau." },
+    "cty_13_06": { "name": "Không ai say nắng", "desc": "Thắng {n} trận không mất tướng nào. Đủ người thì Đại Hiệp khỏi tới đòi nợ." },
+    "cty_13_07": { "name": "Bảo dưỡng cục nóng", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Máy chạy êm thì núi bớt nóng." },
+    "cty_13_08": { "name": "Lên trưởng phòng kỹ thuật", "desc": "Có một tướng đạt cấp {n}. Biết tắt máy bật lại là đủ chuẩn." },
+    "cty_13_09": { "name": "Gia hạn bản quyền quạt", "desc": "Qua ải 13-20 (ải thứ {n}). Mã gia hạn bán theo hệ thống, nghe quen quen." },
+    "cty_13_10": { "name": "Bật lại Hỏa Diễm Sơn", "desc": "Qua ải 13-30 (ải thứ {n}), hạ Ngưu Ma Vương Tắt Máy Bật Lại. Tắt rồi bật, núi mát hẳn." },
+
+    "cty_14_01": { "name": "Từ chối lời mời hội thảo", "desc": "Qua ải 14-5 (ải thứ {n}). Đạo hữu xin dừng bước, mình xin đi tiếp." },
+    "cty_14_02": { "name": "Tuyển người ngoài hệ thống", "desc": "Chiêu mộ {n} lượt. Người mình tự tuyển, không qua tuyến trên." },
+    "cty_14_03": { "name": "Ngủ qua buổi hội thảo", "desc": "Nhận rương treo máy {n} lần. Diễn giả nói ba tiếng, mình ngủ ba tiếng." },
+    "cty_14_04": { "name": "Khóa tài khoản phụ", "desc": "Qua ải 14-10 (ải thứ {n}). Bạch Cốt Tinh vẫn còn hai tài khoản nữa." },
+    "cty_14_05": { "name": "Sao thật, không mua", "desc": "Lên sao cho tướng {n} lần. Sao tự lên, không qua tuyến dưới." },
+    "cty_14_06": { "name": "Gom bằng chứng cho sư huynh", "desc": "Đạt {n} điểm Lục ở Thiên Thư Lục. Khương Tử Nha cần hồ sơ để cảnh báo đồng môn." },
+    "cty_14_07": { "name": "Qua trạm thu phí", "desc": "Qua {n} ải boss. Trạm nào cũng mời tham gia hệ thống." },
+    "cty_14_08": { "name": "Lên cấp không hoa hồng", "desc": "Có một tướng đạt cấp {n}. Tự lên, không ai ăn hoa hồng." },
+    "cty_14_09": { "name": "Hủy đơn của Đát Kỷ", "desc": "Qua ải 14-20 (ải thứ {n}). Đơn đã chốt vẫn hủy được, luật ghi vậy." },
+    "cty_14_10": { "name": "Truy ra tuyến trên", "desc": "Qua ải 14-30 (ải thứ {n}), hạ Thân Công Báo Tuyến Trên. Tuyến trên của hắn ngồi ở Nam Thiên Môn." },
+
+    "cty_15_01": { "name": "Chờ thanh tải nhích", "desc": "Qua ải 15-5 (ải thứ {n}). Vẫn 99%, đã ba ngày." },
+    "cty_15_02": { "name": "Tự cập nhật bản thân", "desc": "Lên tổng cộng {n} cấp cho tướng bất kỳ. Tướng mình tự cập nhật, không ai ép." },
+    "cty_15_03": { "name": "Bấm Để sau liên tục", "desc": "Thắng {n} trận bất kỳ. Mỗi trận thắng là một lần bấm Để sau." },
+    "cty_15_04": { "name": "Qua vòng phỏng vấn cuối", "desc": "Qua ải 15-10 (ải thứ {n}). Thái Bạch Kim Tinh hỏi câu cuối: lương mong muốn." },
+    "cty_15_05": { "name": "Giáp chống cập nhật", "desc": "Cường hóa trang bị tổng cộng {n} cấp. Giáp dày thì thanh tải không xuyên qua." },
+    "cty_15_06": { "name": "Đại náo lần hai", "desc": "Cả đội gây {n} sát thương trong một trận. Ngộ Không chờ tải xong rồi náo luôn." },
+    "cty_15_07": { "name": "Thay ca cho chị Hằng", "desc": "Sở hữu {n} tướng. Đủ người thì Hằng Nga được về cung nghỉ Tết." },
+    "cty_15_08": { "name": "Phiên bản mới nhất", "desc": "Có một tướng đạt cấp {n}. Mình là bản mới nhất, khỏi cập nhật." },
+    "cty_15_09": { "name": "Đổi ca trực đêm", "desc": "Qua ải 15-20 (ải thứ {n}). Hằng Nga xin nghỉ, chú Cuội trực thay." },
+    "cty_15_10": { "name": "Gỡ Bản Cập Nhật 2", "desc": "Qua ải 15-30 (ải thứ {n}), hạ Bản Cập Nhật 2. Táo Quân nộp báo cáo kịp giao thừa." }
+  }
+}

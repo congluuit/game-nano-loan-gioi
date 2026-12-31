@@ -1,0 +1,44 @@
+/* ItemIcon tông Sơn Thủy. Nạp sau reward.css nên đè phần màu của .item-icon ở đó.
+   Ô vuông nền đá mực pha màu theo kiểu vật phẩm, viền mực, viền trong theo bậc hiếm (--rar-1..5 khai ở reward.css). */
+
+.item-icon {
+  --bg1: var(--color-panel-3);
+  --bg2: var(--color-night);
+  border-color: var(--color-outline);
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(238, 243, 236, 0.16) 0%, rgba(238, 243, 236, 0) 60%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--rar) 85%, transparent),
+    0 3px 0 var(--color-outline);
+  color: var(--color-cream);
+}
+.item-icon.item-sm {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rar) 85%, transparent), 0 2px 0 var(--color-outline);
+}
+/* Bậc 5: viền trong dày hơn và quầng kim nhũ nhỏ, không glow lớn. */
+.item-icon.item-rarity-5 {
+  box-shadow:
+    inset 0 0 0 2.5px var(--rar),
+    0 3px 0 var(--color-outline),
+    0 0 5px 1px color-mix(in srgb, var(--color-gold) 35%, transparent);
+}
+
+/* Nền theo kiểu vật phẩm: token trầm pha đá mực, tô 2 sắc độ. Tiền tệ là kim nhũ sẫm pha đá, không vàng nâu. */
+.item-type-currency { --bg1: color-mix(in srgb, var(--color-gold-deep) 55%, var(--color-panel-3)); --bg2: color-mix(in srgb, var(--color-gold-deep) 22%, var(--color-night)); }
+.item-type-material { --bg1: color-mix(in srgb, var(--color-giangho) 65%, var(--color-panel-3)); --bg2: color-mix(in srgb, var(--color-giangho) 25%, var(--color-night)); }
+.item-type-ticket { --bg1: color-mix(in srgb, var(--color-son) 65%, var(--color-panel-3)); --bg2: color-mix(in srgb, var(--color-son-deep) 45%, var(--color-night)); }
+.item-type-shard { --bg1: color-mix(in srgb, var(--color-ngoc) 60%, var(--color-panel-3)); --bg2: color-mix(in srgb, var(--color-ngoc-deep) 50%, var(--color-night)); }
+.item-type-chest { --bg1: color-mix(in srgb, var(--color-gold-deep) 25%, var(--color-panel-3)); --bg2: var(--color-night); }
+.item-type-cosmetic { --bg1: color-mix(in srgb, var(--color-man) 60%, var(--color-panel-3)); --bg2: color-mix(in srgb, var(--color-man) 22%, var(--color-night)); }
+
+.item-short {
+  color: var(--color-cream);
+  -webkit-text-stroke-color: var(--color-outline);
+  text-shadow: 0 0.08em 0 rgba(11, 17, 16, 0.55);
+}
+.item-qty {
+  background: rgba(14, 20, 19, 0.92);
+  color: var(--color-cream);
+  border-color: var(--color-outline);
+}

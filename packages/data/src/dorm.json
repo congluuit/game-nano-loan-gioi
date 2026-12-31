@@ -1,0 +1,62 @@
+{
+  "$comment": "Khu Tập Thể. stations: hoursPerItem là số giờ làm (của một tướng, chưa thưởng) ra một item; expMinutes là số phút kinh nghiệm treo máy một giờ làm quy ra. hobbyPct, bondPct là phần trăm thêm khi đúng sở thích và mỗi bậc thân mật. meal.modes: chế độ mang Cơm Hộp được, không ghi là bị từ chối; không thêm chế độ có xếp hạng điểm hay sát thương, hoặc đánh với người khác. upgrade: price[i] là giá lên cấp i + 2, mỗi cấp cộng pct phần trăm lương cho ca giao sau đó. decor: 100 Tiện Nghi là 1% Vàng treo máy, maxPoints là mức tối đa được tính; slots: open là số ô có sẵn, price là giá từng ô mở thêm; visit: waterFriends là số bạn tưới giúp được mỗi ngày, waterMinutes là số phút ca được về sớm, waterPerDorm là số lượt một khu được tưới mỗi ngày, tim là Tim người tưới nhận (chung mức Tim mỗi ngày của Bạn bè), board là số sticker bảng tin giữ. Thêm nội thất mùa mới thì nối vào cuối items (thứ tự này là thứ tự ô trong tấm ảnh gộp).",
+  "feature": "dorm",
+  "perStation": 2,
+  "hours": [4, 8],
+  "hobbyPct": 20,
+  "bondPct": 5,
+  "stations": [
+    { "id": "bep", "item": "com_hop", "hoursPerItem": 8 },
+    { "id": "vuon", "item": "gio_rau", "hoursPerItem": 8 },
+    { "id": "san", "expMinutes": 2.5 }
+  ],
+  "visit": { "waterFriends": 10, "waterMinutes": 30, "waterPerDorm": 6, "tim": 1, "board": 12 },
+  "meal": { "item": "com_hop", "perDay": 3, "pct": 0.1, "modes": ["campaign", "elite", "dungeon", "tower", "maze"] },
+  "crew": 6,
+  "upgrade": { "pct": 2, "price": [100000, 300000, 800000, 2000000] },
+  "decor": {
+    "maxPoints": 500,
+    "slots": {
+      "san": { "open": 4, "price": [50000, 100000, 200000, 350000, 500000, 800000, 1200000, 1800000] },
+      "tuong": { "open": 2, "price": [100000, 300000, 700000, 1500000] }
+    },
+    "items": [
+      { "item": "nt_ghe_nhua", "zone": "san", "points": 10, "price": { "item": "vang", "qty": 20000 } },
+      { "item": "nt_chau_quat", "zone": "san", "points": 14, "price": { "item": "vang", "qty": 40000 } },
+      { "item": "nt_quat_may", "zone": "san", "points": 18, "price": { "item": "vang", "qty": 80000 } },
+      { "item": "nt_chum_nuoc", "zone": "san", "points": 20, "price": { "item": "vang", "qty": 120000 } },
+      { "item": "nt_ban_co", "zone": "san", "points": 24, "price": { "item": "vang", "qty": 150000 }, "pair": "dorm_sit" },
+      { "item": "nt_tra_da", "zone": "san", "points": 28, "price": { "item": "vang", "qty": 250000 }, "pair": "dorm_meal" },
+      { "item": "nt_xe_dap", "zone": "san", "points": 30, "price": { "item": "vang", "qty": 350000 } },
+      { "item": "nt_loa_phuong", "zone": "san", "points": 33, "price": { "item": "vang", "qty": 450000 } },
+      { "item": "nt_tu_lanh", "zone": "san", "points": 36, "price": { "item": "vang", "qty": 600000 } },
+      { "item": "nt_vong", "zone": "san", "points": 38, "price": { "item": "vang", "qty": 700000 } },
+      { "item": "nt_hon_non_bo", "zone": "san", "points": 42, "price": { "item": "vang", "qty": 900000 } },
+      { "item": "nt_may_photo", "zone": "san", "points": 44, "price": { "item": "vang", "qty": 1200000 } },
+      { "item": "nt_ban_bi_lac", "zone": "san", "points": 46, "price": { "item": "vang", "qty": 1500000 } },
+      { "item": "nt_ho_ca", "zone": "san", "points": 50, "price": { "item": "vang", "qty": 2000000 } },
+      { "item": "nt_su_tu_da", "zone": "san", "points": 48, "price": { "item": "hc_cannao", "qty": 120 } },
+      { "item": "nt_long_lo_to", "zone": "san", "points": 40, "from": "loto" },
+      { "item": "nt_lich_bloc", "zone": "tuong", "points": 8, "price": { "item": "vang", "qty": 30000 } },
+      { "item": "nt_dong_ho", "zone": "tuong", "points": 14, "price": { "item": "vang", "qty": 100000 } },
+      { "item": "nt_bang_khen", "zone": "tuong", "points": 16, "price": { "item": "vang", "qty": 200000 } },
+      { "item": "nt_guong_soi", "zone": "tuong", "points": 18, "price": { "item": "vang", "qty": 400000 } },
+      { "item": "nt_den_giay", "zone": "tuong", "points": 20, "price": { "item": "vang", "qty": 700000 } },
+      { "item": "nt_tu_binh", "zone": "tuong", "points": 24, "price": { "item": "vang", "qty": 1300000 } },
+      { "item": "nt_quat_giay", "zone": "tuong", "points": 20, "price": { "item": "meme_ticket", "qty": 8 } },
+      { "item": "nt_co_thi_dua", "zone": "tuong", "points": 22, "price": { "item": "hc_cannao", "qty": 80 } },
+      { "item": "nt_tranh_ngua_sat", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_trong_hoi", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_len_non", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_ruoc_co", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_mua_dua", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_goi_banh", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_gay_dan", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_tre_dai", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_ca_chep", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_doi_quat", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_hung_dua", "zone": "tuong", "points": 20, "from": "ghep_tranh" },
+      { "item": "nt_tranh_dau_vat", "zone": "tuong", "points": 20, "from": "ghep_tranh" }
+    ]
+  }
+}

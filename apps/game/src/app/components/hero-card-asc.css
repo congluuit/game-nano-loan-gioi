@@ -1,0 +1,39 @@
+/* Dấu "Thăng" của tướng SSR đã Thăng UR. Khung, nhãn UR dùng nguyên lớp hcard-ur có sẵn;
+   file này chỉ thêm dải chữ nhỏ dưới nhãn bậc (thẻ framed) hoặc mép dưới đá bậc (thẻ bleed) để không lẫn với UR gốc.
+   Để riêng, không đụng khối khung UR trong hero-card.css. */
+.hcard-asc {
+  position: absolute;
+  left: var(--tl);
+  top: calc(var(--tt) + var(--th) - 1cqw);
+  width: var(--tw);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.hcard-asc,
+.hcard-stone > .hcard-asc {
+  font-family: var(--font-display);
+  font-size: 6.5cqw;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--color-gold);
+  white-space: nowrap;
+}
+.hcard-asc::before {
+  content: '';
+  position: absolute;
+  inset: 0 8%;
+  z-index: -1;
+  border-radius: 1.2cqw;
+  background: color-mix(in srgb, var(--color-outline) 88%, transparent);
+  box-shadow: 0 0 0 0.5cqw color-mix(in srgb, var(--color-gold) 70%, transparent);
+}
+.hcard-stone > .hcard-asc {
+  left: 12%;
+  top: auto;
+  bottom: -1cqw;
+  width: 68%;
+  font-size: 5.6cqw;
+}

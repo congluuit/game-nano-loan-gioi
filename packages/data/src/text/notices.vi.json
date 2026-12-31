@@ -1,0 +1,101 @@
+{
+  "$comment": "Bảng thông báo ở màn chào. Tab mail lấy thư chưa đọc trong hộp thư, items ở đây chỉ cho update và notice. Luật viết",
+  "version": "0.62.0",
+  "tabs": {
+    "update": "Cập nhật",
+    "notice": "Thông báo",
+    "mail": "Thư"
+  },
+  "items": [
+    {
+      "id": "u2512",
+      "tab": "update",
+      "date": "2026-12-25",
+      "title": "Tiệm Vàng Dư, boss lễ dễ thở hơn",
+      "body": [
+        "Tiệm Vàng Dư mở trong Cửa hàng sau ải 9-30, chỉ nhận vàng.",
+        "Hàng gồm mảnh SSR, SR, Phù Thường, mảnh Linh Thú, thay mỗi tuần. Càng đi xa càng thêm món.",
+        "Máu Boss Sự Kiện tính theo số người chơi. Server vắng vẫn có cửa hạ boss lễ.",
+        "Bảng này nghỉ phép từ đầu tháng 11, nay đi làm lại. Chuyện cũ kể bù ở các mục dưới."
+      ]
+    },
+    {
+      "id": "u2212",
+      "tab": "update",
+      "date": "2026-12-22",
+      "title": "Ải Vô Tận, tướng đánh đẹp hơn",
+      "body": [
+        "Ải Vô Tận mở cho ai qua ải 15-30. Mùa đầu bắt đầu ngày 18/01/2027, bốn tuần một mùa.",
+        "Mỗi 10 tầng, rương treo máy đầy thêm 2% tới hết mùa, cao nhất 20%.",
+        "Nhiều tướng tập lại động tác đánh, bớt vung tay cho có.",
+        "Boss Noel và boss Tết bớt máu. Đánh một lượt rồi thì càn quét được các lượt sau.",
+        "Banner Tuần dời sang ải 8-30. Sếp nào đã quay rồi thì vẫn quay tiếp như cũ."
+      ]
+    },
+    {
+      "id": "u1111",
+      "tab": "update",
+      "date": "2026-11-11",
+      "title": "Phòng Nhân Sự và việc mỗi ngày",
+      "body": [
+        "Phòng Nhân Sự trong Cửa hàng: tướng R thừa đổi ra Trợ Cấp, Trợ Cấp đổi mảnh SSR, SR tự chọn.",
+        "Rút Chốt: mỗi ngày ba màn giải đố nhỏ, thắng có rương.",
+        "Tướng cùng phe đứng chung đội được cộng chỉ số, từ 3 người trở lên.",
+        "Tướng hay ra trận thì tăng thân mật. Bang có thêm kỹ năng để học.",
+        "Từ VIP 2 càn quét được Phó bản, Tinh Anh, Mê Cung và các loại boss."
+      ]
+    },
+    {
+      "id": "p17",
+      "tab": "update",
+      "date": "2026-11-03",
+      "title": "Thành Thiên Thư khoác áo Sơn Thủy",
+      "body": [
+        "Giao diện đổi sang tông Sơn Thủy: sương trắng, đá mực, ngọc bích, dấu son. Giấy nâu đã về hưu.",
+        "Màn Nhà thành bản đồ Thành Thiên Thư. Cuộn dọc để đi dạo, chạm công trình để vào.",
+        "Công trình chưa mở bị sương phong ấn. Thợ xây hứa mở đúng ải, sếp cứ đánh tiếp.",
+        "Mở được tính năng mới thì bản đồ tự cuộn tới, sương tan, có lời chúc mừng hơi lố.",
+        "Có Hồ sơ: đổi tên, chân dung, khung. Đổi tên lần đầu miễn phí.",
+        "Có Cài đặt: nhạc, tiếng, chất lượng hình, rung, giảm chuyển động.",
+        "Thêm nút Bỏ hoạt ảnh tuyệt kỹ: trận chạy một mạch, chiêu vẫn nổ đủ.",
+        "Thêm màn chào và Bảng thông báo này. Sếp đang đọc được, vậy là chạy."
+      ]
+    },
+    {
+      "id": "p16",
+      "tab": "update",
+      "date": "2026-11-03",
+      "title": "Sự kiện, Pass Mùa, Nạp",
+      "body": [
+        "Sự kiện xoay vòng theo tuần, có cửa hàng xu riêng.",
+        "Pass Mùa: làm việc mỗi ngày là lên cấp, như bảng chấm công có quà.",
+        "Màn Nạp đã có. Bản thử nên bấm Mua không trừ tiền thật."
+      ]
+    },
+    {
+      "id": "welcome",
+      "tab": "notice",
+      "date": "2026-12-25",
+      "title": "Chào mừng tới bản thử nghiệm",
+      "body": [
+        "Chào sếp. Đây là bản thử nghiệm, server đôi khi hơi lỗi, đó là tính năng.",
+        "Tiến độ lưu trên máy chủ. Chơi khách thì chìa khóa vào tài khoản nằm ở máy này.",
+        "Xóa dữ liệu trình duyệt là mất chìa, mất luôn Lữ Bố. Liên kết được tài khoản thì làm sớm nhé.",
+        "Ở máy chủ Alpha Test, nút Nạp chưa trừ tiền thật. Bấm thoải mái, ví vẫn nguyên.",
+        "Thấy lỗi lạ thì chụp màn hình gửi đội làm game. Lỗi đủ hài có thể được giữ lại."
+      ]
+    },
+    {
+      "id": "rules",
+      "tab": "notice",
+      "date": "2026-11-03",
+      "title": "Quy tắc chơi đẹp",
+      "body": [
+        "Tôn trọng người chơi khác. Đặt tên không chửi bới, không xúc phạm ai.",
+        "Không dùng phần mềm thứ ba, không sửa dữ liệu lưu. Thắng kiểu đó buồn lắm.",
+        "Gặp lỗi cho quà vô hạn thì báo lại giúp. Đừng khai thác, thợ xây ngại.",
+        "Chơi vừa đủ rồi nghỉ mắt. Rương Treo Máy vẫn đầy khi sếp ngủ."
+      ]
+    }
+  ]
+}

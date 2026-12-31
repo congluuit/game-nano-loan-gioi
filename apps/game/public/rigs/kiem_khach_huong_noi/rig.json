@@ -1,0 +1,157 @@
+{
+ "id": "kiem_khach_huong_noi",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    53.67,
+    16.33
+   ],
+   "pos": [
+    -65.43,
+    -141.66
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    54.73,
+    16.33
+   ],
+   "pos": [
+    65.67,
+    -141.66
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    95.01,
+    195.51
+   ],
+   "pos": [
+    4.47,
+    -134.45
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    57.46,
+    27.89
+   ],
+   "pos": [
+    -95.88,
+    -152.43
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    30.84,
+    16.15
+   ],
+   "pos": [
+    -27.22,
+    69.07
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    99.99,
+    152.72
+   ],
+   "pos": [
+    -32.09,
+    -174.04
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    32.21,
+    27.34
+   ],
+   "pos": [
+    55.69,
+    -141.43
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    13.92,
+    23.49
+   ],
+   "pos": [
+    28.51,
+    65.42
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    36.3,
+    348.24
+   ],
+   "pos": [
+    81.32,
+    38.54
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "$comment": "Hồ sơ người chơi. rename: tên dài min đến max ký tự sau khi cắt khoảng trắng; lần đổi đầu miễn phí (đánh dấu story.seen 'profile:renamed'), từ lần sau trả cost. frames: khung chân dung; unlock rỗng là mở sẵn (khung đầu tiên là khung mặc định, profile.frame rỗng đọc như khung này); stage là đã qua ải đó; vip là cấp VIP tối thiểu; title là đã có danh hiệu thành tựu '<id chuỗi>:<chỉ số bậc từ 0>' (cùng khóa với quests.titles); item là đang có từ 1 vật phẩm đó, không tiêu (khung nap_tuan mở bằng vật phẩm khung_nap_tuan từ mốc Tích Nạp tuần). Nhiều điều kiện trong một unlock thì phải đủ cả. greetings, flags: câu chào hiện ở hồ sơ cho người khác xem, cờ hiệu cạnh tên lúc vào Đấu trường, dùng được khi có vật phẩm item. Khung vẽ bằng CSS ở apps/game screens/profile.css theo id. langs là ngôn ngữ set_settings nhận; langsSoon chỉ để màn Cài đặt ghi Sắp có.",
+  "langs": ["vi"],
+  "langsSoon": ["en"],
+  "rename": {
+    "min": 2,
+    "max": 16,
+    "cost": [{ "item": "kimcuong", "qty": 100 }]
+  },
+  "frames": [
+    { "id": "suong", "name": "Sương Sớm", "desc": "Khung mặc định, nhẹ như sương, rẻ như cho.", "unlock": {} },
+    { "id": "truc", "name": "Trúc Mực", "desc": "Qua ải 30. Thẳng như trúc, cứng như deadline.", "unlock": { "stage": 30 } },
+    { "id": "ngoc", "name": "Ngọc Bích", "desc": "Qua ải 120. Ngọc thật, không phải nhựa giả ngọc.", "unlock": { "stage": 120 } },
+    { "id": "son", "name": "Dấu Son", "desc": "VIP 1. Có dấu đỏ chứng nhận đã ủng hộ quán.", "unlock": { "vip": 1 } },
+    { "id": "kim", "name": "Kim Nhũ", "desc": "VIP 5. Vàng nhũ thật, đừng cạo ra bán.", "unlock": { "vip": 5 } },
+    { "id": "may", "name": "Mây Tím", "desc": "Danh hiệu Phá Đảo Thiên Thư. Mây cũng phải nể.", "unlock": { "title": "a_stage:3" } },
+    { "id": "long", "name": "Long Vân", "desc": "Danh hiệu Trùm Tuyển Dụng. Rồng cũng xin vào team.", "unlock": { "title": "a_heroes:3" } },
+    { "id": "nap_tuan", "name": "Khung Nạp Tuần", "desc": "Mốc Tích Nạp tuần. Khung của người chịu chi, sếp nhìn là biết ai trả lương cho quán.", "unlock": { "item": "khung_nap_tuan" } },
+    { "id": "vo_dich", "name": "Khung Vô Địch Tuần", "desc": "Vô địch Giải Đỉnh Cao một tuần. Cả server đã xem, có clip làm chứng.", "unlock": { "item": "khung_vodich" } },
+    { "id": "que_so", "name": "Quẻ Số", "desc": "Gom đủ 60 quẻ ở Xin Xăm. Đủ quẻ rồi mà sếp vẫn họp như thường.", "unlock": { "item": "khung_que_so" } },
+    { "id": "tuyen_dung", "name": "Trưởng Phòng Tuyển Dụng", "desc": "Đủ 10 người được mời qua ải 120. Phòng nhân sự xin nghỉ hết vì bạn làm hộ rồi.", "unlock": { "item": "khung_tuyen_dung" } },
+    { "id": "tranh_thang_tu", "name": "Hội Tháng Tư", "desc": "Ghép đủ bốn bức bộ Hội Tháng Tư ở sự kiện Ghép Tranh.", "unlock": { "item": "khung_tranh_thang_tu"} },
+    { "id": "tranh_thang_chin", "name": "Mùa Thu Được Mùa", "desc": "Ghép đủ bốn bức bộ Mùa Thu Được Mùa ở sự kiện Ghép Tranh.", "unlock": { "item": "khung_tranh_thang_chin"} },
+    { "id": "tranh_ong_tao", "name": "Bếp Nhà Cuối Chạp", "desc": "Ghép đủ bốn bức bộ Bếp Nhà Cuối Chạp ở sự kiện Ghép Tranh.", "unlock": { "item": "khung_tranh_ong_tao"} },
+    { "id": "tre_dan", "name": "Tre Đan", "desc": "Tiệm Meme. Đan tay, dằm thì sếp tự gỡ.", "unlock": { "item": "khung_tre_dan" } },
+    { "id": "giay_note", "name": "Giấy Nhớ", "desc": "Tiệm Meme. Dán đầy viền mà việc vẫn quên.", "unlock": { "item": "khung_giay_note" } },
+    { "id": "ca_phe", "name": "Vết Cà Phê", "desc": "Tiệm Meme. Đặt nhầm cốc lên ảnh, thôi để luôn.", "unlock": { "item": "khung_ca_phe" } },
+    { "id": "chieu_hoa", "name": "Chiếu Hoa", "desc": "Tiệm Meme. Trải ra là ngồi, ngồi là tám chuyện.", "unlock": { "item": "khung_chieu_hoa" } },
+    { "id": "day_dien", "name": "Dây Điện", "desc": "Tiệm Meme. Rối nhưng vẫn có điện, đừng ai động vào.", "unlock": { "item": "khung_day_dien" } },
+    { "id": "tem_phat", "name": "Tem Phạt", "desc": "Tiệm Meme. Dành cho người đi muộn có tổ chức.", "unlock": { "item": "khung_tem_phat" } },
+    { "id": "co_vay", "name": "Cờ Vây", "desc": "Quầy Huy Chương. Mỗi quân một nước nghĩ, nghĩ xong quên mất nước đầu.", "unlock": { "item": "khung_co_vay" } },
+    { "id": "giay_nhap", "name": "Giấy Nháp", "desc": "Quầy Huy Chương. Tính bốn trang mới ra được một đội.", "unlock": { "item": "khung_giay_nhap" } },
+    { "id": "nep_nhan", "name": "Nếp Nhăn", "desc": "Quầy Huy Chương. Nghĩ nhiều quá, khung cũng nhăn theo.", "unlock": { "item": "khung_nep_nhan" } },
+    { "id": "dong_ho_cat", "name": "Đồng Hồ Cát", "desc": "Quầy Huy Chương. Sếp cứ nghĩ đi, cát còn nhiều.", "unlock": { "item": "khung_dong_ho_cat" } }
+  ],
+  "greetings": [
+    { "id": "dang_hop", "name": "Đang Họp", "text": "Đang họp, chuyện gì để tan ca nói.", "item": "chao_dang_hop" },
+    { "id": "moi_tra", "name": "Mời Trà", "text": "Vào chơi uống trà. Trà đá thôi, sếp đừng kỳ vọng.", "item": "chao_moi_tra" },
+    { "id": "do_luong", "name": "Dò Lương", "text": "Lương tháng này của sếp về chưa? Của tôi thì chưa.", "item": "chao_do_luong" },
+    { "id": "khoe_doi", "name": "Khoe Đội", "text": "Đội nhà tôi đấy, cứ chép tự nhiên, nhớ ghi nguồn.", "item": "chao_khoe_doi" },
+    { "id": "ngu_trua", "name": "Ngủ Trưa", "text": "Đang ngủ trưa. Thách đấu thì đi nhẹ, nói khẽ.", "item": "chao_ngu_trua" },
+    { "id": "no_mon", "name": "Nợ Môn", "text": "Hẹn sếp ở hạng cao hơn, tôi còn nợ hạng này vài hôm.", "item": "chao_no_mon" }
+  ],
+  "flags": [
+    { "id": "tra_sua", "name": "Cờ Trà Sữa", "desc": "Phất lên là cả phòng hỏi có gom đơn không.", "item": "co_tra_sua" },
+    { "id": "ca_kho", "name": "Cờ Cá Khô", "desc": "Nghèo nhưng thơm. Mèo cả bang chạy theo.", "item": "co_ca_kho" },
+    { "id": "choi_cun", "name": "Cờ Chổi Cùn", "desc": "Quét sạch đối thủ, quét luôn cả sân.", "item": "co_choi_cun" },
+    { "id": "tan_ca", "name": "Cờ Tan Ca", "desc": "Đúng giờ là hạ cờ, trận đang đánh kệ trận.", "item": "co_tan_ca" },
+    { "id": "banh_chung", "name": "Cờ Bánh Chưng", "desc": "Vuông vức, chắc bụng, thua cũng không đói.", "item": "co_banh_chung" },
+    { "id": "meo_luoi", "name": "Cờ Mèo Lười", "desc": "Mèo nằm yên cho gió tự phất.", "item": "co_meo_luoi" },
+    { "id": "mai_xuan", "name": "Cờ Mai Xuân", "desc": "Đầu năm cắm cờ, cuối năm cắm mặt.", "item": "co_mai_xuan" },
+    { "id": "sen_ha", "name": "Cờ Sen Hạ", "desc": "Mát mắt, còn tính toán thì vẫn toát mồ hôi.", "item": "co_sen_ha" },
+    { "id": "cuc_thu", "name": "Cờ Cúc Thu", "desc": "Lá rụng đầy sân, quân mình thì chưa.", "item": "co_cuc_thu" },
+    { "id": "truc_dong", "name": "Cờ Trúc Đông", "desc": "Gió lạnh cỡ nào cũng đứng thẳng.", "item": "co_truc_dong" }
+  ]
+}

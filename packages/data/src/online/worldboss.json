@@ -1,0 +1,32 @@
+{
+  "$comment": "Boss thế giới (giai đoạn 2). Quy ước ở worldboss.ts. Máu chung của ngày D = max(minHp, refShare x tổng máu riêng của những người đã đánh ngày D-1), kẹp trong [maxShrink, maxGrow] lần máu ngày D-1; ngày trước không có số liệu (ra mắt, instance mới) thì startHp. Máu riêng của một người là máu Boss Nhà của họ (bossMaxHpAt(bossPower, ải gốc) của bosses.ts, khoảng 1,5 đến 3,5 triệu từ ngày 7 tới ngày 30): người đúng đường cong hai vé bào khoảng 52% máu riêng mỗi ngày, nên refShare 0,4 là boss ngã khi khoảng 77% sức của dân số hôm qua đã đánh (tối muộn nếu dân số ổn định, sớm hơn khi đông lên, không ngã khi vắng đi nhiều). Tổng máu riêng đo cả số người lẫn độ mạnh nên tự theo kịp tiến độ chung, không cần dò tay theo mùa. minHp là sàn khi server vắng (khoảng 25 người đúng đường cong ngày 14 mới hạ nổi); maxGrow, maxShrink chống dao động khi số người đổi đột ngột. Thưởng ngã boss gửi thư cho mọi người đã đánh trong ngày (mailId wb:<ngày>), thưởng hạng ngày gửi lúc chốt (cron 05:00, mailId wbr:<ngày>) theo bậc rankRewards (hạng tới upTo). Thưởng lượt và mốc vẫn theo bosses.json tính trên máu riêng nên kinh tế Săn Boss không đổi so với bản offline; hai thư này là phần thêm của bản online.",
+  "startHp": 30000000,
+  "minHp": 10000000,
+  "refShare": 0.4,
+  "maxGrow": 2,
+  "maxShrink": 0.5,
+  "topSize": 10,
+  "mailBatch": 50,
+  "mailRetryMs": 30000,
+  "killReward": [{ "item": "xu_boss", "qty": 40 }, { "item": "kimcuong", "qty": 50 }],
+  "killMail": {
+    "source": "world_boss",
+    "title": "{boss} đã ngã",
+    "body": "Cả server cùng bào, {boss} đã ngã lúc {time}. Bạn có góp sức hôm nay nên được phần thưởng chung.",
+    "expireDays": 7
+  },
+  "rankRewards": [
+    { "upTo": 1, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "xu_boss", "qty": 120 }] },
+    { "upTo": 3, "reward": [{ "item": "kimcuong", "qty": 150 }, { "item": "xu_boss", "qty": 90 }] },
+    { "upTo": 10, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "xu_boss", "qty": 60 }] },
+    { "upTo": 50, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "xu_boss", "qty": 40 }] },
+    { "upTo": 200, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "xu_boss", "qty": 25 }] },
+    { "upTo": 1000, "reward": [{ "item": "xu_boss", "qty": 15 }] }
+  ],
+  "rankMail": {
+    "source": "world_boss",
+    "title": "Hạng {rank} Săn Boss ngày {day}",
+    "body": "Bạn đứng hạng {rank} bảng sát thương {boss} ngày {day}. Thưởng hạng gửi kèm thư này.",
+    "expireDays": 7
+  }
+}

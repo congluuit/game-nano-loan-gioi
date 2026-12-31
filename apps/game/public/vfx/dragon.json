@@ -1,0 +1,133 @@
+{
+ "frames": {
+  "head": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 233
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 233
+   },
+   "sourceSize": {
+    "w": 420,
+    "h": 233
+   }
+  },
+  "legFront": {
+   "frame": {
+    "x": 424,
+    "y": 0,
+    "w": 201,
+    "h": 220
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 201,
+    "h": 220
+   },
+   "sourceSize": {
+    "w": 201,
+    "h": 220
+   }
+  },
+  "legBack": {
+   "frame": {
+    "x": 629,
+    "y": 0,
+    "w": 220,
+    "h": 201
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 220,
+    "h": 201
+   },
+   "sourceSize": {
+    "w": 220,
+    "h": 201
+   }
+  },
+  "tail": {
+   "frame": {
+    "x": 0,
+    "y": 237,
+    "w": 360,
+    "h": 140
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 140
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 140
+   }
+  }
+ },
+ "meta": {
+  "image": "dragon.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 377
+  },
+  "scale": "1",
+  "dragon": {
+   "finFrac": 0.167,
+   "bodyAspect": 3.8125,
+   "parts": {
+    "head": {
+     "anchor": [
+      0.0857,
+      0.6459
+     ],
+     "neck": 0.4335,
+     "mouth": [
+      0.6723,
+      0.6905
+     ]
+    },
+    "legFront": {
+     "anchor": [
+      0.0448,
+      0.2182
+     ],
+     "angle": 0.7015,
+     "joint": 0.2727
+    },
+    "legBack": {
+     "anchor": [
+      0.0409,
+      0.1791
+     ],
+     "angle": 0.6285,
+     "joint": 0.2985
+    },
+    "tail": {
+     "anchor": [
+      0.9694,
+      0.6214
+     ],
+     "base": 0.6429
+    }
+   }
+  }
+ }
+}

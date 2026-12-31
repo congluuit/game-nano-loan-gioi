@@ -1,0 +1,791 @@
+[
+  {
+    "id": "duong_tang",
+    "name": "Đường Tăng",
+    "title": "Sư phụ lải nhải",
+    "faction": "thanma",
+    "role": "control",
+    "rarity": "SR",
+    "tint": "#ffd36b",
+    "hobby": "bep",
+    "base": { "hp": 1350, "atk": 440, "def": 170, "spd": 106, "crit": 0.05, "dodge": 0.05, "rageGain": 1 },
+    "basic": {
+      "id": "dt_basic", "name": "Niệm Chú", "vfx": "magic", "anim": "cast", "color": "#ffd36b",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "dt_ult", "name": "Lải Nhải", "sub": "con khỉ, nghe thầy nói hết đã", "vfx": "sonic", "anim": "cast", "cast": 0.42, "color": "#ffe08a",
+      "effects": [
+        { "kind": "damage", "target": "random2", "mult": 0.8 },
+        { "kind": "control", "target": "prev", "status": "silence", "turns": 2, "chance": 1 }
+      ],
+      "upgrade": {
+        "desc": "Lải nhải thêm nửa quyển kinh: đau hơn, câm lâu hơn.",
+        "effects": [
+          { "kind": "damage", "target": "random2", "mult": 0.95 },
+          { "kind": "control", "target": "prev", "status": "silence", "turns": 2.5, "chance": 1 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Ngộ Không Cứu Ta",
+      "desc": "Lần đầu bị hạ, hồi sinh với 30% máu.",
+      "effect": { "kind": "reviveOnce", "hpPct": 0.3 },
+      "awakened": {
+        "desc": "Đồng đội +8% thủ. Nghe giảng nhiều thì đòn gì cũng thấy nhẹ.",
+        "effect": { "kind": "allyStat", "stat": "def", "value": 0.08 }
+      }
+    },
+    "quote": "Con khỉ, nghe thầy nói hết đã."
+  },
+  {
+    "id": "tru_bat_gioi",
+    "name": "Trư Bát Giới",
+    "title": "Treo máy là triết lý",
+    "faction": "thanma",
+    "role": "tank",
+    "rarity": "SR",
+    "tint": "#ffb3c7",
+    "hobby": "bep",
+    "base": { "hp": 2250, "atk": 380, "def": 300, "spd": 88, "crit": 0.05, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "tbg_basic", "name": "Cào Chín Răng", "vfx": "melee", "anim": "chop", "cast": 0.34, "color": "#ffb3c7",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "tbg_ult", "name": "Hám Ăn", "sub": "ăn xong mới đánh tiếp", "vfx": "slam", "anim": "smash", "cast": 0.5, "color": "#ff9ec0",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 1.4 },
+        { "kind": "heal", "target": "allAllies", "mult": 0.5 }
+      ],
+      "upgrade": {
+        "desc": "Ăn thêm bát nữa: cào mạnh hơn, chia đồ ăn cho cả đội nhiều hơn.",
+        "effects": [
+          { "kind": "damage", "target": "frontRow", "mult": 1.6 },
+          { "kind": "heal", "target": "allAllies", "mult": 0.65 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Lười",
+      "desc": "50% kháng khống chế. Đang lười thì ai bảo cũng không nghe.",
+      "effect": { "kind": "ccResist", "chance": 0.5 },
+      "awakened": {
+        "desc": "Dưới 30% máu thì ăn vụng một bữa, hồi 25% máu. Một lần mỗi trận, tủ lạnh có hạn.",
+        "effect": { "kind": "lowHp", "below": 0.3, "effects": [{ "kind": "heal", "target": "self", "mult": 0, "pctMaxHp": 0.25 }] }
+      }
+    },
+    "quote": "Treo máy là triết lý sống."
+  },
+  {
+    "id": "ton_ngo_khong",
+    "name": "Tôn Ngộ Không",
+    "title": "Đại Thánh tăng ca",
+    "faction": "thanma",
+    "role": "assassin",
+    "rarity": "UR",
+    "tint": "#ffcc33",
+    "hobby": "vuon",
+    "base": { "hp": 1300, "atk": 660, "def": 140, "spd": 132, "crit": 0.15, "dodge": 0.1, "rageGain": 1 },
+    "basic": {
+      "id": "tnk_basic", "name": "Gậy Như Ý", "vfx": "melee", "anim": "thrust", "color": "#ffd23f",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "tnk_ult", "name": "Phân Thân", "sub": "gậy tôi to hơn tỷ lệ ra SSR", "vfx": "multi", "anim": "chop", "cast": 0.4, "color": "#ffcc33",
+      "effects": [{ "kind": "damage", "target": "random3", "mult": 1.5 }],
+      "upgrade": { "desc": "Nhổ thêm một nắm lông: phân thân đông hơn, sát thương +60%.", "mult": 1.6 }
+    },
+    "transcend": {
+      "id": "tnk_tc", "name": "Định Thân Pháp", "sub": "đứng im cho đẹp đội hình, đánh xong mới cử động", "vfx": "magic", "anim": "point", "cast": 0.36, "color": "#c2a24e",
+      "effects": [
+        { "kind": "damage", "target": "backRow", "mult": 0.7, "knockback": 0 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 0.4, "chance": 1 }
+      ]
+    },
+    "passive": {
+      "name": "Hỏa Nhãn",
+      "desc": "Đòn đánh không bị né.",
+      "effect": { "kind": "ignoreDodge" },
+      "awakened": {
+        "desc": "12 giây đầu trận +20% tốc. Cân đẩu vân khởi động sẵn.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "buff", "target": "self", "stat": "spd", "value": 0.2, "turns": 3 }] }
+      }
+    },
+    "quote": "Gậy tôi to hơn tỷ lệ ra SSR."
+  },
+  {
+    "id": "na_tra",
+    "name": "Na Tra",
+    "title": "Ba đầu sáu tay, một deadline",
+    "faction": "thanma",
+    "role": "warrior",
+    "rarity": "SSR",
+    "tint": "#ff4f6b",
+    "hobby": "san",
+    "base": { "hp": 1720, "atk": 610, "def": 210, "spd": 110, "crit": 0.12, "dodge": 0.03, "rageGain": 1 },
+    "basic": {
+      "id": "ntra_basic", "name": "Hỏa Tiêm Thương", "vfx": "melee", "anim": "thrust", "color": "#ff6b5a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "ntra_ult", "name": "Tam Đầu Lục Tý", "sub": "sáu tay vẫn không kịp trả lời tin nhắn", "vfx": "multi", "anim": "slash", "cast": 0.4, "color": "#ff4f6b",
+      "effects": [
+        { "kind": "damage", "target": "nearest3", "mult": 0.6, "knockback": 0 },
+        { "kind": "damage", "target": "prev", "mult": 0.6, "knockback": 0 },
+        { "kind": "damage", "target": "prev", "mult": 0.6, "knockback": 110 }
+      ],
+      "upgrade": { "desc": "Mọc thêm tay thứ bảy: mỗi đòn +20%.", "mult": 1.2 }
+    },
+    "transcend": {
+      "id": "ntra_tc", "name": "Phong Hỏa Luân", "sub": "bánh xe lửa chạy deadline, không có phanh", "vfx": "fireball", "anim": "dash_strike", "cast": 0.36, "color": "#bd5b52",
+      "effects": [
+        { "kind": "damage", "target": "column", "mult": 2, "knockback": 0 },
+        { "kind": "knock", "target": "prev", "distance": 60 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 0.5, "chance": 1 },
+        { "kind": "status", "target": "self", "status": "ccImmune", "seconds": 3 }
+      ]
+    },
+    "passive": {
+      "name": "Hỏa Tiêm Thương",
+      "desc": "Đòn thường thiêu mục tiêu 3 giây, mỗi giây 8% công. Thương nóng, nhớ đeo găng.",
+      "effect": { "kind": "onHit", "effects": [{ "kind": "dot", "target": "front", "dot": "burn", "pct": 0.08, "seconds": 3 }] },
+      "awakened": {
+        "desc": "4 giây đầu trận miễn khống chế. Phong Hỏa Luân đã nổ máy.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "status", "target": "self", "status": "ccImmune", "seconds": 4 }] }
+      }
+    },
+    "quote": "Ba đầu để họp, sáu tay để làm, không chân nào để nghỉ."
+  },
+  {
+    "id": "nhi_lang_than",
+    "name": "Nhị Lang Thần",
+    "title": "Ba mắt soi lỗi",
+    "faction": "thanma",
+    "role": "mage",
+    "rarity": "SSR",
+    "tint": "#8fb3ff",
+    "hobby": "san",
+    "base": { "hp": 1200, "atk": 670, "def": 125, "spd": 108, "crit": 0.1, "dodge": 0.04, "rageGain": 1 },
+    "basic": {
+      "id": "nlt_basic", "name": "Đao Khí Tam Tiêm", "vfx": "magic", "anim": "cast", "color": "#8fb3ff",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "nlt_ult", "name": "Thiên Nhãn", "sub": "mắt thứ ba chuyên soi bug", "vfx": "sonic", "anim": "cast", "cast": 0.42, "color": "#b3ccff",
+      "effects": [{ "kind": "damage", "target": "column", "mult": 1.8, "ignoreDef": 0.5 }],
+      "upgrade": {
+        "desc": "Mắt mở to hơn: xuyên 60% thủ, kẻ trúng nhận thêm 15% sát thương trong 4 giây.",
+        "effects": [
+          { "kind": "damage", "target": "column", "mult": 2.0, "ignoreDef": 0.6 },
+          { "kind": "markTarget", "target": "prev", "pct": 0.15, "seconds": 4 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "nlt_tc", "name": "Thả Chó Đi Tuần", "sub": "bug nào cũng sủa, buff nào cũng cắn", "vfx": "sonic", "anim": "point", "cast": 0.4, "color": "#7d92bf",
+      "effects": [
+        { "kind": "damage", "target": "allEnemies", "mult": 0.5, "knockback": 0 },
+        { "kind": "dispel", "target": "prev", "what": "buff", "count": 1 }
+      ]
+    },
+    "passive": {
+      "name": "Hao Thiên Khuyển",
+      "desc": "Cứ 8 giây con chó cắn địch thấp máu nhất 80% công. Chó được trả lương bằng xương.",
+      "effect": { "kind": "everyNSeconds", "seconds": 8, "effects": [{ "kind": "damage", "target": "lowestHpEnemy", "mult": 0.8, "knockback": 0 }] },
+      "awakened": {
+        "desc": "Hạ địch được 20 nộ. Chó nhặt được xương, chủ cũng vui.",
+        "effect": { "kind": "onKill", "effects": [{ "kind": "rage", "target": "self", "value": 20 }] }
+      }
+    },
+    "quote": "Mắt thứ ba không phải để đẹp, là để soi bug."
+  },
+  {
+    "id": "bach_cot_tinh",
+    "name": "Bạch Cốt Tinh",
+    "title": "Ba lần đổi avatar",
+    "faction": "thanma",
+    "role": "control",
+    "rarity": "SSR",
+    "tint": "#e9e4ff",
+    "hobby": "bep",
+    "tags": ["nu"],
+    "base": { "hp": 1350, "atk": 450, "def": 170, "spd": 116, "crit": 0.055, "dodge": 0.09, "rageGain": 1 },
+    "basic": {
+      "id": "bct_basic", "name": "Móng Xương", "vfx": "dark", "anim": "cast", "color": "#d7d0ff",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "bct_ult", "name": "Ba Lần Hóa Thân", "sub": "avatar mới, vẫn là tôi", "vfx": "illusion", "anim": "cast", "cast": 0.42, "color": "#e9e4ff",
+      "effects": [
+        { "kind": "decoy", "hpPct": 0.3, "seconds": 5, "stun": 1.2, "radius": 140 },
+        { "kind": "damage", "target": "random2", "mult": 0.6 }
+      ],
+      "upgrade": {
+        "desc": "Bù nhìn dày hơn, nổ choáng 2 giây. Hóa thân cũng phải cập nhật phiên bản.",
+        "effects": [
+          { "kind": "decoy", "hpPct": 0.6, "seconds": 6, "stun": 2, "radius": 180 },
+          { "kind": "damage", "target": "random2", "mult": 0.75 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "bct_tc", "name": "Lọc Ảnh Mê Hồn", "sub": "lọc đẹp quá, địch nhận nhầm phe", "vfx": "illusion", "anim": "cast", "cast": 0.42, "color": "#aea8cf", "cooldown": 13,
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemy", "mult": 1, "knockback": 0 },
+        { "kind": "charm", "target": "prev", "seconds": 3, "chance": 0.9 }
+      ]
+    },
+    "passive": {
+      "name": "Xương Trắng",
+      "desc": "Bị hạ thì dậy lại, tối đa 3 lần với 15%, 10%, 5% máu. Xương trắng khó chôn.",
+      "effect": { "kind": "multiRevive", "times": 3, "hpPct": [0.15, 0.1, 0.05] },
+      "awakened": {
+        "desc": "Vào trận đã có sẵn một bù nhìn 5 giây, vỡ thì choáng xung quanh 1,2 giây. Luôn có người đứng thay.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "decoy", "hpPct": 0.3, "seconds": 5, "stun": 1.2, "radius": 140 }] }
+      }
+    },
+    "quote": "Tôi đổi ba avatar rồi, sếp vẫn nhận ra à?"
+  },
+  {
+    "id": "khuong_tu_nha",
+    "name": "Khương Tử Nha",
+    "title": "Câu cá lưỡi thẳng",
+    "faction": "thanma",
+    "role": "support",
+    "rarity": "SSR",
+    "tint": "#9be7d0",
+    "hobby": "vuon",
+    "base": { "hp": 1450, "atk": 480, "def": 175, "spd": 112, "crit": 0.09, "dodge": 0.055, "rageGain": 1.1 },
+    "basic": {
+      "id": "ktn_basic", "name": "Roi Đả Thần", "vfx": "magic", "anim": "cast", "color": "#9be7d0",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "ktn_ult", "name": "Phong Thần Bảng", "sub": "ghi tên vào danh sách đen", "vfx": "dark", "anim": "point", "cast": 0.42, "color": "#7fffd8",
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemy", "mult": 0.9 },
+        { "kind": "markTarget", "target": "prev", "pct": 0.3, "seconds": 6 },
+        { "kind": "rage", "target": "allAllies", "value": 10 }
+      ],
+      "upgrade": {
+        "desc": "Bảng dài thêm một dòng: ghi tên 8 giây, nhận thêm 35% sát thương, cả đội 15 nộ.",
+        "effects": [
+          { "kind": "damage", "target": "highestAtkEnemy", "mult": 1.1 },
+          { "kind": "markTarget", "target": "prev", "pct": 0.35, "seconds": 8 },
+          { "kind": "rage", "target": "allAllies", "value": 15 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "ktn_tc", "name": "Lưỡi Câu Thẳng", "sub": "cá tự nguyện, chỉ là tôi kéo hơi mạnh", "vfx": "magic", "anim": "throw", "cast": 0.42, "color": "#6eae9a",
+      "effects": [
+        { "kind": "damage", "target": "back", "mult": 0.95, "knockback": 0 },
+        { "kind": "knock", "target": "prev", "distance": -120 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 0.75, "chance": 1 },
+        { "kind": "slow", "target": "prev", "pct": 0.4, "seconds": 3 },
+        { "kind": "buff", "target": "allAllies", "stat": "crit", "value": 0.15, "turns": 2 }
+      ]
+    },
+    "passive": {
+      "name": "Câu Cá Thẳng",
+      "desc": "Cứ 8 giây cả đội +10 nộ. Ngồi câu cũng là đang làm việc.",
+      "effect": { "kind": "everyNSeconds", "seconds": 8, "effects": [{ "kind": "rage", "target": "allAllies", "value": 10 }] },
+      "awakened": {
+        "desc": "Đồng đội +5% chí mạng. Có tên trên bảng thì ai cũng muốn đánh.",
+        "effect": { "kind": "allyStat", "stat": "crit", "value": 0.05 }
+      }
+    },
+    "quote": "Cá tự nguyện cắn câu, tôi không ép KPI ai."
+  },
+  {
+    "id": "hong_hai_nhi",
+    "name": "Hồng Hài Nhi",
+    "title": "Trẻ con nghịch lửa",
+    "faction": "thanma",
+    "role": "mage",
+    "rarity": "SR",
+    "tint": "#ff5a2a",
+    "hobby": "bep",
+    "base": { "hp": 1100, "atk": 640, "def": 115, "spd": 114, "crit": 0.1, "dodge": 0.04, "rageGain": 1 },
+    "basic": {
+      "id": "hhn_basic", "name": "Phun Lửa", "vfx": "fireball", "anim": "shoot", "color": "#ff6a2a",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "hhn_ult", "name": "Tam Muội Chân Hỏa", "sub": "con đốt nhà vì mẹ không cho chơi game", "vfx": "firestorm", "anim": "cast", "cast": 0.42, "color": "#ff3a1a",
+      "effects": [
+        { "kind": "damage", "target": "backRow", "mult": 1.6 },
+        { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.1, "seconds": 4 }
+      ],
+      "upgrade": {
+        "desc": "Lửa cháy lâu hơn 1 giây và nóng hơn. Mẹ vẫn chưa cho chơi game.",
+        "effects": [
+          { "kind": "damage", "target": "backRow", "mult": 1.85 },
+          { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.12, "seconds": 5 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Trẻ Con Hư",
+      "desc": "+15% sát thương lên kẻ có công cao hơn mình. Thấy người lớn là muốn phá.",
+      "effect": { "kind": "damageVsHigherAtk", "value": 0.15 },
+      "awakened": {
+        "desc": "Dưới 35% máu thì ăn vạ, miễn thương 1,5 giây. Một lần mỗi trận.",
+        "effect": { "kind": "lowHp", "below": 0.35, "effects": [{ "kind": "status", "target": "self", "status": "immune", "seconds": 1.5 }] }
+      }
+    },
+    "quote": "Con chỉ nghịch tí lửa, ai bảo nhà làm bằng giấy."
+  },
+  {
+    "id": "nguu_ma_vuong",
+    "name": "Ngưu Ma Vương",
+    "title": "Trâu húc deadline",
+    "faction": "thanma",
+    "role": "tank",
+    "rarity": "SR",
+    "tint": "#b07a52",
+    "hobby": "san",
+    "base": { "hp": 2400, "atk": 400, "def": 310, "spd": 84, "crit": 0.05, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "nmv_basic", "name": "Côn Sắt", "vfx": "melee", "anim": "smash", "cast": 0.34, "color": "#c98a5a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "nmv_ult", "name": "Húc Sừng", "sub": "đâm thẳng, không cần chỉ đường", "vfx": "slam", "anim": "thrust", "cast": 0.45, "color": "#e09a5a",
+      "effects": [{ "kind": "damage", "target": "frontRow", "mult": 1.3, "knockback": 140 }],
+      "upgrade": {
+        "desc": "Húc xong còn đứng lại nhìn: hất xa hơn, kẻ trúng phải đánh mình 1,5 giây.",
+        "effects": [
+          { "kind": "damage", "target": "frontRow", "mult": 1.5, "knockback": 160 },
+          { "kind": "taunt", "target": "prev", "seconds": 1.5 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Da Trâu",
+      "desc": "Nhận ít hơn 15% sát thương. Da trâu, không phải da người.",
+      "effect": { "kind": "battleStart", "effects": [{ "kind": "status", "target": "self", "status": "reduce", "seconds": 90, "value": 0.15 }] },
+      "awakened": {
+        "desc": "Dưới 50% máu được khiên 20% máu trong 5 giây. Trâu già da càng dày.",
+        "effect": { "kind": "lowHp", "below": 0.5, "effects": [{ "kind": "shield", "target": "self", "pctMaxHp": 0.2, "seconds": 5 }] }
+      }
+    },
+    "quote": "Vợ tôi giữ quạt, tôi giữ hàng trước."
+  },
+  {
+    "id": "thai_thuong_lao_quan",
+    "name": "Thái Thượng Lão Quân",
+    "title": "Luyện đan ca đêm",
+    "faction": "thanma",
+    "role": "support",
+    "rarity": "SR",
+    "tint": "#ffe3a0",
+    "hobby": "bep",
+    "base": { "hp": 1400, "atk": 460, "def": 180, "spd": 110, "crit": 0.09, "dodge": 0.055, "rageGain": 1.05 },
+    "basic": {
+      "id": "ttlq_basic", "name": "Phất Trần", "vfx": "magic", "anim": "cast", "color": "#ffe3a0",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "ttlq_ult", "name": "Lò Bát Quái", "sub": "nướng bốn mươi chín ngày, giòn đều", "vfx": "firestorm", "anim": "cast", "cast": 0.45, "color": "#ffc04a",
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemy", "mult": 0.6 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 1.5, "chance": 1 },
+        { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.15, "seconds": 2.5 }
+      ],
+      "upgrade": {
+        "desc": "Lò nóng hơn, nướng lâu hơn nửa giây.",
+        "effects": [
+          { "kind": "damage", "target": "highestAtkEnemy", "mult": 0.75 },
+          { "kind": "control", "target": "prev", "status": "stun", "turns": 1.5, "chance": 1 },
+          { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.18, "seconds": 3 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Kim Đan",
+      "desc": "Mỗi 4 giây cả đội hồi 2% máu. Thuốc bổ, uống theo chỉ dẫn của lão.",
+      "effect": { "kind": "everyNSeconds", "seconds": 4, "effects": [{ "kind": "heal", "target": "allAllies", "mult": 0, "pctMaxHp": 0.02 }] },
+      "awakened": {
+        "desc": "Đầu trận phát kim đan, cả đội có khiên 6 giây.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "shield", "target": "allAllies", "mult": 0.6, "seconds": 6 }] }
+      }
+    },
+    "quote": "Đan này ăn vào trường sinh, hoặc ít ra là no."
+  },
+  {
+    "id": "sa_tang",
+    "name": "Sa Tăng",
+    "title": "Gánh hành lý, gánh team",
+    "faction": "thanma",
+    "role": "tank",
+    "rarity": "R",
+    "tint": "#5fb0c8",
+    "hobby": "vuon",
+    "base": { "hp": 2300, "atk": 370, "def": 300, "spd": 88, "crit": 0.05, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "stang_basic", "name": "Gậy Hàng Yêu", "vfx": "melee", "anim": "smash", "cast": 0.34, "color": "#6fc4dc",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "passive": {
+      "name": "Người Gánh",
+      "desc": "Gánh 10% sát thương cho đồng đội cùng cột. Gánh hành lý quen tay rồi.",
+      "effect": { "kind": "columnAllyDamageShare", "pct": 0.1 },
+      "awakened": {
+        "desc": "Máu +12%. Đi bộ mười vạn tám nghìn dặm nên khỏe.",
+        "effect": { "kind": "selfStat", "stat": "hp", "value": 0.12 }
+      }
+    },
+    "quote": "Đại sư huynh ơi, hành lý lại rơi rồi."
+  },
+  {
+    "id": "tho_dia",
+    "name": "Thổ Địa",
+    "title": "Bản đồ sống",
+    "faction": "thanma",
+    "role": "support",
+    "rarity": "R",
+    "tint": "#c9a46b",
+    "hobby": "vuon",
+    "base": { "hp": 1400, "atk": 450, "def": 175, "spd": 118, "crit": 0.09, "dodge": 0.055, "rageGain": 1.05 },
+    "basic": {
+      "id": "tdia_basic", "name": "Gậy Chống", "vfx": "rock", "anim": "shoot", "color": "#d9b47b",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 0.9 }]
+    },
+    "passive": {
+      "name": "Chui Đất",
+      "desc": "Né +10%. Gặp chuyện là chui xuống đất.",
+      "effect": { "kind": "selfStat", "stat": "dodge", "value": 0.1 },
+      "awakened": {
+        "desc": "Né được đòn thì +10 nộ. Chui đất cũng là kỹ năng mềm.",
+        "effect": { "kind": "onDodge", "effects": [{ "kind": "rage", "target": "self", "value": 10 }] }
+      }
+    },
+    "quote": "Đường nào cũng tới, sếp cứ đi."
+  },
+  {
+    "id": "bach_long_ma",
+    "name": "Bạch Long Mã",
+    "title": "Rồng làm ngựa chở",
+    "faction": "thanma",
+    "role": "warrior",
+    "rarity": "R",
+    "tint": "#e8f6ff",
+    "hobby": "vuon",
+    "base": { "hp": 1760, "atk": 590, "def": 220, "spd": 110, "crit": 0.11, "dodge": 0.03, "rageGain": 1 },
+    "basic": {
+      "id": "blm_basic", "name": "Móng Rồng", "vfx": "melee", "anim": "thrust", "color": "#d8f0ff",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "passive": {
+      "name": "Thái Tử Rồng",
+      "desc": "5 giây đầu trận miễn khống chế. Con vua rồng, ai dám trói.",
+      "effect": { "kind": "battleStart", "effects": [{ "kind": "status", "target": "self", "status": "ccImmune", "seconds": 5 }] },
+      "awakened": {
+        "desc": "+20% sát thương lên kẻ đang bị khống chế. Đứng yên là bị húc.",
+        "effect": { "kind": "vsControlled", "value": 0.2 }
+      }
+    },
+    "quote": "Tôi là rồng, đóng vai ngựa, lương vẫn là cỏ."
+  },
+  {
+    "id": "dat_ky",
+    "name": "Đát Kỷ",
+    "title": "Chín đuôi một nụ cười",
+    "faction": "thanma",
+    "role": "control",
+    "range": "ranged",
+    "rarity": "UR",
+    "tint": "#d98bb0",
+    "hobby": "bep",
+    "tags": ["nu"],
+    "base": { "hp": 1320, "atk": 455, "def": 170, "spd": 118, "crit": 0.06, "dodge": 0.09, "rageGain": 1 },
+    "basic": {
+      "id": "dky_basic", "name": "Liếc Mắt Hồ Ly", "vfx": "illusion", "anim": "cast", "color": "#d98bb0",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "dky_ult", "name": "Cửu Vĩ Mê Hồn", "sub": "nhìn một lần quên đường về, nhìn hai lần quên mật khẩu", "vfx": "illusion", "anim": "pose", "cast": 0.45, "color": "#e07ab0",
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemies2", "mult": 0.5 },
+        { "kind": "charm", "target": "prev", "seconds": 1.4 },
+        { "kind": "markTarget", "target": "prev", "pct": 0.2, "seconds": 1.4 }
+      ],
+      "upgrade": {
+        "desc": "Mê lâu hơn nửa giây, đòn mở màn mạnh hơn. Chín đuôi đều đã tập thể dục.",
+        "effects": [
+          { "kind": "damage", "target": "highestAtkEnemies2", "mult": 0.6 },
+          { "kind": "charm", "target": "prev", "seconds": 1.8 },
+          { "kind": "markTarget", "target": "prev", "pct": 0.2, "seconds": 1.8 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "dky_tc", "name": "Bào Lạc", "sub": "cột đồng nung đỏ, đứng gần là ấm, đứng lâu là chín", "vfx": "firestorm", "anim": "point", "cast": 0.45, "color": "#b5706a", "cooldown": 13,
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 0.3, "knockback": 0 },
+        { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.15, "seconds": 4 }
+      ]
+    },
+    "passive": {
+      "name": "Hồ Ly",
+      "desc": "Đánh kẻ đang bị khống chế thêm 10%. Kẻ bị nàng mê hoặc còn bị ghi tên, nhận thêm 20% sát thương từ mọi nguồn.",
+      "effect": { "kind": "vsControlled", "value": 0.1 },
+      "awakened": {
+        "desc": "Khống chế do nàng gây dài thêm 20%. Nụ cười có hạn dùng lâu hơn.",
+        "effect": { "kind": "ccDurationBonus", "pct": 0.2 }
+      }
+    },
+    "quote": "Vua thích thì tôi chiều. Sếp thích thì tính phí."
+  },
+  {
+    "id": "luc_nhi_mi_hau",
+    "name": "Lục Nhĩ Mi Hầu",
+    "title": "Hàng nhái chính hãng",
+    "faction": "thanma",
+    "role": "assassin",
+    "range": "melee",
+    "rarity": "SSR",
+    "tint": "#8f8a7a",
+    "hobby": "san",
+    "base": { "hp": 1180, "atk": 610, "def": 130, "spd": 128, "crit": 0.14, "dodge": 0.09, "rageGain": 1 },
+    "basic": {
+      "id": "lnh_basic", "name": "Gậy Hàng Nhái", "vfx": "melee", "anim": "slash", "color": "#8f8a7a",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1 }]
+    },
+    "ultimate": {
+      "id": "lnh_ult", "name": "Hàng Nhái Chính Hãng", "sub": "bản sao chạy nhanh hơn bản gốc, bảo hành thì không", "vfx": "illusion", "anim": "dash_strike", "cast": 0.42, "color": "#a39a7e",
+      "effects": [{ "kind": "copyLastUlt", "mult": 1.2, "fallback": "ton_ngo_khong" }],
+      "upgrade": {
+        "desc": "Chép bằng 135% sức. Hàng nhái đời mới, đẹp hơn hàng thật.",
+        "effects": [{ "kind": "copyLastUlt", "mult": 1.35, "fallback": "ton_ngo_khong" }]
+      }
+    },
+    "transcend": {
+      "id": "lnh_tc", "name": "Thật Giả Khó Phân", "sub": "hai con giống hệt, chỉ một con đóng bảo hiểm", "vfx": "illusion", "anim": "backflip", "cast": 0.4, "color": "#7d7868", "cooldown": 13,
+      "effects": [
+        { "kind": "summon", "heroId": "luc_nhi_mi_hau", "seconds": 6, "statPct": 0.4, "clone": true },
+        { "kind": "damage", "target": "back", "mult": 0.5, "knockback": 0 }
+      ]
+    },
+    "passive": {
+      "name": "Sáu Tai",
+      "desc": "Né chắc tuyệt kỹ đầu tiên của địch đánh trúng mình. Sáu tai nghe thấy từ lúc địch mới tích nộ.",
+      "effect": { "kind": "evadeFirstUlt" },
+      "awakened": {
+        "desc": "Né được đòn thì +10 nộ. Nghe trước, né trước, chép trước.",
+        "effect": { "kind": "onDodge", "effects": [{ "kind": "rage", "target": "self", "value": 10 }] }
+      }
+    },
+    "quote": "Tôi không nhái. Tôi chỉ ra mắt trước bản gốc."
+  },
+  {
+    "id": "thiet_phien_cong_chua",
+    "name": "Thiết Phiến Công Chúa",
+    "title": "Một quạt bay cả hàng",
+    "faction": "thanma",
+    "role": "control",
+    "range": "ranged",
+    "rarity": "SR",
+    "tint": "#9bc4a8",
+    "hobby": "vuon",
+    "tags": ["nu"],
+    "base": { "hp": 1340, "atk": 445, "def": 170, "spd": 113, "crit": 0.055, "dodge": 0.09, "rageGain": 1 },
+    "basic": {
+      "id": "tpc_basic", "name": "Phẩy Quạt", "vfx": "wind", "anim": "fan", "color": "#9bc4a8",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "tpc_ult", "name": "Quạt Ba Tiêu", "sub": "một quạt bay về ải trước, hai quạt bay về bản cập nhật trước", "vfx": "wind", "anim": "fan", "cast": 0.45, "color": "#7fb894",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 0.7 },
+        { "kind": "knock", "target": "prev", "distance": 200 },
+        { "kind": "slow", "target": "prev", "pct": 0.3, "seconds": 3 }
+      ],
+      "upgrade": {
+        "desc": "Quạt mạnh hơn: bay xa hơn, chậm lâu hơn. Ngưu Ma Vương cũng từng bay.",
+        "effects": [
+          { "kind": "damage", "target": "frontRow", "mult": 0.85 },
+          { "kind": "knock", "target": "prev", "distance": 240 },
+          { "kind": "slow", "target": "prev", "pct": 0.35, "seconds": 3.5 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Vợ Ngưu Ma Vương",
+      "desc": "Cùng đội có Ngưu Ma Vương thì +15% công. Chồng to xác, vợ giữ quạt.",
+      "effect": { "kind": "withAlly", "heroId": "nguu_ma_vuong", "bonus": [{ "stat": "atk", "value": 0.15 }] },
+      "awakened": {
+        "desc": "Đòn thường 25% làm chậm 2 giây. Gió nhà làm, không tính tiền.",
+        "effect": { "kind": "onHit", "chance": 0.25, "effects": [{ "kind": "slow", "target": "front", "pct": 0.2, "seconds": 2 }] }
+      }
+    },
+    "quote": "Chồng tôi to xác, nhưng quạt nhà này tôi giữ."
+  },
+  {
+    "id": "tieu_yeu_tuan_nui",
+    "name": "Tiểu Yêu Tuần Núi",
+    "title": "Đi tuần đúng giờ",
+    "faction": "thanma",
+    "role": "assassin",
+    "range": "melee",
+    "rarity": "R",
+    "tint": "#a0a86e",
+    "hobby": "san",
+    "base": { "hp": 1320, "atk": 705, "def": 145, "spd": 140, "crit": 0.16, "dodge": 0.11, "rageGain": 1 },
+    "basic": {
+      "id": "tyt_basic", "name": "Gõ Thanh La", "vfx": "sonic", "anim": "smash", "color": "#a0a86e",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1 }]
+    },
+    "passive": {
+      "name": "Đi Tuần",
+      "desc": "Đầu trận báo động: cả đội +10% tốc 3 giây.",
+      "effect": { "kind": "battleStart", "effects": [{ "kind": "buff", "target": "allAllies", "stat": "spd", "value": 0.1, "turns": 0.75 }] },
+      "awakened": {
+        "desc": "Báo động to hơn: cả đội +5% né 8 giây. Ai cũng giật mình nhảy sang bên.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "buff", "target": "allAllies", "stat": "dodge", "value": 0.05, "turns": 2 }] }
+      }
+    },
+    "quote": "Tuần núi tám tiếng, báo động mười lần, chín lần là tôi tự giật mình."
+  },
+  {
+    "id": "hang_nga",
+    "name": "Hằng Nga",
+    "title": "Trực đêm cung trăng",
+    "faction": "thanma",
+    "role": "healer",
+    "range": "ranged",
+    "rarity": "SSR",
+    "tint": "#e3dccb",
+    "hobby": "vuon",
+    "tags": ["nu"],
+    "base": { "hp": 1380, "atk": 440, "def": 175, "spd": 114, "crit": 0.05, "dodge": 0.05, "rageGain": 1 },
+    "basic": {
+      "id": "hng_basic", "name": "Ánh Trăng Lạnh", "vfx": "magic", "anim": "cast", "color": "#e8e4f0", "cast": 0.32,
+      "effects": [
+        { "kind": "damage", "target": "front", "mult": 0.7 },
+        { "kind": "heal", "target": "lowestHpAlly", "mult": 0.5, "fromDealt": 0.3 }
+      ]
+    },
+    "ultimate": {
+      "id": "hng_ult", "name": "Trăng Rằm", "sub": "trăng tròn đúng lịch, lương thì chưa", "vfx": "healwave", "anim": "bless", "cast": 0.45, "color": "#ddd6c2",
+      "effects": [
+        { "kind": "heal", "target": "allAllies", "mult": 1.2, "pctMissingHp": 0.06 },
+        { "kind": "dispel", "target": "prev", "what": "debuff", "count": 1 }
+      ],
+      "upgrade": {
+        "desc": "Trăng tròn hơn: hồi 140% Công cộng 8% máu đã mất mỗi người, vẫn xóa một hiệu ứng xấu.",
+        "effects": [
+          { "kind": "heal", "target": "allAllies", "mult": 1.4, "pctMissingHp": 0.08 },
+          { "kind": "dispel", "target": "prev", "what": "debuff", "count": 1 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "hng_tc", "name": "Thỏ Ngọc Giã Thuốc", "sub": "giã đủ trăm nhịp, thuốc mới ngấm", "vfx": "heal", "anim": "pray", "cast": 0.4, "color": "#c9c2b0", "cooldown": 13,
+      "effects": [
+        { "kind": "channel", "every": 1, "count": 6, "first": 0.5, "effects": [{ "kind": "heal", "target": "lowestHpAlly", "mult": 0.35 }] }
+      ]
+    },
+    "passive": {
+      "name": "Trực Đêm Cung Trăng",
+      "desc": "Từ giây 30 của trận, hồi máu nàng gây ra mạnh thêm 30%. Đồng minh dưới 30% máu nhận thêm 15% hồi. Ca đêm mới là giờ làm chính.",
+      "effect": { "kind": "healPower", "value": 0.3, "after": 30 },
+      "extra": [{ "kind": "healPower", "value": 0.15, "below": 0.3 }],
+      "awakened": {
+        "desc": "Cứ 6 giây hồi thêm cho đồng minh thấp máu nhất bằng 30% Công. Trực đêm có phụ cấp.",
+        "effect": { "kind": "everyNSeconds", "seconds": 6, "effects": [{ "kind": "heal", "target": "lowestHpAlly", "mult": 0.3 }] }
+      }
+    },
+    "quote": "Trăng tròn đúng lịch. Còn lương thì sếp hỏi Thiên Đình."
+  },
+  {
+    "id": "than_cong_bao",
+    "name": "Thân Công Báo",
+    "title": "Đạo hữu xin dừng bước",
+    "faction": "thanma",
+    "role": "control",
+    "range": "ranged",
+    "rarity": "SSR",
+    "tint": "#6e5058",
+    "hobby": "san",
+    "base": { "hp": 1350, "atk": 450, "def": 170, "spd": 116, "crit": 0.06, "dodge": 0.09, "rageGain": 1 },
+    "basic": {
+      "id": "tcb_basic", "name": "Phất Trần Mời Chào", "vfx": "dark", "anim": "cast", "color": "#8a5a62",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "tcb_ult", "name": "Đạo Hữu Xin Dừng Bước", "sub": "dừng một bước thôi, ký xong rồi đi", "vfx": "illusion", "anim": "point", "cast": 0.45, "color": "#9c5a64",
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemy", "mult": 0.6 },
+        { "kind": "charm", "target": "prev", "seconds": 2.5 }
+      ],
+      "upgrade": {
+        "desc": "Mê hoặc 3 giây, đòn mời chào mạnh hơn. Hợp đồng dài thêm nửa trang.",
+        "effects": [
+          { "kind": "damage", "target": "highestAtkEnemy", "mult": 0.75 },
+          { "kind": "charm", "target": "prev", "seconds": 3 }
+        ]
+      }
+    },
+    "transcend": {
+      "id": "tcb_tc", "name": "Lên Hạng Kim Cương", "sub": "tuyển đủ hai người, cả hệ thống có thưởng", "vfx": "illusion", "anim": "cast", "cast": 0.42, "color": "#7c5058", "cooldown": 13,
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemies2", "mult": 0.3, "knockback": 0 },
+        { "kind": "charm", "target": "prev", "seconds": 1.3 }
+      ],
+      "passives": [{ "kind": "charmedKillRage", "value": 15 }]
+    },
+    "passive": {
+      "name": "Tuyến Dưới",
+      "desc": "Mỗi lần một địch bị mê hoặc (do bất kỳ ai), hắn +6% Công tới hết trận, tối đa 5 lần. Hoa hồng trả ngay, không chờ cuối tháng.",
+      "effect": { "kind": "onFoeCharmed", "max": 5, "effects": [{ "kind": "buff", "target": "self", "stat": "atk", "value": 0.06, "turns": 25 }] },
+      "awakened": {
+        "desc": "Đầu trận chào hàng: địch Công cao nhất chậm 30% trong 4 giây vì mải nghe giới thiệu.",
+        "effect": { "kind": "battleStart", "effects": [{ "kind": "slow", "target": "highestAtkEnemy", "pct": 0.3, "seconds": 4 }] }
+      }
+    },
+    "quote": "Đạo hữu xin dừng bước. Chỉ mất năm phút, đổi cả kiếp tu."
+  },
+  {
+    "id": "thai_bach_kim_tinh",
+    "name": "Thái Bạch Kim Tinh",
+    "title": "Phòng nhân sự Thiên Đình",
+    "faction": "thanma",
+    "role": "support",
+    "range": "ranged",
+    "rarity": "SR",
+    "tint": "#d8cfa6",
+    "hobby": "bep",
+    "base": { "hp": 1400, "atk": 455, "def": 180, "spd": 118, "crit": 0.09, "dodge": 0.055, "rageGain": 1.05 },
+    "basic": {
+      "id": "tbk_basic", "name": "Phất Trần Gõ Bàn", "vfx": "magic", "anim": "cast", "color": "#e2d9b4",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "tbk_ult", "name": "Thư Mời Nhận Việc", "sub": "chức Bật Mã Ôn, lương thỏa thuận", "vfx": "magic", "anim": "throw", "cast": 0.42, "color": "#d6c48a",
+      "effects": [
+        { "kind": "buff", "target": "highestAtkAllies2", "stat": "spd", "value": 0.25, "turns": 1 },
+        { "kind": "rage", "target": "prev", "value": 20 }
+      ],
+      "upgrade": {
+        "desc": "Thư mời in màu: 2 đồng minh Công cao nhất +30% Tốc trong 5 giây và 25 nộ.",
+        "effects": [
+          { "kind": "buff", "target": "highestAtkAllies2", "stat": "spd", "value": 0.3, "turns": 1.25 },
+          { "kind": "rage", "target": "prev", "value": 25 }
+        ]
+      }
+    },
+    "passive": {
+      "name": "Thử Việc Hai Tháng",
+      "desc": "10 giây đầu trận đồng minh bậc R, SR +12% Công. Nhân viên mới vào cũng hăng.",
+      "effect": { "kind": "battleStart", "effects": [{ "kind": "buff", "target": "lowRarityAllies", "stat": "atk", "value": 0.12, "turns": 2.5 }] },
+      "awakened": {
+        "desc": "Đồng đội phe Thần Ma +6% Tốc. Người nhà được ưu tiên xét duyệt.",
+        "effect": { "kind": "factionAllyStat", "bonus": [{ "stat": "spd", "value": 0.06 }] }
+      }
+    },
+    "quote": "Thư mời đây. Lương thỏa thuận, chức danh thì đẹp lắm."
+  }
+]

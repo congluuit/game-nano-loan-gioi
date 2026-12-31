@@ -1,0 +1,13 @@
+{
+  "$comment": "Thăng UR: SSR trong heroes thăng lên UR bằng lệnh ascend_hero khi đủ star sao, đã thức tỉnh (awakened), tiêu cost. Sau khi thăng: bậc hiển thị và tính toán là UR, Chiêu Thiên Mệnh (HeroDef.transcend) mở ngay, Siêu Việt theo luật UR; title thay HeroDef.title; cooldown (nếu ghi) thay hồi Chiêu Thiên Mệnh khi đã thăng để cân bằng (đích soi gương 55 đến 62%). Sao, mảnh vẫn theo bảng SSR. Số là điểm xuất phát dò.",
+  "star": 6,
+  "awakened": true,
+  "cost": [{ "item": "an_thienmenh", "qty": 60 }, { "item": "vang", "qty": 1000000 }],
+  "heroes": [
+    { "heroId": "luc_ton", "title": "Thừa Tướng Đông Ngô", "line": "Thư sinh bị coi thường giờ ký duyệt lương cho cả người từng coi thường mình." },
+    { "heroId": "luc_nhi_mi_hau", "title": "Mi Hầu Chính Hãng", "line": "Hàng nhái dùng đủ lâu thì thành hàng thật. Tem chống giả tự dán." },
+    { "heroId": "lo_tri_tham", "title": "Hoa Hòa Thượng Chính Quả", "line": "Nghe tiếng triều dâng mới hiểu mình là ai. Hiểu xong vẫn đấm." },
+    { "heroId": "kiem_khach_huong_noi", "title": "Kiếm Tâm Thông Suốt", "line": "Vẫn không nói chuyện với ai, nhưng kiếm đã nói đủ." },
+    { "heroId": "thanh_giong", "title": "Phù Đổng Thiên Vương", "line": "Đánh xong cởi áo giáp bay về trời. Lần này bay về đội." }
+  ]
+}

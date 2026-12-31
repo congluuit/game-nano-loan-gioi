@@ -1,0 +1,122 @@
+/* Bộ hạt không khí (AmbientLayer.ts). Mỗi hạt: khung ngoài .amb-p chạy quỹ đạo, phần trong i lắc, xoay hoặc chớp. Chỉ đổi
+   transform và opacity; không box-shadow, không filter trên hạt. Màu hạt giảm bão hòa theo luật art. */
+.amb { pointer-events: none; overflow: hidden; }
+.amb-host { position: absolute; inset: 0; }
+.amb-view { position: sticky; top: 0; left: 0; width: 100%; }
+.amb-paused, .amb-paused * { animation-play-state: paused !important; }
+
+.amb-p { position: absolute; width: 0; height: 0; opacity: 0; will-change: transform, opacity; }
+.amb-p > i { position: absolute; display: block; }
+
+/* Lá, cánh hoa: rơi một quãng, mờ dần */
+.amb-leaves, .amb-petals { animation: amb-fall var(--amb-dur, 12s) linear infinite; }
+@keyframes amb-fall {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { transform: translate3d(var(--amb-dx, 30px), var(--amb-dy, 300px), 0); opacity: 0; }
+}
+.amb-leaves > i {
+  width: 12px; height: 6px; border-radius: 0 100% 0 100%; background: #c39a52;
+  animation: amb-sway 2.6s ease-in-out infinite alternate;
+}
+.amb-leaves.amb-alt > i { background: #b0604a; }
+.amb-leaves.amb-small > i { width: 9px; height: 5px; background: #cfae6e; }
+@keyframes amb-sway {
+  from { transform: translateX(-10px) rotate(-35deg); }
+  to { transform: translateX(10px) rotate(40deg); }
+}
+.amb-petals > i {
+  width: 11px; height: 8px; border-radius: 100% 0 70% 30%; background: #e6b3b8;
+  animation: amb-flutter 2.8s ease-in-out infinite alternate;
+}
+.amb-petals.amb-alt > i { background: #d6949e; }
+.amb-petals.amb-small > i { width: 8px; height: 6px; background: #efcfd1; }
+@keyframes amb-flutter {
+  0% { transform: translateX(-12px) rotate(-20deg) rotateX(0deg); }
+  50% { transform: translateX(0) rotate(30deg) rotateX(70deg); }
+  100% { transform: translateX(12px) rotate(80deg) rotateX(0deg); }
+}
+
+/* Tuyết: rơi hết khung, gió chéo */
+.amb-snow { animation: amb-drop var(--amb-dur, 14s) linear infinite; }
+@keyframes amb-drop {
+  0% { transform: translate3d(0, 0, 0) scale(var(--amb-s, 1)); opacity: 0; }
+  6% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { transform: translate3d(var(--amb-dx, 40px), var(--amb-dy, 600px), 0) scale(var(--amb-s, 1)); opacity: 0; }
+}
+.amb-snow > i {
+  left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: radial-gradient(circle, #fdfefe 0 34%, rgba(196, 210, 220, 0.75) 46%, rgba(196, 210, 220, 0) 72%);
+  animation: amb-drift 3.6s ease-in-out infinite alternate;
+}
+@keyframes amb-drift {
+  from { transform: translateX(-9px); }
+  to { transform: translateX(9px); }
+}
+
+/* Mưa nghiêng */
+.amb-rain { animation: amb-streak var(--amb-dur, 0.8s) linear infinite; }
+@keyframes amb-streak {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(var(--amb-dx, 60px), var(--amb-dy, 600px), 0); opacity: 1; }
+}
+.amb-rain > i {
+  left: 0; top: -18px; width: 1.5px; height: 18px; border-radius: 1px;
+  background: linear-gradient(rgba(214, 226, 234, 0), rgba(214, 226, 234, 0.55));
+  transform: rotate(var(--amb-rot, -12deg)); transform-origin: 50% 100%;
+}
+
+/* Đom đóm: lượn quanh một chỗ, chớp */
+.amb-fireflies { opacity: 1; animation: amb-wander var(--amb-dur, 12s) ease-in-out infinite alternate; }
+@keyframes amb-wander {
+  0% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(var(--amb-x1), var(--amb-y1), 0); }
+  66% { transform: translate3d(var(--amb-x2), var(--amb-y2), 0); }
+  100% { transform: translate3d(var(--amb-x3), var(--amb-y3), 0); }
+}
+.amb-fireflies > i {
+  left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle, #eef3c4 0 22%, rgba(214, 228, 150, 0.45) 40%, rgba(214, 228, 150, 0) 70%);
+  animation: amb-blink 2.6s ease-in-out infinite;
+}
+@keyframes amb-blink {
+  0%, 100% { opacity: 0.1; }
+  45%, 60% { opacity: 0.9; }
+}
+
+/* Than hoa: bay lên chậm, lập lòe */
+.amb-embers { animation: amb-rise var(--amb-dur, 8s) ease-out infinite; }
+@keyframes amb-rise {
+  0% { transform: translate3d(0, 0, 0) scale(var(--amb-s, 1)); opacity: 0; }
+  12% { opacity: 0.85; }
+  70% { opacity: 0.6; }
+  100% { transform: translate3d(var(--amb-dx, 20px), var(--amb-dy, -300px), 0) scale(calc(var(--amb-s, 1) * 0.4)); opacity: 0; }
+}
+.amb-embers > i {
+  left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #f2c79a 0 30%, rgba(214, 128, 70, 0.6) 50%, rgba(214, 128, 70, 0) 72%);
+  animation: amb-flick 0.9s ease-in-out infinite alternate;
+}
+@keyframes amb-flick {
+  from { transform: scale(0.8); }
+  to { transform: scale(1.15); }
+}
+
+/* Sương: dải mờ trôi ngang qua lại */
+.amb-mist {
+  left: -45%; width: 150%; height: 120px; margin-top: -60px;
+  opacity: var(--amb-o, 0.22);
+  background:
+    radial-gradient(closest-side, rgba(240, 244, 241, 0.6), transparent) 8% 40% / 45% 60% no-repeat,
+    radial-gradient(closest-side, rgba(226, 233, 229, 0.5), transparent) 52% 60% / 55% 65% no-repeat,
+    radial-gradient(closest-side, rgba(240, 244, 241, 0.5), transparent) 92% 45% / 40% 55% no-repeat;
+  animation: amb-mist var(--amb-dur, 80s) ease-in-out infinite alternate;
+}
+.amb-mist.amb-rev { animation-direction: alternate-reverse; }
+@keyframes amb-mist {
+  from { transform: translate3d(-12%, 0, 0); }
+  to { transform: translate3d(12%, 0, 0); }
+}

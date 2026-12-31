@@ -1,0 +1,161 @@
+/* Thanh điều hướng đáy tông Sơn Thủy: dải tranh núi mực trong sương (nav-strip.webp dựng bằng, lặp ngang), viền mực trên và vệt sương mảnh. Icon đứng thẳng trên tranh không có ô
+   nền, nhãn bút lông ngà viền mực; vạch mực mờ ngăn các ô. Tab đang chọn báo bằng ánh sáng (khối dưới). Học bố cục dải tranh */
+.nav-strip {
+  /* Vàng nhạt kim nhũ cho nhãn tab chọn, hợp lửa đèn lồng. */
+  --nav-gold: #ead79c;
+  position: relative;
+  border-top: 2px solid var(--color-outline);
+  background:
+    linear-gradient(180deg, rgba(14, 20, 19, 0) 40%, rgba(14, 20, 19, 0.72) 100%) top / 100% 82px no-repeat,
+    url("/ui/kit/nav-strip.webp") center top / 456px 82px repeat-x,
+    var(--color-ink);
+  box-shadow: inset 0 1.5px 0 rgba(201, 214, 207, 0.35), 0 -3px 10px rgba(11, 17, 16, 0.45);
+  /* Sương trôi trên dải (fx-mist, ::before), trên cảnh, dưới nhãn và đèn lồng. Ô ảnh 410 px. */
+  --mist-a: 0.3;
+  --mist-sec: 40s;
+  --mist-tile-w: 410px;
+}
+
+.nav-row {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 2px;
+}
+
+/* Ô tab cao 82px (cộng safe-bottom tối thiểu 10px là 92px). Mảnh cảnh 64px cao đặt theo chiều
+   cao, canh giữa ô, đáy cảnh sát dòng nhãn; khung ảnh 320x200 có lề trong suốt hai bên nên ảnh rộng hơn ô một chút và tràn
+   sang ô bên (không bắt chạm), năm cảnh nhìn liền một bức. Nhãn dưới cùng, không ô nền. */
+.nav-tab {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 82px;
+  padding: 0 0 3px;
+  color: var(--color-cream);
+  background: none;
+  transition: transform 0.12s cubic-bezier(0.2, 1.6, 0.4, 1);
+  cursor: pointer;
+}
+.nav-tab:active:not(:disabled) { transform: translateY(2px); }
+.nav-tab .nav-scene {
+  position: absolute;
+  left: 50%;
+  bottom: 21px;
+  height: 64px;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+  transition: filter 0.25s ease-out, transform 0.16s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.nav-tab .nav-label {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.24em var(--color-outline);
+  paint-order: stroke fill;
+}
+.nav-tab .nav-label.is-stage { font-family: var(--font-sans); font-weight: 800; font-size: 11px; -webkit-text-stroke-width: 2.5px; }
+
+/* Báo tab bằng ánh sáng: tab khác xám mực, tab chọn giữ màu, cảnh nhô nhẹ, nhãn vàng nhạt
+   19px, đốm đèn lồng nhấp nháy. Filter chỉ trên năm ảnh nên rẻ. Viền chữ 0,24em vì paint-order đè nửa nét: phần lộ ra
+   0,12em */
+.nav-tab.is-off .nav-scene { filter: grayscale(1) brightness(0.5); }
+.nav-tab.is-off .nav-label { color: rgba(236, 228, 210, 0.78); }
+.nav-tab.is-on .nav-scene { transform: translateX(-50%) scale(1.06); }
+.nav-tab.is-on .nav-label { color: var(--nav-gold); font-size: 19px; }
+.nav-tab.is-on:active { transform: translateY(1px); }
+/* Màn hẹp (360px, ô 71px): nhãn chọn 18px để "Chiêu Mộ", "Xếp trận" vẫn trọn trong ô, không cắt. */
+@media (max-width: 374px) {
+  .nav-tab.is-on .nav-label { font-size: 18px; }
+}
+
+/* Bật đèn khi vừa đổi sang tab này: cảnh đi từ xám mực lên sáng hơn một chút rồi về màu thật, nhãn sáng dần. 0,25 giây. */
+.nav-tab.is-lighting .nav-scene { animation: nav-light 0.25s ease-out both; }
+.nav-tab.is-lighting .nav-label { animation: nav-label-light 0.25s ease-out both; }
+.nav-tab.is-lighting .nav-lantern { animation: nav-lantern-on 0.25s ease-out both, nav-lantern 2.6s ease-in-out 0.25s infinite; }
+@keyframes nav-light {
+  0% { filter: grayscale(1) brightness(0.5); transform: translateX(-50%) scale(0.96); }
+  60% { filter: brightness(1.12); transform: translateX(-50%) scale(1.09); }
+  100% { filter: none; transform: translateX(-50%) scale(1.06); }
+}
+@keyframes nav-label-light {
+  from { color: rgba(236, 228, 210, 0.78); }
+  to { color: var(--nav-gold); }
+}
+
+/* Chấm son 10px trên mép trên dải, góc phải ô: không đè cảnh. */
+.nav-tab .nav-dot { width: 10px; height: 10px; border-width: 1.5px; top: -4px; right: 8px; z-index: 4; }
+
+/* Đốm đèn lồng: chấm son token, lõi kim nhũ nhỏ, quầng son rất mảnh, nhấp nháy không đều như ngọn nến. Không vàng chói. */
+.nav-tab .nav-lantern {
+  position: absolute;
+  left: calc(50% - 30px);
+  top: 8px;
+  z-index: 2;
+  width: 9px;
+  height: 12px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 45% 45% 50% 50%;
+  background: radial-gradient(circle at 50% 40%, var(--color-gold) 0 22%, var(--color-son) 68%, var(--color-son-deep) 100%);
+  box-shadow: 0 0 4px 1px color-mix(in srgb, var(--color-son) 35%, transparent);
+  pointer-events: none;
+  animation: nav-lantern 2.6s ease-in-out infinite;
+}
+@keyframes nav-lantern {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  18% { opacity: 0.78; transform: scale(0.94); }
+  32% { opacity: 0.95; transform: scale(1.02); }
+  55% { opacity: 0.7; transform: scale(0.92); }
+  70% { opacity: 1; transform: scale(1.03); }
+}
+@keyframes nav-lantern-on {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Hai lá cờ phất của cảnh Chiến (NavFlags). Khung chồng khít cảnh: cao 64 px, rộng 64 x 320/200, cùng
+   phóng 1,06 quanh đáy giữa như cảnh tab chọn. Mỗi ảnh cắt một lá cờ (clip-path theo phần trăm ảnh 320x200) và nghiêng quanh
+   chỗ buộc vào cán. Lá phải lệch pha để hai lá không phất cùng nhịp. */
+.nav-flags {
+  position: absolute;
+  left: 50%;
+  bottom: 21px;
+  z-index: 1;
+  width: 102.4px;
+  height: 64px;
+  transform: translateX(-50%) scale(1.06);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+.nav-flag { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; user-select: none; }
+.nav-flag.is-l { clip-path: inset(12.5% 53.5% 63.5% 26.8%); --sway-origin: 26.8% 22%; --sway-deg: 5deg; }
+.nav-flag.is-r { clip-path: inset(12.5% 11% 59.5% 73.6%); --sway-origin: 73.6% 22%; --sway-deg: 5deg; --sway-delay: -1.3s; --sway-sec: 2.4s; }
+/* Khói hương cảnh Chiêu Mộ (NavSmoke): điểm phát ở miệng lư, cao 21 + 32 px trên đáy ô, lệch phải 1 px so với tâm cảnh. */
+.nav-smoke { position: absolute; left: calc(50% + 1px); bottom: 53px; z-index: 1; width: 0; height: 0; pointer-events: none; }
+
+/* Chưa mở khóa: cảnh xám tối hẳn, dòng ải mở thay cho nhãn. */
+.nav-tab.is-locked { cursor: default; }
+.nav-tab.is-locked .nav-scene { filter: grayscale(1) brightness(0.4); }
+.nav-tab.is-locked .nav-label { color: var(--color-muted); }
+
+/* Đứng yên (Giảm chuyển động, chất lượng Thấp, hệ điều hành): giữ sáng tối, bỏ nhấp nháy và nhịp bật đèn. */
+.nav-strip.is-still .nav-tab, .nav-strip.is-still .nav-tab .nav-scene,
+.nav-strip.is-still .nav-tab .nav-label, .nav-strip.is-still .nav-lantern { transition: none; animation: none !important; }
+.motion-off .nav-lantern, .motion-off .nav-tab .nav-scene, .motion-off .nav-tab .nav-label { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-tab, .nav-tab .nav-scene, .nav-tab .nav-label, .nav-lantern { transition: none; animation: none !important; }
+}

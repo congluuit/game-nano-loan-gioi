@@ -1,0 +1,128 @@
+{
+  "$comment": "Đấu trường bản bot. Quy ước ở arena.ts, sinh bot ở arena_bots.ts, đo bằng pnpm --filter @nxt/data arena và arena:tune (lý do chi tiết ở đầu scripts/arena-lib.ts). Luật trận (modifiers, client truyền vào trận arena): giảm 80% thủ hai phe. Không luật thì hồi máu (không bị thủ giảm) bù kịp sát thương (bị thủ giảm 70 đến 85% từ ngày 7), trận ngang sức hết giờ cả hai đội đủ người như Bước 0 thấy; có luật thì hết giờ còn khoảng 2% số trận ở hạng khởi điểm, hồi máu vẫn bù khoảng 45 đến 65% sát thương nhận vào. Sim kẹp thủ không âm khi luật chồng với chiêu giảm thủ. Đội bot: 6 mẫu đội theo trận pháp (Ngũ Hành, Trường Xà, Tam Tài, Tam Tài có hồi máu, Nhạn Hành, Lưỡng Nghi), chỉ SR và SSR, ưu tiên duyên, tối đa một hồi máu, thức tỉnh khi 5 sao và cấp từ 60. Lực chiến bot = lực chiến đội tấn công x tiers.power x ranks.power x hệ số cấp (1 + 0,0015 x (cấp - 50), trận cấp thấp dứt khoát hơn nên bot cấp thấp nhẹ hơn). Đường thắng theo lực chiến rất dốc (trận gần như tất định) nên ba bậc 0,98, 1,03, 1,1 cách nhau ít; tỷ lệ thắng gộp ngày 3, 7, 14, 30 khoảng 84, 57, 42% (mục tiêu 85, 60, 35%). Bot có thêm 4 tướng SR, SSR mới (UR không vào đội bot vì người không nạp chưa có UR trong 30 ngày đầu, đội mẫu ngày N cũng không có UR), ô khó tụt còn 48% nên nâng 1,09 lên 1,1: gộp khoảng 89, 62, 40%. Bot đi theo điểm và lực chiến người chơi nên tỷ lệ thắng không tự giảm khi lên hạng: ranks.power (1 tới 1,2) để điểm dừng ở hạng hợp sức đội. Điểm: bắt đầu 1.000, ô vừa thắng +40 nên 5 trận thắng lên Bạc 1.200; ô dễ +15 -15, ô vừa +40 -20, ô khó +55 -20. Một mùa 8 tuần x 5 vé, luôn đánh ô vừa: người mới (ngày 3 tới 59) và người lâu năm (ngày 30) đều cuối mùa ở Bạch Kim khoảng 1.850; chọn ô lời nhất thì tới sát Kim Cương 2.250, Kim Cương và Thiên Thư cần đội đánh hiệu quả hơn đội mẫu. Thưởng lượt: thắng 35, thua 15 Danh Vọng cộng 5 phút vàng treo máy; khoảng 860 Danh Vọng mỗi tuần tính cả thưởng mùa, cửa hàng danh_vong mua sạch 1.380 (1,6 tuần). (data-seats): thưởng lượt hạ còn thắng 20, thua 10 cho bậc thang (xem seats.$comment), bản điểm còn chạy tới App thì thu ít hơn. Thưởng mùa kim cương và Danh Vọng theo hạng, điểm đầu mùa sau theo hạng (reset). Bảng xếp hạng bot 30 dòng trải đều trong khoảng 450 điểm hai phía. Tinh Thể Siêu Việt ở thưởng mùa từ Vàng: Vàng 2, Bạch Kim 5, Kim Cương 8, Thiên Thư 12; cộng một viên mỗi tuần ở cửa hàng danh_vong (8 mỗi mùa) thì người đánh đều tay (Bạch Kim) có 13 viên mỗi mùa, Siêu Việt 1 tốn 20 nên lên UR sau khoảng 1,5 mùa, Kim Cương 1,25 mùa, Vàng 2 mùa. Lịch mùa: epoch dời từ thứ Hai 2026-01-05 sang thứ Hai 2026-01-26 để ranh mùa 8 tuần trùng mùa Pass và mùa nội dung (season.json, mùa Đấu trường = mùa nội dung + arenaOffset 5). Số mùa ở vẫn là 6 (bảng xếp hạng server khóa theo số mùa nên không đứt), mùa 6 đang chạy (mở theo epoch cũ) kéo dài tới hết, mùa 7 mở thay vì 07/12; save đang ở mùa 6 không bị chốt sớm. Giao diện ghi Mùa N theo mùa nội dung (arenaView contentSeason).",
+  "feature": "arena",
+  "ticket": "ve_dautruong",
+  "currency": "xu_dautruong",
+  "epoch": "2026-01-26",
+  "seasonWeeks": 8,
+  "maxTime": 90,
+  "startPoints": 1000,
+  "historyMax": 20,
+  "ranks": [
+    { "id": "dong", "points": 0, "power": 1 },
+    { "id": "bac", "points": 1200, "power": 1.02 },
+    { "id": "vang", "points": 1500, "power": 1.04 },
+    { "id": "bachkim", "points": 1850, "power": 1.08 },
+    { "id": "kimcuong", "points": 2250, "power": 1.13 },
+    { "id": "thienthu", "points": 2700, "power": 1.2 }
+  ],
+  "tiers": [
+    { "power": 0.98, "points": -60, "win": 15, "lose": -15 },
+    { "power": 1.05, "points": 0, "win": 40, "lose": -20 },
+    { "power": 1.1, "points": 60, "win": 55, "lose": -20 }
+  ],
+  "pointJitter": 25,
+  "refresh": { "free": 3, "gem": [20, 40, 60] },
+  "bot": {
+    "teamSize": 5,
+    "roleCap": 2,
+    "healers": 1,
+    "minBonus": -0.6,
+    "rarities": ["SR", "SSR"],
+    "srStarGap": 1,
+    "awakenLevel": 60,
+    "split": { "hp": 1, "atk": 1, "def": 1 },
+    "bondChance": 0.5,
+    "levelPower": 0.0015,
+    "levelRef": 50,
+    "levelMin": 0.9,
+    "templates": [
+      { "id": "ngu_hanh", "formation": "ngu_hanh", "slots": [
+        { "cell": 1, "roles": ["tank"] }, { "cell": 3, "roles": ["warrior"] }, { "cell": 4, "roles": ["mage"] },
+        { "cell": 5, "roles": ["assassin", "control"] }, { "cell": 7, "roles": ["support", "mage"] }
+      ] },
+      { "id": "truong_xa", "formation": "truong_xa", "slots": [
+        { "cell": 1, "roles": ["tank"] }, { "cell": 0, "roles": ["warrior"] }, { "cell": 2, "roles": ["warrior", "assassin"] },
+        { "cell": 7, "roles": ["mage"] }, { "cell": 6, "roles": ["support", "control"] }
+      ] },
+      { "id": "tam_tai", "formation": "tam_tai", "slots": [
+        { "cell": 1, "roles": ["tank"] }, { "cell": 4, "roles": ["warrior", "assassin"] }, { "cell": 7, "roles": ["mage"] },
+        { "cell": 0, "roles": ["warrior"] }, { "cell": 8, "roles": ["support", "mage"] }
+      ] },
+      { "id": "nhan_hanh", "formation": "nhan_hanh", "slots": [
+        { "cell": 0, "roles": ["tank"] }, { "cell": 2, "roles": ["warrior"] }, { "cell": 4, "roles": ["assassin", "control"] },
+        { "cell": 6, "roles": ["mage"] }, { "cell": 8, "roles": ["mage", "support"] }
+      ] },
+      { "id": "tam_tai_hoi", "formation": "tam_tai", "slots": [
+        { "cell": 1, "roles": ["tank"] }, { "cell": 4, "roles": ["warrior", "assassin"] }, { "cell": 7, "roles": ["healer"] },
+        { "cell": 2, "roles": ["warrior"] }, { "cell": 8, "roles": ["mage"] }
+      ] },
+      { "id": "luong_nghi", "formation": "luong_nghi", "slots": [
+        { "cell": 0, "roles": ["tank", "warrior"] }, { "cell": 1, "roles": ["warrior"] }, { "cell": 8, "roles": ["mage"] },
+        { "cell": 4, "roles": ["control", "assassin"] }, { "cell": 6, "roles": ["support", "mage"] }
+      ] }
+    ]
+  },
+  "modifiers": [{ "kind": "stat", "side": 0, "stat": "def", "value": -0.8 }, { "kind": "stat", "side": 1, "stat": "def", "value": -0.8 }],
+  "fight": {
+    "win": [{ "item": "xu_dautruong", "qty": 20 }],
+    "lose": [{ "item": "xu_dautruong", "qty": 10 }],
+    "goldMinutes": 5
+  },
+  "season": {
+    "rewards": {
+      "dong": [{ "item": "kimcuong", "qty": 100 }, { "item": "xu_dautruong", "qty": 100 }],
+      "bac": [{ "item": "kimcuong", "qty": 200 }, { "item": "xu_dautruong", "qty": 200 }],
+      "vang": [{ "item": "kimcuong", "qty": 350 }, { "item": "xu_dautruong", "qty": 350 }, { "item": "tinh_sieuviet", "qty": 2 }],
+      "bachkim": [{ "item": "kimcuong", "qty": 500 }, { "item": "xu_dautruong", "qty": 500 }, { "item": "tinh_sieuviet", "qty": 5 }],
+      "kimcuong": [{ "item": "kimcuong", "qty": 700 }, { "item": "xu_dautruong", "qty": 700 }, { "item": "tinh_sieuviet", "qty": 8 }],
+      "thienthu": [{ "item": "kimcuong", "qty": 1000 }, { "item": "xu_dautruong", "qty": 1000 }, { "item": "linh_thucthinh", "qty": 1 }, { "item": "tinh_sieuviet", "qty": 12 }]
+    },
+    "reset": { "dong": 1000, "bac": 1000, "vang": 1100, "bachkim": 1250, "kimcuong": 1400, "thienthu": 1550 }
+  },
+  "ladder": { "size": 30, "spread": 450 },
+  "seats": {
+    "$comment": "Đấu trường bậc thang (quy ước ở ArenaSeatsData trong arena.ts, đo bằng pnpm --filter @nxt/data arena:seats, lý do ở đầu scripts/arena-seats-lib.ts, test arena-seats.test.ts và arena-seats-balance.test.ts). Bộ đối thủ: hạng trong bảng thấy 4 ghế trong [r trừ max(10, 15% r), r trừ 1] chia 4 đoạn từ gần tới xa (ô cuối nhảy cóc), top 20 thấy 4 người ngay trên, ngoài bảng và chưa vào luôn thấy 50 ghế cuối bảng 951 tới 1.000. dayRef đo từ đội mẫu Đấu trường (DAY_SAMPLES ngày 3, 7, 14, 30; ngày 21 nội suy chương 8, 9; ngày 45, 60 lấy cấp, sao, đồ của hai mẫu mạnh và thay 1, 2 SSR bằng UR kém một sao): lực chiến 45.700, 87.300, 134.900, 174.900, 249.700, 358.900, 495.400, cấp 30, 50, 70, 85, 100, 120, 140, sao trung bình 3, 5, 5, 6, 7, 7, 8, UR từ ngày 45 (người chơi ảo virtual.json đo 53.500, 92.100, 140.300, 229.600 ở ngày 3, 7, 14, 30, lệch dưới 15%). scale nhân vào lực chiến bot: bot cùng lực chiến yếu hơn đội mẫu (đội mẫu có Hợp Kích, sao SSR cao, UR), lệch tăng theo ngày, nên dò để đội mẫu ngày N thắng bot cùng ngày khoảng 50% (384 đội bot mỗi ngày: 50, 52, 49, 52, 50, 48, 50%); vì vậy bot ghế 50 hiện lực chiến 307.000 trong khi người ngày 30 khoảng 250.000, ghế 1 khoảng 733.000. Đường thắng theo lực chiến rất dốc: đội đúng đường cong ngày N cộng 1 thắng bot ngày N 56 tới 100%, cộng 3 thắng 73 tới 100%, cộng 7 thắng 91 tới 100% (mức 75% rơi vào khoảng N cộng 1 tới N cộng 3). Bot ghế 1 tới 3 có 2 UR, ghế 4 tới 10 có 1 UR (seatBotUr), tên không trùng trong 1.000 ghế. Một người chơi đều 5 vé mỗi ngày từ ngoài bảng ở ngày 3 (đánh ô xa nhất, thua thì lùi một ô) đứng hạng 466 tới 495, 166 tới 192, 85 tới 97, 31 tới 46, 21 tới 32 ở ngày 7, 14, 21, 30, 33 so với đường cong 500, 200, 100, 50, 36. Thu nhập: thưởng lượt fight hạ từ 35, 15 xuống 20, 10, nhảy cóc thêm 10, thưởng ngày 30 tới 80 Danh Vọng theo hạng, thưởng mùa giữ nguyên theo dải: Danh Vọng mỗi tuần của người leo 793 tới 923 (mục tiêu 860 như bản điểm), cửa hàng Danh Vọng mua sạch 1.620 trong khoảng 1,9 tuần. Kim cương: kỷ lục từ ngoài bảng lên hạng 1 là 2.730 (1 mỗi hạng tới 101, 7 mỗi hạng tới 11, 120 mỗi hạng trong top 10; App hạ từ 3.000 và hạ thưởng ngày hạng 11 tới 400 xuống 22, 15, 12 để bot vòng tuần 49 ngày giữ kim cương lệch dưới 10% so với trước đây), người leo 30 ngày nhận khoảng 1.490 tới 1.600; thưởng ngày 5 tới 60, khoảng 540 trong 30 ngày. growthPerWeek 0 (bot không tăng lực theo tuần) cho tới khi có số người thật.",
+    "size": 1000,
+    "picks": 4,
+    "topWindow": 20,
+    "minSpan": 10,
+    "spanPct": 0.15,
+    "outsideSpan": 50,
+    "multi": { "maxRank": 50, "waitMs": 600000, "botPower": [0.45, 0.35] },
+    "curve": [
+      { "rank": 1, "day": 60 }, { "rank": 10, "day": 45 }, { "rank": 50, "day": 30 }, { "rank": 100, "day": 21 },
+      { "rank": 200, "day": 14 }, { "rank": 500, "day": 7 }, { "rank": 1000, "day": 3 }
+    ],
+    "dayRef": [
+      { "day": 3, "power": 45700, "level": 30, "star": 3, "scale": 1.03 },
+      { "day": 7, "power": 87300, "level": 50, "star": 5, "scale": 1.08 },
+      { "day": 14, "power": 134900, "level": 70, "star": 5, "scale": 1.11 },
+      { "day": 21, "power": 174900, "level": 85, "star": 6, "scale": 1.11 },
+      { "day": 30, "power": 249700, "level": 100, "star": 7, "scale": 1.23 },
+      { "day": 45, "power": 363400, "level": 120, "star": 7, "ur": true, "scale": 1.29 },
+      { "day": 60, "power": 501500, "level": 140, "star": 8, "ur": true, "scale": 1.44 }
+    ],
+    "openDay": "2026-11-16",
+    "growthPerWeek": 0,
+    "growthTop": 100,
+    "jump": [{ "item": "xu_dautruong", "qty": 10 }],
+    "dailyHour": 21,
+    "dailyBacklog": 7,
+    "daily": [
+      { "maxRank": 1, "reward": [{ "item": "kimcuong", "qty": 60 }, { "item": "xu_dautruong", "qty": 80 }] },
+      { "maxRank": 3, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "xu_dautruong", "qty": 70 }] },
+      { "maxRank": 10, "reward": [{ "item": "kimcuong", "qty": 40 }, { "item": "xu_dautruong", "qty": 65 }] },
+      { "maxRank": 50, "reward": [{ "item": "kimcuong", "qty": 22 }, { "item": "xu_dautruong", "qty": 55 }] },
+      { "maxRank": 150, "reward": [{ "item": "kimcuong", "qty": 15 }, { "item": "xu_dautruong", "qty": 50 }] },
+      { "maxRank": 400, "reward": [{ "item": "kimcuong", "qty": 12 }, { "item": "xu_dautruong", "qty": 45 }] },
+      { "maxRank": 1000, "reward": [{ "item": "kimcuong", "qty": 10 }, { "item": "xu_dautruong", "qty": 40 }] },
+      { "maxRank": 0, "reward": [{ "item": "kimcuong", "qty": 5 }, { "item": "xu_dautruong", "qty": 30 }] }
+    ],
+    "best": [{ "maxRank": 10, "gems": 120 }, { "maxRank": 100, "gems": 7 }, { "maxRank": 1000, "gems": 1 }],
+    "bands": [
+      { "id": "thienthu", "maxRank": 10 }, { "id": "kimcuong", "maxRank": 50 }, { "id": "bachkim", "maxRank": 150 },
+      { "id": "vang", "maxRank": 400 }, { "id": "bac", "maxRank": 1000 }, { "id": "dong", "maxRank": 0 }
+    ]
+  }
+}

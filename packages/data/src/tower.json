@@ -1,0 +1,63 @@
+{
+  "$comment": "Tháp Thiên Thư. Quy ước ở tower.ts. enemy.points dò bằng scripts/tower-tune.ts theo đội mẫu ngày N (bảng ở test/tower.test.ts): tầng 1 bằng 0,8 lần lực đội địch ải thường mạnh nhất tới ải 2-10 mở tháp, đội mẫu ngày 3 leo tới tầng 9, ngày 7 tầng 32, ngày 14 tầng 59, ngày 30 tầng 109 (mục tiêu 10, 30, 60, 120). Địch có thêm tướng R, SR, SSR mới (UR không làm địch ở tháp), đội địch mỗi tầng bốc lại nên chỉnh tay mốc tầng 10, 60, 120 (tower-tune --main lúc đó không hội tụ vì tầng boss chặn còn tầng thường dễ; đã sửa thuật toán dò, mỗi mốc dò một lượt, số dò mới chưa ghi vì lệch nhiều số chỉnh tay: 50.400, 109.900, 126.600, 185.900): ngày 3 leo 11, ngày 7 tầng 39, ngày 14 tầng 59, ngày 30 tầng 119; quá mốc cuối mỗi tầng cấp +0,5, sao +1 mỗi 20 tầng, lực +1,2%, không trần. healerPower, heroPower đo bằng sim: cùng lực chiến, đội có hồi máu kéo trận tới hết giờ nên khó hơn hẳn, Sơn Tinh, Lỗ Trí Thâm, Hòa Thượng Thiếu Lâm cũng vậy; nhân hệ số để mọi đội cùng tầng khó ngang nhau. Hệ số power của khoảng luật (tower-tune --bands): cấm hồi máu 0,75, tối đa 4 tướng 0,7, các tổ hợp có tối đa 4 tướng 0,85 đến 0,95. Luật: tầng 1 đến 10 không luật, 4 khoảng đầu, rồi mỗi 10 tầng một luật hay tổ hợp luật tới tầng 200, quá tầng 200 lặp khoảng 51 đến 200; mọi luật giải được bằng 12 tướng khởi điểm (test). Thưởng mỗi tầng 20 kim cương và 10 Trang Thiên Thư; tầng mốc thêm rương lớn: Trang Thiên Thư, Đá Đột Phá, từ tầng 50 Linh Thức Tỉnh, bậc tăng ở tầng 50, 100, 150.",
+  "feature": "tower",
+  "maxTime": 90,
+  "bg": "bg/ch04.webp",
+  "enemy": {
+    "points": [
+      { "floor": 1, "stage": 38, "power": 17400 },
+      { "floor": 10, "stage": 85, "power": 50000 },
+      { "floor": 30, "stage": 145, "power": 95000 },
+      { "floor": 60, "stage": 205, "power": 155000 },
+      { "floor": 120, "stage": 300, "power": 210000 }
+    ],
+    "levelPerFloor": 0.5,
+    "starEvery": 20,
+    "powerGrowth": 0.012,
+    "teamSize": 5,
+    "monsters": [1, 2],
+    "bossEscorts": 3,
+    "bossLevel": 2,
+    "bossPower": 1.15,
+    "roleCap": 2,
+    "healerPower": 0.6,
+    "heroPower": { "son_tinh": 0.75, "lo_tri_tham": 0.8, "hoa_thuong_thieu_lam": 0.85 }
+  },
+  "bosses": [
+    "lu_bo", "yeu_quai_giat_lag", "vo_tong", "nguy_quan_tu", "chu_cuoi", "chan_tinh", "ho_canh_duong_cuong", "thang_dem_nguoi",
+    "xe_keo_nguoc", "chot_rut", "ban_cap_nhat_1", "dai_bang_tinh", "son_tinh", "luc_nhi_mi_hau", "kiem_khach_huong_noi"
+  ],
+  "reward": [
+    { "item": "kimcuong", "qty": 20 },
+    { "item": "xu_thap", "qty": 10 }
+  ],
+  "milestoneEvery": 10,
+  "milestones": [
+    { "from": 10, "reward": [{ "item": "xu_thap", "qty": 100 }, { "item": "da_dotpha", "qty": 20 }] },
+    { "from": 50, "reward": [{ "item": "xu_thap", "qty": 150 }, { "item": "da_dotpha", "qty": 30 }, { "item": "linh_thucthinh", "qty": 2 }] },
+    { "from": 100, "reward": [{ "item": "xu_thap", "qty": 200 }, { "item": "da_dotpha", "qty": 40 }, { "item": "linh_thucthinh", "qty": 3 }] },
+    { "from": 150, "reward": [{ "item": "xu_thap", "qty": 250 }, { "item": "da_dotpha", "qty": 50 }, { "item": "linh_thucthinh", "qty": 4 }] }
+  ],
+  "bands": [
+    { "from": 11, "to": 20, "rules": [{ "kind": "requireFormation", "id": "truong_xa" }] },
+    { "from": 21, "to": 30, "rules": [{ "kind": "banRole", "role": "healer" }], "power": 0.75 },
+    { "from": 31, "to": 40, "rules": [{ "kind": "banFaction", "faction": "tamquoc" }] },
+    { "from": 41, "to": 50, "rules": [{ "kind": "maxHeroes", "n": 4 }], "power": 0.7 },
+    { "from": 51, "to": 60, "rules": [{ "kind": "requireFormation", "id": "tam_tai" }] },
+    { "from": 61, "to": 70, "rules": [{ "kind": "banRole", "role": "tank" }] },
+    { "from": 71, "to": 80, "rules": [{ "kind": "banFaction", "faction": "thanma" }] },
+    { "from": 81, "to": 90, "rules": [{ "kind": "requireFormation", "id": "nhan_hanh" }] },
+    { "from": 91, "to": 100, "rules": [{ "kind": "banRole", "role": "mage" }, { "kind": "banRole", "role": "healer" }] },
+    { "from": 101, "to": 110, "rules": [{ "kind": "maxHeroes", "n": 4 }, { "kind": "requireFormation", "id": "luong_nghi" }], "power": 0.9 },
+    { "from": 111, "to": 120, "rules": [{ "kind": "banFaction", "faction": "tamquoc" }, { "kind": "banRole", "role": "tank" }] },
+    { "from": 121, "to": 130, "rules": [{ "kind": "requireFormation", "id": "ngu_hanh" }] },
+    { "from": 131, "to": 140, "rules": [{ "kind": "banRole", "role": "assassin" }, { "kind": "banRole", "role": "support" }] },
+    { "from": 141, "to": 150, "rules": [{ "kind": "banFaction", "faction": "datviet" }, { "kind": "maxHeroes", "n": 4 }], "power": 0.85 },
+    { "from": 151, "to": 160, "rules": [{ "kind": "banFaction", "faction": "thanma" }, { "kind": "requireFormation", "id": "truong_xa" }] },
+    { "from": 161, "to": 170, "rules": [{ "kind": "banRole", "role": "warrior" }, { "kind": "banRole", "role": "healer" }] },
+    { "from": 171, "to": 180, "rules": [{ "kind": "banFaction", "faction": "tamquoc" }, { "kind": "requireFormation", "id": "tam_tai" }] },
+    { "from": 181, "to": 190, "rules": [{ "kind": "maxHeroes", "n": 4 }, { "kind": "banRole", "role": "healer" }, { "kind": "requireFormation", "id": "nhan_hanh" }], "power": 0.95 },
+    { "from": 191, "to": 200, "rules": [{ "kind": "banFaction", "faction": "tamquoc" }, { "kind": "banRole", "role": "healer" }, { "kind": "maxHeroes", "n": 4 }] }
+  ],
+  "repeat": { "from": 51, "to": 200 }
+}

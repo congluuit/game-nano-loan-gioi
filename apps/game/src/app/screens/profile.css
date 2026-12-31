@@ -1,0 +1,505 @@
+/* Màn Hồ sơ (tông Sơn Thủy). Lớp riêng tiền tố pf-; lớp kit (panel, paper, paper-well, chip, btn-*)
+   chỉ dùng, không đè. Khung chân dung vẽ bằng CSS theo id trong profile.json (pf-frame-<id>), ảnh khung để phase sau.
+   Phần tử lặp (ô chân dung, ô khung, ô thống kê) tối đa hai lớp box-shadow, không backdrop-filter. */
+
+/* Thẻ hồ sơ */
+.pf-card {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+}
+.pf-card-face { flex-shrink: 0; }
+.pf-name {
+  font-family: var(--font-brush);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--color-cream);
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 0 var(--color-outline);
+}
+.pf-vip {
+  display: inline-block;
+  padding: 1px 8px 0;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-son);
+  color: var(--color-cream);
+  font-family: var(--font-brush);
+  font-size: 13px;
+  line-height: 1.3;
+  transform: rotate(-3deg);
+}
+.pf-chip { font-size: 12px; padding-top: 1px; padding-bottom: 1px; color: var(--color-gold); }
+/* Dải bút lông lực chiến: nét mực loang trên đá, chữ kim nhũ. */
+.pf-power {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 14px 1px 8px;
+  border-radius: 3px 16px 4px 14px;
+  background:
+    linear-gradient(90deg, transparent, rgb(11 17 16 / 0.85) 12%, rgb(11 17 16 / 0.85) 80%, transparent);
+  color: var(--color-gold);
+}
+/* Nhãn thư pháp ngà thay dấu triện nắm đấm, cùng kiểu TopHud. */
+.pf-power-label { font-family: var(--font-callig); font-size: 17px; line-height: 1; color: var(--ngoc-hi); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; transform: rotate(-3deg); }
+.pf-power b { font-family: var(--font-brush); font-size: 20px; letter-spacing: 0.5px; }
+
+/* Khung chân dung */
+.pf-frame {
+  position: relative;
+  flex-shrink: 0;
+  padding: var(--pf-pad, 6px);
+  border-radius: 22%;
+  background: var(--pf-ring, var(--color-paper-2));
+  box-shadow: 0 0 0 2px var(--color-outline), 0 3px 0 var(--color-outline);
+}
+.pf-frame-face {
+  border-radius: 16% !important;
+  box-shadow: 0 0 0 2px var(--color-outline);
+}
+.pf-frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Sương Sớm: viền giấy sương mỏng, mép mực nhạt. */
+.pf-frame-suong {
+  --pf-ring: linear-gradient(160deg, #f7faf5, #c9d6cd 60%, #9fb3a8);
+}
+
+/* Trúc Mực: đốt trúc xanh mực xếp quanh. */
+.pf-frame-truc {
+  --pf-ring:
+    repeating-linear-gradient(90deg, transparent 0 15%, rgb(11 17 16 / 0.55) 15% 17%),
+    linear-gradient(180deg, #5f8b62, #2f5640);
+}
+.pf-frame-truc::after {
+  inset: -4% auto auto -4%;
+  width: 34%;
+  height: 22%;
+  border-radius: 0 80% 0 80%;
+  background: #3e6a4c;
+  border: 2px solid var(--color-outline);
+  transform: rotate(-28deg);
+}
+
+/* Ngọc Bích: vòng ngọc hai sắc. */
+.pf-frame-ngoc {
+  --pf-ring:
+    radial-gradient(120% 90% at 30% 15%, rgb(255 255 255 / 0.35), transparent 45%),
+    linear-gradient(150deg, var(--color-ngoc), var(--color-ngoc-deep));
+}
+
+/* Dấu Son: viền son, dấu triện vuông nhỏ ở góc dưới phải (khung chỉ ngà, nét dọc giữa như chữ khắc). */
+.pf-frame-son {
+  --pf-ring: linear-gradient(160deg, #d8583f, var(--color-son-deep));
+}
+.pf-frame-son::after {
+  right: -6%;
+  bottom: -6%;
+  width: 28%;
+  height: 28%;
+  border-radius: 3px;
+  border: 2px solid var(--color-outline);
+  background:
+    linear-gradient(90deg, transparent 47%, var(--color-cream) 47% 60%, transparent 60%) center / 40% 46% no-repeat,
+    var(--color-son);
+  box-shadow: inset 0 0 0 2px var(--color-son), inset 0 0 0 3.5px var(--color-cream);
+  transform: rotate(8deg);
+}
+
+/* Kim Nhũ: vòng kim nhũ có chỉ nhũ sáng chạy giữa vòng. */
+.pf-frame-kim {
+  --pf-ring: linear-gradient(150deg, #efdca6, var(--color-gold) 45%, var(--color-gold-deep));
+}
+.pf-frame-kim::after {
+  inset: 3%;
+  border-radius: 20%;
+  border: 1.5px solid var(--color-gold-deep);
+}
+
+/* Mây Tím: vòng tím sương, hai cụm mây mực ở góc trên trái và dưới phải. */
+.pf-frame-may {
+  --pf-ring: linear-gradient(160deg, #b9b6dc, var(--color-man) 50%, #565385);
+}
+.pf-frame-may::after {
+  inset: -7%;
+  background:
+    radial-gradient(circle at 12% 14%, #eeedf8 0 7%, #3d3a63 7% 8.6%, transparent 9%),
+    radial-gradient(circle at 21% 9%, #eeedf8 0 6%, #3d3a63 6% 7.6%, transparent 8%),
+    radial-gradient(circle at 7% 23%, #eeedf8 0 5%, #3d3a63 5% 6.6%, transparent 7%),
+    radial-gradient(circle at 88% 87%, #eeedf8 0 7%, #3d3a63 7% 8.6%, transparent 9%),
+    radial-gradient(circle at 79% 92%, #eeedf8 0 5.5%, #3d3a63 5.5% 7.1%, transparent 7.5%),
+    radial-gradient(circle at 94% 77%, #eeedf8 0 5%, #3d3a63 5% 6.6%, transparent 7%);
+}
+
+/* Long Vân: vảy rồng kim nhũ trên nền son, ngọc ở đỉnh. */
+.pf-frame-long {
+  --pf-ring:
+    radial-gradient(circle at 50% 0, transparent 34%, rgb(11 17 16 / 0.35) 36%, transparent 40%) 0 0 / 14% 14%,
+    linear-gradient(150deg, var(--color-gold), var(--color-son) 55%, var(--color-son-deep));
+}
+.pf-frame-long::after {
+  top: -9%;
+  left: 50%;
+  width: 22%;
+  height: 22%;
+  margin-left: -11%;
+  border-radius: 50%;
+  border: 2px solid var(--color-outline);
+  background: radial-gradient(circle at 35% 30%, #bfe8d8, var(--color-ngoc) 45%, var(--color-ngoc-deep));
+}
+
+/* Nạp Tuần (khung mở theo vật phẩm khung_nap_tuan từ mốc Tích Nạp): viền đồng sẫm, bốn đinh vàng ở bốn góc như
+   hòm bạc của quán. */
+.pf-frame-nap_tuan {
+  --pf-ring: linear-gradient(150deg, #b98a4e, #7a5530 55%, #4e3720);
+}
+.pf-frame-nap_tuan::after {
+  inset: -3%;
+  background:
+    radial-gradient(circle at 9% 9%, #efdca6 0 5%, var(--color-outline) 5% 6.6%, transparent 7%),
+    radial-gradient(circle at 91% 9%, #efdca6 0 5%, var(--color-outline) 5% 6.6%, transparent 7%),
+    radial-gradient(circle at 9% 91%, #efdca6 0 5%, var(--color-outline) 5% 6.6%, transparent 7%),
+    radial-gradient(circle at 91% 91%, #efdca6 0 5%, var(--color-outline) 5% 6.6%, transparent 7%);
+}
+
+/* Vô Địch Tuần (khung mở theo vật phẩm khung_vodich khi vô địch Giải Đỉnh Cao): viền vàng trầm chuyển sang mực son
+   nhạt, chỉ vàng trầm mảnh chạy trong vòng, vương miện ba mây trên đỉnh và nơ son dưới đáy như khung gỗ của art-summit. Không
+   vàng chói, không glow. */
+.pf-frame-vo_dich {
+  --pf-ring:
+    radial-gradient(120% 80% at 28% 12%, rgb(255 255 255 / 0.16), transparent 46%),
+    linear-gradient(150deg, #b9a274 0%, #93804f 38%, #a6584a 70%, #74352b 100%);
+}
+.pf-frame-vo_dich::after {
+  inset: -12% -4% -9%;
+  background:
+    radial-gradient(circle at 50% 5%, #c3ae80 0 6.2%, var(--color-outline) 6.2% 7.8%, transparent 8.2%),
+    radial-gradient(circle at 39% 8.5%, #b39d6c 0 4.6%, var(--color-outline) 4.6% 6.2%, transparent 6.6%),
+    radial-gradient(circle at 61% 8.5%, #b39d6c 0 4.6%, var(--color-outline) 4.6% 6.2%, transparent 6.6%),
+    radial-gradient(ellipse 9% 6% at 43% 95%, #b4574a 0 70%, var(--color-outline) 72% 92%, transparent 95%),
+    radial-gradient(ellipse 9% 6% at 57% 95%, #b4574a 0 70%, var(--color-outline) 72% 92%, transparent 95%),
+    radial-gradient(circle at 50% 94.5%, #c7a77c 0 2.8%, var(--color-outline) 2.8% 4%, transparent 4.4%);
+}
+.pf-frame-vo_dich::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 3.5%;
+  border-radius: 20%;
+  border: 1.5px solid rgb(201 182 136 / 0.75);
+  pointer-events: none;
+}
+
+/* Quẻ Số (đủ 60 quẻ Xin Xăm): vòng nan tre, ba thẻ xăm đầu son ló trên đỉnh, dây ngọc thắt đáy. */
+.pf-frame-que_so {
+  --pf-ring:
+    repeating-linear-gradient(90deg, transparent 0 8%, rgb(58 42 24 / 0.4) 8% 9.5%),
+    linear-gradient(180deg, #cdb98d, #94794c);
+}
+.pf-frame-que_so::before,
+.pf-frame-que_so::after { content: ''; position: absolute; z-index: 2; pointer-events: none; }
+.pf-frame-que_so::before {
+  left: 50%;
+  top: -13%;
+  width: 36%;
+  height: 20%;
+  margin-left: -18%;
+  background: repeating-linear-gradient(90deg, var(--color-outline) 0 4%, #a5432f 4% 25%, var(--color-outline) 25% 29%, transparent 29% 35.5%);
+}
+.pf-frame-que_so::after {
+  inset: auto 8% -4%;
+  height: 11%;
+  border: 2px solid var(--color-outline);
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent 44%, #d9e6da 44% 56%, transparent 56%), #4d7d69;
+}
+
+/* Trưởng Phòng Tuyển Dụng: vòng dây đeo thẻ ngọc sẫm viền chỉ, kẹp kim loại trên đỉnh, tấm thẻ có ảnh ở đáy. */
+.pf-frame-tuyen_dung {
+  --pf-ring:
+    repeating-linear-gradient(115deg, rgb(238 243 236 / 0.3) 0 2px, transparent 2px 9px),
+    linear-gradient(160deg, #4f8472, #2f5a4d);
+}
+.pf-frame-tuyen_dung::before,
+.pf-frame-tuyen_dung::after { content: ''; position: absolute; z-index: 2; left: 50%; border: 2px solid var(--color-outline); pointer-events: none; }
+
+/* Ba khung ghép đủ tranh: nẹp tranh bằng gỗ hay tre, triện son ở góc dưới phải. */
+.pf-frame-tranh_thang_tu { --pf-ring: repeating-linear-gradient(45deg, #a5543f 0 7px, #7d3b2e 7px 14px); --pf-tie: #5f8f72; }
+.pf-frame-tranh_thang_chin { --pf-ring: repeating-linear-gradient(-45deg, #b59a5e 0 7px, #8d7440 7px 14px); --pf-tie: #a5543f; }
+.pf-frame-tranh_ong_tao { --pf-ring: repeating-linear-gradient(90deg, #6d665c 0 9px, #4d4840 9px 18px); --pf-tie: #b9703f; }
+.pf-frame-tranh_thang_tu::before, .pf-frame-tranh_thang_chin::before, .pf-frame-tranh_ong_tao::before,
+.pf-frame-tranh_thang_tu::after, .pf-frame-tranh_thang_chin::after, .pf-frame-tranh_ong_tao::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  border: 2px solid var(--color-outline);
+  pointer-events: none;
+}
+.pf-frame-tranh_thang_tu::before, .pf-frame-tranh_thang_chin::before, .pf-frame-tranh_ong_tao::before {
+  inset: -9% 14% auto;
+  height: 12%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pf-tie) 0 12%, #c9b48a 12% 88%, var(--pf-tie) 88%);
+}
+.pf-frame-tranh_thang_tu::after, .pf-frame-tranh_thang_chin::after, .pf-frame-tranh_ong_tao::after {
+  right: -4%;
+  bottom: -4%;
+  width: 24%;
+  height: 24%;
+  border-radius: 3px;
+  background: linear-gradient(#e8dcc4, #e8dcc4) center / 46% 12% no-repeat, linear-gradient(#e8dcc4, #e8dcc4) center / 12% 46% no-repeat, #a5432f;
+}
+.pf-frame-tuyen_dung::before {
+  top: -11%;
+  width: 20%;
+  height: 17%;
+  margin-left: -10%;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(180deg, #b9bfb8 0 46%, var(--color-outline) 46% 56%, #8b948d 56%);
+}
+.pf-frame-tuyen_dung::after {
+  bottom: -8%;
+  width: 42%;
+  height: 20%;
+  margin-left: -21%;
+  border-radius: 4px;
+  background:
+    linear-gradient(#4a5a54, #4a5a54) 88% 34% / 46% 14% no-repeat,
+    linear-gradient(#a5432f, #a5432f) 82% 72% / 34% 14% no-repeat,
+    linear-gradient(#6b9583, #6b9583) 12% 50% / 26% 62% no-repeat,
+    #efe6cf;
+}
+
+/* Khung Tiệm Meme (mở theo vật phẩm khung_<id>). */
+/* Tre Đan: nan tre đan chéo hai lượt. */
+.pf-frame-tre_dan {
+  --pf-ring:
+    repeating-linear-gradient(45deg, rgb(74 58 30 / 0.55) 0 1.5px, transparent 1.5px 7px),
+    repeating-linear-gradient(-45deg, rgb(74 58 30 / 0.55) 0 1.5px, transparent 1.5px 7px),
+    linear-gradient(150deg, #cdbb8a, #a58f5c);
+}
+/* Giấy Note: giấy nhớ dán bốn góc, một mẩu băng dính trên đỉnh. */
+.pf-frame-giay_note { --pf-ring: linear-gradient(160deg, #e6dca6, #cbbd7c); border-radius: 6%; }
+.pf-frame-giay_note::after {
+  top: -7%;
+  left: 32%;
+  width: 36%;
+  height: 14%;
+  background: rgb(196 208 200 / 0.88);
+  border: 1.5px solid var(--color-outline);
+  transform: rotate(-4deg);
+}
+/* Cà Phê: vòng nâu như đáy ly in xuống bàn, một hạt cà phê ở góc. */
+.pf-frame-ca_phe { --pf-ring: radial-gradient(circle, transparent 60%, rgb(43 26 16 / 0.6) 62% 66%, transparent 68%), linear-gradient(150deg, #93704f, #543a26); }
+.pf-frame-ca_phe::after {
+  right: -7%;
+  bottom: -5%;
+  width: 24%;
+  height: 31%;
+  border-radius: 50%;
+  border: 2px solid var(--color-outline);
+  background: linear-gradient(90deg, transparent 45%, #2b1a10 45% 55%, transparent 55%), #76502f;
+  transform: rotate(38deg);
+}
+/* Chiếu Hoa: sọc chiếu cói xanh đỏ. */
+.pf-frame-chieu_hoa {
+  --pf-ring: repeating-linear-gradient(90deg, #a8604f 0 5px, #e3dcc0 5px 9px, #64876b 9px 14px, #e3dcc0 14px 18px);
+}
+.pf-frame-chieu_hoa::after { inset: 2.5%; border-radius: 20%; border: 1.5px dashed rgb(28 40 38 / 0.6); }
+/* Dây Điện: hai vòng dây chồng nhau, ổ cắm ở đáy. */
+.pf-frame-day_dien { --pf-ring: linear-gradient(160deg, #56636a, #2c363b); }
+.pf-frame-day_dien::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: -4%;
+  border-radius: 28% 20% 26% 18%;
+  border: 2.5px solid #1c2826;
+  outline: 2px solid #8b9a92;
+  outline-offset: -5px;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+.pf-frame-day_dien::after {
+  left: 36%;
+  bottom: -9%;
+  width: 28%;
+  height: 20%;
+  border-radius: 4px;
+  border: 2px solid var(--color-outline);
+  background:
+    radial-gradient(circle at 32% 50%, var(--color-outline) 0 12%, transparent 14%),
+    radial-gradient(circle at 68% 50%, var(--color-outline) 0 12%, transparent 14%),
+    #dfe4dc;
+}
+/* Tem Phạt: tem giấy răng cưa, dấu son đóng chéo góc. */
+.pf-frame-tem_phat {
+  --pf-ring: radial-gradient(circle at 50% 50%, #b9c4bb 0 32%, transparent 34%) 0 0 / 9px 9px, linear-gradient(160deg, #eef1ea, #cfd8cf);
+  border-radius: 8%;
+}
+.pf-frame-tem_phat::after {
+  right: -9%;
+  top: -6%;
+  width: 40%;
+  height: 18%;
+  border-radius: 3px;
+  border: 2px solid var(--color-son-deep);
+  background: linear-gradient(90deg, transparent 12%, var(--color-son-deep) 12% 88%, transparent 88%) center / 100% 22% no-repeat, #f0ddd4;
+  transform: rotate(14deg);
+}
+
+/* Khung Quầy Huy Chương. Cờ Vây: vành gỗ nhạt, quân đen quân trắng xen kẽ. */
+.pf-frame-co_vay {
+  --pf-ring: radial-gradient(circle, #1d2624 0 38%, transparent 41%) 0 0 / 16px 16px, radial-gradient(circle, #e8ebe2 0 38%, transparent 41%) 8px 8px / 16px 16px, #a5855a;
+}
+/* Giấy Nháp: giấy kẻ dòng, góc gập. */
+.pf-frame-giay_nhap {
+  --pf-ring: repeating-linear-gradient(180deg, transparent 0 7px, #9db3ba 7px 8px), #e4e3d6;
+  border-radius: 6%;
+}
+.pf-frame-giay_nhap::after {
+  right: -2%;
+  top: -2%;
+  width: 24%;
+  height: 24%;
+  background: linear-gradient(45deg, #b9b8a6 0 50%, transparent 50%);
+}
+/* Nếp Nhăn: ba nếp trán vắt ngang đỉnh khung. */
+.pf-frame-nep_nhan { --pf-ring: linear-gradient(160deg, #d3b08d, #a87e60); }
+.pf-frame-nep_nhan::after {
+  left: 22%;
+  top: -7%;
+  width: 56%;
+  height: 16%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(180deg, #6b4632 0 2px, #d3b08d 2px 5px);
+}
+/* Đồng Hồ Cát: thân gỗ, bình cát treo dưới. */
+.pf-frame-dong_ho_cat { --pf-ring: linear-gradient(90deg, #6d4c33, #9a7350 50%, #6d4c33); }
+.pf-frame-dong_ho_cat::after {
+  left: 38%;
+  bottom: -10%;
+  width: 24%;
+  height: 28%;
+  background: linear-gradient(180deg, #6d4c33 0 10%, #d8c08c 10% 90%, #6d4c33 90%);
+  clip-path: polygon(0 0, 100% 0, 60% 50%, 100% 100%, 0 100%, 40% 50%);
+}
+
+/* Tab Cờ, chào và câu chào ở hồ sơ người khác. */
+.pf-meme-h { font-family: var(--font-brush); font-size: 17px; text-align: center; color: var(--color-inkbrown); }
+.pf-meme-p { margin-bottom: 6px; font-size: 12px; font-weight: 700; text-align: center; color: var(--color-inkmuted); }
+.pf-frame-cell.is-locked .pf-flag { filter: grayscale(0.85); opacity: 0.55; }
+.pf-title.is-locked { opacity: 0.75; }
+.pf-greet { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; padding: 6px 10px; border-radius: 12px; background: rgb(28 40 38 / 0.08); font-size: 13px; font-weight: 800; }
+
+/* Lưới chọn */
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.pf-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  transition: transform 0.12s;
+}
+.pf-pick:active { transform: translateY(1px); }
+.pf-pick.is-on { background: var(--color-ngoc); box-shadow: 0 0 0 2px var(--color-ngoc-deep); }
+.pf-pick-name {
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-inkbrown);
+}
+
+.pf-frame-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 10px 4px 6px;
+  border-radius: 12px;
+  text-align: center;
+}
+.pf-frame-cell.is-on { box-shadow: 0 0 0 2px var(--color-ngoc), 0 0 0 4px var(--color-ngoc-deep); }
+.pf-frame-cell.is-locked .pf-frame { filter: grayscale(0.85); opacity: 0.55; }
+.pf-frame-name { margin-top: 3px; font-family: var(--font-brush); font-size: 14px; line-height: 1.1; color: var(--color-inkbrown); }
+.pf-frame-need { font-size: 10px; font-weight: 800; line-height: 1.2; color: var(--color-inkmuted); }
+.pf-frame-cell.is-on .pf-frame-need { color: var(--color-ngoc-deep); }
+.pf-frame-cell.is-locked .pf-frame-need { color: var(--color-son-deep); }
+
+/* Danh hiệu, thống kê */
+.pf-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 10px;
+}
+.pf-title.is-on { box-shadow: 0 0 0 2px var(--color-ngoc-deep); }
+
+.pf-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 9px 5px;
+  border-radius: 10px;
+  line-height: 1.15;
+}
+.pf-stat-k { font-size: 11px; font-weight: 800; color: var(--color-inkmuted); }
+.pf-stat-v { font-size: 17px; color: var(--color-inkbrown); }
+
+/* Đổi tên */
+.pf-input {
+  width: 100%;
+  padding: 8px 52px 8px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: #f8faf6;
+  color: var(--color-inkbrown);
+  font-size: 17px;
+  font-weight: 800;
+  outline: none;
+}
+.pf-input:focus { border-color: var(--color-ngoc-deep); box-shadow: 0 0 0 2px var(--color-ngoc); }
+.pf-count {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-inkmuted);
+}
+.pf-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-paper-3);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-inkbrown);
+}
+
+/* Tab ở hàng đáy ScreenShell, bốn viên rộng theo chữ, bớt đệm. */
+.pf-shell .shell-tab { flex: 1 1 auto; padding: 0 5px; }
+/* Năm tab cạnh nút Về: chữ ngắt theo từ, không ngắt giữa chữ Khung. */
+.pf-shell .shell-tab { min-width: max-content; padding-inline: 5px; }
+.pf-shell .shell-tab .fit-text-in { overflow-wrap: normal; }

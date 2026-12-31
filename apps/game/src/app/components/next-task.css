@@ -1,0 +1,37 @@
+/* Thẻ Việc tiếp theo ở màn Nhà (NextTask.tsx): dải mực mờ bo tròn ngay trên nút Chính tuyến, không khung giấy
+   (luật 1, 2). Chữ Baloo, tên việc ngà 13px, mô tả xám 11px, vạch tiến độ ngọc 3px. Nút tròn 40px bên phải. */
+.home-next { position: absolute; left: 8px; bottom: 84px; width: min(250px, 66%); pointer-events: none; }
+.nt-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 6px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(11, 17, 16, 0.78), rgba(11, 17, 16, 0.5));
+  box-shadow: inset 0 0 0 1px rgba(251, 236, 222, 0.14);
+  pointer-events: auto;
+}
+.nt-card.is-ready { box-shadow: inset 0 0 0 1px rgba(232, 196, 104, 0.6), 0 0 10px rgba(232, 196, 104, 0.25); }
+.nt-body { display: flex; min-width: 0; flex: 1; align-items: center; gap: 6px; text-align: left; }
+.nt-text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 1px; line-height: 1.15; }
+.nt-name { overflow: hidden; font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--color-cream); white-space: nowrap; text-overflow: ellipsis; }
+.nt-desc { overflow: hidden; font-size: 11px; font-weight: 500; color: var(--color-muted); white-space: nowrap; text-overflow: ellipsis; }
+.nt-bar { position: relative; display: flex; align-items: center; gap: 5px; height: 12px; }
+.nt-bar > span { flex: 1; height: 3px; border-radius: 2px; background: var(--color-ngoc); transform-origin: left; box-shadow: 0 0 0 1px rgba(11, 17, 16, 0.6); }
+.nt-bar::before { content: ""; position: absolute; left: 0; right: 34px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: rgba(251, 236, 222, 0.18); }
+.nt-bar > b { flex: none; min-width: 28px; font-size: 10px; font-weight: 700; color: var(--color-cream); text-align: right; }
+.nt-knob {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, #2f6b5c, #173a32);
+}
+.nt-knob.is-claim { background: radial-gradient(circle at 40% 35%, #e8c468, #9a6b1c); animation: nt-pulse 1.6s ease-in-out infinite; }
+.nt-knob.is-claim img { width: 30px; height: 30px; object-fit: contain; }
+.nt-arrow { width: 11px; height: 11px; margin-left: -4px; border-top: 3px solid var(--color-cream); border-right: 3px solid var(--color-cream); transform: rotate(45deg); }
+@keyframes nt-pulse { 50% { transform: scale(1.08); } }
+html.motion-off .nt-knob.is-claim { animation: none; }

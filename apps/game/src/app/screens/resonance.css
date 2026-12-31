@@ -1,0 +1,174 @@
+/* Màn Cộng Hưởng Thiên Thư. Lớp riêng dùng tiền tố rs-. Tông Sơn Thủy
+   khung đá mực cho Năm Trụ và ô, kim nhũ cho trụ thấp nhất (mốc cấp cộng hưởng), ngọc cho ô trống đặt được,
+   vân đá gạch chéo cho ô khóa, giấy sương cho luật. Không glow neon. */
+
+.rs-screen {
+  background-image:
+    radial-gradient(80% 24% at 50% 22%, rgba(79, 179, 148, 0.1) 0%, rgba(79, 179, 148, 0) 70%),
+    var(--tex-grain),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.05) 0%, rgba(14, 20, 19, 0.38) 45%, rgba(14, 20, 19, 0.6) 100%);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+}
+
+.rs-tagline {
+  /* Nằm thẳng trên tranh nền, nửa trên tranh là sương sáng: lót mực trong để chữ ngà đọc được. */
+  margin: 0 6px;
+  padding: 3px 10px 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-ink) 58%, transparent);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(238, 243, 236, 0.85);
+}
+
+.rs-lockboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--color-panel-3), var(--color-panel-2));
+  box-shadow: inset 0 0 0 2px rgba(200, 64, 44, 0.55), 0 3px 0 rgba(5, 9, 8, 0.75);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-cream);
+}
+
+/* Năm Trụ */
+.rs-pillar-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.rs-pillar { position: relative; display: block; min-width: 0; }
+.rs-pillar .hcard-row,
+.rs-slot .hcard-row,
+.rs-pick-item .hcard-row { width: 100%; max-width: 72px; margin: 0 auto; }
+.rs-pillar-lv {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-cream);
+}
+.rs-pillar.is-min .rs-pillar-lv {
+  border-radius: 5px;
+  background: var(--color-gold);
+  color: var(--color-outline);
+}
+.rs-level {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+.rs-level-num { font-size: 20px; font-weight: 800; color: var(--color-gold); }
+
+.rs-hole {
+  display: grid;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  align-content: center;
+  border: 2px dashed rgba(157, 176, 168, 0.55);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  padding: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-muted);
+}
+.rs-hole.is-open { border-color: rgba(79, 179, 148, 0.75); background: rgba(29, 97, 80, 0.25); color: #9fdac6; }
+.rs-plus { display: block; font-family: var(--font-display, inherit); font-size: 22px; line-height: 1; }
+.rs-hole.is-locked {
+  border-style: solid;
+  border-color: var(--color-outline);
+  background: repeating-linear-gradient(-45deg, rgba(11, 17, 16, 0.55) 0 5px, rgba(50, 68, 63, 0.55) 5px 10px);
+  color: var(--color-cream);
+}
+
+/* Ô Cộng Hưởng */
+.rs-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 4px;
+  /* Đầu mục nằm trên tranh nền: lót mực trong để chữ phụ đọc được. */
+  padding: 1px 8px 2px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-ink) 50%, transparent);
+}
+.rs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; }
+.rs-slot { display: block; min-width: 0; text-align: center; }
+.rs-slot.is-empty { transition: transform 0.12s ease; }
+.rs-slot.is-empty:active { transform: translateY(2px); }
+.rs-slot-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.rs-slot.is-empty .rs-slot-name { font-weight: 700; white-space: normal; }
+.rs-slot-lv { display: block; font-size: 10.5px; font-weight: 800; line-height: 1.2; color: var(--color-ngoc); }
+.rs-slot-lv .text-muted { font-size: 9.5px; }
+.rs-remove {
+  margin-top: 3px;
+  padding: 0 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--color-panel-3), var(--color-panel-2));
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-cream);
+  box-shadow: 0 2px 0 rgba(5, 9, 8, 0.75);
+}
+.rs-remove:active { transform: translateY(1px); }
+
+/* Luật */
+.rs-rules { padding: 7px 12px 9px; color: var(--color-inkbrown); }
+.rs-rules ul { margin-top: 3px; padding-left: 16px; list-style: disc; }
+.rs-rules li { font-size: 11.5px; font-weight: 700; line-height: 1.35; }
+.rs-rules li + li { margin-top: 2px; }
+
+/* Bảng chọn tướng */
+.rs-picker-wrap { max-width: 370px; }
+.rs-picker { display: flex; max-height: calc(100dvh - 60px); flex-direction: column; }
+.rs-pick-brief { padding: 6px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--color-inkbrown); }
+.rs-pick-list {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px 5px;
+  margin-top: 8px;
+  overflow-y: auto;
+  padding: 2px 1px 4px;
+}
+.rs-pick-item { min-width: 0; text-align: center; }
+.rs-pick-name {
+  display: block;
+  margin-top: 1px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.rs-pick-lv { display: block; font-size: 10px; font-weight: 800; color: var(--color-muted); }
+.rs-pick-lv.is-up { color: var(--color-ngoc); }
+
+/* Chân dung vuông trong khung bậc (HeroPortraitFrame) cho Năm Trụ và ô Cộng Hưởng. */
+.rs-face { display: block; width: 100%; max-width: 64px; margin: 0 auto; }
+.rs-face-btn { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.rs-face-btn:active .rs-face { transform: translateY(1px); }
+.rs-grid .rs-face { max-width: 70px; }

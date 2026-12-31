@@ -1,0 +1,21 @@
+{
+  "name": "nano-xep-tran",
+  "private": true,
+  "packageManager": "pnpm@12.14.0",
+  "scripts": {
+    "dev": "pnpm --filter @nxt/game dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "simulate": "tsx scripts/simulate-days.ts",
+    "screens": "tsx scripts/screenshots.ts",
+    "publish-content": "tsx scripts/publish-content.ts",
+    "api": "pnpm --filter @nxt/api dev",
+    "local": "node tools/launch/local.mjs",
+    "deploy:prod": "node tools/launch/deploy.mjs",
+    "deploy:staging": "node tools/launch/deploy.mjs --staging",
+    "virtual:seed": "node tools/virtual/seed.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

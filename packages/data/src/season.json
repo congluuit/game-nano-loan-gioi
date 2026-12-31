@@ -1,0 +1,34 @@
+{
+  "$comment": "Lịch mùa chung. Mùa nội dung thứ n (từ 1) bắt đầu ở epoch + (n - 1) x days ngày, trùng mùa Pass (pass.json epoch, seasonDays; test bắt trùng) và ranh mùa Đấu trường (arena.json epoch dời sang 2026-01-26 nên mùa Đấu trường = mùa nội dung + arenaOffset). Chủ đề mùa n là cycle[(n - 1) % cycle.length], admin đè từng mùa qua live:events seasons (content.season.overrides). themes: mỗi chủ đề gắn một phe (màu nhấn theo token phe có sẵn ở giao diện), tên và câu giới thiệu chép từ text/season.vi.json, heroes là 3 tướng SSR của phe đó cho quà Pass theo chủ đề (pass.json themed): mốc miễn phí trao mảnh, mốc trả phí cấp 50 trao 50 mảnh một tướng trong ba (đủ mở tướng 30 mảnh, dư 20, ngang 50 Mảnh Vạn Năng SSR cũ). Chưa có lệnh chọn nên core tự chọn tướng đầu danh sách chưa sở hữu, có đủ thì tướng ít sao nhất (reducers/entitlements.ts passThemePick). Tránh tướng quà Nạp Đầu (Lữ Bố).",
+  "epoch": "2026-11-02T05:00:00+07:00",
+  "days": 56,
+  "arenaOffset": 5,
+  "cycle": ["tam_quoc", "than_ma", "luong_son", "giang_ho", "dat_viet"],
+  "themes": [
+    {
+      "id": "tam_quoc", "faction": "tamquoc", "name": "Mùa Tam Quốc",
+      "tagline": "Ba nước tranh thiên hạ, riêng Lữ Bố vẫn tranh suất phỏng vấn.",
+      "heroes": ["gia_cat_luong", "luc_ton", "chu_du"]
+    },
+    {
+      "id": "than_ma", "faction": "thanma", "name": "Mùa Thần Ma",
+      "tagline": "Thiên đình tăng ca, yêu quái đình công, sếp đứng giữa ký duyệt.",
+      "heroes": ["luc_nhi_mi_hau", "na_tra", "nhi_lang_than"]
+    },
+    {
+      "id": "luong_son", "faction": "luongson", "name": "Mùa Lương Sơn",
+      "tagline": "108 hảo hán họp mặt, phòng kế toán xin nghỉ phép trước.",
+      "heroes": ["lo_tri_tham", "doi_tong", "yen_thanh"]
+    },
+    {
+      "id": "giang_ho", "faction": "giangho", "name": "Mùa Giang Hồ",
+      "tagline": "Võ lâm mở đại hội, ai cũng tự nhận mình là minh chủ.",
+      "heroes": ["kiem_khach_huong_noi", "ni_co_nga_mi", "bang_chu_an_xin"]
+    },
+    {
+      "id": "dat_viet", "faction": "datviet", "name": "Mùa Đất Việt",
+      "tagline": "Thánh Gióng vươn vai, Cuội vẫn ngồi gốc đa kể chuyện cũ.",
+      "heroes": ["thanh_giong", "son_tinh", "thuy_tinh"]
+    }
+  ]
+}

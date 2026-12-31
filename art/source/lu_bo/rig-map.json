@@ -1,0 +1,6 @@
+{
+  "parts": { "head": [1], "torso": [4], "frontArm": [2], "backArm": [6], "frontLeg": [3], "backLeg": [5], "weapon": [7] },
+  "two_hand": true,
+  "grip": 0.6,
+  "overrides": {}
+}

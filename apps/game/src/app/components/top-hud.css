@@ -1,0 +1,102 @@
+/* HUD đỉnh dùng chung. Viết lên tranh, không khung: avatar trong khung bậc, tên trên dải mực mờ,
+   lực chiến thư pháp vàng, tiền ở phải cùng hàng tên. Cả khối cao khoảng 84px ở 844 (safe-top 10 + khung 74). Không bắt chạm
+   ở khoảng trống để màn nào đặt lên bản đồ cuộn vẫn kéo được; chỉ nút và thanh tiền bắt chạm. */
+.top-hud {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-bottom: 4px;
+  pointer-events: none;
+}
+.top-hud button, .top-hud .top-hud-cur { pointer-events: auto; }
+.top-hud.is-compact { justify-content: flex-end; }
+
+/* Avatar trong khung bậc */
+.top-hud-av { --av: 74px; flex: none; width: var(--av); height: var(--av); padding: 0; border: 0; background: none; }
+.top-hud-av:active { transform: translateY(1px); }
+.avatar-frame { position: relative; display: block; width: 100%; height: 100%; }
+/* Chân dung: hình tròn ở tâm, đường kính 74% cạnh khung (lỗ ảnh khung d188/256). Bỏ viền vuông của .portrait. */
+.avatar-frame .avatar-frame-face {
+  position: absolute;
+  inset: 13%;
+  width: auto;
+  border-width: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--color-outline);
+}
+.avatar-frame-img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.5)); }
+/* Vòng CSS thay khung khi ảnh chưa tải hoặc lỗi: vòng mực và viền màu bậc (1 sương, 2 ngọc, 3 kim nhũ, 4 bảy sắc). */
+.avatar-frame-ring {
+  position: absolute;
+  inset: 9%;
+  z-index: 1;
+  border: 3px solid var(--mist);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--color-outline), inset 0 0 0 2px var(--color-outline), 0 2px 0 2px rgba(11, 17, 16, 0.5);
+}
+.avatar-frame.is-t2 .avatar-frame-ring { border-color: var(--color-ngoc); }
+.avatar-frame.is-t3 .avatar-frame-ring { border-color: var(--color-gold); }
+.avatar-frame.is-t4 .avatar-frame-ring { border-color: transparent; background: var(--grad-ur) border-box; -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.avatar-frame.has-img .avatar-frame-ring { display: none; }
+/* Hạt ngọc góc trên trái: cấp (hoặc VIP) 11px Baloo đậm, chữ mực trên ngọc. */
+.avatar-frame-lv {
+  position: absolute;
+  left: -3px;
+  top: 1px;
+  z-index: 3;
+  min-width: 20px;
+  padding: 0 5px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #0c231d;
+  background: linear-gradient(180deg, var(--ngoc-hi), var(--color-ngoc) 60%, #3c9a7e);
+  box-shadow: 0 1px 0 var(--color-outline);
+}
+
+/* Tên, lực chiến, tiền */
+.top-hud-id { display: flex; min-width: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 3px; padding-top: 3px; }
+.top-hud-row { display: flex; width: 100%; min-width: 0; align-items: center; gap: 6px; }
+/* Tên: Baloo 2 700 14px ngà trên dải mực mờ bo tròn. Tên dài co tới 11px rồi xuống dòng (FitText), không cắt. */
+.top-hud-name {
+  display: block;
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 100%;
+  padding: 1px 12px 2px;
+  border: 0;
+  border-radius: 999px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-cream);
+  background: rgba(14, 20, 19, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(201, 214, 207, 0.14);
+}
+.top-hud-cur { flex: none; margin-left: auto; }
+/* Lực chiến: nhãn thư pháp ngà 11px, số thư pháp vàng 22px trên vệt cọ (power.css .pw-brush). Chữ to nhất góc trên trái. */
+.top-hud-power { display: inline-flex; max-width: 100%; align-items: center; gap: 4px; padding: 0 0 0 4px; border: 0; background: none; text-align: left; }
+/* Nhãn thư pháp đứng thay dấu triện, màu ngọc sáng khác hẳn số kim nhũ để thành điểm nhấn; số không có glyph.
+   font thư pháp Smooch nghiêng (--font-callig) 17px thay Protest Riot 13px. */
+.top-hud-power-k { flex: none; font-family: var(--font-callig); font-size: 17px; line-height: 1; letter-spacing: 0.01em; color: var(--ngoc-hi); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; transform: translateY(-1px) rotate(-3deg); }
+.top-hud-pw { flex: none; }
+.top-hud-pw .pw-num.pw-md { font-size: 22px; }
+
+/* Khung hẹp (360 đến 379px): khung avatar nhỏ hơn một chút để tên còn chỗ cạnh hai viên tiền. */
+@media (max-width: 379px) {
+  .top-hud-av { --av: 68px; }
+  .top-hud-pw .pw-num.pw-md { font-size: 20px; }
+}
+
+/* Khung avatar bậc 3 (kim nhũ) và 4 (bảy sắc) thở nhẹ bằng fx-breathe-lo: quầng tròn
+   sau ảnh khung (z 0, ảnh khung z 2), thu vào trong lỗ khung một chút để quầng ôm mép vòng chứ không lan cả ô vuông. */
+.top-hud-breathe { --breathe-r: 999px; --breathe-c: rgba(234, 215, 156, 0.6); }
+.top-hud-breathe.is-t4 { --breathe-c: rgba(190, 170, 235, 0.6); }
+.top-hud-breathe::after { inset: 6%; }

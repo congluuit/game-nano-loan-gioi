@@ -1,0 +1,42 @@
+{
+  "$comment": "Giải Cân Não. Mức tướng ở standard.json. pool: số tướng mỗi phe theo độ hiếm trong bể tuần, cộng thêm urFactions phe có một UR và phần extra. shop.odds: trọng số độ hiếm theo số trận đã đánh (from). relicScale: hệ số riêng của di vật ở chế độ này (1 là như Mê Cung), relicOff: không bán ở đây, ba cái đầu chỉ hồi máu giữa các trận, cat_dien thắng quá nhiều; đo bằng scripts/duel.ts. Tiền trong lượt không phải vật phẩm, hết lượt là hết.",
+  "feature": "duel",
+  "ticket": "ve_cannao",
+  "medal": "hc_cannao",
+  "shop": "can_nao",
+  "wins": 9,
+  "losses": 3,
+  "team": 5,
+  "bench": 5,
+  "maxUp": 4,
+  "relicMax": 5,
+  "coins": { "start": 6, "win": 6, "lose": 4, "reroll": 1, "sell": 1 },
+  "price": { "R": 2, "SR": 3, "SSR": 4, "UR": 5, "relic": 3 },
+  "pool": { "R": 2, "SR": 2, "SSR": 2, "urFactions": 4, "extra": ["SR", "SSR"], "minTank": 5, "minHealer": 3 },
+  "shopSize": 4,
+  "relicChance": 0.35,
+  "ownChance": 0.22,
+  "relicWeight": [5, 4, 2],
+  "odds": [
+    { "from": 0, "R": 45, "SR": 35, "SSR": 17, "UR": 3 },
+    { "from": 3, "R": 30, "SR": 36, "SSR": 26, "UR": 8 },
+    { "from": 6, "R": 18, "SR": 34, "SSR": 34, "UR": 14 }
+  ],
+  "packs": 3,
+  "packRarity": ["R", "SR", "SSR"],
+  "maxTime": 90,
+  "modifiers": [
+    { "kind": "stat", "side": 0, "stat": "def", "value": -0.8 },
+    { "kind": "stat", "side": 1, "stat": "def", "value": -0.8 }
+  ],
+  "relicOff": ["bang_ca_nhan", "noi_lau", "phieu_spa", "cat_dien"],
+  "relicScale": {"ban_giao_ca": 2.3, "bao_hiem": 0.3, "but_bi_bon_mau": 2, "ca_phe_den": 0.85, "chi_tieu_quy": 0.7, "co_co_vu": 2.5, "com_hop": 0.85, "com_trua_free": 0.45, "dai_hoi_co_dong": 1.5, "dao_roc_giay": 1.95, "day_nhay": 2.5, "dep_le": 2.5, "dieu_hoa_hong": 0.55, "ghe_cong_thai": 1.35, "giay_deadline": 0.95, "goi_om": 1.25, "hop_khong_loi_ra": 0.75, "kinh_ram": 0.85, "kinh_soi_loi": 2.5, "lenh_cam_nghi": 0.4, "loa_keo": 2.5, "loa_phuong": 2, "luong_tang_ca": 0.35, "micro_karaoke": 1.4, "nuoc_tang_luc": 2.3, "thang_luong": 1.2, "the_datviet": 1.45, "the_giangho": 1.8, "the_luongson": 1.95, "the_tamquoc": 1.55, "the_thanma": 1.9, "thuong_tet": 0.55, "tui_cuu_thuong": 2.5, "wifi_cham": 0.85, "xuong_rong": 0.9},
+  "runMedals": [2, 3, 4, 5, 6, 7, 8, 9, 10, 15],
+  "milestones": [
+    { "wins": 3, "reward": [{ "item": "hc_cannao", "qty": 5 }, { "item": "kimcuong", "qty": 20 }] },
+    { "wins": 9, "reward": [{ "item": "hc_cannao", "qty": 10 }, { "item": "kimcuong", "qty": 30 }] },
+    { "wins": 18, "reward": [{ "item": "hc_cannao", "qty": 15 }, { "item": "kimcuong", "qty": 40 }, { "item": "meme_ticket", "qty": 1 }] },
+    { "wins": 30, "reward": [{ "item": "hc_cannao", "qty": 20 }, { "item": "kimcuong", "qty": 60 }, { "item": "meme_ticket", "qty": 1 }] }
+  ],
+  "keepWeeks": 2
+}

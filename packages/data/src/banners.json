@@ -1,0 +1,132 @@
+{
+  "$comment": "Gacha. Banner trả bằng phù, không nhận kim cương trực tiếp: phù mua ở cửa hàng Quầy Phù (shops.json quay_phu) có giới hạn mỗi ngày để người chơi tích phù cho sự kiện. Tỷ lệ là xác suất mỗi lượt theo bậc, cộng lại bằng 1. Pity đếm theo pityGroup, giữ qua các banner cùng nhóm. Thời gian dạng ISO có múi giờ, không có start/end là thường trực.",
+  "dupeShards": { "R": 10, "SR": 20, "SSR": 30, "UR": 50 },
+  "historyMax": 100,
+  "wish": { "every": 100, "cost": 3 },
+  "limitedOnly": ["na_tra", "ho_tam_nuong", "lang_bam_giang_ho"],
+  "firstPull": {
+    "$comment": "Luồng người mới: lượt đầu tiên ở banner này (gacha.pulls[banner] còn 0) chắc ra SSR, chọn đều trong pool (SSR dễ dùng với hai tướng khởi đầu đỡ đòn và chiến binh; Lữ Bố là quà Nạp Đầu nên không có). Lượt đó tính như ra SSR thường: reset pity, tích Ước Nguyện.",
+    "banner": "thienthu",
+    "pool": ["gia_cat_luong", "chu_du", "truong_lieu", "nhi_lang_than"]
+  },
+  "rookie": {
+    "$comment": "Banner tân thủ: một lần mỗi tài khoản, một lượt 10 tướng giá 5 Phù Thiên Thư (nửa giá). Quay xong chưa nhận ngay: người chơi xem kết quả, được quay lại miễn phí tới khi đủ rolls lần (tính cả lần đầu), rồi chốt kết quả đang hiện (lần cuối tự chốt). Hồ và tỷ lệ theo banner base (Thiên Thư, bỏ tướng giới hạn và tướng chưa ra mắt), mỗi kết quả có ít nhất minSsr SSR và minSr SR trở lên (các lượt cuối nâng bậc nếu thiếu). Không đụng pity, Ước Nguyện, lịch sử của banner thường. Server quay (ctx.rng), client chỉ hiện. Kỳ vọng mỗi lần quay khoảng 1,4 SSR; chọn trong 5 lần thì người chơi thường chốt được 2 SSR, tương đương khoảng 30 đến 40 Phù Thiên Thư quay thường, trong khi trả 5: món quà mở đầu đủ vui mà không phá kinh tế vì chỉ một lần.",
+    "base": "thienthu",
+    "count": 10,
+    "cost": [{ "item": "phu_thienthu", "qty": 5 }],
+    "rolls": 5,
+    "minSsr": 1,
+    "minSr": 2
+  },
+  "weekly": {
+    "$comment": "Banner Tuần. Tuần game thứ k kể từ epoch (thứ Hai 05:00) chạy rotation[k % 10]: 10 UR xen phe, SSR tăng tỷ lệ lấy trong Na Tra và hai SSR mới. Admin đè từng tuần qua live:events (banners). Bắt đầu tuần, ngay sau khi banner Na Tra hết hạn 15/11. ssrWeeks:: SSR tăng tỷ lệ đè theo tuần trong dữ liệu (khóa thứ Hai), UR nổi bật vẫn theo vòng 10 ô. Mùa 2: tuần ra mắt và thêm một tuần của ba SSR mới (Hằng Nga, Thân Công Báo, Ông Táo); tuần 01/02 (Na Tra) và 15/02 (Hỗ Tam Nương) trùng vòng nên không ghi. Lịch công bố trước 2 tuần nên chỉ thêm tuần trở đi, chốt trước. Ba SSR mới không vào limitedOnly: hết tuần tăng tỷ lệ thì vào hồ thường (Thiên Thư, Phe) từ ngày ra mắt.",
+    "banner": "tuan",
+    "epoch": "2026-11-16",
+    "announceWeeks": 2,
+    "rotation": [
+      { "ur": "dat_ky", "ssr": "ho_tam_nuong" },
+      { "ur": "quan_vu", "ssr": "na_tra" },
+      { "ur": "lac_long_quan", "ssr": "lang_bam_giang_ho" },
+      { "ur": "kiem_thanh_ve_huu", "ssr": "ho_tam_nuong" },
+      { "ur": "lu_tuan_nghia", "ssr": "na_tra" },
+      { "ur": "ton_ngo_khong", "ssr": "lang_bam_giang_ho" },
+      { "ur": "tao_thao", "ssr": "ho_tam_nuong" },
+      { "ur": "au_co", "ssr": "na_tra" },
+      { "ur": "giao_chu_livestream", "ssr": "lang_bam_giang_ho" },
+      { "ur": "lam_xung", "ssr": "na_tra" }
+    ],
+    "ssrWeeks": {
+      "2026-12-28": "hang_nga",
+      "2027-01-04": "than_cong_bao",
+      "2027-01-11": "hang_nga",
+      "2027-01-18": "than_cong_bao",
+      "2027-01-25": "ong_tao",
+      "2027-02-08": "ong_tao"
+    }
+  },
+  "banners": [
+    {
+      "id": "thienthu",
+      "name": "Thiên Thư",
+      "kind": "standard",
+      "pityGroup": "thienthu",
+      "rates": { "R": 0.7, "SR": 0.25, "SSR": 0.05, "UR": 0 },
+      "srEvery": 10,
+      "ssrPity": 60,
+      "softFrom": 50,
+      "softStep": 0.05,
+      "wish": true,
+      "cost": { "ticket": "phu_thienthu", "gem": null, "gem10": null },
+      "joke": "Tỷ lệ SSR 5%. Thật. Không như quảng cáo."
+    },
+    {
+      "id": "gioihan_na_tra",
+      "name": "Na Tra Giáng Thế",
+      "kind": "limited",
+      "featured": "na_tra",
+      "featuredShare": 0.5,
+      "pityGroup": "limited",
+      "rates": { "R": 0.7, "SR": 0.25, "SSR": 0.05, "UR": 0 },
+      "srEvery": 10,
+      "ssrPity": 60,
+      "softFrom": 50,
+      "softStep": 0.05,
+      "wish": true,
+      "cost": { "ticket": "phu_thienthu", "gem": null, "gem10": null },
+      "start": "2026-11-01T05:00:00+07:00",
+      "end": "2026-11-15T05:00:00+07:00",
+      "joke": "Một nửa SSR ra Na Tra. Trượt một lần thì lần sau Na Tra tự tới, khỏi giận."
+    },
+    {
+      "id": "tuan",
+      "name": "Banner Tuần",
+      "kind": "weekly",
+      "feature": "weekly_banner",
+      "$comment": "Gộp banner giới hạn cũ: lần đầu quay ở nhóm tuan (chưa có pity tuan) thì pity SSR, SR đang tích ở nhóm limited (Na Tra Giáng Thế) chuyển sang, nhóm limited về 0. Pity UR giữ qua tuần, đổi tướng nổi bật không reset.",
+      "featuredShare": 0.3,
+      "pityGroup": "tuan",
+      "pityFrom": "limited",
+      "rates": { "R": 0.68, "SR": 0.25, "SSR": 0.06, "UR": 0.01 },
+      "srEvery": 10,
+      "ssrPity": 60,
+      "softFrom": 50,
+      "softStep": 0.05,
+      "urPity": 90,
+      "urSoftFrom": 70,
+      "urSoftStep": 0.04,
+      "wish": true,
+      "cost": { "ticket": "phu_thienthu", "gem": null, "gem10": null },
+      "start": "2026-11-16T05:00:00+07:00",
+      "joke": "UR 1%, đủ 90 lượt chắc chắn có. Lượt đã quay giữ qua tuần, không bốc hơi như lương."
+    },
+    {
+      "id": "phe",
+      "name": "Chiêu Mộ Phe",
+      "kind": "faction",
+      "pityGroup": "phe",
+      "rates": { "R": 0.7, "SR": 0.25, "SSR": 0.05, "UR": 0 },
+      "srEvery": 10,
+      "ssrPity": 60,
+      "softFrom": 50,
+      "softStep": 0.05,
+      "wish": false,
+      "cost": { "ticket": "phu_phe", "gem": null, "gem10": null },
+      "joke": "Chọn phe trước, đổi ý sau thì tính là lượt mới."
+    },
+    {
+      "id": "thuong",
+      "name": "Chiêu Mộ Thường",
+      "kind": "common",
+      "pityGroup": null,
+      "rates": { "R": 0.85, "SR": 0.14, "SSR": 0.01, "UR": 0 },
+      "srEvery": null,
+      "ssrPity": null,
+      "softFrom": null,
+      "softStep": 0,
+      "wish": false,
+      "cost": { "ticket": "phu_thuong", "gem": null, "gem10": null },
+      "freeDaily": 1,
+      "joke": "Miễn phí mỗi ngày một lượt. SSR 1%, nhưng hy vọng thì 100%."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: thử luật biến đổi</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="/ui/fonts/baloo2-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      /* Cùng font với giao diện (app/styles.css): BitmapFont trong trận vẽ bằng Baloo 2. */
+      @font-face { font-family: "Baloo 2"; font-style: normal; font-display: swap; font-weight: 400 800; src: url("/ui/fonts/baloo2-vietnamese.woff2") format("woff2-variations"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Baloo 2"; font-style: normal; font-display: swap; font-weight: 400 800; src: url("/ui/fonts/baloo2-latin-ext.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Baloo 2"; font-style: normal; font-display: swap; font-weight: 400 800; src: url("/ui/fonts/baloo2-latin.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      html, body { margin: 0; height: 100%; background: #0b0f1a; color: #e8ecf6; font: 13px/1.4 system-ui, sans-serif; }
+      #wrap { display: flex; height: 100%; }
+      #stage { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 9 / 16; max-width: 62vw; background: #0b0f1a; }
+      #stage canvas { display: block; width: 100%; height: 100%; }
+      #hud { position: absolute; left: 6px; top: 6px; white-space: pre; font: 12px/1.35 ui-monospace, Consolas, monospace; color: #9effc4; background: rgba(0,0,0,0.55); padding: 4px 6px; border-radius: 4px; pointer-events: none; }
+      #panel { flex: 1 1 auto; overflow-y: auto; padding: 10px 14px; background: #141a2e; border-left: 1px solid #2a3150; }
+      h1 { font-size: 15px; margin: 0 0 8px; color: #ffd27a; }
+      h2 { font-size: 12px; margin: 14px 0 6px; color: #9fb4ff; text-transform: uppercase; letter-spacing: 0.06em; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+      button { background: #232b48; color: #e8ecf6; border: 1px solid #3a4470; border-radius: 6px; padding: 5px 8px; font: inherit; cursor: pointer; }
+      button:hover { background: #2f3960; }
+      button.on { background: #ffd23f; color: #241c48; border-color: #ffd23f; }
+      .note { color: #8a94b8; font-size: 12px; }
+      .tag { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 12px; margin-right: 4px; }
+      .tag.real { background: #1f5a3a; color: #9effc4; }
+      .tag.fake { background: #5a3a1f; color: #ffd27a; }
+      #log { font: 11px/1.4 ui-monospace, Consolas, monospace; color: #cfe3ff; background: #0e1324; border: 1px solid #3a4470; border-radius: 6px; padding: 6px; height: 260px; overflow-y: auto; white-space: pre-wrap; }
+      #err { color: #ff8a8a; font-size: 12px; min-height: 1em; }
+      /* fit=1: sân lấp cả cửa sổ như màn trận trên điện thoại, để chụp ảnh 390x844. */
+      body.fit #panel, body.fit #hud { display: none; }
+      body.fit #stage { width: 100%; max-width: none; aspect-ratio: auto; }
+      @media (max-width: 720px) {
+        #wrap { flex-direction: column; }
+        #stage { height: 70vh; max-width: none; width: auto; margin: 0 auto; }
+        #panel { border-left: 0; border-top: 1px solid #2a3150; }
+        body.fit #stage { height: 100%; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="stage"><div id="hud"></div></div>
+      <div id="panel"></div>
+    </div>
+    <script type="module" src="./modifiers-lab.ts"></script>
+  </body>
+</html>

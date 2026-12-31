@@ -1,0 +1,92 @@
+{
+ "frames": [
+  {
+   "name": "tm_bagua",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    2,
+    2,
+    441,
+    441
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_lotus",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    445,
+    2,
+    885,
+    441
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_eye",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    889,
+    2,
+    1328,
+    441
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_cloud",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    1332,
+    2,
+    1772,
+    441
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_claw",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    2,
+    445,
+    441,
+    885
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_bull",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    445,
+    445,
+    885,
+    885
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_talisman",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    889,
+    445,
+    1328,
+    885
+   ],
+   "max": 200
+  },
+  {
+   "name": "tm_skull",
+   "sheet": "thanma_sheet_v1.png",
+   "box": [
+    1332,
+    445,
+    1772,
+    885
+   ],
+   "max": 200
+  }
+ ]
+}

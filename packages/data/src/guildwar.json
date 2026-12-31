@@ -1,0 +1,23 @@
+{
+  "$comment": "Bang chiến. Quy ước ở guildwar.ts. Lịch: tuần theo ngày game (đổi ngày 05:00 giờ Việt Nam), thứ Hai ghi danh, thứ Ba tới thứ Sáu đánh, thứ Bảy công bố và trao thưởng, Chủ Nhật nghỉ; giai đoạn đổi đúng lúc đổi ngày game (guildWarNextAt). Mùa 4 tuần tính từ thứ Hai 2026-11-02, trùng mốc mùa nội dung (season.json epoch, 56 ngày) nên mỗi mùa nội dung có đúng hai mùa Bang chiến. Sao: thắng còn từ 4 tướng sống 3 sao, 2 tới 3 tướng 2 sao, 1 tướng 1 sao; ô giữ sao cao nhất từng bị lấy. Ước tính thu nhập (test packages/data/test/guildwar.test.ts): bang 20 người cùng đánh thì 20 ô x 3 sao = 60 sao chia cho 160 lượt cả tuần, người đánh đủ 8 lượt góp khoảng 4 sao (2 tới 8 tùy bang chăm hay lười), khoảng 6 lượt không thêm sao. Thưởng lượt: mỗi sao mới 20 Huy Chương, lượt không thêm sao (thua hay ô đã đủ sao) 8. Thưởng tuần qua thư: thắng 300, thua 150 cộng 10 mỗi sao đóng góp, chỉ người đánh từ 1 lượt; kim cương 100, 50 là phần phụ. Người đánh đủ 8 lượt, góp 4 sao, thắng nửa số tuần thu khoảng 390 mỗi tuần (thua mà 2 sao khoảng 270, thắng mà 8 sao khoảng 570). Tiệm Bang Chiến mua sạch 560, khoảng 1,4 tuần thu nhập (1 tuần với bang thắng chăm, 2 tuần với bang thua lười), nên người đánh đều mua phần lớn tiệm trong 1 đến 2 tuần. Điểm mùa (bảng xếp hạng bang): thắng 100, thua 30, cộng 1 mỗi sao bang lấy được trong tuần; bang thắng một cặp luôn hơn bang thua cùng cặp vì sao bên thắng không ít hơn.",
+  "feature": "guild_war",
+  "currency": "huy_bangchien",
+  "epoch": "2026-11-02",
+  "seasonWeeks": 4,
+  "schedule": { "register": [1], "battle": [2, 3, 4, 5], "result": [6], "rest": [0] },
+  "minMembers": 10,
+  "topPower": 20,
+  "gates": 3,
+  "attacksPerDay": 2,
+  "stars": [{ "alive": 4, "stars": 3 }, { "alive": 2, "stars": 2 }, { "alive": 1, "stars": 1 }],
+  "multi": { "sweep": 3, "close": 2 },
+  "attackReward": { "perStar": [{ "item": "huy_bangchien", "qty": 20 }], "lose": [{ "item": "huy_bangchien", "qty": 8 }] },
+  "weekReward": {
+    "win": [{ "item": "huy_bangchien", "qty": 300 }, { "item": "kimcuong", "qty": 100 }],
+    "lose": [{ "item": "huy_bangchien", "qty": 150 }, { "item": "kimcuong", "qty": 50 }],
+    "perStar": [{ "item": "huy_bangchien", "qty": 10 }],
+    "minAttacks": 1
+  },
+  "points": { "win": 100, "lose": 30, "perStar": 1 },
+  "shop": "bang_chien"
+}

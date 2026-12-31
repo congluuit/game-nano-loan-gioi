@@ -1,0 +1,155 @@
+{
+ "id": "tam",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    33.75,
+    15.99
+   ],
+   "pos": [
+    -49.06,
+    -137.7
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    46.48,
+    15.91
+   ],
+   "pos": [
+    36.53,
+    -140.97
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    84.49,
+    167.07
+   ],
+   "pos": [
+    13.38,
+    -155.72
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    35.33,
+    -2.32
+   ],
+   "pos": [
+    -65.64,
+    -142.28
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    41.48,
+    4.25
+   ],
+   "pos": [
+    -11.93,
+    57.1
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    90.22,
+    158.78
+   ],
+   "pos": [
+    -17.13,
+    -145.5
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    22.85,
+    10.76
+   ],
+   "pos": [
+    38.34,
+    -137.17
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    16.49,
+    1.06
+   ],
+   "pos": [
+    15.97,
+    55.18
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    20.81,
+    78.27
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "frontFore"
+ ]
+}

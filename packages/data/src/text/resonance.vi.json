@@ -1,0 +1,14 @@
+{
+  "$comment": "Chữ Cộng Hưởng Thiên Thư. Giữ đủ khóa của ResonanceText.",
+  "title": "Cộng Hưởng Thiên Thư",
+  "intro": "Năm tướng cấp cao nhất làm Năm Trụ. Tướng từ 5 sao vào ô Cộng Hưởng được lên bằng cấp trụ thấp nhất, khỏi cày lại.",
+  "pillars": "Năm Trụ",
+  "slot": "Ô Cộng Hưởng",
+  "empty": "Ô trống, chờ người",
+  "locked": "Tới chương {chapter} mở thêm ô",
+  "needPillars": "Cần đủ năm tướng làm trụ. Sếp nâng thêm người nhé.",
+  "needStar": "Tướng phải từ 5 sao mới vào được ô",
+  "place": "Cho vào",
+  "remove": "Mời ra",
+  "levelNote": "Cấp đang mượn của Năm Trụ"
+}

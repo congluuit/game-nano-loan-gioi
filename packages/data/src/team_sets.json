@@ -1,0 +1,550 @@
+{
+  "$comment": "Binh Thư: bộ đội hình gợi ý có tên, hạng khoidau, trungky, caothu. Mỗi bộ 5 tướng đủ vai (1 đỡ đòn, 2 tới 3 sát thương, 1 hỗ trợ hoặc hồi máu, chỗ còn lại khống chế hoặc sát thương), ô đứng gợi ý (0 đến 8, hàng 0 là hàng trước), các Hợp Kích bật được, lời khuyên. Sở hữu đủ 5 tướng thì nhận reward một lần (lệnh claim_team_set). Bộ Trung Kỳ có 1 Hợp Kích, Cao Thủ có 2.",
+  "sets": [
+    {
+      "id": "bt_nham_vuon",
+      "name": "Kết Nghĩa Nhầm Vườn",
+      "tier": "khoidau",
+      "sub": "đội của người mới, ai cũng có sau mười ải đầu",
+      "heroes": [
+        {
+          "heroId": "tru_bat_gioi",
+          "cell": 1
+        },
+        {
+          "heroId": "vo_tong",
+          "cell": 0
+        },
+        {
+          "heroId": "ly_quy",
+          "cell": 2
+        },
+        {
+          "heroId": "nhi_lang_than",
+          "cell": 7
+        },
+        {
+          "heroId": "luu_bi",
+          "cell": 6
+        }
+      ],
+      "combos": [],
+      "tips": [
+        "Trư Bát Giới đứng giữa hàng trước hút đòn, Võ Tòng và Lý Quỳ hai bên chém.",
+        "Lưu Bị hồi máu, Nhị Lang Thần là sát thương chính ở hàng sau.",
+        "Duyên Kết Nghĩa Nhầm Vườn cộng 15% máu. Có Quan Vũ (quà đăng nhập ngày 7) thì thay Lý Quỳ."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "id": "bt_dao_vien",
+      "name": "Đào Viên Kết Nghĩa",
+      "tier": "khoidau",
+      "sub": "ba anh em cùng một con em út biết múa",
+      "heroes": [
+        {
+          "heroId": "truong_phi",
+          "cell": 1
+        },
+        {
+          "heroId": "quan_vu",
+          "cell": 0
+        },
+        {
+          "heroId": "trieu_van",
+          "cell": 2
+        },
+        {
+          "heroId": "luu_bi",
+          "cell": 7
+        },
+        {
+          "heroId": "dieu_thuyen",
+          "cell": 6
+        }
+      ],
+      "combos": [],
+      "tips": [
+        "Toàn tướng SR cộng Quan Vũ, nuôi rẻ, đủ đi hết chương 5.",
+        "Hai duyên Đào Viên Kết Nghĩa và Ngũ Hổ Thiếu Hai cùng bật.",
+        "Quan Vũ là tướng Thăng UR của Tam Quốc: nuôi lên 6 sao, thức tỉnh rồi dồn Ấn Thiên Mệnh."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "id": "bt_thinh_kinh",
+      "name": "Đường Đi Thỉnh Kinh",
+      "tier": "khoidau",
+      "sub": "thầy trò thiếu khỉ, ngựa phải đánh thay",
+      "heroes": [
+        {
+          "heroId": "tru_bat_gioi",
+          "cell": 1
+        },
+        {
+          "heroId": "bach_long_ma",
+          "cell": 0
+        },
+        {
+          "heroId": "hong_hai_nhi",
+          "cell": 7
+        },
+        {
+          "heroId": "duong_tang",
+          "cell": 6
+        },
+        {
+          "heroId": "thai_thuong_lao_quan",
+          "cell": 8
+        }
+      ],
+      "combos": [],
+      "tips": [
+        "Đội R và SR của Thần Ma, mảnh dễ kiếm ở Tinh Anh và cửa hàng.",
+        "Đường Tăng khống chế, Lão Quân hỗ trợ, Hồng Hài Nhi đốt hàng sau.",
+        "Quay được Tôn Ngộ Không thì thay Bạch Long Mã để bật duyên Thầy Trò Tây Du."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 100
+        }
+      ]
+    },
+    {
+      "id": "bt_thuc_ngo",
+      "name": "Thục Ngô Liên Minh",
+      "tier": "trungky",
+      "sub": "mượn gió của người này đốt thuyền của người kia",
+      "heroes": [
+        {
+          "heroId": "truong_phi",
+          "cell": 1
+        },
+        {
+          "heroId": "quan_vu",
+          "cell": 0
+        },
+        {
+          "heroId": "chu_du",
+          "cell": 6
+        },
+        {
+          "heroId": "gia_cat_luong",
+          "cell": 7
+        },
+        {
+          "heroId": "luu_bi",
+          "cell": 8
+        }
+      ],
+      "combos": [
+        "hk_xich_bich"
+      ],
+      "tips": [
+        "Hợp Kích Đông Phong Xích Bích: Gia Cát Lượng và Chu Du cùng tung tuyệt kỹ, đốt cả hàng địch.",
+        "Giữ Lưu Bị hồi máu để hai pháp sư kịp đầy nộ.",
+        "Lên Cao Thủ: thay Quan Vũ bằng Trương Liêu, Lưu Bị bằng Tào Tháo."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "bt_troc_yeu",
+      "name": "Thiên Đình Tróc Yêu",
+      "tier": "trungky",
+      "sub": "nhà trời cử cả đoàn đi bắt một con khỉ",
+      "heroes": [
+        {
+          "heroId": "tru_bat_gioi",
+          "cell": 1
+        },
+        {
+          "heroId": "na_tra",
+          "cell": 0
+        },
+        {
+          "heroId": "bach_cot_tinh",
+          "cell": 2
+        },
+        {
+          "heroId": "nhi_lang_than",
+          "cell": 7
+        },
+        {
+          "heroId": "khuong_tu_nha",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_thien_binh"
+      ],
+      "tips": [
+        "Hợp Kích Thiên Binh Song Tướng: Na Tra và Nhị Lang Thần choáng hai địch.",
+        "Duyên Danh Sách Phong Thần (Khương Tử Nha, Na Tra, Nhị Lang Thần) cộng 10% công.",
+        "Lên Cao Thủ: gom Tôn Ngộ Không, Lục Nhĩ Mi Hầu, Đát Kỷ."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "bt_tu_nghia",
+      "name": "Lương Sơn Tụ Nghĩa",
+      "tier": "trungky",
+      "sub": "sư huynh đỡ đòn, giáo đầu chém, quân sư lo phần còn lại",
+      "heroes": [
+        {
+          "heroId": "lo_tri_tham",
+          "cell": 1
+        },
+        {
+          "heroId": "lam_xung",
+          "cell": 0
+        },
+        {
+          "heroId": "vo_tong",
+          "cell": 2
+        },
+        {
+          "heroId": "ngo_dung",
+          "cell": 7
+        },
+        {
+          "heroId": "an_dao_toan",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_da_tru_lam"
+      ],
+      "tips": [
+        "Hợp Kích Rừng Dã Trư: Lâm Xung và Lỗ Trí Thâm hất văng hàng trước địch.",
+        "An Đạo Toàn hồi máu, Ngô Dụng tăng nộ cả đội.",
+        "Lỗ Trí Thâm là tướng Thăng UR của Lương Sơn."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "bt_chinh_phai",
+      "name": "Võ Lâm Chính Phái",
+      "tier": "trungky",
+      "sub": "người xin cơm, người tụng kinh, người không nói câu nào",
+      "heroes": [
+        {
+          "heroId": "bang_chu_an_xin",
+          "cell": 1
+        },
+        {
+          "heroId": "kiem_khach_huong_noi",
+          "cell": 0
+        },
+        {
+          "heroId": "nu_hiep_lai_nhai",
+          "cell": 2
+        },
+        {
+          "heroId": "lao_dien_nui_sau",
+          "cell": 7
+        },
+        {
+          "heroId": "ni_co_nga_mi",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_chinh_phai"
+      ],
+      "tips": [
+        "Hợp Kích Chính Phái Liên Minh: Bang Chủ và Ni Cô hồi máu cả đội.",
+        "Kiếm Khách Hướng Nội là sát thương chính, cũng là tướng Thăng UR của Giang Hồ.",
+        "Lên Cao Thủ: thêm Kiếm Thánh Về Hưu để bật Thầy Trò Kiếm Gỗ."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "bt_ken_re",
+      "name": "Hùng Vương Kén Rể",
+      "tier": "trungky",
+      "sub": "hai người cầu hôn, ba người đi theo cổ vũ",
+      "heroes": [
+        {
+          "heroId": "son_tinh",
+          "cell": 1
+        },
+        {
+          "heroId": "thanh_giong",
+          "cell": 0
+        },
+        {
+          "heroId": "thach_sanh",
+          "cell": 2
+        },
+        {
+          "heroId": "thuy_tinh",
+          "cell": 7
+        },
+        {
+          "heroId": "tam",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_nuoc_dang"
+      ],
+      "tips": [
+        "Hợp Kích Nước Dâng Núi Cao: Sơn Tinh và Thủy Tinh làm chậm cả hàng địch.",
+        "Thánh Gióng là tướng Thăng UR của Đất Việt, lên Phù Đổng Thiên Vương.",
+        "Lên Cao Thủ: thay Thạch Sanh, Tấm bằng Lạc Long Quân, Âu Cơ."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "bt_tam_phan",
+      "name": "Thiên Hạ Tam Phân",
+      "tier": "caothu",
+      "sub": "ai cũng muốn thống nhất, nên đứng chung một đội cho nhanh",
+      "heroes": [
+        {
+          "heroId": "hua_chu",
+          "cell": 1
+        },
+        {
+          "heroId": "truong_lieu",
+          "cell": 0
+        },
+        {
+          "heroId": "tao_thao",
+          "cell": 2
+        },
+        {
+          "heroId": "chu_du",
+          "cell": 7
+        },
+        {
+          "heroId": "gia_cat_luong",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_tieu_dao",
+        "hk_xich_bich"
+      ],
+      "tips": [
+        "Hai Hợp Kích cùng lúc: Uy Chấn Tiêu Dao (Tào Tháo, Trương Liêu) và Đông Phong Xích Bích (Gia Cát Lượng, Chu Du).",
+        "Hứa Chử rẻ mà bật duyên Tiêu Dao Tân với Tào Tháo, Trương Liêu.",
+        "Có Lục Tốn thì thay Gia Cát Lượng: Hai Đời Đô Đốc vẫn giữ hai Hợp Kích, mất hồi máu đổi lấy lửa."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    },
+    {
+      "id": "bt_chan_gia",
+      "name": "Chân Giả Phong Thần",
+      "tier": "caothu",
+      "sub": "hai con khỉ, một ông câu cá, một yêu phi, một con trâu",
+      "heroes": [
+        {
+          "heroId": "nguu_ma_vuong",
+          "cell": 1
+        },
+        {
+          "heroId": "ton_ngo_khong",
+          "cell": 0
+        },
+        {
+          "heroId": "luc_nhi_mi_hau",
+          "cell": 2
+        },
+        {
+          "heroId": "khuong_tu_nha",
+          "cell": 7
+        },
+        {
+          "heroId": "dat_ky",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_chan_gia",
+        "hk_phong_than"
+      ],
+      "tips": [
+        "Hai Hợp Kích: Chân Giả Mỹ Hầu và Phong Thần Bảng.",
+        "Tôn Ngộ Không thăng UR thành Đấu Chiến Thắng Phật, có Chiêu Thiên Mệnh sớm.",
+        "Ngưu Ma Vương đỡ đòn; thiếu thì Trư Bát Giới."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    },
+    {
+      "id": "bt_thien_cang",
+      "name": "Thiên Cang Hội Tụ",
+      "tier": "caothu",
+      "sub": "viên ngoại, gia nô, giáo đầu, hòa thượng, quân sư",
+      "heroes": [
+        {
+          "heroId": "lo_tri_tham",
+          "cell": 1
+        },
+        {
+          "heroId": "lam_xung",
+          "cell": 0
+        },
+        {
+          "heroId": "lu_tuan_nghia",
+          "cell": 2
+        },
+        {
+          "heroId": "yen_thanh",
+          "cell": 3
+        },
+        {
+          "heroId": "ngo_dung",
+          "cell": 7
+        }
+      ],
+      "combos": [
+        "hk_da_tru_lam",
+        "hk_chu_to"
+      ],
+      "tips": [
+        "Hai Hợp Kích: Rừng Dã Trư và Chủ Tớ Đại Danh.",
+        "Ngô Dụng ở hàng sau tăng nộ để hai cặp tung sớm.",
+        "Có Đới Tông thì thay Yến Thanh: Thần Hành Truyền Thư thay Chủ Tớ Đại Danh."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    },
+    {
+      "id": "bt_dinh_luu",
+      "name": "Giang Hồ Đỉnh Lưu",
+      "tier": "caothu",
+      "sub": "thầy trò kiếm gỗ, bang chủ, ni cô và một phiên livestream",
+      "heroes": [
+        {
+          "heroId": "bang_chu_an_xin",
+          "cell": 1
+        },
+        {
+          "heroId": "kiem_thanh_ve_huu",
+          "cell": 0
+        },
+        {
+          "heroId": "kiem_khach_huong_noi",
+          "cell": 2
+        },
+        {
+          "heroId": "giao_chu_livestream",
+          "cell": 7
+        },
+        {
+          "heroId": "ni_co_nga_mi",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_kiem_go",
+        "hk_chinh_phai"
+      ],
+      "tips": [
+        "Hai Hợp Kích: Thầy Trò Kiếm Gỗ và Chính Phái Liên Minh.",
+        "Có Lang Băm thì thay Ni Cô Nga Mi: Chốt Đơn Thuốc Lạ với Giáo Chủ, đổi hồi máu lấy độc.",
+        "Kiếm Khách Hướng Nội thăng UR thành Kiếm Tâm Thông Suốt."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    },
+    {
+      "id": "bt_rong_tien",
+      "name": "Con Rồng Cháu Tiên",
+      "tier": "caothu",
+      "sub": "cả nhà tổ tiên ra trận, hai ông thần rể đi theo",
+      "heroes": [
+        {
+          "heroId": "son_tinh",
+          "cell": 1
+        },
+        {
+          "heroId": "lac_long_quan",
+          "cell": 0
+        },
+        {
+          "heroId": "thanh_giong",
+          "cell": 2
+        },
+        {
+          "heroId": "thuy_tinh",
+          "cell": 7
+        },
+        {
+          "heroId": "au_co",
+          "cell": 6
+        }
+      ],
+      "combos": [
+        "hk_tram_trung",
+        "hk_nuoc_dang"
+      ],
+      "tips": [
+        "Hai Hợp Kích: Bọc Trăm Trứng và Nước Dâng Núi Cao.",
+        "Duyên Rồng Tiên của Lạc Long Quân và Âu Cơ cùng bật.",
+        "Thánh Gióng thăng UR là con át chủ bài hàng trước."
+      ],
+      "reward": [
+        {
+          "item": "kimcuong",
+          "qty": 500
+        }
+      ]
+    }
+  ]
+}

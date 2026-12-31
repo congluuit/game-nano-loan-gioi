@@ -1,0 +1,78 @@
+/* Màn Chợ Phiên. Tiền tố mk-. Tranh chợ làm nền, dãy sạp đứng thẳng trên tranh, chỉ phần kiện hàng phía dưới có nền mực. */
+.mk-screen { isolation: isolate; background: var(--color-ink); }
+.mk-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.mk-body { position: relative; display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; overflow: hidden; color: var(--color-cream); }
+.mk-session { display: flex; flex: none; justify-content: space-between; gap: 10px; margin: 0 0 4px; padding: 4px 12px; background: rgba(14, 20, 19, 0.78); font-size: 13px; font-weight: 700; }
+.mk-note { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; color: var(--color-cream); }
+.mk-note.is-safe { color: var(--ngoc-hi); }
+.mk-row { display: flex; align-items: center; gap: 10px; }
+.mk-empty { margin: auto; max-width: 280px; padding: 16px; border-radius: 14px; background: rgba(14, 20, 19, 0.84); font-size: 14px; font-weight: 700; text-align: center; }
+.mk-empty p { margin: 6px 0 0; }
+
+/* Dãy sạp */
+.mk-lane { position: relative; display: flex; flex: none; gap: 4px; overflow-x: auto; padding: 0 24%; scroll-snap-type: x mandatory; }
+.mk-stall { position: relative; display: flex; width: 52vw; max-width: 210px; flex: none; flex-direction: column; align-items: center; gap: 2px; padding: 0 0 4px; color: inherit; opacity: 0.72; scroll-snap-align: center; transform: scale(0.88); transform-origin: 50% 100%; transition: transform 0.18s ease-out, opacity 0.18s ease-out; }
+.mk-stall.is-on { opacity: 1; transform: none; }
+.mk-stall-pic { position: relative; display: block; width: 100%; }
+.mk-stall-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.mk-stall-face { position: absolute; left: 50%; bottom: 35%; width: 27%; transform: translateX(-50%); }
+.mk-tag { position: absolute; left: 4px; top: 8px; padding: 1px 8px; border: 2px solid var(--color-outline); border-radius: 6px; background: var(--color-ngoc-deep); font-size: 12px; font-weight: 800; }
+.mk-tag.is-debt { background: var(--color-son-deep); }
+.mk-stall-n { position: absolute; right: 2px; bottom: 6px; display: flex; align-items: center; gap: 2px; padding: 0 6px 0 3px; border-radius: 8px; background: rgba(14, 20, 19, 0.84); font-size: 14px; }
+.mk-plate { width: 88%; padding: 1px 8px; border-radius: 8px; background: rgba(14, 20, 19, 0.78); font-family: var(--font-brush); font-size: 17px; line-height: 1.2; text-align: center; }
+
+/* Đường gánh hàng */
+.mk-road { position: relative; min-height: 106px; flex: 1 1 106px; margin: 0 28px 0 14px; }
+.mk-road-empty { position: absolute; left: 0; right: 0; bottom: 30px; width: fit-content; margin: 0 auto; padding: 5px 10px; border-radius: 8px; background: rgba(14, 20, 19, 0.78); font-size: 13px; font-weight: 700; text-align: center; }
+.mk-porter { position: absolute; left: 24px; right: 24px; bottom: calc(4px + (2 - var(--row)) * 11px); height: 70px; transform: translateX(calc(var(--p) * 100%)); transition: transform 1s linear; pointer-events: none; }
+.mk-road.is-still .mk-porter { transition: none; }
+.mk-porter .ld-rig { position: absolute; left: 0; bottom: 0; }
+.mk-pole { position: absolute; left: -34px; bottom: 10px; display: flex; width: 68px; height: 40px; justify-content: space-between; align-items: flex-end; }
+.mk-pole i { position: absolute; left: 6px; right: 6px; top: 12px; height: 4px; border: 1px solid var(--color-outline); border-radius: 3px; background: #a98b69; }
+
+/* Kiện hàng */
+.mk-panel { display: flex; min-height: 44%; flex: 0 1 auto; flex-direction: column; gap: 8px; overflow-y: auto; padding: 10px 12px 10px; background: linear-gradient(180deg, rgba(14, 20, 19, 0.7), rgba(14, 20, 19, 0.92) 40px); }
+.mk-crates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mk-crate { --rim: #7d8a80; position: relative; display: flex; min-width: 0; min-height: 92px; flex-direction: column; align-items: center; gap: 2px; padding: 6px 6px 5px; border: 2px solid var(--color-outline); border-radius: 12px; background: var(--color-panel-2); box-shadow: inset 0 0 0 1px var(--rim); color: inherit; }
+.mk-crate.is-t2 { --rim: #6fa07a; }
+.mk-crate.is-t3 { --rim: #7f9fc0; }
+.mk-crate.is-t4 { --rim: #9a84c4; }
+.mk-crate.is-t5 { --rim: #c8a45a; }
+.mk-crate.is-done, .mk-crate.is-lost { background: rgba(27, 38, 37, 0.6); }
+.mk-crate.is-done .mk-crate-pic, .mk-crate.is-lost .mk-crate-pic { opacity: 0.45; }
+.mk-crate.is-ready { box-shadow: inset 0 0 0 2px var(--color-gold); }
+.mk-crate.is-lost .mk-crate-line { color: #f09a86; }
+.mk-crate-pic { position: relative; display: block; height: 46px; }
+.mk-crate-hero { position: absolute; right: -24px; bottom: -2px; width: 32px; }
+.mk-crate-name { display: block; width: 100%; font-size: 12.5px; font-weight: 800; text-align: center; }
+.mk-crate-line { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mk-coin { display: inline-flex; align-items: center; gap: 2px; }
+.mk-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
+.mk-prey, .mk-debt { display: flex; min-height: 52px; flex: none; align-items: center; gap: 8px; }
+.mk-prey + .mk-prey, .mk-debt + .mk-debt { border-top: 1px solid rgba(244, 236, 216, 0.16); padding-top: 6px; }
+.mk-prey-text { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; font-size: 13.5px; line-height: 1.3; }
+.mk-prey-text .mk-crate-name { font-size: 14px; text-align: left; }
+.mk-prey-no { max-width: 104px; flex: none; font-size: 12px; font-weight: 700; text-align: right; color: var(--color-muted); }
+.mk-prey .gb, .mk-row .gb, .mk-debt .gb { flex: none; min-height: 44px; }
+.mk-debts { display: flex; min-height: 0; flex: 0 1 auto; flex-direction: column; gap: 8px; overflow-y: auto; margin-top: 4px; padding: 10px 12px; background: rgba(14, 20, 19, 0.88); }
+.mk-debt.is-done { opacity: 0.7; }
+
+/* Bảng */
+.mk-sheet { display: flex; width: 0; min-width: 100%; max-height: 62vh; flex-direction: column; gap: 8px; }
+.mk-faces { display: grid; min-height: 120px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 6px; overflow-y: auto; padding: 4px 3px; }
+.mk-face { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 1px; padding: 2px; border-radius: 10px; color: inherit; }
+.mk-face.is-on { background: var(--color-ngoc-deep); box-shadow: 0 0 0 2px var(--color-ngoc); }
+.mk-face-name { display: block; width: 100%; font-size: 12px; font-weight: 800; text-align: center; }
+.mk-face-n { font-size: 12px; font-weight: 700; color: var(--ngoc-hi); }
+.mk-versus, .mk-foe, .mk-team-head { display: flex; align-items: center; gap: 8px; }
+.mk-foe-name { min-width: 0; flex: 1 1 auto; font-family: var(--font-brush); font-size: 17px; }
+.mk-team-head { justify-content: space-between; font-size: 13px; font-weight: 800; }
+.mk-rules { display: flex; flex-direction: column; gap: 7px; margin: 0; overflow-y: auto; padding-left: 18px; font-size: 13.5px; font-weight: 700; line-height: 1.45; list-style: disc; }
+
+@media (max-height: 720px) {
+  .mk-lane { padding: 0 29%; }
+  .mk-stall { width: 42vw; max-width: 168px; }
+  .mk-road { min-height: 88px; flex-basis: 88px; }
+  .mk-road-empty { bottom: 22px; }
+  .mk-sheet { max-height: 54vh; }
+}

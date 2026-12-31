@@ -1,0 +1,255 @@
+/* Popup Nạp Đầu (FirstTopupPopup.tsx). Tông Sơn Thủy: nền mực, tranh tướng phủ nửa trên, cuộn giấy art. */
+.ft-root {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  animation: ft-fade 0.2s ease-out both;
+}
+.ft-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 60% at 50% 22%, rgb(132 37 26 / 0.28), transparent 70%),
+    rgb(11 17 16 / 0.86);
+  cursor: default;
+}
+.ft-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 14px;
+  pointer-events: none;
+}
+.ft-sheet::-webkit-scrollbar { display: none; }
+.ft-sheet > * { pointer-events: auto; }
+
+/* Tranh tướng: phủ nửa trên, mép dưới tan vào nền mực. */
+.ft-art {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: clamp(250px, 45vh, 430px);
+  pointer-events: none;
+}
+.ft-art-img {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+}
+.ft-name {
+  position: absolute;
+  right: 6px;
+  top: 52%;
+  font-size: 20px;
+}
+/* Nút Đóng tròn son (CloseButton) ngồi góc phải trên tranh. */
+.ft-close {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  pointer-events: auto;
+}
+
+.ft-head {
+  position: relative;
+  flex: none;
+  width: 100%;
+  margin-top: -78px;
+  padding: 0 16px;
+  text-align: left;
+}
+.ft-title {
+  font-size: 54px;
+  line-height: 1.1;
+  color: var(--color-gold);
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.ft-sub {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(11 17 16 / 0.9), rgb(11 17 16 / 0.55) 80%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-cream);
+}
+
+/* Ba cuộn giấy treo. Ảnh cuộn 360x639: trục trên và ghim chiếm khoảng 17% chiều cao, trục dưới khoảng 6%. */
+.ft-scrolls {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 10px;
+}
+.ft-scroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  aspect-ratio: 360 / 639;
+  padding: 19% 13% 11%;
+  background: url('/ui/ux2/topup/scroll.webp') center / 100% 100% no-repeat;
+  color: var(--color-inkbrown);
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.45));
+  transition: transform 0.12s ease-out;
+}
+.ft-scroll.is-ready { cursor: pointer; animation: ft-sway 2.6s ease-in-out infinite; transform-origin: 50% 3%; }
+.ft-scroll.is-ready:active { transform: scale(0.96); }
+.ft-scroll:disabled { cursor: default; }
+.ft-scroll-title {
+  font-family: var(--font-brush);
+  font-size: 13.5px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-son-deep);
+  min-height: 2.3em;
+  display: flex;
+  align-items: center;
+}
+.ft-scroll-gifts {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 6px 3px;
+  width: 100%;
+}
+.ft-gift {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 8px;
+}
+/* Nhãn số lượng đè mép dưới icon, tràn ngang được (không làm ô quà rộng hơn icon). */
+.ft-gift-qty {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 1px 4px 0;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-cream);
+}
+.ft-gift-hero { width: 100%; align-items: center; }
+.ft-gift-portrait { width: 56px; }
+.ft-scroll-foot {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-inkmuted);
+}
+.ft-scroll.is-ready .ft-scroll-foot { color: var(--color-son-deep); }
+.ft-scroll.is-claimed .ft-scroll-gifts,
+.ft-scroll.is-claimed .ft-scroll-title { opacity: 0.45; }
+.ft-scroll.is-locked .ft-scroll-gifts,
+.ft-scroll.is-wait .ft-scroll-gifts { opacity: 0.8; }
+.ft-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  translate: -50% -42%;
+  rotate: -10deg;
+  opacity: 0.92;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  animation: ft-stamp 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.ft-value {
+  flex: none;
+  width: 100%;
+  margin-top: 8px;
+  padding: 0 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-muted);
+}
+.ft-paid {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 70%;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+.ft-bar {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+.ft-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-son);
+  transform-origin: left center;
+}
+
+/* Nút chính: Ngọc Bài (Đi nạp) hoặc Kim Nén (Nhận) cỡ lg, chữ bút lông. */
+.ft-main {
+  flex: none;
+  width: min(72%, 300px);
+  margin-top: 10px;
+  font-family: var(--font-brush);
+  font-weight: 400;
+  font-size: 28px;
+}
+.ft-next {
+  flex: none;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+@keyframes ft-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ft-sway { 0%, 100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+@keyframes ft-stamp { from { opacity: 0; scale: 1.5; } to { opacity: 0.92; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-root, .ft-seal, .ft-scroll.is-ready { animation: none; }
+}
+[data-reduced-motion] .ft-root,
+[data-reduced-motion] .ft-seal,
+[data-reduced-motion] .ft-scroll.is-ready { animation: none; }
+
+@media (max-height: 760px) {
+  .ft-art { height: clamp(230px, 41vh, 330px); }
+  .ft-title { font-size: 46px; }
+  .ft-head { margin-top: -66px; }
+}

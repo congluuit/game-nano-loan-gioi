@@ -1,0 +1,12 @@
+# Cấu hình Pages của trang admin PRODUCTION. deploy.mjs chép file này thành wrangler.toml trong một
+# thư mục tạm cùng apps/admin/dist và apps/admin/functions rồi chạy wrangler pages deploy ở đó. Lý do không đặt [env.production]
+# trong apps/admin/wrangler.toml: với Pages, env production là nhánh production của CHÍNH project đó, mà nxt-admin-staging cũng
+# deploy lên nhánh main (production) nên sẽ nhận nhầm API production.
+# Project Pages nxt-admin, địa chỉ https://nxt-admin.pages.dev. Mọi route admin của API production cần Cloudflare Access
+# (X-Admin-Token không được nhận ở production), cách bật ở KIEN_THUC.md chương 6
+name = "nxt-admin"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+[vars]
+API_URL = "https://game.example.com"

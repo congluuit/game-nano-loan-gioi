@@ -1,0 +1,507 @@
+/* Màn Đấu trường, thẻ đối thủ (components/OpponentCard.tsx) và khung Đấu trường trong màn kết quả. Lớp riêng
+   dùng tiền tố ar-. Tông Sơn Thủy theo kit: đá mực cho khung, giấy sương cho lịch sử và bảng xếp hạng, son cho
+   dấu bậc khó và nút Khiêu chiến, ngọc cho bậc dễ và điểm cộng, không glow neon. Huy hiệu hạng là ảnh của art-arena; chưa có thì dấu
+   chữ tên hạng trong vòng son, màu kim loại trầm cao dần theo hạng (data-tier). */
+
+.ar-screen {
+  background-image:
+    radial-gradient(90% 28% at 50% 16%, rgba(216, 187, 114, 0.12) 0%, rgba(216, 187, 114, 0) 70%),
+    var(--tex-grain),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.05) 0%, rgba(14, 20, 19, 0.38) 45%, rgba(14, 20, 19, 0.6) 100%);
+  background-size: 100% 100%, 320px 320px, 100% 100%;
+}
+
+/* Câu giới thiệu nằm ở nửa trên sáng của nền sương: đặt trên dải mực mờ để chữ ngà đọc được trên mọi nền. */
+.ar-tagline {
+  width: fit-content;
+  max-width: calc(100% - 12px);
+  margin: -2px auto 0;
+  padding: 2px 10px 3px;
+  border-radius: 10px;
+  background: rgba(14, 20, 19, 0.58);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(238, 243, 236, 0.92);
+}
+
+/* Tranh nền sân đấu (art-arena, khóa bg): dải ngang đầu màn, tối dần xuống đáy để tagline đè lên đọc được. */
+.ar-scene {
+  position: relative;
+  margin-top: 4px;
+  overflow: hidden;
+  border: 3px solid var(--color-outline);
+  border-radius: 14px;
+  aspect-ratio: 5 / 2;
+  background: #1a2527;
+  box-shadow: inset 0 0 0 2px rgba(216, 187, 114, 0.4), 0 4px 0 rgba(6, 10, 9, 0.75);
+}
+.ar-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.ar-scene::after {
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, rgba(12, 18, 17, 0) 0%, rgba(12, 18, 17, 0.75) 70%, rgba(12, 18, 17, 0.88) 100%);
+  pointer-events: none;
+}
+.ar-scene .ar-tagline { position: absolute; inset: auto 8px 6px; z-index: 1; width: auto; max-width: none; margin: 0; padding: 0; background: none; color: rgba(238, 243, 236, 0.92); }
+
+/* Thư thưởng mùa */
+.ar-mail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 8px 7px 10px;
+  box-shadow: inset 0 0 0 2px rgba(200, 64, 44, 0.55), 0 3px 0 rgba(6, 10, 9, 0.7);
+}
+.ar-mail-items { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 3px; }
+.ar-mail-cell { display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 800; }
+
+/* Huy hiệu hạng */
+.ar-badge {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+.ar-badge img { width: 100%; height: 100%; object-fit: contain; }
+/* Dấu chữ: vòng son viền mực, nền kim loại trầm theo hạng. */
+.ar-badge.is-seal {
+  border: 3px solid var(--color-outline);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, var(--seal-hi, var(--color-panel-3)) 0%, var(--seal-lo, var(--color-panel)) 78%);
+  box-shadow: inset 0 0 0 3px var(--color-son), inset 0 0 0 5px rgba(11, 17, 16, 0.55), 0 3px 0 rgba(6, 10, 9, 0.75);
+}
+.ar-badge.is-seal[data-tier='1'] { --seal-hi: var(--color-paper-3); --seal-lo: var(--color-inkmuted); }
+.ar-badge.is-seal[data-tier='2'] { --seal-hi: var(--color-gold); --seal-lo: var(--color-gold-deep); }
+.ar-badge.is-seal[data-tier='3'] { --seal-hi: var(--color-paper-2); --seal-lo: var(--color-line); }
+.ar-badge.is-seal[data-tier='4'] { --seal-hi: color-mix(in srgb, var(--color-giangho) 55%, var(--color-paper-2)); --seal-lo: color-mix(in srgb, var(--color-giangho) 55%, var(--color-ink)); }
+.ar-badge.is-seal[data-tier='5'] { --seal-hi: color-mix(in srgb, var(--color-son) 70%, var(--color-paper-2)); --seal-lo: var(--color-son-deep); }
+.ar-seal {
+  max-width: 82%;
+  font-size: inherit;
+  line-height: 1.02;
+  text-align: center;
+  color: #f4f8f1;
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+}
+
+/* Khung hạng */
+.ar-rankbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 10px 12px 9px 10px;
+}
+.ar-rankbar { border-width: 2px; }
+.ar-rankfoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1px 10px;
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.ar-rankfoot b { color: var(--color-cream); font-weight: 800; }
+.ar-lockboard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 14px 6px;
+  border: 3px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 2.5px var(--color-son), 0 4px 0 rgba(6, 10, 9, 0.8);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-son-deep);
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+/* Dải vé và cửa hàng */
+.ar-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
+}
+.ar-bar-cell { display: flex; min-width: 0; flex: 1; align-items: center; gap: 7px; }
+/* Ô Xếp hạng: canh với ô Tiệm (ShopTile chừa 12 px dưới cho dải nhãn). */
+.ar-board-tile { display: flex; flex: none; padding-top: 4px; }
+.ar-board-tile .gb-o { margin-bottom: 12px; }
+.ar-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: rgba(11, 17, 16, 0.22);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.ar-run {
+  padding: 4px 10px;
+  border: 2px dashed rgba(200, 64, 44, 0.7);
+  border-radius: 8px;
+  background: rgba(14, 20, 19, 0.6);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e6a08c;
+}
+
+/* Đội */
+.ar-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.ar-team-sep { height: 0; margin: 8px 2px; border-top: 1.5px dashed rgba(180, 194, 184, 0.35); }
+.ar-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.ar-card { display: flex; min-width: 0; flex-direction: column; align-items: center; }
+.ar-card .hcard-row { width: 100%; max-width: 60px; }
+.ar-card-lv {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-cream);
+}
+.ar-card.is-empty { padding-bottom: 12px; }
+.ar-card-hole {
+  display: grid;
+  width: 100%;
+  max-width: 60px;
+  aspect-ratio: 3 / 4;
+  place-items: center;
+  border: 2px dashed rgba(180, 194, 184, 0.45);
+  border-radius: 9px;
+  background: rgba(12, 18, 17, 0.45);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+
+/* Đối thủ */
+.ar-opp-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ar-opp {
+  margin-top: 8px;
+  padding: 7px 9px 8px;
+  --tier: var(--color-ngoc);
+}
+.ar-opp.is-mid { --tier: var(--color-gold); }
+.ar-opp.is-hard { --tier: var(--color-son); }
+.ar-opp-head { display: flex; align-items: center; gap: 7px; }
+.ar-tier {
+  flex: none;
+  padding: 0 7px 1px;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--tier);
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--color-outline);
+  box-shadow: inset 0 0 0 1.5px rgba(244, 248, 241, 0.35);
+  transform: rotate(-4deg);
+}
+.ar-opp.is-hard .ar-tier { color: #f4f8f1; -webkit-text-stroke: 0.1em var(--color-outline); paint-order: stroke fill; }
+.ar-opp-name {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 800;
+}
+.ar-opp-points { flex: none; font-size: 11px; font-weight: 700; color: var(--color-muted); }
+.ar-opp-points b { font-size: 13.5px; font-weight: 800; color: var(--color-cream); }
+.ar-opp-power { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--color-muted); }
+.ar-opp-power .pw-sm { font-size: 15px; }
+.ar-cmp {
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.ar-cmp.is-weak { color: var(--color-ngoc); }
+.ar-cmp.is-even { color: var(--color-cream); }
+.ar-cmp.is-strong { color: #e07a62; }
+.ar-opp-body { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.ar-opp-team {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.ar-opp-face { width: 100%; max-width: 44px; border-width: 2px; border-radius: 9px; }
+.ar-opp-act { display: flex; flex: none; flex-direction: column; align-items: center; gap: 3px; }
+.ar-opp-stake { font-size: 10px; font-weight: 700; white-space: nowrap; color: var(--color-muted); }
+.ar-opp-stake .is-plus { color: var(--color-ngoc); }
+.ar-opp-stake .is-minus { color: #e07a62; }
+.ar-opp-line {
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-left: 3px solid var(--tier);
+  border-radius: 0 6px 6px 0;
+  background: rgba(12, 18, 17, 0.4);
+  font-size: 11.5px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.3;
+  color: rgba(238, 243, 236, 0.88);
+}
+
+/* Lịch sử và bảng xếp hạng */
+.ar-tabbody { padding: 4px 8px 6px; }
+.ar-hrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 2px;
+}
+.ar-hrow + .ar-hrow { border-top: 1px dashed rgba(28, 40, 38, 0.25); }
+.ar-hmark {
+  flex: none;
+  width: 42px;
+  padding: 1px 0;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+.ar-hmark.is-win { background: var(--color-ngoc); color: var(--color-outline); }
+.ar-hmark.is-lose { background: var(--color-son); color: #f4f8f1; }
+.ar-ladder {
+  max-height: 248px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ar-lrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ar-lrow:nth-child(even) { background: rgba(180, 194, 184, 0.2); }
+.ar-lrow.is-me {
+  border: 2px solid var(--color-outline);
+  background: linear-gradient(180deg, #cf5a43, var(--color-son-deep));
+  color: #f4f8f1;
+}
+.ar-lpos { width: 26px; flex: none; text-align: right; font-weight: 800; color: var(--color-inkmuted); }
+.ar-lrow.is-me .ar-lpos { color: #f4f8f1; }
+.ar-lname { min-width: 0; flex: 1; font-weight: 800; }
+.ar-lrank { flex: none; font-size: 10.5px; color: var(--color-inkmuted); }
+.ar-lrow.is-me .ar-lrank { color: rgba(244, 248, 241, 0.85); }
+.ar-lpts { width: 48px; flex: none; text-align: right; font-weight: 800; }
+.ar-you {
+  margin-left: 3px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(11, 17, 16, 0.35);
+  font-size: 10px;
+}
+.ar-tips {
+  margin-top: 10px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+.ar-tips > div + div { margin-top: 2px; }
+
+/* Khung Đấu trường trong màn kết quả */
+.ar-res-ranks { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; }
+.ar-res-rank { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 11px; font-weight: 800; }
+.ar-res-mid { font-size: 11px; font-weight: 800; color: var(--color-inkmuted); }
+.ar-res-delta {
+  display: inline-block;
+  padding: 0 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ar-res-delta.is-plus { background: var(--color-ngoc); color: var(--color-outline); }
+.ar-res-delta.is-minus { background: var(--color-son); color: #f4f8f1; }
+.ar-res-delta.is-zero { background: var(--color-paper-3); color: var(--color-inkbrown); }
+.ar-timeup {
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 1.5px dashed var(--color-son-deep);
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-son-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-shop { transition: none; }
+}
+
+/* Đối thủ là người chơi thật (arena.rivals): thẻ như bot, thêm dấu ngọc nhỏ ở góc trên trái. */
+.ar-real { position: relative; }
+.ar-real-tag {
+  position: absolute;
+  top: -7px;
+  left: 12px;
+  z-index: 2;
+  padding: 0 6px 1px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-ngoc-deep);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+
+/* Nhãn mùa nội dung, tên chủ đề tô màu phe (--ar-accent là var(--color-<phe>)). */
+.ar-season { flex-basis: 100%; }
+.ar-rankfoot .ar-theme {
+  font-weight: 800;
+  color: color-mix(in srgb, var(--ar-accent, var(--color-gold)) 55%, var(--color-cream));
+}
+
+/* Bậc thang */
+/* Khung hạng: số hạng bút lông lớn, tên dải bên phải. */
+.ar-rank-k { font-size: 12px; font-weight: 800; color: var(--color-muted); }
+.ar-rank-n { font-size: 32px; line-height: 0.9; }
+.ar-band-name { flex: none; font-size: 17px; line-height: 1; color: var(--color-gold); }
+/* Lương ghế 21:00. */
+.ar-daily {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+.ar-daily-items { display: flex; flex: none; flex-wrap: wrap; justify-content: flex-end; gap: 2px 8px; }
+.ar-daily .ar-mail-cell { font-size: 12.5px; }
+/* Báo mất ghế: cùng khung nét đứt son với dòng lượt bỏ dở. */
+.ar-pushed b { color: var(--color-cream); }
+/* Thẻ đối thủ: dấu hạng ghế bên trái. */
+.ar-opp { position: relative; }
+.ar-opp-seat {
+  display: flex;
+  flex: none;
+  min-width: 52px;
+  flex-direction: column;
+  align-items: center;
+  padding: 1px 6px 2px;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--tier);
+  color: var(--color-outline);
+  box-shadow: inset 0 0 0 1.5px rgba(244, 248, 241, 0.35);
+  transform: rotate(-3deg);
+}
+.ar-opp-seat-k { font-size: 9.5px; font-weight: 800; line-height: 1.1; }
+.ar-opp-seat b { font-family: var(--font-brush, inherit); font-size: 19px; line-height: 1; }
+.ar-opp-head .ar-opp-power { margin-top: 1px; }
+/* Ô nhảy cóc: viền son, nhãn son nghiêng, dải thưởng thêm. */
+.ar-opp.is-jump { --tier: var(--color-son); box-shadow: inset 0 0 0 2px var(--color-son), 0 3px 0 rgba(6, 10, 9, 0.6); }
+.ar-opp.is-jump .ar-opp-seat { color: #f4f8f1; }
+.ar-jump-tag {
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  z-index: 2;
+  padding: 0 8px 1px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--color-son);
+  font-size: 13px;
+  line-height: 1.3;
+  color: #f4f8f1;
+  transform: rotate(3deg);
+}
+.ar-jump-bonus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(200, 64, 44, 0.16);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(238, 243, 236, 0.88);
+}
+.ar-jump-bonus .ar-mail-cell { color: var(--color-gold); }
+/* Dấu Người chơi nằm trong dòng tên. */
+.ar-real-tag.is-inline { position: static; flex: none; }
+/* Bảng ghế: vạch ngắt giữa top và quanh mình, nhãn người chơi. */
+.ar-lgap { height: 0; margin: 4px 10px; border-top: 2px dotted rgba(28, 40, 38, 0.35); }
+.ar-lpos { width: 36px; }
+.ar-lkind { flex: none; font-size: 10px; font-weight: 800; color: var(--color-ngoc-deep); }
+/* Khung kết quả: hạng cũ tới hạng mới, thưởng kỷ lục. */
+.ar-res-seats { display: flex; align-items: baseline; gap: 6px; }
+.ar-res-old { font-size: 13px; font-weight: 800; color: var(--color-inkmuted); text-decoration: line-through; }
+.ar-res-best {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--color-gold) 30%, var(--color-paper));
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* Bốn tab ở hàng đáy ScreenShell (Leo ghế, Bảng ghế, Bị đánh, Lịch sử) chật ở 360 px: bớt lề trong viên để chữ
+   không phải xuống hai dòng (vá tại chỗ, đã ghi yêu cầu cho ScreenShell trong báo cáo shell-chien). */
+.ar-screen .shell-tabs { gap: 4px; }
+.ar-screen .shell-tab { padding: 0 5px; }
+
+/* Chân dung đội đối thủ trong khung bậc (HeroPortraitFrame). */
+.hf.ar-opp-face { width: 100%; max-width: 48px; border: 0; border-radius: 0; }
+
+/* Thẻ đối thủ lật nhẹ quanh trục dọc khi hiện, 0,45 giây, ô sau trễ 0,07 giây. */
+.ar-opp-flip { animation: ar-opp-flip 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1) calc(var(--slot, 0) * 0.07s) both; transform-origin: 50% 50%; }
+@keyframes ar-opp-flip {
+  from { opacity: 0; transform: perspective(700px) rotateY(-70deg); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
+}
+html.motion-off .ar-opp-flip { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ar-opp-flip { animation: none; } }

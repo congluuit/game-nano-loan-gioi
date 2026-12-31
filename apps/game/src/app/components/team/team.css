@@ -1,0 +1,38 @@
+/* Mã Trận, xem đội, chép đội. Tiền tố tc-. */
+.tc-portal { position: fixed; inset: 0; z-index: 60; max-width: 480px; margin: 0 auto; }
+/* Sân BattlePreview vẽ cả hai phe; ở đây chỉ có phe ta nên cho host cao hơn khung và neo đáy để cắt nửa trên. */
+.tc-stage { position: relative; height: 210px; overflow: hidden; border-radius: 12px; border: 2px solid var(--color-outline); background: var(--color-ink) center 72% / cover; }
+.tc-stage-host { position: absolute; left: 0; right: 0; bottom: 0; height: 400px; pointer-events: none; }
+.tc-stage-flat { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.tc-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 12px; margin-top: 8px; font-size: 13px; font-weight: 700; }
+.tc-code { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.tc-code-text { flex: 1; min-width: 0; padding: 8px 6px; border-radius: 10px; background: rgb(28 40 38 / 0.1); font-size: 14px; font-weight: 800; text-align: center; overflow-wrap: anywhere; user-select: all; }
+.tc-code .btn, .tc-code button { flex: none; min-height: 44px; }
+.tc-label { display: block; font-size: 12px; font-weight: 700; }
+.tc-input { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 2px solid var(--color-outline); border-radius: 10px; background: var(--color-paper); color: var(--color-inkbrown); font-size: 16px; font-weight: 800; }
+.tc-input:focus-visible { outline: 3px solid var(--color-ngoc-deep); outline-offset: 1px; }
+.tc-note { min-height: 1.3em; margin-top: 6px; font-size: 12px; font-weight: 700; text-align: center; }
+.tc-note.is-bad, .tc-plan .is-bad { color: var(--color-son-deep); }
+.tc-plan { display: grid; gap: 4px; margin-top: 8px; font-size: 13px; font-weight: 700; text-align: center; }
+.tc-faces { display: flex; gap: 4px; }
+.tc-faces.is-big { justify-content: center; gap: 6px; margin-bottom: 2px; }
+.tc-faces.is-many { justify-content: center; }
+.tc-face { width: 34px; border-width: 2px; border-radius: 8px; }
+.tc-faces.is-big .tc-face { width: 48px; }
+.tc-face.is-off { filter: grayscale(1); opacity: 0.4; }
+.tc-check { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; text-align: left; }
+.tc-check input { width: 22px; height: 22px; accent-color: var(--color-ngoc-deep); }
+.tc-check small { display: block; font-size: 11px; font-weight: 600; }
+.tc-top { display: grid; gap: 4px; margin-top: 8px; }
+.tc-top-title { font-size: 12px; font-weight: 800; color: var(--color-cream); }
+.tc-top-row { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 3px 8px; border-radius: 10px; background: rgb(11 17 16 / 0.45); color: var(--color-cream); text-align: left; }
+.tc-top-row:focus-visible { outline: 3px solid var(--color-ngoc); }
+.tc-top-n { flex: 1; font-size: 12px; font-weight: 700; }
+.tc-top-see { font-size: 12px; font-weight: 800; color: var(--color-ngoc); }
+/* Ba nút Mã Trận trong popup Đội của Xếp trận. */
+.tc-tools { display: flex; justify-content: space-around; gap: 6px; margin: 6px 0 8px; }
+.tc-tool { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: 12px; border: 2px solid var(--color-outline); background: var(--color-panel-2); color: var(--color-cream); font-size: 12px; font-weight: 800; }
+.tc-tool svg, .tc-tool img { width: 24px; height: 24px; }
+.tc-tool:active { transform: translateY(2px); }
+.tc-tool:focus-visible { outline: 3px solid var(--color-ngoc); }
+.tc-tool:disabled { opacity: 0.45; }

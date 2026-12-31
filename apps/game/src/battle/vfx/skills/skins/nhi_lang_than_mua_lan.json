@@ -1,0 +1,88 @@
+{
+  "$comment": "VFX riêng của trang phục nhi_lang_than_mua_lan (mục trang phục). heroes.nhi_lang_than_mua_lan: vệt vũ khí khi mặc (thay khóa heroId). skills: khóa <id chiêu gốc>@nhi_lang_than_mua_lan thay timeline chiêu gốc khi tướng mặc skin này; chiêu không có khóa thì chạy timeline gốc tô ultRamp. Hiệu ứng riêng đặt tên x_skin_nhi_lang_than_mua_lan_<tên>, mã ở battle/vfx/custom/skins/nhi_lang_than_mua_lan.ts. Cùng anim, mốc chạm với nlt_basic, nlt_ult, nlt_tc ở skills/thanma.json. Đòn thường: đạn gốc tô gần đen (lớp add nên không thấy), chó đội đầu lân chạy ở muzzle trong đúng thời gian bay, đớp ở impact.",
+  "heroes": {
+    "nhi_lang_than_mua_lan": { "trail": { "color": "#b8563a", "core": "#f2e2c2", "base": 0.4, "width": 1.1 } }
+  },
+  "skills": {
+    "nlt_basic@nhi_lang_than_mua_lan": {
+      "anim": "nhi_lang_than_cleave", "hit": "cut", "hitRamp": "sk_nll_lan", "power": 0.8,
+      "trail": { "color": "#c46a44", "core": "#f6e6c8", "life": 0.16, "base": 0.35, "window": [0.4, 0.12], "alpha": 0.6 },
+      "projectile": {
+        "kind": "orb", "color": "#0a0806", "color2": "#0a0806", "size": 0.3, "trail": false,
+        "muzzle": [{ "t": 0, "fx": "x_skin_nhi_lang_than_mua_lan_dog", "at": "weapon", "params": { "size": 1.5 } }],
+        "impact": [{ "t": 0, "fx": "x_skin_nhi_lang_than_mua_lan_doghit", "at": "target", "params": { "size": 130 } }]
+      }
+    },
+    "nlt_ult@nhi_lang_than_mua_lan": {
+      "anim": "nhi_lang_than_eye", "hit": "blunt", "hitRamp": "sk_nll_lan", "power": 1.1,
+      "timelineV2": [
+        { "t": -0.42, "fx": "x_skin_nhi_lang_than_mua_lan_drum", "at": "caster", "params": { "lead": 0.42 } },
+        { "t": -0.42, "fx": "x_skin_nhi_lang_than_mua_lan_lion", "at": "casterCenter", "params": { "lead": 0.42, "size": 2.0 } },
+        { "t": -0.4, "fx": "shake", "amount": 0.15 },
+        { "t": -0.27, "fx": "shake", "amount": 0.15 },
+        { "t": -0.14, "fx": "shake", "amount": 0.2 },
+        { "t": -0.3, "fx": "text", "at": "caster", "dy": -170, "text": "Tùng tùng xèng!", "color": "#ecd2a6", "size": 30, "dur": 0.7 },
+        { "t": 0, "fx": "x_skin_nhi_lang_than_mua_lan_lionhit", "at": "targetsFeet", "params": { "size": 320 } },
+        { "t": 0, "fx": "shake", "amount": 0.55 },
+        { "t": 0, "fx": "hitstop", "ms": 80 },
+        { "t": 0, "fx": "flash", "color": "#f0d0a8", "alpha": 0.05, "dur": 0.18 },
+        { "t": 0.1, "fx": "text", "at": "target", "dy": -110, "text": "Lân đớp bug!", "color": "#f2dcb4", "size": 30, "dur": 0.75 },
+        { "t": 0.2, "fx": "hit", "at": "targets", "type": "blunt", "power": 0.6 },
+        { "t": 0.2, "fx": "shake", "amount": 0.25 },
+        { "t": 0.4, "fx": "hit", "at": "targets", "type": "blunt", "power": 0.55 },
+        { "t": 0.4, "fx": "shake", "amount": 0.25 },
+        { "t": 0.32, "fx": "sprite", "at": "targetFeet", "frame": "flare", "color": "#d8a46a", "from": 0.3, "to": 1.0, "flat": 0.4, "dur": 0.18, "alpha": 0.6 },
+        { "t": 0.32, "fx": "burst", "at": "targetFeet", "frame": "star", "count": 4, "color": "#f2e2c2", "color2": "#b8563a", "speed": [150, 340], "life": [0.25, 0.45], "gravity": 300, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.32, "fx": "shake", "amount": 0.25 }
+      ],
+      "timeline": [
+        { "t": -0.4, "fx": "ring", "at": "caster", "color": "#c46a44", "from": 0.3, "to": 2.0, "dur": 0.4 },
+        { "t": 0, "fx": "ring", "at": "targetsFeet", "color": "#d8a46a", "from": 0.4, "to": 3.0, "dur": 0.5, "flat": 0.34 },
+        { "t": 0, "fx": "burst", "at": "targets", "frame": "star", "count": 6, "color": "#f2e2c2", "color2": "#b8563a", "speed": [150, 380], "life": [0.35, 0.6], "gravity": 300, "drag": 2, "size": 0.6, "size2": 0.25, "alpha": 0.85 },
+        { "t": 0, "fx": "shake", "amount": 0.5 },
+        { "t": 0, "fx": "hitstop", "ms": 80 },
+        { "t": 0.1, "fx": "text", "at": "target", "dy": -110, "text": "Lân đớp bug!", "color": "#f2dcb4", "size": 30, "dur": 0.75 },
+        { "t": 0.32, "fx": "sprite", "at": "targetFeet", "frame": "flare", "color": "#d8a46a", "from": 0.3, "to": 1.0, "flat": 0.4, "dur": 0.18, "alpha": 0.6 },
+        { "t": 0.32, "fx": "burst", "at": "targetFeet", "frame": "star", "count": 4, "color": "#f2e2c2", "color2": "#b8563a", "speed": [150, 340], "life": [0.25, 0.45], "gravity": 300, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.32, "fx": "shake", "amount": 0.25 }
+      ]
+    },
+    "nlt_tc@nhi_lang_than_mua_lan": {
+      "anim": "nhi_lang_than_whistle", "hit": "magic", "hitRamp": "sk_nll_lan", "power": 1.2,
+      "trail": { "alpha": 0 },
+      "timelineV2": [
+        { "t": -0.4, "fx": "text", "at": "caster", "dy": -170, "text": "Câu đối tới!", "color": "#ecd2a6", "size": 32, "dur": 0.5 },
+        { "t": -0.4, "fx": "x_skin_nhi_lang_than_mua_lan_drum", "at": "caster", "params": { "lead": 0.4 } },
+        { "t": -0.4, "fx": "x_skin_nhi_lang_than_mua_lan_couplets", "at": "caster", "params": { "lead": 0.4, "height": 2.3 } },
+        { "t": -0.2, "fx": "shake", "amount": 0.4 },
+        { "t": -0.12, "fx": "shake", "amount": 0.4 },
+        { "t": -0.2, "fx": "hitstop", "ms": 40 },
+        { "t": 0, "fx": "shake", "amount": 0.8 },
+        { "t": 0, "fx": "hitstop", "ms": 110 },
+        { "t": 0, "fx": "flash", "color": "#f4dcb8", "alpha": 0.08, "dur": 0.22 },
+        { "t": 0.08, "fx": "text", "at": "targets", "dy": -150, "text": "Xuân này hết buff!", "color": "#f2e2c2", "size": 34, "dur": 0.95 },
+        { "t": 0.4, "fx": "hit", "at": "targets", "type": "magic", "power": 0.45 },
+        { "t": 0.2, "fx": "sprite", "at": "target", "frame": "cut", "color": "#d8a46a", "from": 0.5, "to": 1.2, "flat": 0.5, "rot": 0, "dur": 0.18, "alpha": 0.85 },
+        { "t": 0.2, "fx": "burst", "at": "target", "frame": "star", "count": 3, "color": "#f6e6c4", "color2": "#c46a44", "speed": [140, 320], "life": [0.25, 0.4], "gravity": 200, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.2, "fx": "shake", "amount": 0.25 },
+        { "t": 0.42, "fx": "sprite", "at": "target", "frame": "cut", "color": "#d8a46a", "from": 0.5, "to": 1.2, "flat": 0.5, "rot": 0, "dur": 0.18, "alpha": 0.85 },
+        { "t": 0.42, "fx": "burst", "at": "target", "frame": "star", "count": 3, "color": "#f6e6c4", "color2": "#c46a44", "speed": [140, 320], "life": [0.25, 0.4], "gravity": 200, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.42, "fx": "shake", "amount": 0.25 }
+      ],
+      "timeline": [
+        { "t": -0.4, "fx": "text", "at": "caster", "dy": -170, "text": "Câu đối tới!", "color": "#ecd2a6", "size": 32, "dur": 0.5 },
+        { "t": 0, "fx": "burst", "at": "targets", "frame": "star", "count": 8, "color": "#f2e2c2", "color2": "#b8563a", "speed": [120, 320], "life": [0.4, 0.7], "gravity": 200, "size": 0.6, "size2": 0.25, "alpha": 0.85 },
+        { "t": 0, "fx": "ring", "at": "targetsFeet", "color": "#d8a46a", "from": 0.4, "to": 3.2, "dur": 0.5, "flat": 0.34 },
+        { "t": 0, "fx": "shake", "amount": 0.6 },
+        { "t": 0, "fx": "hitstop", "ms": 90 },
+        { "t": 0.08, "fx": "text", "at": "targets", "dy": -150, "text": "Xuân này hết buff!", "color": "#f2e2c2", "size": 34, "dur": 0.95 },
+        { "t": 0.2, "fx": "sprite", "at": "target", "frame": "cut", "color": "#d8a46a", "from": 0.5, "to": 1.2, "flat": 0.5, "rot": 0, "dur": 0.18, "alpha": 0.85 },
+        { "t": 0.2, "fx": "burst", "at": "target", "frame": "star", "count": 3, "color": "#f6e6c4", "color2": "#c46a44", "speed": [140, 320], "life": [0.25, 0.4], "gravity": 200, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.2, "fx": "shake", "amount": 0.25 },
+        { "t": 0.42, "fx": "sprite", "at": "target", "frame": "cut", "color": "#d8a46a", "from": 0.5, "to": 1.2, "flat": 0.5, "rot": 0, "dur": 0.18, "alpha": 0.85 },
+        { "t": 0.42, "fx": "burst", "at": "target", "frame": "star", "count": 3, "color": "#f6e6c4", "color2": "#c46a44", "speed": [140, 320], "life": [0.25, 0.4], "gravity": 200, "drag": 2, "size": 0.45, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0.42, "fx": "shake", "amount": 0.25 }
+      ]
+    }
+  }
+}

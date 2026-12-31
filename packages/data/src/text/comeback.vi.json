@@ -1,0 +1,48 @@
+{
+  "title": "Đi Làm Lại",
+  "card_desc": "Bàn làm việc của bạn vẫn còn, chỉ là mọi người để tạm bốn thùng mì lên đó.",
+  "card_go": "Vào ca",
+  "ends": "Còn {time}",
+  "ended": "Đợt đi làm lại đã hết hạn. Phần thưởng chưa nhận không giữ lại được.",
+  "away": "Vắng {n} ngày",
+  "idle_title": "Lương nghỉ phép",
+  "idle_desc": "Tính {n} giờ treo máy theo ải hiện tại. Kế toán bảo chỉ phát một lần.",
+  "idle_claim": "Nhận lương",
+  "idle_done": "Đã lĩnh lương nghỉ phép",
+  "boost_on": "Rương treo máy nhận gấp đôi, còn {time}.",
+  "boost_note": "Không tính phần Nhận nhanh.",
+  "chain_title": "Bảy ngày bắt nhịp",
+  "chain_desc": "Mỗi ngày làm đủ ba việc. Nghỉ một hôm thì hôm sau làm tiếp, không mất công.",
+  "chain_done": "Đã đủ bảy ngày. Chính thức hết thời gian thử việc lần hai.",
+  "today": "Việc hôm nay",
+  "today_done": "Xong việc hôm nay. Mai có mặt đúng giờ nhé.",
+  "day": "Ngày {n}",
+  "daily": "Thưởng mỗi ngày",
+  "final": "Đủ bảy ngày",
+  "claim": "Nhận thưởng",
+  "go": "Đi làm",
+  "task": {
+    "fight": "Đánh 3 trận bất kỳ",
+    "pull": "Chiêu mộ 1 lượt",
+    "level": "Nâng cấp 1 tướng"
+  },
+  "call": {
+    "button": "Gọi đi làm",
+    "sent": "Đã gọi",
+    "done": "Đã nhắn {name} quay lại làm việc.",
+    "hint": "Vắng từ 7 ngày thì gọi được. Người đó quay lại trong 7 ngày, hai bên cùng nhận Tim.",
+    "left": "Tuần này còn {n} lượt gọi"
+  },
+  "mail": {
+    "title": "Trong lúc bạn nghỉ phép",
+    "hello": "Bạn vắng {days} ngày. Công ty vẫn chạy, chủ yếu là chạy deadline.",
+    "heroes": "Người mới vào: {list}.",
+    "chapters": "Khu vực mới mở: {list}.",
+    "events": "Đang diễn ra: {list}.",
+    "nothing": "Không có gì mới. Cây xương rồng trên bàn bạn vẫn sống.",
+    "callers": "{list} có nhắn bạn quay lại, Tim gửi kèm thư này.",
+    "end": "Vào Sự kiện, mục Đi Làm Lại để lĩnh lương nghỉ phép.",
+    "back_title": "{name} đã đi làm lại",
+    "back_body": "{name} đọc tin nhắn của bạn và quay lại rồi. Tim cảm ơn gửi kèm thư."
+  }
+}

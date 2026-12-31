@@ -1,0 +1,25 @@
+/* Huy hiệu vai trò (RoleBadge.tsx). Ảnh luôn lấp ô, cỡ ô do chỗ dùng quyết định (px qua prop size, hoặc CSS). */
+.role-badge {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1.5px solid color-mix(in srgb, var(--color-gold) 55%, var(--color-outline));
+  border-radius: 999px;
+  padding: 1px;
+  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  box-shadow: 0 1px 0 var(--color-outline);
+  pointer-events: none;
+}
+.role-badge > * { width: 100% !important; height: 100% !important; }
+.role-badge.is-plain { border: 0; padding: 0; background: none; box-shadow: none; }
+
+/* Trong HeroCard kiểu bleed: cột trái dưới đá bậc và icon phe. Cỡ theo bề rộng thẻ, không nhỏ hơn 17 px để đọc được ở thẻ nhỏ. */
+.hcard-role {
+  position: absolute;
+  left: 2.5cqw;
+  top: 41cqw;
+  z-index: 2;
+  width: max(17px, 17cqw);
+  height: max(17px, 17cqw);
+}

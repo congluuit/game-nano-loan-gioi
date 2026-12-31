@@ -1,0 +1,74 @@
+{
+  "$comment": "Chữ phó bản tài nguyên. Luật viết: mô tả một câu, 12 tên bậc đi từ nhỏ đến to trên cùng một trục, 3 câu càn quét.",
+  "dungeons": {
+    "kho_bac": {
+      "name": "Kho Bạc",
+      "desc": "Lính Quảng Cáo canh kho vàng, thắng là khuân về không cần hóa đơn.",
+      "tiers": [
+        "Ống Heo",
+        "Hộp Tiền Lẻ",
+        "Quỹ Đen Phòng Ban",
+        "Quầy Thu Ngân",
+        "Két Sắt Giám Đốc",
+        "Kho Lương Tháng",
+        "Hầm Vàng Tầng Một",
+        "Hầm Vàng Tầng Hầm",
+        "Kho Thưởng Tết",
+        "Núi Vàng Sau Nhà",
+        "Quốc Khố Thiên Thư",
+        "Kho Vàng Không Đáy"
+      ],
+      "sweep": [
+        "Càn quét xong. Kho vẫn đầy, lạ thật.",
+        "Khuân xong một chuyến. Lính Quảng Cáo không kịp mở quảng cáo.",
+        "Vàng về túi. Không xem trận, không cần hóa đơn."
+      ]
+    },
+    "lo_luyen": {
+      "name": "Lò Luyện",
+      "desc": "Nơi luyện kinh nghiệm và Đá Đột Phá, nóng nhưng đáng.",
+      "tiers": [
+        "Bếp Than Tổ Ong",
+        "Nồi Cơm Điện",
+        "Lò Vi Sóng",
+        "Lò Nướng Bánh Mì",
+        "Lò Gạch Đầu Làng",
+        "Lò Luyện Đan",
+        "Lò Cao Luyện Thép",
+        "Lò Bát Quái Hàng Nhái",
+        "Lò Bát Quái Chính Hãng",
+        "Miệng Núi Lửa",
+        "Lõi Mặt Trời",
+        "Lò Luyện Vũ Trụ"
+      ],
+      "sweep": [
+        "Luyện xong một mẻ, tướng lên tay trông thấy.",
+        "Ra lò. Nóng, giòn, đủ kinh nghiệm.",
+        "Càn quét xong. Lò vẫn cháy, sếp cứ về trước."
+      ]
+    },
+    "lo_ren": {
+      "name": "Lò Rèn",
+      "desc": "Rơi Bản Vẽ, trang bị và Đá Cường Hóa, tiếng búa ở đây là nhạc nền.",
+      "tiers": [
+        "Búa Đóng Đinh",
+        "Lò Rèn Đầu Ngõ",
+        "Tiệm Sửa Xe Đạp",
+        "Xưởng Tiện Cơ Khí",
+        "Lò Rèn Làng Nghề",
+        "Binh Khí Phường",
+        "Xưởng Đúc Thần Binh",
+        "Lò Rèn Ngũ Hành",
+        "Kho Vũ Khí Long Cung",
+        "Xưởng Rèn Thiên Đình",
+        "Lò Rèn Tinh Tú",
+        "Đe Rèn Khai Thiên"
+      ],
+      "sweep": [
+        "Rèn xong. Búa nghỉ năm phút.",
+        "Đồ ra lò còn ấm. Sếp cầm bằng hai tay.",
+        "Càn quét xong. Bản Vẽ về đủ, chỉ thiếu chữ ký."
+      ]
+    }
+  }
+}

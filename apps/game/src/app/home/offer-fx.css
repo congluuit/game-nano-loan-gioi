@@ -1,0 +1,108 @@
+/* Lớp gây chú ý ở màn Nhà (SideRail.tsx, ảnh).
+   - offer-burst: chùm tia mực vàng nhạt nổ quanh một icon ưu đãi có chấm đỏ, 0,8 giây: vòng sương lóe, 12 tia phóng ra
+     rồi tắt, 6 hạt mực bắn chéo. Icon nảy nhẹ cùng lúc. Màu ngà vàng nhạt, viền mực mảnh, không vàng chói.
+   - home-banner-sheen: vệt sáng xiên lướt qua banner dọc, chu kỳ 13 giây, chỉ động trong khoảng 1 giây cuối chu kỳ.
+   Chỉ đổi transform và opacity. */
+/* Icon đang nổ nổi lên trên icon bên cạnh và nhãn để tia không bị che. */
+.home-offer-icon.is-burst { z-index: 3; }
+.home-offer-icon.is-burst > :first-child { animation: offer-bump 0.8s ease-out; }
+@keyframes offer-bump {
+  0% { transform: scale(1); }
+  18% { transform: scale(1.08) rotate(-2deg); }
+  40% { transform: scale(0.98); }
+  60%, 100% { transform: scale(1); }
+}
+
+.offer-burst {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.offer-burst-ring {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 226, 182, 0.85);
+  box-shadow: 0 0 0 1px rgba(14, 20, 19, 0.35);
+  opacity: 0;
+  animation: offer-ring 0.55s ease-out both;
+}
+@keyframes offer-ring {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+/* Tia: vệt cọ thuôn hai đầu, gốc ở tâm icon, xoay theo --a, dài theo --l. */
+.offer-ray {
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(246, 234, 196, 0), rgba(246, 234, 196, 1) 30%, rgba(214, 184, 112, 0.95) 75%, rgba(214, 184, 112, 0));
+  box-shadow: 0 0 0 1px rgba(14, 20, 19, 0.75);
+  transform-origin: 50% 0;
+  opacity: 0;
+  animation: offer-ray 0.8s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+@keyframes offer-ray {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(20px) scaleY(0.2); }
+  20% { opacity: 1; transform: rotate(var(--a)) translateY(27px) scaleY(var(--l)); }
+  70% { opacity: 0.85; transform: rotate(var(--a)) translateY(42px) scaleY(calc(var(--l) * 0.7)); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(50px) scaleY(0.25); }
+}
+/* Hạt mực: chấm nhỏ ngà bắn ra xa hơn tia, chậm lại rồi tắt. */
+.offer-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #efdfae;
+  box-shadow: 0 0 0 1px rgba(14, 20, 19, 0.55);
+  opacity: 0;
+  animation: offer-dot 0.8s ease-out 0.08s both;
+}
+@keyframes offer-dot {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(14px) scale(0.6); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(var(--d)) scale(0.3); }
+}
+
+/* Vệt sáng lướt banner: nằm trong khung banner (bo góc theo ảnh), dưới chữ. --sheen-delay lệch pha từng banner. */
+.home-banner-sheen {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: 5px;
+  pointer-events: none;
+}
+.home-banner-sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, rgba(246, 236, 206, 0), rgba(246, 236, 206, 0.38) 50%, rgba(246, 236, 206, 0));
+  transform: translateX(-130%) skewX(-16deg);
+  animation: banner-sheen 13s linear infinite;
+  animation-delay: var(--sheen-delay, 0s);
+}
+@keyframes banner-sheen {
+  0%, 92% { transform: translateX(-130%) skewX(-16deg); }
+  100% { transform: translateX(260%) skewX(-16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-burst, .home-banner-sheen { display: none; }
+  .home-offer-icon.is-burst > :first-child { animation: none; }
+}

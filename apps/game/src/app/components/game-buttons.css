@@ -1,0 +1,293 @@
+/* Bộ nút theo tác vụ (trang bày src/ui-lab/buttons.html).
+   Mỗi họ nút một hình dáng riêng (ảnh ở public/ui/buttons/), để người
+   chơi nhận ra việc của nút trước khi đọc chữ. Ảnh đã có viền mực và môi khối.
+   Cấu trúc: <button class="gb gb-<họ>"><span class="gb-face"/><span class="gb-in">chữ, icon</span></button>.
+   - Tấm kéo giãn ngang (Ấn Chiến, Ngọc Bài, Kim Nén, Mộc Bài, Biển Lui) cao 128 px trên ảnh, vẽ bằng border-image: hai đầu
+     giữ tỉ lệ theo --h, khúc giữa kéo giãn. Lõi .gb-in có lề hai bên bằng đúng bề rộng hai đầu (--capL, --capR), nên chữ
+     và icon chỉ nằm trong khúc giữa dù màn có thêm px-* vào nút.
+   - Chữ thuần đi qua FitText (fitText trong GameButtons.tsx): co tới cỡ tối thiểu rồi xuống dòng, nút cao lên theo chữ.
+     Không cắt chữ, không ba chấm.
+   - Nằm trong @layer components như kit cũ: utility của màn (w-full, flex-1, flex-col, text-sm...) vẫn đè được. Khai báo
+     lại thứ tự lớp ở đầu file để file này nạp trước styles.css cũng không đẩy base của Tailwind lên trên. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .gb {
+    --h: 46px;
+    --capL: 0px;
+    --capR: 0px;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    min-height: var(--h);
+    /* Phông Baloo chừa chỗ dấu tiếng Việt phía trên nên chữ trông cao hơn tâm: đẩy lõi xuống 2 px để chữ, icon, ô giá
+       nằm giữa mặt tấm. */
+    padding: 2px 0 0;
+    border: 0;
+    background: none;
+    color: var(--color-cream);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 80ms ease-out, filter 120ms;
+  }
+  .gb-face { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .gb-in {
+    position: relative;
+    display: inline-flex;
+    flex-direction: inherit;
+    flex-wrap: inherit;
+    align-items: inherit;
+    justify-content: inherit;
+    gap: 0.4em;
+    min-width: 0;
+    max-width: calc(100% - var(--capL) - var(--capR));
+    margin-left: var(--capL);
+    margin-right: var(--capR);
+  }
+  .gb-in > img, .gb-in > svg { flex: none; }
+  /* max-width: nút xếp dọc (cờ tab, nút chữ trên giá dưới) canh giữa con theo bề rộng nội dung, thiếu giới hạn này thì chữ dài
+     lòi ra mép mà FitText không thấy tràn để co. */
+  .gb-txt { min-width: 0; max-width: 100%; text-align: center; line-height: 1.1; }
+  .gb-txt.is-wrap { line-height: 1.04; }
+  .gb:has(.gb-txt.is-wrap) { padding-top: 7px; padding-bottom: 6px; }
+  .gb:active:not(:disabled) { transform: translateY(2px); filter: brightness(0.93); }
+  .gb:disabled { filter: grayscale(0.9) brightness(0.72); cursor: default; }
+  .gb:focus-visible { outline: 3px solid var(--color-ngoc); outline-offset: 3px; }
+  .gb .red-dot { right: -4px; top: -6px; z-index: 2; }
+
+  /* Tấm kéo giãn ngang. Slice trên ảnh 128 px: --sl đầu trái, --sr đầu phải. Từ năm tấm là cùng một
+     chữ nhật bo tròn tô phẳng (góc bo phủ kín ở 30 px, viền trong ở 8 px) nên mọi tấm 34|34 */
+  /* Lề lõi chữ bằng đầu ảnh cộng --padL, --padR. Mọi họ đặt pad sao cho hai lề bằng nhau: chữ và icon luôn ở giữa tấm. */
+  .gb-an, .gb-ngoc, .gb-kim, .gb-moc, .gb-lui {
+    --capL: calc(var(--h) * var(--sl) / 128 + var(--padL, 4px));
+    --capR: calc(var(--h) * var(--sr) / 128 + var(--padR, 4px));
+    /* Không bóp tấm nhỏ hơn hai đầu cộng khoảng hai chữ: đứng cạnh nút w-full hay flex-1 vẫn giữ được chữ. */
+    min-width: calc(var(--capL) + var(--capR) + 2.4em);
+  }
+  .gb-an .gb-face, .gb-ngoc .gb-face, .gb-kim .gb-face, .gb-moc .gb-face, .gb-lui .gb-face {
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0 calc(var(--h) * var(--sr) / 128) 0 calc(var(--h) * var(--sl) / 128);
+    border-image-source: var(--img);
+    border-image-slice: 0 var(--sr) 0 var(--sl) fill;
+    border-image-repeat: stretch;
+    filter: drop-shadow(0 1px 0 rgba(11, 17, 16, 0.35));
+  }
+
+  /* Ấn Chiến: tấm son bo tròn (an_s), icon hai kiếm bắt chéo an_swords (sheet) đi liền trước chữ để cả cụm nằm giữa tấm.
+     Vào trận, Khiêu chiến, Chiêu mộ. Mỗi màn tối đa một. Cỡ sm và gb-plain bỏ icon cho đủ chỗ chữ. */
+  .gb-an {
+    --h: 56px; --img: url("/ui/buttons/an_s.webp"); --sl: 34; --sr: 34; --padL: 6px; --padR: 6px;
+    font-family: var(--font-brush);
+    font-weight: 400;
+    font-size: 23px;
+    color: #fbf0e8;
+    -webkit-text-stroke: 0.14em #5a160c;
+    paint-order: stroke fill;
+  }
+  .gb-an .gb-in::before {
+    content: "";
+    flex: none;
+    width: calc(var(--h) * 0.56);
+    height: calc(var(--h) * 0.56);
+    margin-right: 0.1em;
+    background: url("/ui/buttons/an_swords.webp") center / contain no-repeat;
+    /* Lõi chữ đã đẩy xuống 2 px cho chữ vào giữa, nên kiếm nhích lên lại để không sát viền dưới tấm. */
+    transform: translateY(calc(var(--h) * -0.07));
+    filter: drop-shadow(0 1.5px 0 rgba(60, 12, 6, 0.55));
+  }
+  .gb-an.gb-sm .gb-in::before, .gb-an.gb-plain .gb-in::before { display: none; }
+  /* Nhãn nhỏ của Ấn Chiến: viên mực cùng hàng sau chữ, icon kèm số (lên hạng, giá vé). */
+  .gb-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 0.15em;
+    padding: 2px 7px 2px 4px;
+    border-radius: 999px;
+    background: rgba(48, 10, 5, 0.55);
+    box-shadow: inset 0 0 0 1.5px rgba(251, 236, 222, 0.28);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1;
+    color: #fbf0e8;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 1px 0 rgba(60, 12, 6, 0.8);
+    font-variant-numeric: tabular-nums;
+  }
+  .gb-tag-icon, .gb-tag img { width: 18px; height: 18px; object-fit: contain; margin: -3px 0; }
+  .gb-an.gb-sm .gb-tag { font-size: 12px; padding: 1px 5px 1px 3px; }
+  .gb-an.gb-sm .gb-tag-icon, .gb-an.gb-sm .gb-tag img { width: 15px; height: 15px; }
+
+  /* Ngọc Bài: tấm ngọc thanh bo tròn. Xác nhận, Đi đến, Lên cấp. */
+  .gb-ngoc { --img: url("/ui/buttons/ngoc.webp"); --sl: 34; --sr: 34; --padL: 6px; --padR: 6px; color: #0c231d; text-shadow: 0 1px 0 rgba(255, 250, 236, 0.45); }
+  /* Kim Nén: tấm hổ phách bo tròn. Nhận, Mua (kèm ô giá). */
+  .gb-kim { --img: url("/ui/buttons/kim.webp"); --sl: 34; --sr: 34; --padL: 6px; --padR: 6px; color: #2b2208; text-shadow: 0 1px 0 rgba(255, 250, 236, 0.45); }
+  /* Mộc Bài: tấm mực bo tròn. Thôi, Hủy, nút phụ. */
+  .gb-moc { --img: url("/ui/buttons/moc.webp"); --sl: 34; --sr: 34; --padL: 6px; --padR: 6px; color: var(--color-cream); text-shadow: 0 2px 0 rgba(11, 17, 16, 0.7); }
+  /* Biển Lui: tấm đá xanh xám bo tròn. Về. */
+  .gb-lui {
+    --h: 42px; --img: url("/ui/buttons/lui.webp"); --sl: 34; --sr: 34; --padL: 4px; --padR: 4px;
+    font-family: var(--font-brush);
+    font-weight: 400;
+    font-size: 19px;
+    -webkit-text-stroke: 0.14em var(--color-outline);
+    paint-order: stroke fill;
+  }
+  /* Nút Lui: mũi tên trái nét bút, không tấm nền (thay Biển Lui). Vùng chạm 40 px. */
+  .gb-back { --h: 40px; width: 40px; height: 40px; flex: none; padding: 0; color: var(--color-cream); }
+  .gb-back .gb-in { margin: 0; }
+  .gb-back svg { width: 32px; height: 32px; overflow: visible; filter: drop-shadow(0 0 1.5px rgba(11, 17, 16, 0.9)); }
+  .gb-sm { --h: 36px; font-size: 14px; }
+  .gb-lg { --h: 54px; font-size: 18px; }
+  .gb-an.gb-sm { --h: 40px; font-size: 17px; }
+  .gb-an.gb-lg { --h: 62px; font-size: 26px; }
+  .gb-wide { width: 100%; }
+  /* Bản trơn cho ô hẹp (cỡ sm hoặc lớp gb-plain): tấm đã trơn, ngoc_s là bản sao, giữ lớp để màn không đổi. */
+  .gb-ngoc.gb-sm, .gb-ngoc.gb-plain { --img: url("/ui/buttons/ngoc_s.webp"); --sl: 34; --sr: 34; --padL: 4px; --padR: 4px; }
+
+  /* Ô giá trong Kim Nén: rãnh mực, số ngà; thiếu tiền thì số son. */
+  .gb-price {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px 2px 3px;
+    border-radius: 999px;
+    background: rgba(43, 34, 8, 0.82);
+    color: #f6ecd2;
+    font-size: 14px;
+    text-shadow: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .gb-price img { width: 20px; height: 20px; margin: -3px 0; }
+  .gb-price.is-short { color: #ff9a85; }
+  .gb-sm .gb-price { font-size: 13px; padding: 1px 7px 1px 2px; }
+  .gb-sm .gb-price img { width: 17px; height: 17px; }
+
+  /* Mảnh cỡ cố định: ảnh phủ kín nút */
+  .gb-dong .gb-face, .gb-num .gb-face, .gb-o .gb-face, .gb-xu .gb-face { background: var(--img) center / contain no-repeat; }
+  .gb-dong, .gb-num, .gb-o, .gb-xu,
+  .gb-dong:has(.gb-txt.is-wrap), .gb-num:has(.gb-txt.is-wrap), .gb-o:has(.gb-txt.is-wrap), .gb-xu:has(.gb-txt.is-wrap) { padding: 0; }
+
+  /* Nút Đóng: nút son tròn nét chéo vẽ sẵn. corner: ngồi trên góc phải hộp thoại. */
+  .gb-dong { --h: 40px; --img: url("/ui/buttons/dong.webp"); width: 40px; height: 40px; }
+  .gb-dong .gb-in { display: none; }
+  .gb-corner { position: absolute; right: -10px; top: -12px; z-index: 3; }
+
+  /* Núm Tròn: Làm mới, Cộng vẽ trọn; núm khác là đồng xu đá kèm nét bút SVG giữ chỗ. */
+  .gb-num { --h: 40px; --img: url("/ui/buttons/xu.webp"); width: 40px; height: 40px; color: var(--color-cream); }
+  .gb-num .gb-in { margin: 0; }
+  .gb-num.is-img .gb-in { display: none; }
+  .gb-num.is-refresh { --img: url("/ui/buttons/lammoi.webp"); }
+  .gb-num.is-plus { --img: url("/ui/buttons/cong.webp"); }
+  .gb-num.gb-sm { --h: 30px; width: 30px; height: 30px; }
+  .gb-num svg { width: 18px; height: 18px; }
+  .gb-num.gb-sm svg { width: 14px; height: 14px; }
+  .gb-num-label { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+  .gb-num-label > span { font-family: var(--font-brush); font-size: 13px; color: var(--color-cream); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; }
+
+  /* Ô Chức Năng: ô đá vuông, icon vẽ chồm lên mép trên, dải tên mực ở đáy. Tiệm, Xếp hạng, Đội hình. */
+  .gb-o { --h: 62px; --img: url("/ui/buttons/o.webp"); width: 62px; height: 62px; margin-bottom: 14px; flex-direction: column; }
+  .gb-o.is-on { --img: url("/ui/buttons/o_on.webp"); }
+  .gb-o .gb-in { position: static; margin: 0; max-width: none; }
+  .gb-o img.gb-icon {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 2px 0 rgba(11, 17, 16, 0.65));
+    pointer-events: none;
+  }
+  /* Khung nhãn rộng hơn ô 6 px mỗi bên (hàng ô cách nhau từ 12 px nên nhãn hai ô không chồng nhau); dải mực ôm chữ,
+     chữ dài co tới 10 px rồi xuống hai dòng. */
+  .gb-o .gb-label { position: absolute; left: -6px; right: -6px; top: calc(100% - 11px); display: flex; justify-content: center; }
+  .gb-label-in {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    padding: 1px 6px 2px;
+    border: 1.5px solid var(--color-outline);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #2a3936, #121a19);
+    box-shadow: 0 2px 0 var(--color-outline);
+    font-family: var(--font-brush);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.15;
+    color: var(--color-cream);
+  }
+  .gb-label-in .gb-txt { line-height: 1.15; }
+
+  /* Đồng Xu Lọc: đồng xu tròn có vành; chọn thì đổi ngọc và nổi lên. Lọc phe, bậc, vai trò. */
+  .gb-xu { --h: 44px; --img: url("/ui/buttons/xu.webp"); width: 44px; height: 44px; font-size: 11px; transition: transform 120ms ease-out, filter 120ms; }
+  .gb-xu.is-on { --img: url("/ui/buttons/xu_on.webp"); transform: translateY(-3px); filter: drop-shadow(0 3px 0 rgba(11, 17, 16, 0.6)); }
+  .gb-xu.is-on:active:not(:disabled) { transform: translateY(0); }
+  .gb-xu img { width: 28px; height: 28px; object-fit: contain; }
+  .gb-xu .gb-in { width: 30px; margin: 0; white-space: normal; text-shadow: 0 1px 0 rgba(11, 17, 16, 0.8); }
+  .gb-xu.is-on .gb-in { color: #0c231d; text-shadow: 0 1px 0 rgba(255, 250, 236, 0.5); }
+  .gb-xu.is-rar .gb-in { font-family: var(--font-brush); font-weight: 400; font-size: 15px; color: var(--xc); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; text-shadow: none; }
+  .gb-xu.is-rar.is-on .gb-in { color: #fbf7ec; }
+
+  /* Lá Cờ Tab: cờ đuôi én treo dưới thanh trục, 9 lát (đầu cờ, hai mép, đuôi én); cờ chọn dài hơn và đổi son. */
+  .gb-coRow { position: relative; display: flex; gap: 6px; padding: 6px 6px 0; align-items: flex-start; }
+  .gb-coRow::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8px;
+    z-index: 1;
+    border: 2px solid var(--color-outline);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5c7d72, #2c4740);
+    box-shadow: 0 2px 0 rgba(11, 17, 16, 0.6);
+  }
+  .gb-co {
+    --h: 72px;
+    --img: url("/ui/buttons/co.webp");
+    flex: 1;
+    flex-direction: column;
+    /* Icon và chữ nằm ở thân cờ, chừa phần đuôi én (khoảng 30 px dưới cùng) để chữ không chạm khung chữ V. */
+    justify-content: flex-start;
+    padding: 12px 4px 30px;
+    font-family: var(--font-brush);
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--color-cream);
+    -webkit-text-stroke: 3px var(--color-outline);
+    paint-order: stroke fill;
+    transition: min-height 140ms ease-out, transform 80ms;
+  }
+  .gb-co:has(.gb-txt.is-wrap) { padding: 12px 4px 30px; }
+  .gb-co .gb-face { border-style: solid; border-color: transparent; border-width: 8px 8px 22px; border-image: var(--img) 18 18 50 fill / 8px 8px 22px stretch; }
+  .gb-co .gb-in { gap: 1px; margin: 0; }
+  .gb-co img { width: 26px; height: 26px; object-fit: contain; }
+  .gb-co.is-on { --h: 80px; --img: url("/ui/buttons/co_on.webp"); -webkit-text-stroke: 3px #5a160c; }
+  .gb-co:active:not(:disabled) { filter: none; }
+  /* RedDot mặc định mang utility -top-1 -right-1 (layer utilities thắng components) nên phải !important. */
+  /* Chấm ngồi góc trên phải cờ sát thanh trục: cờ hẹp (5 cờ ở 360 px) chữ chiếm hết bề ngang, chấm thấp hơn sẽ đè chữ. */
+  .gb-co .red-dot { top: 2px !important; right: 0 !important; }
+  /* Cờ khóa (tính năng chưa mở): xám, vẫn bấm được để màn báo lý do. */
+  .gb-co.is-locked { filter: grayscale(0.85) brightness(0.72); }
+
+  /* Nút dài kiểu "Cường hóa +3 ......... giá": lõi trải hết khúc giữa, chữ trái, giá đẩy sang phải bằng ml-auto. */
+  .gb-row-spread .gb-in { width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb, .gb-co, .gb-xu { transition: none; }
+}

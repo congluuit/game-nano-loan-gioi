@@ -1,0 +1,330 @@
+/* Màn chào. Chỉ dùng token màu và lớp riêng title-*; không đè lớp kit.
+   Chuyển động (sương trôi, chữ nhấp nháy) chỉ đổi transform và opacity, tắt khi is-still (settings.reduceMotion) hoặc prefers-reduced-motion. */
+
+.title-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--color-paper-2);
+  background-size: cover;
+  background-position: center;
+  outline: none;
+}
+
+.title-land { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Hai dải sương trôi ngang chậm, so le nhau. */
+.title-fog {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  height: 22%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(244, 248, 244, 0.85), rgba(244, 248, 244, 0));
+  will-change: transform;
+}
+.title-fog-a { top: 46%; animation: title-fog 26s ease-in-out infinite alternate; }
+.title-fog-b { top: 62%; opacity: 0.6; animation: title-fog 34s ease-in-out -12s infinite alternate-reverse; }
+@keyframes title-fog {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(8%); }
+}
+
+/* Góc trên */
+.title-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.title-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 3px 4px 3px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-cream);
+  background: var(--color-panel);
+}
+.title-version b {
+  padding: 1px 7px;
+  border: 1px solid var(--color-son);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #f3d9cf;
+  background: var(--color-son-deep);
+}
+.title-corner { display: flex; gap: 8px; }
+.title-corner-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-panel-2);
+  box-shadow: 0 3px 0 var(--color-outline);
+  transition: transform 0.1s ease-out;
+}
+.title-corner-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-outline); }
+.title-corner-btn:focus-visible { outline: 3px solid var(--color-ngoc); outline-offset: 2px; }
+.title-corner-dot { position: absolute; top: -4px; right: -4px; }
+
+/* Tên game */
+/* Đặt trái trên, chéo với vùng thành và núi của tranh (tranh chừa vùng này cho chữ). */
+.title-logo {
+  position: relative;
+  z-index: 1;
+  margin: 9vh 0 0 22px;
+  width: fit-content;
+  color: var(--color-inkbrown);
+}
+.title-logo-nano {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.42em;
+  padding-left: 4px;
+  margin-bottom: 10px;
+  color: var(--color-son-deep);
+}
+.title-logo-main {
+  display: flex;
+  flex-direction: column;
+  font-size: 92px;
+  line-height: 0.98;
+  color: #111a18;
+  /* Viền giấy mỏng tách chữ mực khỏi chỗ tranh đậm. */
+  text-shadow: 0 0 6px rgba(244, 248, 244, 0.9), 0 0 2px rgba(244, 248, 244, 0.95);
+}
+.title-logo-tran { margin-left: 46px; font-size: 108px; }
+.title-logo-sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 2px solid rgba(28, 40, 38, 0.55);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-inkbrown);
+  text-shadow: 0 0 4px rgba(244, 248, 244, 0.95), 0 0 2px rgba(244, 248, 244, 0.95);
+}
+/* Dấu son vuông, chữ khắc trắng hai dòng, hơi nghiêng như đóng tay. */
+.title-seal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--color-son-deep);
+  border-radius: 4px;
+  background: var(--color-son);
+  transform: rotate(-6deg);
+  color: #f6e9e2;
+  font-family: var(--font-brush);
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+}
+.title-seal i { font-style: normal; display: block; }
+
+/* Dưới */
+.title-bottom {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 0 16px;
+  text-align: center;
+}
+.title-tap {
+  position: relative;
+  display: inline-block;
+  padding: 6px 30px;
+  font-size: 26px;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  animation: title-tap 2.2s ease-in-out infinite;
+}
+/* Hai nét mực mảnh hai bên chữ, đầu nhọn dần. */
+.title-tap::before, .title-tap::after {
+  content: '';
+  position: absolute;
+  top: 52%;
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+}
+.title-tap::before { right: 100%; background: linear-gradient(90deg, rgba(216, 187, 114, 0), var(--color-gold)); }
+.title-tap::after { left: 100%; background: linear-gradient(90deg, var(--color-gold), rgba(216, 187, 114, 0)); }
+@keyframes title-tap {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+/* Đổi tài khoản: chữ nhỏ trên dải mực mờ dưới chữ Chạm để bắt đầu. */
+.title-switch {
+  display: block;
+  margin: 10px auto 0;
+  padding: 5px 14px;
+  border: 1.5px solid rgba(238, 243, 236, 0.35);
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.45);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 800;
+}
+/* Máy chủ của nhân vật lần trước, nút Đổi sang màn Chọn máy chủ. Dải mực mờ như nút Đổi tài khoản. */
+.title-server {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 12px auto 0;
+  padding: 3px 3px 3px 14px;
+  border: 1.5px solid rgba(238, 243, 236, 0.35);
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.55);
+  color: var(--color-cream);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: default;
+}
+.title-server-label { color: rgba(238, 243, 236, 0.75); font-weight: 700; }
+.title-server-name { max-width: 180px; overflow-wrap: anywhere; line-height: 1.15; }
+.title-tap.is-entering { animation-duration: 0.9s; }
+.title-foot {
+  margin: 14px auto 2px;
+  max-width: 320px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+/* Tranh sáng ở đáy: chân trang chữ mực; nền sương tạm tối ở đáy thì giữ chữ nhạt. */
+.title-screen.has-art .title-foot { color: var(--color-inkmuted); }
+
+.title-screen.is-still .title-fog,
+.title-screen.is-still .title-tap { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .title-fog, .title-tap { animation: none; }
+}
+
+@media (max-height: 760px) {
+  .title-logo { margin-top: 6vh; }
+  .title-logo-main { font-size: 80px; }
+  .title-logo-tran { font-size: 94px; }
+}
+
+/* Logo ảnh: giữa trên, chừa vùng trời của tranh. */
+.title-logo.has-img {
+  margin: 4vh auto 0;
+  width: min(92%, 420px);
+}
+.title-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 0 rgba(11, 17, 16, 0.35));
+}
+/* Tranh có tướng ở dải giữa: sương chỉ trôi ở biển mây dưới chân, không đè mặt tướng. */
+.title-screen.has-art .title-fog-a { top: 76%; opacity: 0.7; }
+.title-screen.has-art .title-fog-b { top: 86%; opacity: 0.5; }
+
+/* Màn chào động */
+/* Tên game thở rất nhẹ, tâm ở giữa tên. */
+.title-logo { transform-origin: 50% 60%; animation: tt-breathe 4s ease-in-out infinite; }
+@keyframes tt-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+/* Hai lớp sương sau tên, trôi ngang ngược chiều nhau bằng background-position (không đổi bố cục). Ảnh sương là hai dải
+   radial lặp theo chiều ngang, không cần ảnh. */
+.tt-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2vh;
+  height: 34vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.tt-mist i {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  will-change: background-position;
+}
+.tt-mist-a {
+  top: 18%;
+  bottom: 30%;
+  background-image:
+    radial-gradient(closest-side, rgba(244, 248, 244, 0.55), rgba(244, 248, 244, 0)),
+    radial-gradient(closest-side, rgba(244, 248, 244, 0.4), rgba(244, 248, 244, 0));
+  background-size: 360px 100%, 240px 70%;
+  background-position: 0 50%, 120px 80%;
+  animation: tt-mist-a 70s linear infinite;
+}
+.tt-mist-b {
+  top: 46%;
+  bottom: 4%;
+  opacity: 0.7;
+  background-image: radial-gradient(closest-side, rgba(238, 243, 236, 0.5), rgba(238, 243, 236, 0));
+  background-size: 300px 100%;
+  background-position: 60px 50%;
+  animation: tt-mist-b 95s linear infinite;
+}
+@keyframes tt-mist-a { from { background-position: 0 50%, 120px 80%; } to { background-position: 360px 50%, 360px 80%; } }
+@keyframes tt-mist-b { from { background-position: 60px 50%; } to { background-position: -240px 50%; } }
+
+/* Hạt mùa (mountAmbient) nằm dưới chữ và nút. */
+.title-motes-host { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+
+/* Vệt sáng quét qua chữ Chạm để bắt đầu: chữ gốc giữ ruột ngà viền mực; bản sao chữ (::after, attr data-text) không viền
+   phủ đúng chỗ, ruột là một băng sáng hẹp trong suốt hai bên, chạy background-position 1,1 giây rồi nghỉ tới đủ 5 giây. */
+.tt-shine { position: relative; display: inline-block; }
+.tt-shine::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0;
+  color: transparent;
+  background-image: linear-gradient(105deg, rgba(246, 222, 160, 0) 38%, rgba(246, 222, 160, 0.95) 46%, rgba(255, 246, 222, 1) 50%, rgba(246, 222, 160, 0.95) 54%, rgba(246, 222, 160, 0) 62%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  pointer-events: none;
+  animation: tt-shine 5s ease-in-out 1.2s infinite;
+}
+@keyframes tt-shine {
+  0% { background-position: 100% 0; }
+  22% { background-position: 0 0; }
+  100% { background-position: 0 0; }
+}
+
+.title-screen.is-still .title-logo,
+.title-screen.is-still .tt-mist i,
+.title-screen.is-still .tt-shine::after { animation: none; }
+html.motion-off .title-logo, html.motion-off .tt-mist i, html.motion-off .tt-shine::after,
+html.motion-off .title-fog, html.motion-off .title-tap { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .title-logo, .tt-mist i, .tt-shine::after { animation: none; }
+}

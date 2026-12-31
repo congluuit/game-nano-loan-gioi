@@ -1,0 +1,38 @@
+{
+  "$comment": "Chữ của Lực chiến sống. milestones theo mốc trong power.ts (khóa là số mốc), mốc không có câu riêng thì lấy milestoneAny. {stage}, {name}, {n} được thay khi hiện. Luật viết",
+  "label": "Lực chiến",
+  "milestoneStamp": "Phá mốc",
+  "milestones": {
+    "10000": "Lực chiến 10 nghìn. Gà hàng xóm bắt đầu nể.",
+    "50000": "Lực chiến 50 nghìn. Đi chợ được bớt một nghìn.",
+    "100000": "Lực chiến 100 nghìn. Tổ dân phố mời họp để hỏi bí quyết.",
+    "500000": "Lực chiến nửa triệu. Đi đường có người đứng dạt ra, chủ yếu vì sợ bị nhờ khiêng đồ.",
+    "1000000": "Lực chiến 1 triệu. Mẹ bắt đầu khoe với hàng xóm.",
+    "5000000": "Lực chiến 5 triệu. Ngân hàng gọi điện mời vay, tưởng là số dư.",
+    "10000000": "Lực chiến 10 triệu. Server phải lau mồ hôi trước khi cộng tiếp.",
+    "50000000": "Lực chiến 50 triệu. Thiên Thư xin được chép lại tên bạn bằng chữ in hoa.",
+    "100000000": "Lực chiến 100 triệu. Con số dài tới mức phải xoay ngang điện thoại."
+  },
+  "milestoneAny": [
+    "Lực chiến {n}. Họ hàng xa tự nhiên nhớ ra mình có họ.",
+    "Lực chiến {n}. Đội bạn đổi tên nhóm chat thành \"né đội này\"."
+  ],
+  "ready": "Đủ sức qua ải {stage}",
+  "readyGo": "Đi đánh",
+  "passed": "Vừa vượt {name}",
+  "drop": [
+    "Lực chiến tụt. Tướng đang đứng hơi lạnh.",
+    "Mất chút sức, còn nguyên niềm tin."
+  ],
+  "dropGear": "Mặc lại đồ tốt nhất",
+  "tugAhead": [
+    "Ta nhỉnh hơn. Vào là thắng, chắc vậy.",
+    "Kéo co nghiêng về ta. Đối thủ đang buộc lại dây."
+  ],
+  "tugBehind": [
+    "Đối thủ mạnh hơn hẳn. Lên cấp thêm chút hãy vào.",
+    "Kéo co đang thua. Nhờ thêm ai đó nắm dây đi."
+  ],
+  "tugEven": "Ngang ngửa. Ai xếp trận khéo hơn thì thắng.",
+  "holdHint": "Giữ để lên nhanh"
+}

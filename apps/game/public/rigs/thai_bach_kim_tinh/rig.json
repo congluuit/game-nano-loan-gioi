@@ -1,0 +1,157 @@
+{
+ "id": "thai_bach_kim_tinh",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    55.47,
+    14.05
+   ],
+   "pos": [
+    -45.47,
+    -115.51
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    55.95,
+    13.37
+   ],
+   "pos": [
+    51.46,
+    -114.47
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    107.88,
+    191.9
+   ],
+   "pos": [
+    8.07,
+    -132.84
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    47.81,
+    13.24
+   ],
+   "pos": [
+    -82.33,
+    -158.11
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    35.38,
+    14.84
+   ],
+   "pos": [
+    -15.85,
+    60.95
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    94.61,
+    168.87
+   ],
+   "pos": [
+    2.71,
+    -158.29
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    23.4,
+    23.4
+   ],
+   "pos": [
+    66.19,
+    -135.97
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    5.14,
+    29.68
+   ],
+   "pos": [
+    8.56,
+    51.36
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    23.34,
+    202.68
+   ],
+   "pos": [
+    61.58,
+    7.49
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

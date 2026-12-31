@@ -1,0 +1,158 @@
+{
+ "id": "ong_gia_tuyet_nhai",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    49.61,
+    16.13
+   ],
+   "pos": [
+    -51.42,
+    -144.02
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    51.54,
+    17.26
+   ],
+   "pos": [
+    58.64,
+    -143.48
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    164.78,
+    199.25
+   ],
+   "pos": [
+    12.9,
+    -142.1
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    47.13,
+    4.38
+   ],
+   "pos": [
+    -82.57,
+    -148.11
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    33.9,
+    0.0
+   ],
+   "pos": [
+    -14.4,
+    65.17
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    175.21,
+    201.38
+   ],
+   "pos": [
+    46.67,
+    -116.52
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    30.98,
+    28.06
+   ],
+   "pos": [
+    64.35,
+    -132.03
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    -9.33,
+    60.81
+   ],
+   "pos": [
+    -3.49,
+    61.98
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    22.82,
+    147.8
+   ],
+   "pos": [
+    63.14,
+    -20.56
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ],
+ "twoHand": true
+}

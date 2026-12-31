@@ -1,0 +1,184 @@
+/* Hiệu ứng riêng của khung hội thoại và tutorial, tông Sơn Thủy. Màu nền, nút dùng
+   chung theme ở app/styles.css. Màu người nói (speakers.ts) là màu sáng cũ, ở đây chỉ pha rất nhẹ qua biến --sc;
+   vạch vai dùng ngọc cho phe ta, son cho phản diện. */
+
+.story-overlay {
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0.35) 0%, rgba(14, 20, 19, 0.12) 40%, rgba(14, 20, 19, 0.82) 100%);
+  animation: story-fade 0.18s ease-out;
+  cursor: pointer;
+}
+
+/* Phần chữ chưa chạy tới vẫn chiếm chỗ để khung không nhảy dòng giữa chừng. */
+.story-ghost { visibility: hidden; }
+
+.story-title { animation: story-fade 0.3s ease-out; }
+.story-name { animation: story-pop 0.18s ease-out; }
+.story-portrait { animation: story-pop 0.2s ease-out; }
+.story-talking { animation: story-bob 0.36s ease-in-out infinite alternate; }
+.story-villain { filter: saturate(1.1); }
+
+/* Khung chân dung trong hội thoại: đá mực viền mực, viền trong ngọc (phản diện: son), quầng màu người nói rất nhạt. */
+.story-portrait {
+  --role: var(--color-ngoc);
+  border-color: var(--color-outline);
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--sc, var(--color-ngoc)) 22%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, var(--color-panel-3) 0%, var(--color-panel) 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--role) 70%, transparent), 0 4px 0 var(--color-outline);
+}
+.story-portrait.story-villain { --role: var(--color-son); }
+/* Người nói chưa có rig: chữ viết tắt ngà viền mực thay cho màu sáng. */
+.story-portrait > div.font-black {
+  color: var(--color-cream);
+  -webkit-text-stroke: 4px var(--color-outline);
+  paint-order: stroke fill;
+}
+
+/* Biển tên người nói: thẻ đá mực nhỏ, chữ ngà, vạch ngọc ở mép trái (phản diện: nền son sẫm, vạch son ở mép phải). */
+.story-plate {
+  position: relative;
+  display: inline-block;
+  padding: 0.15rem 0.75rem 0.1rem 0.9rem;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 8px;
+  font-family: var(--font-brush);
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--color-cream);
+  background: linear-gradient(180deg, var(--color-panel-3) 0%, var(--color-panel) 100%);
+  box-shadow: inset 5px 0 0 var(--color-ngoc), 0 3px 0 var(--color-outline);
+}
+.story-plate.is-villain {
+  padding: 0.15rem 0.9rem 0.1rem 0.75rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-son-deep) 80%, var(--color-panel)) 0%, color-mix(in srgb, var(--color-son-deep) 55%, var(--color-ink)) 100%);
+  box-shadow: inset -5px 0 0 var(--color-son), 0 3px 0 var(--color-outline);
+}
+.story-plate.is-robot { font-family: ui-monospace, monospace; font-weight: 800; font-size: 14px; }
+
+/* Khung lời thoại: tờ giấy sương (lớp paper của kit), vạch ngọc trên đầu. Phản diện: vạch son sẫm, mép ngả son nhạt. */
+.story-box { box-shadow: inset 0 3px 0 var(--color-ngoc), inset 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 4px 0 rgba(11, 17, 16, 0.7); }
+.story-box-villain {
+  background-image: radial-gradient(130% 95% at 50% 40%, rgba(238, 241, 234, 0) 50%, color-mix(in srgb, var(--color-son-deep) 22%, transparent) 100%), var(--tex-paper);
+  box-shadow: inset 0 3px 0 var(--color-son-deep), inset 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 4px 0 rgba(11, 17, 16, 0.7);
+}
+
+.story-next { animation: story-blink 1s steps(2, start) infinite; }
+
+.story-shout {
+  font-weight: 900;
+  font-size: 20px;
+  animation: story-shake 0.28s ease-out;
+}
+.story-whisper { font-style: italic; color: var(--color-inkmuted); }
+/* Chữ nhiễu của Hệ Thống: bóng lệch son và ngọc trầm thay cho đỏ xanh neon. */
+.story-glitch {
+  text-shadow: 2px 0 color-mix(in srgb, var(--color-son) 60%, transparent), -2px 0 color-mix(in srgb, var(--color-ngoc-deep) 60%, transparent);
+  animation: story-glitch 0.9s steps(1) infinite;
+}
+
+@keyframes story-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes story-pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes story-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes story-blink { to { visibility: hidden; } }
+@keyframes story-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes story-glitch {
+  0%, 86%, 100% { transform: translate(0, 0); }
+  88% { transform: translate(-2px, 1px); }
+  92% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-overlay, .story-title, .story-name, .story-portrait, .story-talking, .story-shout, .story-glitch { animation: none; }
+}
+
+/* Tutorial: lỗ sáng quanh chỗ cần bấm (làm tối phần còn lại), bong bóng giấy nhắc nhún nhẹ, nền mực tan dần mở màn Nhà
+   ở bước reveal. */
+.story-dim { background: rgba(11, 17, 16, 0.72); animation: story-fade 0.25s ease-out; }
+/* Viền lỗ sáng: đổi qua lại ngọc và son, viền mực ngoài, không quầng phát sáng. */
+.story-spot {
+  border-color: var(--color-ngoc);
+  box-shadow: 0 0 0 2px var(--color-outline), inset 0 0 0 2px var(--color-outline);
+  animation: story-spot 1.1s ease-in-out infinite alternate;
+}
+.story-hint { animation: story-bob 0.6s ease-in-out infinite alternate; }
+.story-open { animation: story-open 1.1s ease-out forwards; }
+
+/* Bong bóng nhắc của tutorial: mẩu giấy dó viền mực, đuôi nhọn chỉ về chỗ cần bấm (is-up: đuôi trên, is-down: đuôi
+   dưới). */
+.story-bubble {
+  position: relative;
+  max-width: 100%;
+  padding: 0.3rem 0.85rem;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--color-inkbrown);
+  background-color: var(--color-paper);
+  background-image: var(--tex-paper);
+  background-size: 256px 256px;
+  background-blend-mode: multiply;
+  box-shadow: 0 3px 0 var(--color-outline);
+}
+.story-bubble.is-up::before,
+.story-bubble.is-down::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--color-paper);
+  border: 2.5px solid var(--color-outline);
+  transform: rotate(45deg);
+}
+.story-bubble.is-down::before { bottom: -8px; border-top: 0; border-left: 0; }
+.story-bubble.is-up::before { top: -8px; border-bottom: 0; border-right: 0; }
+
+@keyframes story-spot {
+  from { border-color: var(--color-ngoc); }
+  to { border-color: var(--color-son); }
+}
+@keyframes story-open {
+  0% { opacity: 1; }
+  30% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-spot, .story-hint { animation: none; }
+  .story-open { animation-duration: 0.01s; }
+}
+
+/* Tutorial quảng cáo giả: thoại đang mở thì ẩn nút Gợi ý, Chơi lại của mini game (nút Bỏ qua của thoại nằm cùng góc phải trên). */
+.tut-talking .mg-top .mg-btn { visibility: hidden; }
+
+/* Nút bỏ qua thoại: đĩa mực tròn 40 px viền ngà mờ như nút tạm dừng HUD trận, chữ thư pháp hai dòng. */
+.story-skip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid rgba(238, 243, 236, 0.35);
+  background: rgba(14, 20, 19, 0.72);
+  color: var(--color-cream);
+  font-family: var(--font-brush-xl);
+  font-size: 13px;
+  line-height: 0.95;
+  text-align: center;
+  -webkit-text-stroke: 3px var(--color-outline);
+  paint-order: stroke fill;
+  transition: transform 0.12s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.story-skip:active { transform: scale(0.92); }

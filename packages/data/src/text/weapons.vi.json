@@ -1,0 +1,259 @@
+{
+  "$comment": "Chữ Binh Khí Bản Mệnh. ui: chữ khung tab; types: tên loại vũ khí theo WEAPON_TYPES (weapons.ts); roles: mô tả mốc +10, +20, +30 theo khuôn của vai, khớp số trong weapons.json roles; weapons: tên, câu hài từng món theo heroId, cùng m10, m20, m30 riêng khi weapons.json overrides đè phần đó. Không chữ ba chấm, không gạch dài; test packages/data/test/weapons.test.ts soát số trong mô tả khớp dữ liệu.",
+  "ui": {
+    "title": "Binh Khí",
+    "fullTitle": "Binh Khí Bản Mệnh",
+    "lockedRarity": "Chỉ tướng SSR, UR có Binh Khí Bản Mệnh",
+    "locked": "Tướng đạt {star} sao mới rèn được Binh Khí",
+    "unlock": "Rèn Binh Khí",
+    "upgrade": "Rèn +1",
+    "upgradeMax": "Rèn tối đa",
+    "max": "Đã +30. Vũ khí giờ tự biết đánh, chủ đứng xem",
+    "perLevel": "Mỗi cấp",
+    "milestone": "Mốc +{lv}",
+    "reached": "Đã đạt",
+    "notReached": "Chưa đạt",
+    "type": "Loại",
+    "glowWeapon1": "Vũ khí phát sáng",
+    "glowWeapon2": "Vũ khí sáng chạy dọc lưỡi",
+    "glowWeapon3": "Vũ khí rực sáng, có hạt bay theo",
+    "glowWeaponUp": "Vũ khí sáng lên rồi",
+    "glowBodyTitle": "Hào quang",
+    "glowBody1": "Bậc 1: tướng tỏa hào quang",
+    "glowBody2": "Bậc 3: hào quang rõ hơn",
+    "glowBody3": "Bậc 5: hào quang rực",
+    "glowPrism": "Hào quang bảy sắc",
+    "glowPrismHint": "Tướng UR tỏa hào quang bảy sắc",
+    "glowOpen": "Mở hào quang",
+    "glowMore": "Hào quang rõ hơn"
+  },
+  "types": {
+    "kiem": "Kiếm",
+    "dao": "Đao",
+    "dao_gam": "Dao găm",
+    "dai_dao": "Đại đao",
+    "kich": "Kích",
+    "giao": "Giáo",
+    "dinh_ba": "Đinh ba",
+    "quat": "Quạt",
+    "cung": "Cung nỏ",
+    "gay": "Gậy",
+    "truong": "Pháp trượng",
+    "thien_truong": "Thiền trượng",
+    "bua": "Búa rìu",
+    "roi": "Roi giản",
+    "am_khi": "Ám khí",
+    "kim": "Kim châm",
+    "phat_tran": "Phất trần",
+    "but": "Bút lông",
+    "sach": "Binh thư",
+    "nhac_cu": "Nhạc cụ",
+    "quyen": "Quyền thủ"
+  },
+  "roles": {
+    "tank": {
+      "m10": "Thêm 4% Máu và 3% Thủ.",
+      "m20": "Vào trận có khiên bằng 8% máu tối đa trong 8 giây.",
+      "m30": "Tung tuyệt kỹ xong giảm 20% sát thương nhận vào trong 4 giây."
+    },
+    "warrior": {
+      "m10": "Thêm 3% Công và 3% Máu.",
+      "m20": "Tuyệt kỹ thêm 12% sát thương.",
+      "m30": "Tuyệt kỹ thêm 8% sát thương nữa, tung xong hút máu bằng 15% sát thương gây ra trong 4 giây."
+    },
+    "assassin": {
+      "m10": "Thêm 3% Công và 2% Chí mạng.",
+      "m20": "Tuyệt kỹ thêm 12% sát thương.",
+      "m30": "Sát thương chí mạng thêm 20%."
+    },
+    "mage": {
+      "m10": "Thêm 4% Công.",
+      "m20": "Tuyệt kỹ thêm 12% sát thương.",
+      "m30": "Tuyệt kỹ đốt thêm 2 địch ngẫu nhiên, mỗi giây 15% Công trong 4 giây."
+    },
+    "support": {
+      "m10": "Thêm 3% Máu và 3% Hồi nộ.",
+      "m20": "Vào trận có sẵn 15 nộ.",
+      "m30": "Tung tuyệt kỹ thì cả đội thêm 5 nộ."
+    },
+    "healer": {
+      "m10": "Thêm 3% Máu và 3% Hồi nộ.",
+      "m20": "Vào trận có sẵn 15 nộ.",
+      "m30": "Tuyệt kỹ hồi thêm 6% máu tối đa cho 2 đồng đội thấp máu nhất."
+    },
+    "control": {
+      "m10": "Thêm 2% Tốc, 3% Hồi nộ và 8% Máu.",
+      "m20": "Khống chế do tướng này gây dài thêm 15%.",
+      "m30": "Tuyệt kỹ rút thêm 15 nộ của địch có Công cao nhất."
+    }
+  },
+  "weapons": {
+    "gia_cat_luong": {
+      "name": "Quạt Đông Phong",
+      "flavor": "Phẩy một cái gió Đông về đúng giờ hẹn. Phẩy hai cái thì có thêm mưa rào.",
+      "m30": "Tung tuyệt kỹ thì cả đội thêm 10% Tốc trong 2 lượt."
+    },
+    "tao_thao": {
+      "name": "Thất Tinh Đao",
+      "flavor": "Định đâm Đổng Trác, bị bắt gặp thì quỳ xuống dâng làm quà. Dao tốt là dao biết đổi kịch bản."
+    },
+    "lu_bo": {
+      "name": "Kích Ba Họ",
+      "flavor": "Mỗi lần đổi chủ lại khắc thêm một họ lên cán. Cán sắp hết chỗ.",
+      "m30": "Tuyệt kỹ thêm 8% sát thương nữa, hất văng xa thêm 30%."
+    },
+    "chu_du": {
+      "name": "Kiếm Trời Sinh Du",
+      "flavor": "Rèn xong thợ thở dài: đã sinh kiếm này sao còn sinh cây quạt lông kia."
+    },
+    "quan_vu": {
+      "name": "Đao Qua Năm Ải",
+      "flavor": "Mỗi ải chém một tướng gác, về tới nơi chén rượu hâm vẫn còn ấm."
+    },
+    "tu_ma_y": {
+      "name": "Quạt Đen Nằm Chờ",
+      "flavor": "Quạt chậm thôi. Quạt nhanh là đối thủ biết mình còn khỏe."
+    },
+    "truong_lieu": {
+      "name": "Kích Móc Tiêu Dao",
+      "flavor": "Giơ lên là trẻ con Giang Đông nín khóc. Giơ cao hơn thì Tôn Quyền nín luôn."
+    },
+    "luc_ton": {
+      "name": "Đuốc Thư Sinh",
+      "flavor": "Nhìn như cây gậy đọc sách. Châm lửa lên mới biết bảy trăm dặm doanh trại không ai đọc kỹ."
+    },
+    "ton_ngo_khong": {
+      "name": "Gậy Tăng Ca",
+      "flavor": "Giờ hành chính thì nhỏ như cây kim giắt sau tai. Hết giờ làm mới to ra đánh tới sáng.",
+      "m30": "Đòn thường có 15% đánh thêm một gậy."
+    },
+    "na_tra": {
+      "name": "Thương Lửa Ba Đầu",
+      "flavor": "Ba đầu sáu tay mà chỉ một cây thương. Năm tay còn lại bận trả lời tin nhắn sếp."
+    },
+    "nhi_lang_than": {
+      "name": "Đao Ba Mũi Soi Lỗi",
+      "flavor": "Mũi nào cũng chỉ đúng chỗ sai. Báo cáo bị chỉ vào tự sửa không cần nhắc."
+    },
+    "bach_cot_tinh": {
+      "name": "Trượng Xương Ba Kiếp",
+      "flavor": "Mỗi lần đổi avatar lại đổi đầu trượng. Bản hiện tại là bản thứ ba, đẹp nhất."
+    },
+    "khuong_tu_nha": {
+      "name": "Roi Đả Thần",
+      "flavor": "Roi gõ vào tên ai trên bảng là người đó nhận chức. Cả bảng không ai dám xin nghỉ phép."
+    },
+    "dat_ky": {
+      "name": "Gương Soi Có Cán",
+      "flavor": "Soi đâu đẹp đó. Ai lỡ nhìn vào cũng quên mất mình đang đánh nhau.",
+      "m30": "Tuyệt kỹ có 30% mê hoặc thêm 1 địch ngẫu nhiên trong 1,5 giây."
+    },
+    "luc_nhi_mi_hau": {
+      "name": "Gậy Hàng Xách Tay",
+      "flavor": "Hàng xách tay từ Hoa Quả Sơn, bảo hành bằng miệng. Đánh vẫn đau y như hàng thật."
+    },
+    "lo_tri_tham": {
+      "name": "Xẻng Nhổ Liễu",
+      "flavor": "Nhổ được cả cây liễu trước chùa. Sư cụ bắt trồng lại thì nhổ thêm cây nữa cho đủ cặp.",
+      "m30": "Tung tuyệt kỹ thì khiêu khích 3 địch gần nhất trong 2 giây."
+    },
+    "lam_xung": {
+      "name": "Xà Mâu Thất Nghiệp",
+      "flavor": "Giáo đầu bị ép nghỉ việc, mâu thì vẫn giữ. Hồ sơ xin việc chỉ ghi một dòng: biết đâm."
+    },
+    "ngo_dung": {
+      "name": "Quạt Đồng Ra Kế",
+      "flavor": "Quạt bằng đồng nên phẩy chậm. Phẩy đủ ba cái là có kế, kế hay hay dở tính sau."
+    },
+    "yen_thanh": {
+      "name": "Nỏ Tay Múa Lụa",
+      "flavor": "Vừa múa vừa bắn. Khán giả vỗ tay xong mới biết mình dính tên.",
+      "m30": "Né được đòn thì thêm 10 nộ."
+    },
+    "lu_tuan_nghia": {
+      "name": "Thương Phó Trại Chủ",
+      "flavor": "Võ nghệ số một Lương Sơn, ghế thì số hai. Mũi thương lúc nào cũng hướng về ghế số một."
+    },
+    "doi_tong": {
+      "name": "Gậy Hỏa Tốc",
+      "flavor": "Cầm gậy là đi tám trăm dặm một ngày. Đơn giao trễ thì đổ tại gậy."
+    },
+    "ho_tam_nuong": {
+      "name": "Song Đao Nhất Trượng Thanh",
+      "flavor": "Một đao để trói, một đao để dọa. Đối thủ thường chọn bị trói cho nhanh."
+    },
+    "kiem_khach_huong_noi": {
+      "name": "Kiếm Đã Xem",
+      "flavor": "Đọc tin nhắn xong không trả lời, chỉ rút kiếm ra rồi cất vào. Đối phương tự hiểu.",
+      "m30": "Tuyệt kỹ đầu tiên trong trận thêm 35% sát thương."
+    },
+    "lao_dien_nui_sau": {
+      "name": "Dép Lê Thần Công",
+      "flavor": "Một chiếc ném địch, một chiếc giữ lại để đi về. Lão hay quên chiếc nào là chiếc đi về."
+    },
+    "bang_chu_an_xin": {
+      "name": "Đả Cẩu Bổng",
+      "flavor": "Bí kíp truyền miệng, gậy thì truyền tay. Ai giữ gậy người đó trả tiền cơm cho cả bang."
+    },
+    "ni_co_nga_mi": {
+      "name": "Kiếm Từ Bi Có Hạn",
+      "flavor": "Lưỡi kiếm khắc chữ Nhẫn. Khắc tới chữ thứ ba thì hết chỗ, lúc đó mới rút ra.",
+      "m30": "Tung tuyệt kỹ thì xóa 1 hiệu ứng xấu trên mỗi đồng đội."
+    },
+    "kiem_thanh_ve_huu": {
+      "name": "Kiếm Gỗ Lương Hưu",
+      "flavor": "Kiếm thép cất tủ cho con cháu. Kiếm gỗ đủ dùng, đánh xong còn khuấy ấm trà."
+    },
+    "giao_chu_livestream": {
+      "name": "Gậy Tự Sướng Ma Giáo",
+      "flavor": "Gắn điện thoại lên là lên sóng. Mỗi lượt thả tim là một phần công lực."
+    },
+    "lang_bam_giang_ho": {
+      "name": "Gậy Hồ Lô Bao Chữa",
+      "flavor": "Lắc hồ lô nghe tiếng là biết thuốc gì. Lắc không ra tiếng thì là thuốc mới, chưa ai thử."
+    },
+    "thanh_giong": {
+      "name": "Roi Sắt Lớn Nhanh",
+      "flavor": "Rèn cho đứa trẻ ba tuổi, hôm sau đã chê ngắn. Lò rèn cả làng làm ba ca không kịp."
+    },
+    "thach_sanh": {
+      "name": "Búa Đốn Củi Gốc Đa",
+      "flavor": "Đốn củi, chém chằn tinh, bổ đại bàng. Một cây búa ba đầu việc, lương vẫn một suất."
+    },
+    "tam": {
+      "name": "Rổ Sạn Nhớ Dai",
+      "flavor": "Thóc nhặt riêng, sạn giữ lại. Hòn sạn nào cũng ghi tên người đã trộn vào."
+    },
+    "son_tinh": {
+      "name": "Trượng Đắp Đê",
+      "flavor": "Cắm xuống đất là núi cao thêm một khúc. Địa chính năm nào cũng phải đo lại.",
+      "m30": "Tung tuyệt kỹ thì đồng đội cùng cột nhận khiên bằng 5% máu tối đa của Sơn Tinh trong 4 giây."
+    },
+    "thuy_tinh": {
+      "name": "Đinh Ba Hẹn Năm Sau",
+      "flavor": "Thua năm nay thì cắm đinh ba xuống biển, ghi lịch hẹn năm sau. Năm nào cũng tới đúng hẹn.",
+      "m30": "Tuyệt kỹ làm chậm cả đội địch 20% trong 3 giây."
+    },
+    "lac_long_quan": {
+      "name": "Giáo Đồng Đông Sơn",
+      "flavor": "Diệt Ngư Tinh xong cắm ở bờ biển làm mốc. Năm mươi đứa con thay nhau mượn đi câu."
+    },
+    "au_co": {
+      "name": "Trượng Tiên Lên Núi",
+      "flavor": "Chống trượng lên núi cùng năm mươi con. Đứa nào đòi bế thì trượng chỉ đường cho tự đi.",
+      "m20": "Vào trận cả đội nhận khiên bằng 4% máu tối đa của Âu Cơ trong 6 giây."
+    },
+    "hang_nga": {
+      "name": "Đèn Lồng Cung Quảng",
+      "flavor": "Thắp suốt đêm không tốn dầu, ánh sáng mượn của trăng. Trăng chưa đòi."
+    },
+    "than_cong_bao": {
+      "name": "Biển Gỗ Tuyển Gấp",
+      "flavor": "Mặt trước ghi tuyển gấp, lương cao. Mặt sau ghi không hoàn phí tham gia."
+    },
+    "ong_tao": {
+      "name": "Đũa Cả Bếp Táo",
+      "flavor": "Xới cơm cho cả nhà, gõ đầu kẻ ăn vụng. Một năm chỉ dùng đúng hai việc."
+    }
+  }
+}

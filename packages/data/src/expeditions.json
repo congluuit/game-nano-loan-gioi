@@ -1,0 +1,30 @@
+{
+  "$comment": "Đi Công Tác. Bảng đơn mỗi ngày game sinh tất định (expeditionBoard). Thưởng mỗi giờ: idleMinutes phút vàng và kinh nghiệm treo máy theo ải đã qua, cộng items mỗi giờ; nhân mult của thời lượng, nhân metMult khi đủ yêu cầu phe hoặc vai. Dò bởi core-expedition (pnpm --filter @nxt/data expedition): một ngày chơi đều 3 ô x 8 giờ cho khoảng 3 giờ treo máy vàng và kinh nghiệm khi không đủ yêu cầu, 4,5 giờ khi đủ, cộng vật liệu (Đá Đột Phá khoảng 1/3 lượng treo máy rơi 24 giờ, Đá Cường Hóa, Bụi Tinh Luyện, Mảnh Vạn Năng R và SR). Mẫu nhiều tướng trả nhiều hơn mỗi giờ; đơn ngắn nhỉnh hơn mỗi giờ để thưởng người mở app thường. Vật phẩm mỗi giờ đủ lớn để đơn 2 giờ không đủ yêu cầu vẫn ra ít nhất 1. Vé Công Tác (rush.item): một vé cho một lượt đang đi về ngay và nhận thưởng luôn; chỉ bán ở Tiệm Tình Bạn, tối đa 2 vé mỗi tuần, nên nhiều nhất thêm khoảng 2 lượt 8 giờ mỗi tuần (khoảng 6 giờ treo máy quy đổi), không đổi nhịp chung.",
+  "feature": "expedition",
+  "slots": 3,
+  "slotsMonthly": 5,
+  "board": 6,
+  "heroesMax": 3,
+  "durations": [
+    { "hours": 2, "weight": 40, "mult": 1.1 },
+    { "hours": 4, "weight": 35, "mult": 1.05 },
+    { "hours": 8, "weight": 25, "mult": 1 }
+  ],
+  "metMult": 1.5,
+  "refresh": { "free": 1, "gem": [20, 40, 80] },
+  "rush": { "item": "ve_congtac" },
+  "missions": [
+    { "id": "tamquoc", "heroes": 2, "need": { "faction": "tamquoc", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "da_dotpha", "qty": 0.4 }] } },
+    { "id": "thanma", "heroes": 2, "need": { "faction": "thanma", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "da_cuonghoa", "qty": 3 }] } },
+    { "id": "luongson", "heroes": 2, "need": { "faction": "luongson", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "bui_tinhluyen", "qty": 6 }] } },
+    { "id": "giangho", "heroes": 2, "need": { "faction": "giangho", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "da_cuonghoa", "qty": 3 }] } },
+    { "id": "datviet", "heroes": 2, "need": { "faction": "datviet", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "da_dotpha", "qty": 0.4 }] } },
+    { "id": "tank", "heroes": 1, "need": { "role": "tank", "count": 1 }, "perHour": { "idleMinutes": 5, "items": [{ "item": "da_cuonghoa", "qty": 2 }] } },
+    { "id": "warrior", "heroes": 1, "need": { "role": "warrior", "count": 1 }, "perHour": { "idleMinutes": 5, "items": [{ "item": "da_dotpha", "qty": 0.25 }] } },
+    { "id": "assassin", "heroes": 1, "need": { "role": "assassin", "count": 1 }, "perHour": { "idleMinutes": 5, "items": [{ "item": "bui_tinhluyen", "qty": 4 }] } },
+    { "id": "mage", "heroes": 2, "need": { "role": "mage", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "manh_r", "qty": 1 }] } },
+    { "id": "support", "heroes": 2, "need": { "role": "support", "count": 1 }, "perHour": { "idleMinutes": 8, "items": [{ "item": "manh_r", "qty": 1 }] } },
+    { "id": "healer", "heroes": 3, "need": { "role": "healer", "count": 1 }, "perHour": { "idleMinutes": 10, "items": [{ "item": "manh_sr", "qty": 0.25 }, { "item": "da_dotpha", "qty": 0.25 }] } },
+    { "id": "control", "heroes": 3, "need": { "role": "control", "count": 2 }, "perHour": { "idleMinutes": 11, "items": [{ "item": "manh_sr", "qty": 0.3 }, { "item": "da_cuonghoa", "qty": 2 }] } }
+  ]
+}

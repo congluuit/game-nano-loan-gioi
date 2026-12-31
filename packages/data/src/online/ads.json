@@ -1,0 +1,11 @@
+{
+  "$comment": "Quảng cáo thưởng. tokenSeconds: adToken sống bao lâu kể từ lúc được thưởng. sessionSeconds: nonce sống bao lâu (SSV tới sau hạn này thì bỏ). webPerDay: lượt tự báo xong trên web mỗi ngày (không có SSV nên chặt hơn). minGapSeconds: cách nhau tối thiểu giữa hai lượt được thưởng. webMinWatchSeconds: web báo xong sớm hơn từng này giây sau khi tạo phiên thì từ chối. sessionsPerDay: trần số phiên tạo mỗi ngày (chặn spam D1). tokenWaitMs, tokenPollMs: game chờ callback SSV bao lâu, hỏi lại mỗi bao lâu.",
+  "tokenSeconds": 300,
+  "sessionSeconds": 600,
+  "webPerDay": 5,
+  "minGapSeconds": 20,
+  "webMinWatchSeconds": 5,
+  "sessionsPerDay": 40,
+  "tokenWaitMs": 8000,
+  "tokenPollMs": 1000
+}

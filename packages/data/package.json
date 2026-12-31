@@ -1,0 +1,48 @@
+{
+  "name": "@nxt/data",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./party-quiz": "./server/party-quiz.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "arena": "node scripts/run.mjs scripts/arena.ts",
+    "arena:tune": "node scripts/run.mjs scripts/arena-tune.ts",
+    "arena:seats": "node scripts/run.mjs scripts/arena-seats.ts",
+    "artifact": "node scripts/run.mjs scripts/artifact.ts",
+    "balance": "node scripts/run.mjs scripts/balance.ts",
+    "balance:test": "vitest run test/balance.test.ts --reporter=verbose",
+    "boss": "node scripts/run.mjs scripts/boss.ts",
+    "boss:tune": "node scripts/run.mjs scripts/boss-tune.ts",
+    "campaign": "node scripts/run.mjs scripts/campaign.ts",
+    "campaign:tune": "node scripts/run.mjs scripts/campaign-tune.ts",
+    "codehash": "node scripts/run.mjs scripts/codehash.ts",
+    "dungeon": "node scripts/run.mjs scripts/dungeon-probe.ts",
+    "duel": "node scripts/run.mjs scripts/duel.ts",
+    "elite": "node scripts/run.mjs scripts/elite.ts",
+    "expedition": "node scripts/run.mjs scripts/expedition.ts",
+    "elite:tune": "node scripts/run.mjs scripts/elite-tune.ts",
+    "gate": "node scripts/run.mjs scripts/gate.ts",
+    "gate:tune": "node scripts/run.mjs scripts/gate-tune.ts",
+    "market": "node scripts/run.mjs scripts/market.ts",
+    "maze:tune": "node scripts/run.mjs scripts/maze-tune.ts",
+    "dungeon:tune": "node scripts/run.mjs scripts/dungeon-tune.ts",
+    "puzzle": "node scripts/run.mjs scripts/puzzle.ts",
+    "puzzle:scan": "node scripts/run.mjs scripts/puzzle-scan.ts",
+    "tower": "node scripts/run.mjs scripts/tower.ts",
+    "tower:tune": "node scripts/run.mjs scripts/tower-tune.ts",
+    "transcend": "node scripts/run.mjs scripts/transcend.ts",
+    "weapon": "node scripts/run.mjs scripts/weapon.ts"
+  },
+  "dependencies": {
+    "@nxt/sim": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^5.0.5"
+  }
+}

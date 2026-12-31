@@ -1,0 +1,172 @@
+{
+ "id": "mai_an_tiem",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    56.47,
+    16.98
+   ],
+   "pos": [
+    -60.93,
+    -143.16
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    42.17,
+    17.22
+   ],
+   "pos": [
+    45.72,
+    -145.2
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    121.89,
+    182.34
+   ],
+   "pos": [
+    14.71,
+    -153.29
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    50.67,
+    19.04
+   ],
+   "pos": [
+    -91.66,
+    -142.29
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    34.24,
+    4.54
+   ],
+   "pos": [
+    -18.71,
+    63.3
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    106.63,
+    161.32
+   ],
+   "pos": [
+    -11.29,
+    -145.39
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    21.52,
+    17.46
+   ],
+   "pos": [
+    59.21,
+    -143.87
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontCap",
+   "parent": "frontArm",
+   "frame": "frontCap",
+   "pivot": [
+    16.41,
+    6.1
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    15.73,
+    29.47
+   ],
+   "pos": [
+    22.04,
+    84.7
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    16.24,
+    204.05
+   ],
+   "pos": [
+    54.46,
+    -5.45
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontCap",
+  "torso",
+  "frontArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

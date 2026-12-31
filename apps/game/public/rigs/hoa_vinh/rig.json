@@ -1,0 +1,191 @@
+{
+ "id": "hoa_vinh",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    54.04,
+    15.36
+   ],
+   "pos": [
+    -51.47,
+    -131.03
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    38.97,
+    14.95
+   ],
+   "pos": [
+    54.51,
+    -128.06
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    91.32,
+    179.2
+   ],
+   "pos": [
+    17.34,
+    -138.91
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    52.64,
+    18.63
+   ],
+   "pos": [
+    -87.67,
+    -143.69
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    33.48,
+    0.96
+   ],
+   "pos": [
+    -21.41,
+    61.72
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    89.22,
+    166.02
+   ],
+   "pos": [
+    -21.25,
+    -155.06
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    0.84,
+    -12.19
+   ],
+   "pos": [
+    38.45,
+    -141.85
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontCap",
+   "parent": "frontArm",
+   "frame": "frontCap",
+   "pivot": [
+    18.29,
+    8.64
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    21.07,
+    25.87
+   ],
+   "pos": [
+    36.0,
+    80.28
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    33.33,
+    225.06
+   ],
+   "pos": [
+    69.68,
+    6.64
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontCap",
+  "torso",
+  "backFore",
+  "head",
+  "frontArm",
+  "weapon",
+  "frontFore"
+ ],
+ "bow": {
+  "top": [
+   6.76,
+   21.96
+  ],
+  "bottom": [
+   6.76,
+   367.66
+  ],
+  "draw": 145,
+  "width": 6,
+  "color": "#2a2420",
+  "core": "#968d80",
+  "arrow": {
+   "shaft": "#8a6a44",
+   "head": "#8e9399",
+   "fletch": "#d9cfb4"
+  }
+ }
+}

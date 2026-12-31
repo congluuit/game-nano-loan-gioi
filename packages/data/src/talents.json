@@ -1,0 +1,109 @@
+{
+  "$comment": "Thiên Phú (quy ước ở talents.ts, chữ ở text/talents.vi.json bởi). Cấp mở 200: trần cấp cao nhất là 220 (10 sao), đột phá mỗi 20 cấp nên mốc đột phá cuối là 200 (đột phá ở 200 đưa lên 201); chỉ SSR, UR tới được (R trần 100, SR trần 160). Điểm: pointsPerBreak 5 khi qua mốc đột phá 200, pointsPerLevel 1 mỗi cấp trên 200: cấp 201 có 6 điểm, cấp 220 có 25 (tối đa). Mỗi nhánh 5 tầng giá 2, 3, 4, 6, 9 (24 điểm): đầy một nhánh cần cấp 219, tức gần trần, việc của người chơi lâu năm; cả cây 72 điểm nên phải chọn: đầy một nhánh (thừa 1 điểm) hay chia đều (tầng 1 tới 3 của hai nhánh, tầng 1 tới 2 nhánh còn lại, 23 điểm). Nhóm vai (roles): đỡ đòn do_don; chiến binh và sát thủ can_chien; pháp sư phap_su; hỗ trợ, hồi máu, khống chế hau_phuong. Tầng 1, 2, 4 là chỉ số (Bonus), tầng 3 và 5 là nội tại sim có sẵn, tầng 5 mạnh nhất; không dùng nội tại chỉ số tĩnh (selfStat, allyStat, rowBonus, withAlly): trước sim chỉ đọc chúng từ nội tại của chính tướng, nay đọc cả từ UnitInput.passives nhưng chỉ số Thiên Phú vẫn để ở Bonus cho gọn. Cân bằng (test/talents-lib.ts, bảng: node scripts/run.mjs test/talents-lib.ts 32): tướng cấp 220, 10 sao, thức tỉnh, đồ bậc 8 Truyền Thuyết +12, một tướng mang Thiên Phú đánh soi gương đội y hệt không Thiên Phú; ngưỡng là chênh máu tốt nhất khi đặt một lượng lực chiến bằng 10% lực chiến tướng đó vào một tướng trong đội hay chia cả đội. Ở cuối game Thủ chặn khoảng 95% sát thương nên trận soi gương nào cũng hết 90 giây, còn hồi máu và khiên theo máu tối đa bỏ qua Thủ nên rất đắt: bản nháp hồi cả đội 5% mỗi 10 giây chênh +40, khiên cả đội +18, khiêu khích 3 địch đầu trận +7,5, gỡ trạng thái xấu cả đội mỗi 15 giây +7 (ngưỡng chỉ 6 tới 10). Vì vậy nhánh trụ dùng giảm sát thương nhận (status reduce) thay khiên, hồi máu ít và thưa. Bảng 32 hạt giống, chênh lớn nhất trên ngưỡng, tính từ nền không Thiên Phú: đỡ đòn Sơn Tinh ngưỡng +7,8, Gánh Team đầy +6,3 (0,77); chiến binh Lữ Bố ngưỡng +9,4, Mặt Dày đầy +6,6 (0,70); sát thủ Tào Tháo ngưỡng +9,6, Chém Gió Thành Bão đầy +8,2 (0,83); pháp sư Chu Du ngưỡng +10,0, chia đều +9,6 (0,95); hỗ trợ Gia Cát Lượng ngưỡng +10,2, Y Tế Phường đầy và chia đều +9,7 tới +9,8 (0,94); khống chế Tư Mã Ý ngưỡng +6,1, Y Tế Phường và Phá Đám đầy +5,6 (0,93); hồi máu Ni Cô Nga Mi không đo được (đội có nó soi gương không mất máu, mọi mốc quanh 0). Chỉ số Thiên Phú riêng cộng lực chiến tướng 1,5 tới 6,2%.",
+  "unlockLevel": 200,
+  "pointsPerLevel": 1,
+  "pointsPerBreak": 5,
+  "roles": { "tank": "do_don", "warrior": "can_chien", "assassin": "can_chien", "mage": "phap_su", "support": "hau_phuong", "healer": "hau_phuong", "control": "hau_phuong" },
+  "trees": {
+    "do_don": {
+      "branches": [
+        { "id": "be_tong", "nodes": [
+          { "id": "be_tong_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.08 }] },
+          { "id": "be_tong_2", "cost": 3, "requires": ["be_tong_1"], "bonus": [{ "stat": "def", "value": 0.08 }] },
+          { "id": "be_tong_3", "cost": 4, "requires": ["be_tong_2"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "shield", "target": "self", "pctMaxHp": 0.12, "seconds": 8 }] }] },
+          { "id": "be_tong_4", "cost": 6, "requires": ["be_tong_3"], "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "def", "value": 0.06 }] },
+          { "id": "be_tong_5", "cost": 9, "requires": ["be_tong_4"], "passives": [{ "kind": "lowHp", "below": 0.5, "effects": [{ "kind": "heal", "target": "self", "mult": 0, "pctMaxHp": 0.2 }, { "kind": "status", "target": "self", "status": "reduce", "value": 0.3, "seconds": 6 }, { "kind": "taunt", "target": "nearest3", "seconds": 2 }] }] }
+        ] },
+        { "id": "phan_don", "nodes": [
+          { "id": "phan_don_1", "cost": 2, "bonus": [{ "stat": "atk", "value": 0.08 }] },
+          { "id": "phan_don_2", "cost": 3, "requires": ["phan_don_1"], "bonus": [{ "stat": "def", "value": 0.08 }] },
+          { "id": "phan_don_3", "cost": 4, "requires": ["phan_don_2"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "status", "target": "self", "status": "reflect", "value": 0.15, "seconds": 10 }] }] },
+          { "id": "phan_don_4", "cost": 6, "requires": ["phan_don_3"], "bonus": [{ "stat": "atk", "value": 0.06 }, { "stat": "hp", "value": 0.06 }] },
+          { "id": "phan_don_5", "cost": 9, "requires": ["phan_don_4"], "passives": [{ "kind": "everyNSeconds", "seconds": 8, "effects": [{ "kind": "status", "target": "self", "status": "reflect", "value": 0.25, "seconds": 4 }, { "kind": "damage", "target": "nearest3", "mult": 0.6 }] }] }
+        ] },
+        { "id": "ganh_team", "nodes": [
+          { "id": "ganh_team_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.08 }] },
+          { "id": "ganh_team_2", "cost": 3, "requires": ["ganh_team_1"], "bonus": [{ "stat": "rageGain", "value": 0.08 }] },
+          { "id": "ganh_team_3", "cost": 4, "requires": ["ganh_team_2"], "passives": [{ "kind": "everyNSeconds", "seconds": 15, "effects": [{ "kind": "status", "target": "lowestHpAlly", "status": "reduce", "value": 0.2, "seconds": 4 }] }] },
+          { "id": "ganh_team_4", "cost": 6, "requires": ["ganh_team_3"], "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "def", "value": 0.06 }] },
+          { "id": "ganh_team_5", "cost": 9, "requires": ["ganh_team_4"], "passives": [{ "kind": "everyNSeconds", "seconds": 12, "effects": [{ "kind": "status", "target": "allAllies", "status": "reduce", "value": 0.12, "seconds": 4 }] }] }
+        ] }
+      ]
+    },
+    "can_chien": {
+      "branches": [
+        { "id": "cuong_dao", "nodes": [
+          { "id": "cuong_dao_1", "cost": 2, "bonus": [{ "stat": "atk", "value": 0.08 }] },
+          { "id": "cuong_dao_2", "cost": 3, "requires": ["cuong_dao_1"], "bonus": [{ "stat": "crit", "value": 0.04 }] },
+          { "id": "cuong_dao_3", "cost": 4, "requires": ["cuong_dao_2"], "passives": [{ "kind": "critDamage", "value": 0.1 }] },
+          { "id": "cuong_dao_4", "cost": 6, "requires": ["cuong_dao_3"], "bonus": [{ "stat": "atk", "value": 0.06 }, { "stat": "crit", "value": 0.03 }] },
+          { "id": "cuong_dao_5", "cost": 9, "requires": ["cuong_dao_4"], "passives": [{ "kind": "onHit", "every": 6, "effects": [{ "kind": "damage", "target": "front", "mult": 0.5, "missingHpBonus": 1 }] }] }
+        ] },
+        { "id": "mat_day", "nodes": [
+          { "id": "mat_day_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.08 }] },
+          { "id": "mat_day_2", "cost": 3, "requires": ["mat_day_1"], "bonus": [{ "stat": "def", "value": 0.08 }] },
+          { "id": "mat_day_3", "cost": 4, "requires": ["mat_day_2"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "lifesteal", "target": "self", "pct": 0.1, "seconds": 12 }] }] },
+          { "id": "mat_day_4", "cost": 6, "requires": ["mat_day_3"], "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "atk", "value": 0.04 }] },
+          { "id": "mat_day_5", "cost": 9, "requires": ["mat_day_4"], "passives": [{ "kind": "lowHp", "below": 0.3, "effects": [{ "kind": "heal", "target": "self", "mult": 0, "pctMaxHp": 0.2 }, { "kind": "status", "target": "self", "status": "immune", "seconds": 1.5 }] }] }
+        ] },
+        { "id": "nong_mau", "nodes": [
+          { "id": "nong_mau_1", "cost": 2, "bonus": [{ "stat": "spd", "value": 0.04 }] },
+          { "id": "nong_mau_2", "cost": 3, "requires": ["nong_mau_1"], "bonus": [{ "stat": "rageGain", "value": 0.08 }] },
+          { "id": "nong_mau_3", "cost": 4, "requires": ["nong_mau_2"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "self", "value": 25 }] }] },
+          { "id": "nong_mau_4", "cost": 6, "requires": ["nong_mau_3"], "bonus": [{ "stat": "atk", "value": 0.05 }, { "stat": "rageGain", "value": 0.06 }] },
+          { "id": "nong_mau_5", "cost": 9, "requires": ["nong_mau_4"], "passives": [{ "kind": "extraAttack", "chance": 0.15 }] }
+        ] }
+      ]
+    },
+    "phap_su": {
+      "branches": [
+        { "id": "mot_phim", "nodes": [
+          { "id": "mot_phim_1", "cost": 2, "bonus": [{ "stat": "atk", "value": 0.08 }] },
+          { "id": "mot_phim_2", "cost": 3, "requires": ["mot_phim_1"], "bonus": [{ "stat": "crit", "value": 0.04 }] },
+          { "id": "mot_phim_3", "cost": 4, "requires": ["mot_phim_2"], "passives": [{ "kind": "firstUltBonus", "mult": 1.3 }] },
+          { "id": "mot_phim_4", "cost": 6, "requires": ["mot_phim_3"], "bonus": [{ "stat": "atk", "value": 0.06 }] },
+          { "id": "mot_phim_5", "cost": 9, "requires": ["mot_phim_4"], "passives": [{ "kind": "skillMod", "skill": "ultimate", "mult": 1.2 }] }
+        ] },
+        { "id": "biet_chay", "nodes": [
+          { "id": "biet_chay_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.1 }] },
+          { "id": "biet_chay_2", "cost": 3, "requires": ["biet_chay_1"], "bonus": [{ "stat": "def", "value": 0.1 }] },
+          { "id": "biet_chay_3", "cost": 4, "requires": ["biet_chay_2"], "bonus": [{ "stat": "dodge", "value": 0.04 }] },
+          { "id": "biet_chay_4", "cost": 6, "requires": ["biet_chay_3"], "bonus": [{ "stat": "hp", "value": 0.08 }, { "stat": "atk", "value": 0.04 }] },
+          { "id": "biet_chay_5", "cost": 9, "requires": ["biet_chay_4"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "shield", "target": "self", "pctMaxHp": 0.08, "seconds": 6 }] }, { "kind": "lowHp", "below": 0.3, "effects": [{ "kind": "status", "target": "self", "status": "stealth", "seconds": 2 }] }] }
+        ] },
+        { "id": "sac_nhanh", "nodes": [
+          { "id": "sac_nhanh_1", "cost": 2, "bonus": [{ "stat": "rageGain", "value": 0.08 }] },
+          { "id": "sac_nhanh_2", "cost": 3, "requires": ["sac_nhanh_1"], "bonus": [{ "stat": "spd", "value": 0.04 }] },
+          { "id": "sac_nhanh_3", "cost": 4, "requires": ["sac_nhanh_2"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "self", "value": 25 }] }] },
+          { "id": "sac_nhanh_4", "cost": 6, "requires": ["sac_nhanh_3"], "bonus": [{ "stat": "rageGain", "value": 0.06 }, { "stat": "atk", "value": 0.04 }] },
+          { "id": "sac_nhanh_5", "cost": 9, "requires": ["sac_nhanh_4"], "passives": [{ "kind": "everyNSeconds", "seconds": 10, "effects": [{ "kind": "rage", "target": "self", "value": 30 }] }] }
+        ] }
+      ]
+    },
+    "hau_phuong": {
+      "branches": [
+        { "id": "co_vu", "nodes": [
+          { "id": "co_vu_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.06 }] },
+          { "id": "co_vu_2", "cost": 3, "requires": ["co_vu_1"], "bonus": [{ "stat": "rageGain", "value": 0.08 }] },
+          { "id": "co_vu_3", "cost": 4, "requires": ["co_vu_2"], "passives": [{ "kind": "everyNSeconds", "seconds": 15, "effects": [{ "kind": "buff", "target": "allAllies", "stat": "atk", "value": 0.05, "turns": 2 }] }] },
+          { "id": "co_vu_4", "cost": 6, "requires": ["co_vu_3"], "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "def", "value": 0.06 }] },
+          { "id": "co_vu_5", "cost": 9, "requires": ["co_vu_4"], "passives": [{ "kind": "battleStart", "effects": [{ "kind": "rage", "target": "allAllies", "value": 15 }, { "kind": "buff", "target": "allAllies", "stat": "atk", "value": 0.1, "turns": 3 }] }] }
+        ] },
+        { "id": "y_te", "nodes": [
+          { "id": "y_te_1", "cost": 2, "bonus": [{ "stat": "hp", "value": 0.06 }] },
+          { "id": "y_te_2", "cost": 3, "requires": ["y_te_1"], "bonus": [{ "stat": "def", "value": 0.06 }] },
+          { "id": "y_te_3", "cost": 4, "requires": ["y_te_2"], "passives": [{ "kind": "everyNSeconds", "seconds": 20, "effects": [{ "kind": "heal", "target": "lowestHpAlly", "mult": 0, "pctMaxHp": 0.02 }] }] },
+          { "id": "y_te_4", "cost": 6, "requires": ["y_te_3"], "bonus": [{ "stat": "hp", "value": 0.05 }, { "stat": "atk", "value": 0.05 }] },
+          { "id": "y_te_5", "cost": 9, "requires": ["y_te_4"], "passives": [{ "kind": "everyNSeconds", "seconds": 20, "effects": [{ "kind": "dispel", "target": "lowestHpAlly", "what": "debuff", "count": 1 }, { "kind": "status", "target": "allAllies", "status": "reduce", "value": 0.1, "seconds": 3 }] }] }
+        ] },
+        { "id": "pha_dam", "nodes": [
+          { "id": "pha_dam_1", "cost": 2, "bonus": [{ "stat": "atk", "value": 0.06 }] },
+          { "id": "pha_dam_2", "cost": 3, "requires": ["pha_dam_1"], "bonus": [{ "stat": "spd", "value": 0.04 }] },
+          { "id": "pha_dam_3", "cost": 4, "requires": ["pha_dam_2"], "passives": [{ "kind": "vsControlled", "value": 0.1 }] },
+          { "id": "pha_dam_4", "cost": 6, "requires": ["pha_dam_3"], "bonus": [{ "stat": "atk", "value": 0.05 }, { "stat": "crit", "value": 0.03 }] },
+          { "id": "pha_dam_5", "cost": 9, "requires": ["pha_dam_4"], "passives": [{ "kind": "everyNSeconds", "seconds": 10, "effects": [{ "kind": "slow", "target": "nearest3", "pct": 0.25, "seconds": 2 }, { "kind": "rageDrain", "target": "random1", "value": 15 }] }] }
+        ] }
+      ]
+    }
+  }
+}

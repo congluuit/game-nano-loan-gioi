@@ -1,0 +1,221 @@
+/* Hiệu ứng cường hóa thành công (EnhanceFx.tsx). Phủ lên khung tương đối của thẻ món.
+   Chỉ animate transform và opacity cho mượt trên điện thoại. Thời gian khớp ENHANCE_FX_MS: cấp thường 0,52 giây,
+   mốc 0,92 giây, giảm chuyển động 0,36 giây. Màu qua --enh-c, --enh-c2 (EnhanceFx đặt theo mốc). */
+
+.enh-fx {
+  --enh-c: #e6d39c;
+  --enh-c2: var(--color-gold);
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  container-type: size;
+  contain: layout style;
+}
+.enh-fx > * { position: absolute; will-change: transform, opacity; }
+
+/* Lóe nền: cấp thường là quầng màu, mốc là chớp trắng rồi quầng màu. */
+.enh-flash {
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--enh-c) 70%, transparent) 0%, transparent 70%);
+  opacity: 0;
+  animation: enh-flash 0.36s ease-out forwards;
+}
+.enh-big .enh-flash {
+  background:
+    radial-gradient(circle at 50% 50%, #f2f7f0 0%, color-mix(in srgb, #f2f7f0 55%, transparent) 35%, transparent 75%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--enh-c) 80%, transparent) 0%, transparent 80%);
+  animation: enh-flash-big 0.5s ease-out forwards;
+}
+
+/* Viền thẻ sáng lên rồi tỏa ra. */
+.enh-rim {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px var(--enh-c), 0 0 8px 1px var(--enh-c);
+  opacity: 0;
+  animation: enh-rim 0.46s ease-out forwards;
+}
+.enh-big .enh-rim { box-shadow: inset 0 0 0 4px var(--enh-c), 0 0 12px 3px var(--enh-c), 0 0 3px 1px #f2f7f0; animation-duration: 0.8s; }
+
+/* Vòng sóng xung kích từ tâm. */
+.enh-ring {
+  left: 50%;
+  top: 50%;
+  width: 70cqmin;
+  height: 70cqmin;
+  margin: -35cqmin 0 0 -35cqmin;
+  border-radius: 50%;
+  border: 3px solid var(--enh-c);
+  box-shadow: 0 0 6px var(--enh-c), inset 0 0 5px var(--enh-c);
+  opacity: 0;
+  animation: enh-ring 0.44s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.enh-big .enh-ring { border-width: 5px; animation-duration: 0.62s; }
+.enh-big .enh-ring-2 { border-color: var(--enh-c2); border-width: 3px; animation-delay: 0.12s; }
+
+/* Tia sáng xoay (chỉ mốc): quạt màu cắt bằng mặt nạ tròn, tràn ra ngoài thẻ. */
+.enh-rays {
+  left: 50%;
+  top: 50%;
+  width: 240cqmin;
+  height: 240cqmin;
+  margin: -120cqmin 0 0 -120cqmin;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--enh-c) 80%, #f2f7f0) 0deg 5deg, transparent 5deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, #000 8%, rgba(0, 0, 0, 0.6) 30%, transparent 62%);
+  mask: radial-gradient(circle, #000 8%, rgba(0, 0, 0, 0.6) 30%, transparent 62%);
+  opacity: 0;
+  animation: enh-rays 0.86s ease-out forwards;
+}
+
+/* Vệt sáng quét chéo qua mặt thẻ (bị cắt trong khung thẻ). */
+.enh-sweep {
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  will-change: auto;
+}
+.enh-sweep::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(242, 247, 240, 0.6) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  animation: enh-sweep 0.4s ease-in-out 0.04s forwards;
+}
+.enh-big .enh-sweep::before { animation-duration: 0.5s; animation-delay: 0.1s; }
+
+/* Tia lửa: que mảnh từ tâm bay ra theo góc --a, xa --d, cỡ --w. */
+.enh-spark {
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 3.5cqmin + 2px);
+  height: calc(var(--w) * 13cqmin + 4px);
+  margin-left: calc(var(--w) * -1.75cqmin - 1px);
+  border-radius: 999px;
+  background: linear-gradient(0deg, transparent 0%, var(--enh-c) 45%, #f2f7f0 100%);
+  transform-origin: 50% 0;
+  opacity: 0;
+  animation: enh-spark 0.42s cubic-bezier(0.15, 0.8, 0.35, 1) var(--t) forwards;
+}
+.enh-big .enh-spark { animation-duration: 0.66s; --far: 1.35; }
+
+/* Chữ +N: font game đậm, viền nâu mực kiểu nhãn dán, bóng cứng. */
+.enh-num {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: auto;
+}
+.enh-num > span {
+  position: relative;
+  display: block;
+  font-family: var(--font-display, "Baloo 2", system-ui, sans-serif);
+  font-weight: 800;
+  line-height: 1;
+  font-size: 28cqmin;
+  letter-spacing: -0.02em;
+  /* Lớp dưới là viền nâu mực dày; lớp trên (::after) là chữ tô gradient, vì background-clip: text bị viền đè mất màu. */
+  color: var(--color-outline);
+  -webkit-text-stroke: 0.18em var(--color-outline);
+  filter: drop-shadow(0 0.07em 0 var(--color-outline));
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: enh-num 0.52s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+.enh-num > span::after {
+  content: attr(data-t);
+  position: absolute;
+  inset: 0;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(180deg, #f8fbf6 0%, #f2f7f0 32%, var(--enh-c) 64%, var(--enh-c2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.enh-big .enh-num > span {
+  font-size: 44cqmin;
+  filter: drop-shadow(0 0.06em 0 var(--color-outline)) drop-shadow(0 0 0.1em var(--enh-c));
+  animation: enh-num-big 0.92s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes enh-flash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes enh-flash-big {
+  0% { opacity: 0; transform: scale(0.8); }
+  12% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@keyframes enh-rim {
+  0% { opacity: 0; transform: scale(0.98); }
+  20% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+@keyframes enh-ring {
+  0% { opacity: 1; transform: scale(0.15); }
+  70% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes enh-rays {
+  0% { opacity: 0; transform: rotate(0deg) scale(0.25); }
+  18% { opacity: 1; transform: rotate(12deg) scale(0.9); }
+  65% { opacity: 0.8; }
+  100% { opacity: 0; transform: rotate(48deg) scale(1.1); }
+}
+@keyframes enh-sweep {
+  to { transform: translateX(300%) skewX(-12deg); }
+}
+@keyframes enh-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(8cqmin) scaleY(0.3); }
+  40% { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--d) * var(--far, 1) * 32cqmin)) scaleY(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * var(--far, 1) * 52cqmin)) scaleY(0.2); }
+}
+@keyframes enh-num {
+  0% { opacity: 0; transform: translateY(10%) scale(0.5); }
+  30% { opacity: 1; transform: translateY(-4%) scale(1.15); }
+  55% { opacity: 1; transform: translateY(-10%) scale(1); }
+  100% { opacity: 0; transform: translateY(-38%) scale(0.95); }
+}
+@keyframes enh-num-big {
+  0% { opacity: 0; transform: scale(2.6) rotate(-6deg); }
+  14% { opacity: 1; transform: scale(0.88) rotate(2deg); }
+  24% { transform: scale(1.1) rotate(-1deg); }
+  34% { transform: scale(1) rotate(0deg); }
+  78% { opacity: 1; transform: translateY(-4%) scale(1.02); }
+  100% { opacity: 0; transform: translateY(-16%) scale(1.06); }
+}
+
+/* Giảm chuyển động: chỉ lóe nhẹ và chữ hiện rồi tắt, không bay, không xoay, không quét. */
+.enh-reduced .enh-rays,
+.enh-reduced .enh-ring,
+.enh-reduced .enh-sweep,
+.enh-reduced .enh-spark { display: none; }
+.enh-reduced .enh-flash,
+.enh-reduced.enh-big .enh-flash { animation: enh-fade 0.36s ease-out forwards; }
+.enh-reduced .enh-rim,
+.enh-reduced.enh-big .enh-rim { animation: enh-fade 0.36s ease-out forwards; }
+.enh-reduced .enh-num > span,
+.enh-reduced.enh-big .enh-num > span { animation: enh-fade 0.36s ease-out forwards; }
+@keyframes enh-fade {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enh-rays, .enh-ring, .enh-sweep, .enh-spark { display: none; }
+  .enh-flash, .enh-rim, .enh-num > span { animation: enh-fade 0.36s ease-out forwards !important; }
+}
+
+/* Màn lễ cấp mốc: ô món giữa màn lễ, nghiêng nhẹ như đặt trên giấy. */
+.enh-cer-icon { transform: rotate(-3deg); filter: drop-shadow(0 4px 0 rgba(11, 17, 16, 0.55)); }

@@ -1,0 +1,15 @@
+{
+  "$comment": "Câu giới thiệu Banner Tuần theo UR nổi bật. Khóa là id tướng UR, tối đa 72 ký tự.",
+  "weeks": {
+    "dat_ky": "Đát Kỷ lên sóng tuần này. Khương Tử Nha đã báo cáo, nàng vẫn lên.",
+    "quan_vu": "Quan Vũ qua năm ải về banner. Ải thứ sáu là ví của bạn.",
+    "lac_long_quan": "Lạc Long Quân về đội. Nhóm chat trăm con đang hỏi bố đi đâu.",
+    "kiem_thanh_ve_huu": "Kiếm Thánh Về Hưu đi làm lại. Sổ lương hưu vẫn chưa tìm thấy.",
+    "lu_tuan_nghia": "Lư Tuấn Nghĩa nhận việc. Ghế trại chủ thì xin từ chối lần nữa.",
+    "ton_ngo_khong": "Tôn Ngộ Không xuống trần. Vòng kim cô không áp dụng cho tỷ lệ.",
+    "tao_thao": "Tào Tháo tới. Vừa nhắc tên trong nhóm chat là đã thấy online.",
+    "au_co": "Âu Cơ xuống núi tuần này. Họp phụ huynh dời sang tuần sau.",
+    "giao_chu_livestream": "Giáo Chủ lên live tuần này. Quay một lượt coi như thả một tim.",
+    "lam_xung": "Lâm Xung nhận việc mới. Sếp cũ đọc được tin này xin đừng nhắn."
+  }
+}

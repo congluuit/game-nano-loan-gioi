@@ -1,0 +1,577 @@
+{
+  "$comment": "Danh mục mọi trang test của apps/game. Trang admin (apps/admin, tab Công cụ test) đọc thẳng file này. Thêm trang .html mới trong apps/game thì phải thêm một mục ở đây, registry.test.ts sẽ fail nếu thiếu. path là đường dẫn trên server dev của game (pnpm --filter @nxt/game dev, cổng 5190); file là đường dẫn file tính từ apps/game. params: tham số URL trang đọc (key, value mẫu, values gợi ý, desc). presets: lối tắt có sẵn tham số. buildPaths: trang có trên bản build production (người chơi chỉ vào được các trang này). labBuildPaths: trang lab build kèm (LAB_PAGES của vite.config.ts) chỉ khi build mode khác production hoặc có VITE_LABS=1 (bản staging), production không có.",
+  "defaultServer": "http://localhost:5190",
+  "buildPaths": ["/"],
+  "labBuildPaths": ["/minigame.html", "/summon.html", "/vfx.html"],
+  "groups": [
+    { "id": "game", "name": "Mở game" },
+    { "id": "battle", "name": "Trận và hiệu ứng" },
+    { "id": "ui", "name": "Giao diện" },
+    { "id": "dev", "name": "Công cụ dev" },
+    { "id": "media", "name": "Âm thanh, clip, quảng cáo" },
+    { "id": "story", "name": "Kịch bản" }
+  ],
+  "labs": [
+    {
+      "id": "game",
+      "name": "Game",
+      "group": "game",
+      "file": "index.html",
+      "path": "/",
+      "desc": "Game đầy đủ như người chơi thấy; các cờ dưới đây chỉ có tác dụng ở bản dev (vite dev), trừ skip và debug.",
+      "params": [
+        { "key": "skip", "value": "title", "desc": "Bỏ màn chào, vào thẳng Nhà (store.ts)." },
+        { "key": "api", "value": "http://localhost:8787", "values": ["http://localhost:8787", "https://nxt-api-staging.example.workers.dev", ""], "desc": "Nối server API (net/api.ts, chỉ bản dev); nhớ trong sessionStorage nxt-api cho tới khi đóng tab, api= rỗng là về offline." },
+        { "key": "dev", "value": "1", "desc": "Mở sẵn panel dev (cấp item, nhảy giờ, mở ải, sửa save) khi vào game; cũng mở được bằng chạm 5 lần vào ô vàng." },
+        { "key": "debug", "value": "1", "desc": "HUD hiệu năng trong màn trận: FPS, p95, draw call, độ phân giải, heap (battle/perf.ts); window.__nxtPerf cho công cụ đo." },
+        { "key": "director", "value": "1", "desc": "Bật camera đạo diễn ở mọi trận, không chỉ ở Rạp (BattleScreen.tsx)." },
+        { "key": "mockboards", "value": "1", "desc": "Bảng xếp hạng, Đấu trường thật, Boss thế giới dùng dữ liệu giả, không gọi server (net/boards.ts). Thua ải hiện thêm ba đội qua ải nhiều nhất giả (net/stageTeams.ts)." },
+        { "key": "mockguild", "value": "1", "values": ["1", "0"], "desc": "Bang dùng dữ liệu giả (net/guild.ts); nhớ trong sessionStorage, mockguild=0 tắt." },
+        { "key": "mockparty", "value": "fast", "values": ["1", "fast", "lobby", "idle", "short", "offline", "0"], "desc": "Liên Hoan Bang chạy phòng giả tại máy với bảy khách ảo (net/guildparty.ts), không cần tới Chủ Nhật; fast là nhanh gấp năm; nhớ trong sessionStorage, 0 tắt. Vào từ khối Liên Hoan Bang ở màn Bang." },
+        { "key": "partydev", "value": "1", "desc": "Đang ở bang thật trên worker local thì mở màn Liên Hoan Bang là xin server mở ngay một buổi thử có năm khách thử (cần chạy qua server local). Thư thưởng của buổi thử vẫn gửi vào tài khoản đang chơi." },
+        { "key": "mockrole", "value": "leader", "values": ["leader", "member", "none"], "desc": "Đi kèm mockguild: vai trong bang giả (none là chưa vào bang)." },
+        { "key": "guildtab", "value": "chat", "values": ["hall", "members", "chat", "boss", "shop", "shards"], "desc": "Tab mở đầu của màn Bang (GuildHall.tsx), để chụp màn." },
+        { "key": "mockfriends", "value": "1", "values": ["1", "0"], "desc": "Bạn bè dùng bạn giả mock: (net/friends.ts) cả khi nối server; nhớ trong sessionStorage, mockfriends=0 tắt. Offline luôn dùng bạn giả." },
+        { "key": "mockugc", "value": "1", "values": ["1", "0"], "desc": "Ra Đề dùng đề giả (net/ugc.ts), trận giải chạy ở máy; nhớ trong sessionStorage, mockugc=0 tắt. Cần qua ải 200." },
+        { "key": "mockmarket", "value": "1", "values": ["1", "0"], "desc": "Chợ Phiên có hàng xóm giả (net/market.ts), giao kiện và giành chạy ở máy; nhớ trong sessionStorage, mockmarket=0 tắt. Cần qua ải 130." },
+        { "key": "friendstab", "value": "list", "values": ["list", "invites", "find", "suggest", "referral"], "desc": "Tab mở đầu của màn Bạn bè (screens/Friends.tsx), để chụp màn." },
+        { "key": "ref", "value": "NX7K2M", "desc": "Mã giới thiệu từ link mời (net/referral.ts), giữ trong localStorage nxt-ref; lời nhắc hiện ở màn Nhà khi còn trong 7 ngày đầu và có mạng hoặc mockfriends=1." },
+        { "key": "mockchat", "value": "1", "values": ["1", "mute", "0"], "desc": "Chat thế giới và chat riêng dùng dữ liệu giả (net/chat.ts), không gọi server; mute là thử bị cấm chat; nhớ trong sessionStorage, mockchat=0 tắt." },
+        { "key": "chattab", "value": "world", "values": ["world", "recruit", "system", "dm"], "desc": "Tab mở đầu của màn Chat (screens/Chat.tsx), để chụp màn." },
+        { "key": "mockwar", "value": "battle", "values": ["register", "registered", "matching", "battle", "result", "lose", "rest", "0"], "desc": "Bang chiến dùng chiến trường giả theo giai đoạn (net/guildwar.ts), không gọi server; matching là đã qua giờ ghi danh, máy chủ đang ghép cặp; battle đánh giả cập nhật sao; nhớ trong sessionStorage, mockwar=0 tắt. Vào từ nút Bang chiến ở màn Bang (kèm mockguild=1 khi offline), cần qua ải 80." },
+        { "key": "mockmulti", "value": "1", "values": ["1"], "desc": "Đi kèm mockwar=battle: vòng cuối mùa giả, mỗi ô ba đội và luật sao theo tỉ số (net/guildwar.ts). Đánh vẫn là đánh giả một lần. Đấu trường ba đội thử bằng nút Hạng 30 trong panel dev." },
+        { "key": "mocksummit", "value": "knockout", "values": ["locked", "groups", "knockout", "final", "done", "0"], "desc": "Giải Đỉnh Cao dùng giải giả theo giai đoạn (net/summit.ts), không gọi server: nhánh đủ 64 người, dự đoán giả, xem lại trận chạy sim thật; sếp có trong giải và thắng mọi trận của mình nên done là sếp vô địch; nhớ trong sessionStorage, mocksummit=0 tắt. Vào từ dải Giải Đỉnh Cao ở màn Đấu trường, cần qua ải 75." },
+        { "key": "mockaccount", "value": "guest", "values": ["guest", "linked", "conflict", "deleting", "0"], "desc": "Màn Tài khoản chạy bằng dữ liệu giả theo kịch bản (net/account.ts); nhớ trong sessionStorage, mockaccount=0 tắt." },
+        { "key": "mockservers", "value": "new", "values": ["new", "roles", "down", "0"], "desc": "Màn Chọn máy chủ dùng danh sách và nhân vật giả (net/servers.ts), không gọi server: new là tài khoản chưa có nhân vật, roles là đã có nhân vật ở Alpha và S1, down là lỗi mạng; nhớ trong sessionStorage, mockservers=0 tắt. Đi kèm mockaccount=guest để qua bảng Vào game." },
+        { "key": "mockskin", "value": "1", "values": ["1", "all", "none", "unlock"], "desc": "Trang phục: ghi vào save đang chơi bốn tướng có skin (Lữ Bố, Gia Cát Lượng, Na Tra, Thánh Gióng đủ sao Thức Tỉnh) để chụp Phòng Thay Đồ, tab Trang phục ở màn Nạp, ô skin ở Pass khi art skin chưa xong (components/skin/mock.ts). 1: có Chú Rể (đang mặc), Rước Đèn, Phù Đổng Thức Tỉnh, Ông Đồ chưa mua; all: có cả bốn, mỗi tướng đang mặc; none: chưa skin nào; unlock: như 1 nhưng chưa mặc, mở màn mở skin mới khi vào màn Tướng chi tiết. Áp một lần mỗi lần tải trang khi mở màn Tướng, Nạp hay Pass; save đã đổi thì giữ." },
+        { "key": "loadingdemo", "value": "1", "values": ["1", "still", "error"], "desc": "Màn tải đứng đè lên game với tiến độ giả (components/loading/demo.tsx): 1 chạy vòng lặp các giai đoạn, still dừng ở 62% để chụp, error hỏng ở 40% để thử nút Thử lại. Kèm hero=<id tướng> để chọn người chạy." },
+        { "key": "hero", "value": "lu_bo", "desc": "Đi kèm loadingdemo: tướng chạy trên thanh tiến độ (cần có rối ở public/rigs)." }
+      ],
+      "notes": "Game chính không đọc ?fps, ?webgpu, ?reduced: FPS xem bằng debug=1; giảm chuyển động bật trong Cài đặt của game, còn reduced=1 chỉ có ở các trang lab hiệu ứng.",
+      "presets": [
+        { "label": "Bỏ màn chào", "query": "skip=title" },
+        { "label": "Nối API local", "query": "skip=title&api=http://localhost:8787" },
+        { "label": "Nối API staging", "query": "skip=title&api=https://nxt-api-staging.example.workers.dev" },
+        { "label": "Panel dev", "query": "skip=title&dev=1" },
+        { "label": "Chọn máy chủ giả, khách mới", "query": "mockservers=new&mockaccount=guest" },
+        { "label": "Chọn máy chủ giả, đã có nhân vật", "query": "mockservers=roles&mockaccount=guest" },
+        { "label": "HUD hiệu năng", "query": "skip=title&debug=1" },
+        { "label": "Bang giả, tab chat", "query": "skip=title&mockguild=1&guildtab=chat" },
+        { "label": "Liên Hoan Bang giả, chạy nhanh", "query": "skip=title&dev=1&mockguild=1&mockparty=fast" },
+        { "label": "Bang giả, chưa vào bang", "query": "skip=title&mockguild=1&mockrole=none" },
+        { "label": "Bạn bè giả", "query": "skip=title&dev=1&mockfriends=1" },
+        { "label": "Ra Đề, đề giả (cần qua ải 200, vào từ Câu Đố)", "query": "skip=title&dev=1&mockugc=1&puzzletab=ugc" },
+        { "label": "Chợ Phiên, hàng xóm giả (cần qua ải 130, vào từ Chiến)", "query": "skip=title&dev=1&mockmarket=1" },
+        { "label": "Trang phục giả", "query": "skip=title&mockskin=1" },
+        { "label": "Chat giả (cần qua ải 30)", "query": "skip=title&dev=1&mockchat=1" },
+        { "label": "Bang chiến giả (cần qua ải 80)", "query": "skip=title&dev=1&mockguild=1&mockwar=battle" },
+        { "label": "Bang chiến ba đội giả (cần qua ải 80)", "query": "skip=title&dev=1&mockguild=1&mockwar=battle&mockmulti=1" },
+        { "label": "Giải Đỉnh Cao giả (cần qua ải 75)", "query": "skip=title&dev=1&mocksummit=knockout" },
+        { "label": "Tài khoản đã liên kết (giả)", "query": "skip=title&mockaccount=linked" },
+        { "label": "Tài khoản đang chờ xóa (giả)", "query": "skip=title&mockaccount=deleting" },
+        { "label": "Bảng xếp hạng giả", "query": "skip=title&mockboards=1" },
+        { "label": "Màn tải thử", "query": "skip=title&loadingdemo=1" },
+        { "label": "Màn tải lỗi", "query": "skip=title&loadingdemo=error" }
+      ]
+    },
+    {
+      "id": "dev-panel",
+      "name": "Panel dev chạy riêng",
+      "group": "dev",
+      "file": "dev.html",
+      "path": "/dev.html",
+      "desc": "Panel dev trên một save dựng bằng freshState, mỗi lệnh chạy apply với ctx.dev, không đụng save thật.",
+      "params": []
+    },
+    {
+      "id": "rig-lab",
+      "name": "Chỉnh rig",
+      "group": "dev",
+      "file": "src/rig-lab/index.html",
+      "path": "/src/rig-lab/index.html",
+      "desc": "Đặt mảnh lên hình mẫu bằng tay: kéo, xoay, co giãn thân, đầu, vũ khí, chân; ghim vai, khuỷu, bàn tay; đổi thứ tự vẽ; xem hiệu số với hình mẫu; xuất bản vá rig-map.json (bước 4b). Cần chạy python tools/rig/editor_export.py <id> trước.",
+      "params": [
+        { "key": "id", "value": "lu_bo", "desc": "Tướng mở sẵn (phải đã xuất bằng editor_export.py)." }
+      ]
+    },
+    {
+      "id": "xem-tran-lab",
+      "name": "Xem lại trận Giải Đỉnh Cao",
+      "group": "battle",
+      "file": "src/labs/xem-tran/index.html",
+      "path": "/src/labs/xem-tran/index.html",
+      "desc": "Mở thẳng màn xem lại trận Giải Đỉnh Cao (ReplayBattle) trên giải giả, không qua màn chào và save: người xem trung lập hay sếp là một bên, màn kết quả theo người xem; Rạp và Lưu clip có tấm tiêu đề chung kết và caption summit_final.",
+      "params": [
+        { "key": "who", "value": "other", "values": ["other", "me"], "desc": "other: trận người khác (trung lập, ghi tên bên thắng); me: trận của sếp (chấm theo phía của sếp)." },
+        { "key": "stage", "value": "final", "values": ["final", "semi", "quarter", "top16", "top32"], "desc": "Vòng của trận. Chung kết người khác lấy ở bảng tuần trước." },
+        { "key": "mocksummit", "value": "done", "values": ["done", "final", "knockout"], "desc": "Giai đoạn giải giả (net/summit.ts); thiếu thì trang tự đặt done." }
+      ],
+      "presets": [
+        { "label": "Chung kết người khác", "query": "who=other&stage=final" },
+        { "label": "Chung kết của sếp", "query": "who=me&stage=final" },
+        { "label": "Bán kết người khác", "query": "who=other&stage=semi" }
+      ]
+    },
+    {
+      "id": "anim-lab",
+      "name": "Xưởng động tác",
+      "group": "dev",
+      "file": "src/anim-lab/index.html",
+      "path": "/src/anim-lab/index.html",
+      "desc": "Soát và sửa khóa animation của con rối kiểu timeline: chạy, dừng, bước từng khung, tua; mỗi hàng một xương.kênh, bấm chấm để sửa t, v, ease, thêm, xóa khóa; Shift+bấm hoặc kéo khung để chọn nhiều khóa rồi dời, xóa, nhân giá trị cả nhóm; hoàn tác, làm lại 100 bước (Ctrl+Z, Ctrl+Y); đồ thị giá trị theo thời gian; bóng mờ khung trước sau; đường đi mũi vũ khí; bật tắt từng cờ chuyển động (motion.ts); chép khóa ra đoạn TypeScript để dán vào anims.ts. Sửa chỉ sống trong bộ nhớ, không ghi file.",
+      "params": [
+        { "key": "hero", "value": "lu_bo", "desc": "Id tướng (__dummy__ là hình nộm)." },
+        { "key": "anim", "value": "slash", "desc": "Tên animation trong ANIMS." },
+        { "key": "motion", "value": "0", "desc": "Tắt cả ba phần chuyển động mượt lúc mở trang (motion.ts); smooth=0, spring=0, smear=0 tắt từng phần. Bật lại được bằng công tắc trong trang." }
+      ],
+      "presets": [
+        { "label": "Quan Vũ trăng lưỡi liềm", "query": "hero=quan_vu&anim=quan_vu_crescent" }
+      ]
+    },
+    {
+      "id": "dorm-lab",
+      "name": "Tư thế Khu Tập Thể",
+      "group": "dev",
+      "file": "src/dorm-lab/index.html",
+      "path": "/src/dorm-lab/index.html",
+      "desc": "Sáu tư thế rảnh (ngồi, ăn, ngủ gật, quét sân, tưới cây, tập tạ) trên nhiều tướng cạnh nhau, kèm đạo cụ và ghế như trong màn Khu Tập Thể.",
+      "params": [
+        { "key": "hero", "value": "lu_bo,tru_bat_gioi", "desc": "Id các tướng, cách nhau dấu phẩy; bỏ trống là tám tướng mẫu nhiều dáng." },
+        { "key": "size", "value": "150", "desc": "Chiều cao con rối, px." },
+        { "key": "t", "value": "0.6", "desc": "Đứng yên ở giây này của tư thế; bỏ trống thì chạy." }
+      ]
+    },
+    {
+      "id": "seam-lab",
+      "name": "Dò thủng mảnh",
+      "group": "dev",
+      "file": "src/seam-lab/index.html",
+      "path": "/src/seam-lab/index.html",
+      "desc": "Soát tự động mọi rig tìm khung animation mà con rối bị hở, thủng hoặc rời mảnh: lấy mẫu 1/30 giây (cộng mốc hit, beats), vẽ rối cao 160 điểm ảnh rồi đo lỗ kín, số mảng liền khối, độ trôi khớp so với tư thế nghỉ. Bảng xếp theo mức nặng có ảnh khung tô đỏ chỗ lỗi; bấm dòng mở Xưởng động tác đúng tướng và động tác; Chép kết quả ra JSON. Chạy xong gán window.__seamResult, window.__seamStats, window.__seamDone cho script ngoài; window.__seamFrame(id, anim, t) trả ảnh một khung để soát tay.",
+      "params": [
+        { "key": "hero", "value": "lu_bo,quan_vu", "desc": "Chỉ soát các rig này (id cách nhau dấu phẩy); bỏ trống là mọi rig trong manifest." },
+        { "key": "group", "value": "all", "values": ["all", "core", "own"], "desc": "Nhóm động tác: all là bộ lõi cộng động tác riêng của tướng theo dữ liệu chiêu, core chỉ bộ lõi, own chỉ động tác riêng." },
+        { "key": "auto", "value": "1", "desc": "Tự chạy soát khi mở trang." }
+      ],
+      "presets": [
+        { "label": "Mười hai tướng mẫu, tự chạy", "query": "hero=lu_bo,quan_vu,chu_du,gia_cat_luong,tru_bat_gioi,thanh_giong,luu_bi,tao_thao,chu_cuoi,ton_ngo_khong,duong_tang,hoa_vinh&auto=1" }
+      ]
+    },
+    {
+      "id": "reward",
+      "name": "Popup nhận thưởng",
+      "group": "ui",
+      "file": "reward.html",
+      "path": "/reward.html",
+      "desc": "RewardPopup ba ca (1, 6, 12 món trở lên), CurrencyBar có nút cộng, bảng icon mọi vật phẩm.",
+      "params": []
+    },
+    {
+      "id": "summon",
+      "name": "Lật thẻ chiêu mộ",
+      "group": "ui",
+      "file": "summon.html",
+      "path": "/summon.html",
+      "desc": "Các ca lật 1 thẻ, 10 thẻ có SSR, toàn R, có trùng; mở đóng 20 lần soát rò bộ nhớ; HUD FPS, draw call; điều khiển qua window.__summon.",
+      "params": []
+    },
+    {
+      "id": "ui-cards",
+      "name": "Thẻ tướng và khung bậc",
+      "group": "ui",
+      "file": "src/ui-lab/cards.html",
+      "path": "/src/ui-lab/cards.html",
+      "desc": "HeroCard đủ 4 bậc, 3 cỡ, mọi trạng thái (có, trên sân, chấm đỏ, chưa có, mờ) và lưới mọi tướng.",
+      "params": []
+    },
+    {
+      "id": "ui-ceremony",
+      "name": "Màn lễ",
+      "group": "ui",
+      "file": "src/ui-lab/ceremony.html",
+      "path": "/src/ui-lab/ceremony.html",
+      "desc": "Lên sao, thức tỉnh, Siêu Việt, đột phá, lên hạng, lên tầng, tầng mốc, cường hóa mốc.",
+      "params": [
+        { "key": "show", "value": "star", "values": ["star", "awaken", "transcend", "break", "rank", "floor", "milestone", "enhance"], "desc": "Mở thẳng một màn lễ (để chụp)." },
+        { "key": "reduced", "value": "1", "desc": "Bật giảm chuyển động." },
+        { "key": "hold", "value": "1", "desc": "Bỏ mọi hẹn giờ từ 1,8 giây trở lên để màn tự đóng đứng ở cảnh cuối." }
+      ]
+    },
+    {
+      "id": "ui-stats",
+      "name": "Bảng chỉ số trận",
+      "group": "ui",
+      "file": "src/ui-lab/stats.html",
+      "path": "/src/ui-lab/stats.html",
+      "desc": "Đánh một trận sim thật rồi mở thẳng bảng Chi tiết (tab Sát thương, Hỗ trợ, Khống chế; xếp hạng theo từng số, chạm tướng xem chi tiết).",
+      "params": [
+        { "key": "tab", "value": "sup", "values": ["sup", "cc"], "desc": "Mở thẳng tab Hỗ trợ hoặc Khống chế." },
+        { "key": "seed", "value": "7", "desc": "Hạt giống trận." },
+        { "key": "team", "value": "quan_vu,dieu_thuyen,gia_cat_luong,tho_dia,bach_cot_tinh", "desc": "Đội ta, id tướng cách dấu phẩy." },
+        { "key": "stage", "value": "30", "desc": "Ải lấy đội địch." }
+      ]
+    },
+    {
+      "id": "ui-kit",
+      "name": "Bộ giao diện Sơn Thủy",
+      "group": "ui",
+      "file": "src/ui-lab/kit.html",
+      "path": "/src/ui-lab/kit.html",
+      "desc": "Mọi lớp giao diện trên đá mực, giấy sương và tranh nền thật, kèm bảng token.",
+      "params": [
+        { "key": "bg", "value": "paper", "values": ["paper", "stone"], "desc": "Nền bày: paper là giấy sương, stone (tên cũ wood) là đá mực; bỏ trống là tranh nền đêm." }
+      ]
+    },
+    {
+      "id": "ui-world",
+      "name": "Đặt mốc tiểu thế giới",
+      "group": "ui",
+      "file": "src/ui-lab/world.html",
+      "path": "/src/ui-lab/world.html",
+      "desc": "Chọn chương, chạm tranh 390x520 để đặt lần lượt 10 mốc, rương chương, lối vào đường mòn; kéo để chỉnh, lưới phần trăm, Lùi; xuất JSON (clipboard hoặc tải file) rồi áp bằng node tools/world/apply.mjs <file>. Xem như game dựng ChapterWorld thật với thanh số ải đã qua.",
+      "params": [
+        { "key": "ch", "value": "1", "desc": "Mở sẵn chương (1 đến 15)." },
+        { "key": "preview", "value": "1", "desc": "Mở sẵn chế độ Xem như game." }
+      ]
+    },
+    {
+      "id": "ui-buttons",
+      "name": "Bộ nút theo tác vụ",
+      "group": "ui",
+      "file": "src/ui-lab/buttons.html",
+      "path": "/src/ui-lab/buttons.html",
+      "desc": "Bản mẫu bộ nút mỗi họ một hình dáng (Ấn Chiến, Ngọc Bài, Kim Nén, Mộc Bài, Biển Lui, Nút Đóng, Ô Chức Năng, Đồng Xu Lọc, Lá Cờ Tab, Núm Tròn) đặt trong ngữ cảnh màn thật.",
+      "params": [
+        { "key": "bg", "value": "stone", "values": ["stone"], "desc": "stone là nền đá mực; bỏ trống là tranh nền." }
+      ]
+    },
+    {
+      "id": "vfx",
+      "name": "VFX Lab",
+      "group": "battle",
+      "file": "vfx.html",
+      "path": "/vfx.html",
+      "desc": "Hai chế độ: Tướng (chọn theo nhóm UR, SSR, SR, R rồi Quái; chọn chiêu, chỉnh tham số hiệu ứng trên BattleView thật, phát lặp, HUD FPS và draw call, Chép JSON để dán vào skills.json) và Linh Thú (tab Động tác soát con rối Linh Thú, tab Chiêu trong trận diễn chiêu Linh Thú bằng texture trắng tô ramp).",
+      "params": [
+        { "key": "mode", "value": "pet", "values": ["pet"], "desc": "Mở thẳng chế độ Linh Thú (bỏ trống là chế độ Tướng)." },
+        { "key": "pet", "value": "ho_bao", "values": ["ho_bao", "than_dieu", "coc_vang", "hao_thien_khuyen", "kim_quy"], "desc": "Đi kèm mode=pet: Linh Thú mở sẵn." },
+        { "key": "tab", "value": "skill", "values": ["anim", "skill"], "desc": "Đi kèm mode=pet: anim là Động tác, skill là Chiêu trong trận." },
+        { "key": "hero", "value": "lu_bo", "desc": "Tướng ra chiêu." },
+        { "key": "target", "value": "tao_thao", "desc": "Tướng làm mục tiêu." },
+        { "key": "targets", "value": "3", "desc": "Số mục tiêu." },
+        { "key": "allies", "value": "2", "desc": "Số đồng minh đứng cạnh." },
+        { "key": "layout", "value": "cluster", "values": ["cluster", "column"], "desc": "Cách xếp mục tiêu." },
+        { "key": "move", "value": "ult", "values": ["ult", "basic", "tc", "combo", "dash", "knockback", "showcase"], "desc": "Đòn phát lặp (combo là Hợp Kích, cần combo=); còn có fx:<tên>, shot:<tên> và các kiểu trúng đòn." },
+        { "key": "combo", "value": "hk_xich_bich", "desc": "Cặp Hợp Kích (id trong combos.json) kèm hero là một người của cặp: người kia đứng làm đồng minh đầu, move=combo diễn hai tuyệt kỹ và phần chạm thêm của cặp như sim. Cut-in Hợp Kích cần cutin=1." },
+        { "key": "cutin", "value": "1", "desc": "Hiện cắt cảnh khi tung tuyệt kỹ." },
+        { "key": "skin", "value": "lu_bo_chu_re", "values": ["lu_bo_chu_re", "gia_cat_luong_ong_do", "na_tra_ruoc_den", "thanh_giong_thuc_tinh"], "desc": "Trang phục của tướng ra chiêu (đi kèm hero là tướng của skin): rối skin (chưa có thì rối gốc), tranh cut-in, màu tuyệt kỹ và Thiên Mệnh theo ultRamp, câu thoại; hàng Trang phục trong bảng chọn và thử câu" },
+        { "key": "loop", "value": "0", "desc": "Tắt phát lặp." },
+        { "key": "slow", "value": "0.25", "desc": "Hệ số tốc độ (nhỏ hơn 1 là chậm)." },
+        { "key": "dragon", "value": "1", "desc": "Bật rồng trong tuyệt kỹ (tướng có rồng)." },
+        { "key": "battle", "value": "ranged", "values": ["ranged", "tc"], "desc": "Trận thật: ranged là 5v5 toàn tướng đánh xa (đo ngân sách), tc là có tướng UR Siêu Việt." },
+        { "key": "tc", "value": "1", "desc": "Bậc Siêu Việt của tướng ra chiêu (từ 1 có chiêu thứ 4)." },
+        { "key": "bg", "value": "bg/ch01.webp", "desc": "Nền chương thay cho nền vẽ bằng code." }
+      ],
+      "presets": [
+        { "label": "Linh Thú: động tác", "query": "mode=pet&tab=anim" },
+        { "label": "Linh Thú: chiêu trong trận", "query": "mode=pet&tab=skill" },
+        { "label": "Hợp Kích Đông Phong Xích Bích", "query": "hero=gia_cat_luong&combo=hk_xich_bich&move=combo&cutin=1" },
+        { "label": "Trang phục: Lữ Bố Chú Rể đánh Lữ Bố gốc", "query": "hero=lu_bo&skin=lu_bo_chu_re&target=lu_bo&cutin=1" }
+      ]
+    },
+    {
+      "id": "anims",
+      "name": "Soát animation",
+      "group": "battle",
+      "file": "anims.html",
+      "path": "/anims.html",
+      "desc": "Lưới tướng theo thời điểm (grid) hoặc chạy lặp có vệt vũ khí và bóng mờ (live).",
+      "params": [
+        { "key": "anim", "value": "slash", "desc": "Animation cần soát." },
+        { "key": "heroes", "value": "lu_bo,tru_bat_gioi,thanh_giong,chu_du", "desc": "Danh sách tướng, cách nhau dấu phẩy." },
+        { "key": "pairs", "value": "lu_bo:slash,quan_vu:slash", "desc": "Mỗi hàng một cặp tướng:animation, thay cho anim và heroes." },
+        { "key": "mode", "value": "live", "values": ["grid", "live"], "desc": "grid vẽ tĩnh theo mốc thời gian, live chạy lặp." },
+        { "key": "speed", "value": "0.5", "desc": "Tốc độ chạy ở chế độ live." },
+        { "key": "trail", "value": "0", "desc": "Tắt vệt vũ khí." },
+        { "key": "ghost", "value": "1", "desc": "Bật bóng mờ đuổi theo." },
+        { "key": "win", "value": "all", "desc": "Vẽ vệt suốt cả animation thay vì chỉ cửa sổ đòn." },
+        { "key": "at", "value": "hit", "desc": "Dừng mọi ô ở một thời điểm (giây) hoặc ở mốc chạm." },
+        { "key": "cols", "value": "7", "desc": "Số cột lưới." },
+        { "key": "cw", "value": "230", "desc": "Rộng mỗi ô (px); ch là cao ô, h là chiều cao rối." }
+      ]
+    },
+    {
+      "id": "modes",
+      "name": "Chế độ trận",
+      "group": "battle",
+      "file": "modes.html",
+      "path": "/modes.html",
+      "desc": "Giữ Cổng 10 sóng, Săn Boss 3 pha, trận đủ trạng thái trên BattleView thật; thiếu sự kiện sim thì tự phát sự kiện giả.",
+      "params": [
+        { "key": "scene", "value": "defense", "values": ["status", "defense", "boss"], "desc": "Cảnh thử (mặc định status)." },
+        { "key": "fake", "value": "auto", "values": ["auto", "1", "0"], "desc": "Sự kiện giả: tự nhận, luôn bật, luôn tắt." },
+        { "key": "speed", "value": "2", "values": ["1", "2", "3"], "desc": "Tốc độ trận." },
+        { "key": "seed", "value": "7", "desc": "Hạt giống." },
+        { "key": "rage", "value": "0", "desc": "Cảnh trạng thái: tắt nộ gần đầy lúc đầu." },
+        { "key": "heroLv", "value": "60", "desc": "Cấp tướng ta (0 là mặc định)." },
+        { "key": "waveLv", "value": "40", "desc": "Cấp quái sóng Giữ Cổng." },
+        { "key": "bossLv", "value": "40", "desc": "Cấp boss." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cả cửa sổ, ẩn bảng (chụp 390x844)." }
+      ]
+    },
+    {
+      "id": "vfx-arena",
+      "name": "Hiệu ứng Đấu trường",
+      "group": "battle",
+      "file": "src/vfx-lab/arena.html",
+      "path": "/src/vfx-lab/arena.html",
+      "desc": "Màn VS với đối thủ thật và hiệu ứng lên hạng cho từng cặp hạng; window.__arenafx cho script.",
+      "params": [
+        { "key": "reduced", "value": "", "desc": "Có tham số là bật giảm chuyển động lúc mở." }
+      ]
+    },
+    {
+      "id": "vfx-boss",
+      "name": "Hiệu ứng Săn Boss",
+      "group": "battle",
+      "file": "src/vfx-lab/boss.html",
+      "path": "/src/vfx-lab/boss.html",
+      "desc": "Sân thử từng hiệu ứng BossFx và tuyệt kỹ boss, hoặc trận thật 60 giây đi qua đủ pha.",
+      "params": [
+        { "key": "boss", "value": "yeu_quai_giat_lag", "values": ["yeu_quai_giat_lag", "thang_dem_nguoi", "dai_bang_tinh", "chan_tinh", "ho_canh_duong_cuong", "xe_keo_nguoc", "chot_rut"], "desc": "Boss thử." },
+        { "key": "fight", "value": "1", "desc": "Vào trận thật ngay." },
+        { "key": "lv", "value": "40", "desc": "Cấp đội ta." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-stage",
+      "name": "Sân sống trận",
+      "group": "battle",
+      "file": "src/vfx-lab/stage.html",
+      "path": "/src/vfx-lab/stage.html",
+      "desc": "Sương, mây, chim, hạt theo chương, cảnh tiền mực, chữ Khai Chiến và chữ kết thúc trên trận thật; so draw call bật tắt.",
+      "params": [
+        { "key": "ch", "value": "1", "values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "dg_kho_bac", "dg_lo_luyen", "dg_lo_ren"], "desc": "Nền chương hay phó bản." },
+        { "key": "q", "value": "high", "values": ["high", "auto", "low"], "desc": "Chất lượng trận." },
+        { "key": "reduced", "value": "1", "desc": "Giảm chuyển động." },
+        { "key": "grid", "value": "1", "desc": "Giữ vòng ô đứng suốt trận." },
+        { "key": "stage", "value": "0", "desc": "Tắt sân sống để so." },
+        { "key": "mode", "value": "boss", "values": ["boss", "defense"], "desc": "Bố cục camera lùi." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-glow",
+      "name": "Hào quang tướng",
+      "group": "battle",
+      "file": "src/vfx-lab/glow.html",
+      "path": "/src/vfx-lab/glow.html",
+      "desc": "Vũ khí sáng theo Binh Khí, quầng toàn thân theo Siêu Việt, bảy sắc UR. Bày 8 tướng khác rig, dải khung 8 ô, trận đông 10 tướng sáng; đếm draw call, lóe, chất lượng, giảm chuyển động.",
+      "params": [
+        { "key": "view", "value": "gallery", "values": ["gallery", "strip", "battle"], "desc": "Bày 8 tướng, dải khung một tướng, hay trận thật 5 đánh 5." },
+        { "key": "hero", "value": "quan_vu", "values": ["quan_vu", "hoa_vinh", "vo_tong", "chu_du", "thanh_giong", "gia_cat_luong", "lu_bo"], "desc": "Tướng của dải khung." },
+        { "key": "w", "value": "3", "values": ["0", "1", "2", "3"], "desc": "Bậc vũ khí (Binh Khí +10, +20, +30)." },
+        { "key": "b", "value": "3", "values": ["0", "1", "2", "3"], "desc": "Bậc quầng (Siêu Việt 1, 3, 5)." },
+        { "key": "prism", "value": "1", "desc": "Thăng UR: quầng bảy sắc cả tướng SSR." },
+        { "key": "skin", "value": "1", "desc": "Mặc skin đầu tiên của tướng (màu theo tone skin)." },
+        { "key": "ch", "value": "3", "values": ["1", "3", "5", "9", "12", "13", "15"], "desc": "Nền chương (3 sáng, 13 tối)." },
+        { "key": "q", "value": "high", "values": ["high", "auto", "low"], "desc": "Chất lượng: Thấp bỏ hạt và vệt chạy." },
+        { "key": "reduced", "value": "1", "desc": "Giảm chuyển động: viền đứng yên." },
+        { "key": "zoom", "value": "2", "values": ["1", "2"], "desc": "Bày: phóng tướng gấp đôi." },
+        { "key": "speed", "value": "3", "values": ["1", "2", "3"], "desc": "Trận: tốc độ." },
+        { "key": "glow", "value": "0", "desc": "Trận không hào quang (đo so sánh)." },
+        { "key": "fit", "value": "1", "desc": "Chỉ còn sân, để chụp." }
+      ],
+      "presets": [
+        { "label": "Dải khung", "query": "view=strip&fit=1" },
+        { "label": "Trận đông x3", "query": "view=battle&speed=3" }
+      ]
+    },
+    {
+      "id": "vfx-preview",
+      "name": "Sân xem trước Xếp trận",
+      "group": "battle",
+      "file": "src/vfx-lab/preview.html",
+      "path": "/src/vfx-lab/preview.html",
+      "desc": "Sân thật nửa trên màn Xếp trận (nền chương, sân sống, con rối đứng ô, địch mờ). Đặt, đổi ô, gỡ, tô ô, Cổng, boss, đo dựng và mở đóng 10 lần.",
+      "params": [
+        { "key": "ch", "value": "1", "values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"], "desc": "Nền chương." },
+        { "key": "mode", "value": "campaign", "values": ["campaign", "gate", "boss"], "desc": "Chế độ: Cổng vẽ quái mờ mép trên, boss một boss giữa." },
+        { "key": "w", "value": "390", "values": ["390", "360"], "desc": "Bề ngang khung sân (cao 440)." },
+        { "key": "q", "value": "high", "values": ["high", "auto", "low"], "desc": "Chất lượng." },
+        { "key": "reduced", "value": "1", "desc": "Giảm chuyển động." },
+        { "key": "hidden", "value": "1", "desc": "Địch ẩn (bóng mực)." },
+        { "key": "fit", "value": "1", "desc": "Chỉ còn sân, để chụp." }
+      ]
+    },
+    {
+      "id": "vfx-cinema",
+      "name": "Rạp chiếu",
+      "group": "battle",
+      "file": "src/vfx-lab/cinema.html",
+      "path": "/src/vfx-lab/cinema.html",
+      "desc": "BattleView với BattleDirector thật: viền phim, hạt phim, phụ đề, Tuyệt đối điện ảnh; window.__cine cho script.",
+      "params": [
+        { "key": "bg", "value": "bg/ch01.webp", "desc": "Nền chương (trống là nền code)." },
+        { "key": "theater", "value": "0", "desc": "Tắt Rạp." },
+        { "key": "art", "value": "0", "desc": "Bỏ ảnh, xem bản vẽ code dự phòng." },
+        { "key": "light", "value": "1", "desc": "Phủ giấy ngà lên sân để soát trên nền sáng." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-combo",
+      "name": "Hợp Kích",
+      "group": "battle",
+      "file": "src/vfx-lab/combo.html",
+      "path": "/src/vfx-lab/combo.html",
+      "desc": "BattleView thật, đội có cặp bật Hợp Kích gặp chính nó tắt cờ: cut-in hai chân dung, phần extra combo_<id>, chọn 14 cặp; window.__combo.",
+      "params": [
+        { "key": "c", "value": "hk_xich_bich", "desc": "Id cặp (combos.json)." },
+        { "key": "lv", "value": "80", "desc": "Cấp đội." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-enhance",
+      "name": "Cường hóa trang bị",
+      "group": "battle",
+      "file": "src/vfx-lab/enhance.html",
+      "path": "/src/vfx-lab/enhance.html",
+      "desc": "Thẻ món giả, bấm hoặc giữ nút cường hóa +0 tới +15, nhảy mốc, giảm chuyển động, nghe từng tiếng; window.__enh.",
+      "params": []
+    },
+    {
+      "id": "vfx-gate",
+      "name": "Hiệu ứng Giữ Cổng",
+      "group": "battle",
+      "file": "src/vfx-lab/gate.html",
+      "path": "/src/vfx-lab/gate.html",
+      "desc": "Cổng ba trạng thái, từng hiệu ứng GateFx, trận giả 10 sóng, 18 quái đánh cùng lúc; window.__gatefx.",
+      "params": [
+        { "key": "ch", "value": "1", "values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "desc": "Nền chương." },
+        { "key": "reduced", "value": "1", "desc": "Giảm chuyển động." },
+        { "key": "run", "value": "1", "desc": "Chạy trận giả ngay." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-modifiers",
+      "name": "Luật biến đổi",
+      "group": "battle",
+      "file": "src/vfx-lab/modifiers.html",
+      "path": "/src/vfx-lab/modifiers.html",
+      "desc": "Trận thật với một luật biến đổi (hoặc luật một chương Tinh Anh), bảng luật đầu trận; window.__mods.",
+      "params": [
+        { "key": "kind", "value": "thorns", "values": ["stat", "noHeal", "ragePulse", "slowZone", "rowSlow", "ultPower", "thorns", "escalate", "hazard", "ultLock", "ch1", "ch7"], "desc": "Loại luật (MODIFIER_KINDS của sim), hoặc ch<N> là luật chương N của Tinh Anh." },
+        { "key": "fake", "value": "auto", "values": ["auto", "1", "0"], "desc": "Sự kiện giả: tự nhận, luôn bật, luôn tắt." },
+        { "key": "rules", "value": "0", "desc": "Tắt bảng luật đầu trận." },
+        { "key": "reduced", "value": "1", "desc": "Giảm chuyển động." },
+        { "key": "speed", "value": "2", "values": ["1", "2", "3"], "desc": "Tốc độ trận." },
+        { "key": "seed", "value": "11", "desc": "Hạt giống." },
+        { "key": "fit", "value": "1", "desc": "Sân lấp cửa sổ, ẩn bảng." }
+      ]
+    },
+    {
+      "id": "vfx-tower",
+      "name": "Lên tầng Tháp",
+      "group": "battle",
+      "file": "src/vfx-lab/tower.html",
+      "path": "/src/vfx-lab/tower.html",
+      "desc": "TowerFloorFx tầng thường và tầng mốc trên nền cột tầng giả, chọn tháp phe, tự lặp; window.__tfx.",
+      "params": []
+    },
+    {
+      "id": "audio",
+      "name": "Phòng thử âm thanh",
+      "group": "media",
+      "file": "audio.html",
+      "path": "/audio.html",
+      "desc": "Nghe từng âm, chỉnh mức phối, dạng sóng và phổ, nhạc nền, trận sim chỉ có tiếng, bão đòn thử giới hạn giọng.",
+      "params": []
+    },
+    {
+      "id": "clip",
+      "name": "Quay clip trận",
+      "group": "media",
+      "file": "clip.html",
+      "path": "/clip.html",
+      "desc": "Trận thật khung dọc 720x1280 quay bằng ClipRecorder, không HUD.",
+      "params": [
+        { "key": "stage", "value": "10", "desc": "Ải địch." },
+        { "key": "team", "value": "lu_bo:5:60,chu_du:5:60", "desc": "Đội ta, mỗi tướng heroId[:sao[:cấp[:ô]]]." },
+        { "key": "star", "value": "5", "desc": "Sao mặc định đội ta (lv là cấp mặc định)." },
+        { "key": "foe", "value": "tao_thao,dieu_thuyen", "desc": "Thay tướng thường của địch, boss ải giữ nguyên." },
+        { "key": "seed", "value": "1", "desc": "Số hoặc chuỗi." },
+        { "key": "speed", "value": "1", "values": ["1", "2", "3"], "desc": "Tốc độ trận." },
+        { "key": "rec", "value": "1", "desc": "Tự quay khi bấm Chạy." },
+        { "key": "fps", "value": "60", "values": ["30", "60"], "desc": "Khung mỗi giây của clip." },
+        { "key": "wm", "value": "0", "desc": "Bỏ watermark góc." },
+        { "key": "fit", "value": "1", "desc": "Lấp cả cửa sổ như màn trận." },
+        { "key": "debug", "value": "1", "desc": "HUD FPS, p95, draw call (không lọt vào clip)." },
+        { "key": "scan", "value": "20", "desc": "Chạy sim không vẽ cho seed 1 tới K, in bảng chọn trận đẹp." }
+      ]
+    },
+    {
+      "id": "perf",
+      "name": "Đo hiệu năng 3 cảnh",
+      "group": "battle",
+      "file": "perf.html",
+      "path": "/perf.html",
+      "desc": "Ba cảnh ngân sách bằng code thật: trận 5v5 có tuyệt kỹ, Giữ Cổng đông 18 đơn vị trở lên, gacha 10 thẻ; HUD luôn bật, bấm Chạy đo (hoặc auto=1) để ra FPS, p95, draw call, hạt, heap. tools/perf/run.mjs điều khiển trang này qua window.__perfLab; số đo",
+      "params": [
+        { "key": "scene", "value": "battle", "values": ["battle", "defense", "gacha"], "desc": "Cảnh đo." },
+        { "key": "auto", "value": "1", "desc": "Tự chạy khi nạp xong (mở tay trên điện thoại, đọc kết quả ở dòng dưới màn)." },
+        { "key": "q", "value": "high", "values": ["high", "auto", "low"], "desc": "Chất lượng trận; high không tự hạ để đo chi phí gốc." },
+        { "key": "speed", "value": "1", "values": ["1", "2", "3"], "desc": "Tốc độ trận." },
+        { "key": "every", "value": "3.5", "desc": "Giữ Cổng: giây giữa hai sóng." },
+        { "key": "lv", "value": "36", "desc": "Giữ Cổng: cấp tướng ta. Trận có team=: cấp đội ta (mặc định 40)." },
+        { "key": "team", "value": "luc_nhi_mi_hau,dat_ky,luc_ton,lac_long_quan,kiem_thanh_ve_huu", "desc": "Trận: đội ta tùy chọn thay preset (heroId cách nhau dấu phẩy), dùng với tc, star, lv." },
+        { "key": "tc", "value": "3", "desc": "Trận có team=: bậc Siêu Việt đội ta (UR có tc là Thiên Mệnh)." },
+        { "key": "star", "value": "10", "desc": "Trận có team=: sao đội ta." },
+        { "key": "foe", "value": "lu_bo,tao_thao,gia_cat_luong,quan_vu,truong_phi", "desc": "Trận có team=: đội địch tùy chọn, foelv là cấp địch (mặc định 46)." },
+        { "key": "foelv", "value": "80", "desc": "Trận có team= và foe=: cấp đội địch (cao để trận đủ dài cho chiêu thứ 4)." },
+        { "key": "fixes", "value": "0", "desc": "Tắt mọi bản sửa: đo bản trước trên cùng bản build." },
+        { "key": "warm", "value": "0", "desc": "Tắt làm nóng shader và tải sẵn texture lúc dựng trận (so trước và sau)." },
+        { "key": "depth", "value": "0", "desc": "Ghi zIndex = y mỗi khung như cũ (dựng lại lệnh vẽ cả sân)." },
+        { "key": "icons", "value": "0", "desc": "Icon trạng thái vẽ bằng Graphics như cũ." },
+        { "key": "ultfont", "value": "0", "desc": "Cài font tên chiêu cho mọi tướng lúc dựng trận như cũ." },
+        { "key": "groups", "value": "0", "desc": "Tắt tách render group cho lớp tướng, lớp phát sáng, số bay." },
+        { "key": "bones", "value": "0", "desc": "Mảnh rối đặt bằng setFromMatrix như cũ." },
+        { "key": "filters", "value": "0", "desc": "Tắt filter toàn màn hình để đo phần chúng tốn." },
+        { "key": "shot", "value": "1", "desc": "Ẩn HUD và dòng trạng thái (chụp so sánh hình)." }
+      ],
+      "presets": [
+        { "label": "Trận 5v5 tự chạy", "query": "scene=battle&auto=1" },
+        { "label": "Giữ Cổng tự chạy", "query": "scene=defense&auto=1" },
+        { "label": "Gacha 10 thẻ tự chạy", "query": "scene=gacha&auto=1" }
+      ]
+    },
+    {
+      "id": "minigame",
+      "name": "Quảng cáo láo (playable ad)",
+      "group": "media",
+      "file": "minigame.html",
+      "path": "/minigame.html",
+      "desc": "Minigame playable ad chạy độc lập.",
+      "params": [
+        { "key": "hero", "value": "thanh_giong", "desc": "Tướng trong minigame (mặc định lu_bo)." },
+        { "key": "level", "value": "3", "desc": "Màn bắt đầu." },
+        { "key": "demo", "value": "always", "values": ["always", "never"], "desc": "Màn tay chỉ mẫu: luôn hiện hoặc không bao giờ (mặc định chỉ lần đầu)." },
+        { "key": "fps", "value": "1", "desc": "Hiện FPS." },
+        { "key": "mode", "value": "game", "desc": "Bỏ nút kêu gọi tải." },
+        { "key": "single", "value": "1", "desc": "Chỉ một màn, như tutorial." }
+      ]
+    },
+    {
+      "id": "story",
+      "name": "Trang thử kịch bản",
+      "group": "story",
+      "file": "src/story/index.html",
+      "path": "/src/story/index.html",
+      "desc": "Khung điện thoại chiếu hội thoại và tutorial, danh sách cảnh, câu thoại tướng, kết quả soát chữ.",
+      "params": []
+    }
+  ]
+}

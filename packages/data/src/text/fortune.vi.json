@@ -1,0 +1,720 @@
+{
+  "$comment": "Chữ của Xin Xăm. slips: q là 60 quẻ thường, t là 20 quẻ Tết; name tên quẻ, poem hai câu lục bát, note lời giải. Test soát số chữ và vần.",
+  "name": "Xin Xăm",
+  "tetName": "Gieo Quẻ Đầu Năm",
+  "ranks": {
+    "dai_cat": "Đại Cát",
+    "cat": "Cát",
+    "binh": "Bình",
+    "hung": "Hung",
+    "dai_hung": "Đại Hung"
+  },
+  "loc": {
+    "gold": {
+      "name": "Rương Nặng Tay",
+      "desc": "Rương treo máy và nhận nhanh thêm {n}% vàng"
+    },
+    "quick": {
+      "name": "Về Sớm Vẫn Lương",
+      "desc": "Thêm {n} lượt nhận nhanh miễn phí"
+    },
+    "ticket": {
+      "name": "Vé Dúi Tay",
+      "desc": "Nhận ngay {n} {item}"
+    },
+    "shop": {
+      "name": "Mặc Cả Khéo",
+      "desc": "Giảm {n}% cho một lần mua bằng vàng ở {shops}"
+    }
+  },
+  "ui": {
+    "tabs": {
+      "draw": "Xin quẻ",
+      "book": "Sổ quẻ"
+    },
+    "locked": "Miếu chưa mở cửa",
+    "hint": "Giữ ống xăm để lắc, thả tay là một thẻ rơi ra",
+    "hintStill": "Bấm nút bên dưới để xin quẻ",
+    "shaking": "Lắc nữa cũng được, quẻ không đổi đâu",
+    "waiting": "Thẻ đang rơi",
+    "tube": "Ống xăm, giữ để lắc",
+    "button": "Xin quẻ",
+    "again": "Xin thêm quẻ",
+    "left": "Hôm nay còn {n} lượt",
+    "none": "Hôm nay xin rồi, mai quay lại",
+    "tetDay": "Mùng {n} Tết, mỗi ngày thêm {x} lượt",
+    "tetGood": "Quẻ mùng 1 luôn từ Cát trở lên",
+    "streak": "Xin đủ {max} ngày liền nhận {item}",
+    "streakDone": "Đủ {max} ngày liền, nhận {n} {item}",
+    "bookDone": "Đủ sổ quẻ, nhận {item}",
+    "odds": "Tỷ lệ ra quẻ",
+    "isNew": "Quẻ mới",
+    "slipNo": "Quẻ số {n}",
+    "slipTet": "Quẻ Tết số {n}",
+    "pickTitle": "Chọn một Lộc Ngày",
+    "pickNote": "Có tác dụng tới 05:00 sáng mai. Chưa chọn thì sang ngày là mất.",
+    "picked": "Lộc Ngày của bạn",
+    "until": "Còn {t}",
+    "used": "Đã dùng",
+    "got": "Đã nhận vé",
+    "ticketLater": "Dùng ở Phó Bản",
+    "share": "Chia sẻ quẻ",
+    "shareTitle": "Quẻ hôm nay",
+    "shareText": "Hôm nay mình xin được quẻ {name}, hạng {rank}.",
+    "error": "Chưa xin được quẻ. Thử lại nhé.",
+    "book": {
+      "normal": "Quẻ thường",
+      "tet": "Quẻ Tết",
+      "count": "{n}/{max}",
+      "reward": "Đủ {max} quẻ thường nhận {item}",
+      "owned": "Đã nhận {item}",
+      "later": "Xin thêm {n} lần nữa thì mỗi lần sau đều ra quẻ chưa có, tới khi đủ sổ.",
+      "now": "Từ giờ mỗi lần xin đều ra quẻ chưa có, tới khi đủ sổ. Tỷ lệ ở trang xin quẻ chỉ chia cho các hạng còn thiếu.",
+      "tetNote": "Quẻ Tết chỉ ra từ mùng 1 tới mùng {n}. Sổ này để khoe, không tính vào sổ thường.",
+      "unknown": "Chưa gặp",
+      "open": "Xem quẻ {name}"
+    }
+  },
+  "slips": {
+    "q01": {
+      "name": "Sếp Nghỉ Phép",
+      "poem": [
+        "Hôm nay sếp nghỉ đi xa",
+        "Cả phòng rón rén gọi trà sữa chung"
+      ],
+      "note": "Điện thoại vẫn nên để gần. Sếp đi xa chứ mạng thì không xa."
+    },
+    "q02": {
+      "name": "Họp Bị Hủy",
+      "poem": [
+        "Tin vui họp đã hủy rồi",
+        "Cả phòng hai chục người ngồi cười vang"
+      ],
+      "note": "Chín mươi phút trời cho. Đừng dùng nó để họp bàn xem nên làm gì."
+    },
+    "q03": {
+      "name": "Lương Về Sớm",
+      "poem": [
+        "Ting ting tin nhắn ngân hàng",
+        "Lương về trước hẹn, cả làng mừng vui"
+      ],
+      "note": "Xem số dư một lần cho vui. Xem lần hai là bắt đầu nhớ ra tiền nhà."
+    },
+    "q04": {
+      "name": "Khách Duyệt Luôn",
+      "poem": [
+        "Khách xem một lượt gật đầu",
+        "Không đòi sửa chữ, đổi màu, phóng to"
+      ],
+      "note": "Bản đầu tiên cũng là bản cuối. Lưu lại làm kỷ niệm, chuyện này hiếm."
+    },
+    "q05": {
+      "name": "Mạng Chạy Vù Vù",
+      "poem": [
+        "Sáng nay mạng chạy như bay",
+        "Tải xong bản vẽ chưa đầy nửa giây"
+      ],
+      "note": "Từ giờ hết đổ thừa tại mạng được nữa. Lộc này có mặt trái của nó."
+    },
+    "q06": {
+      "name": "Thang Máy Chờ Sẵn",
+      "poem": [
+        "Vừa vào thang máy mở ra",
+        "Một lèo lên thẳng tầng ba chẳng chờ"
+      ],
+      "note": "Tầng ba thì đi bộ cũng được. Nhưng có lộc thì cứ hưởng."
+    },
+    "q07": {
+      "name": "Cơm Trưa Thêm Trứng",
+      "poem": [
+        "Cơm trưa giao tới còn thơm",
+        "Có thêm trứng ốp, đầy cơm, chan đều"
+      ],
+      "note": "Quán cho thêm trứng là quán quý mình. Nhớ chấm năm sao."
+    },
+    "q08": {
+      "name": "Lỗi Tự Khỏi",
+      "poem": [
+        "Đêm qua lỗi vẫn còn đây",
+        "Sáng ra tự khỏi, chẳng hay vì gì"
+      ],
+      "note": "Đừng hỏi vì sao. Hỏi là nó quay lại."
+    },
+    "q09": {
+      "name": "Điều Hòa Vừa Ý",
+      "poem": [
+        "Điều hòa thổi đúng vừa người",
+        "Không ai giành chỉnh, ai cười cũng tươi"
+      ],
+      "note": "Nhiệt độ mà cả phòng cùng đồng ý là hiện tượng mười năm có một lần."
+    },
+    "q10": {
+      "name": "Ly Nhỏ Thành Ly Lớn",
+      "poem": [
+        "Mua ly cỡ nhỏ uống chơi",
+        "Quán trao cỡ lớn, nhận lời cảm ơn"
+      ],
+      "note": "Người bán nhầm theo hướng có lợi cho bạn. Uống lẹ kẻo họ nhớ ra."
+    },
+    "q11": {
+      "name": "Đèn Xanh Suốt Đường",
+      "poem": [
+        "Đường đi đèn đỏ nhường xanh",
+        "Tới nơi sớm quá, đi quanh tìm người"
+      ],
+      "note": "Đến sớm mười phút, vừa đủ để ngồi chê người đến muộn."
+    },
+    "q12": {
+      "name": "Còn Đúng Một Ô",
+      "poem": [
+        "Hầm xe còn đúng một ô",
+        "Vừa y xe máy, khỏi xô khỏi dời"
+      ],
+      "note": "Chụp lại chỗ gửi đi. Có chỗ là một chuyện, nhớ chỗ là chuyện khác."
+    },
+    "q13": {
+      "name": "Khách Xin Lùi Hạn",
+      "poem": [
+        "Khách xin lùi hạn ba hôm",
+        "Mừng rơi nước mắt, ăn tôm, uống chè"
+      ],
+      "note": "Theo kinh nghiệm thì cả ba ngày này sẽ được dùng vào đêm cuối."
+    },
+    "q14": {
+      "name": "Lời Khen Trọn Vẹn",
+      "poem": [
+        "Sếp khen rồi bước đi luôn",
+        "Không kèm một chữ \"nhưng\" buồn phía sau"
+      ],
+      "note": "Câu khen không có vế sau là hàng hiếm. Đóng khung treo lên."
+    },
+    "q15": {
+      "name": "Máy In Ngoan",
+      "poem": [
+        "Máy in chẳng kẹt tờ nào",
+        "Cả phòng đứng ngắm, tự hào thay nhau"
+      ],
+      "note": "Nó đang để dành cho lúc bạn cần in gấp. Tranh thủ in trước."
+    },
+    "q16": {
+      "name": "Tiền Trong Túi Áo",
+      "poem": [
+        "Thò tay túi áo mùa đông",
+        "Có tờ năm chục nằm không lâu rồi"
+      ],
+      "note": "Tiền của mình mà vui như được tặng. Kế toán gọi đây là ảo giác."
+    },
+    "q17": {
+      "name": "Việc Sang Nhà Khác",
+      "poem": [
+        "Việc này tưởng tới tay ta",
+        "Ai ngờ đã chuyển sang nhà bên kia"
+      ],
+      "note": "Nhớ giữ vẻ mặt tiếc nuối khoảng ba giây cho lịch sự."
+    },
+    "q18": {
+      "name": "Họp Mười Lăm Phút",
+      "poem": [
+        "Họp mười lăm phút là xong",
+        "Ai về chỗ nấy, trong lòng nhẹ tênh"
+      ],
+      "note": "Người chủ trì hôm nay xứng đáng được bầu làm trưởng thôn."
+    },
+    "q19": {
+      "name": "Mật Khẩu Còn Nhớ",
+      "poem": [
+        "Gõ liều mật khẩu năm nao",
+        "Ai ngờ đúng phóc, nhảy vào như không"
+      ],
+      "note": "Vẫn là tên con mèo cộng năm sinh. Đổi đi nhé."
+    },
+    "q20": {
+      "name": "Bánh Phòng Bên",
+      "poem": [
+        "Phòng bên có bánh kem to",
+        "Đi ngang chúc miệng, được cho một phần"
+      ],
+      "note": "Không cần nhớ tên người có sinh nhật, chỉ cần hát đủ to."
+    },
+    "q21": {
+      "name": "Mưa Vừa Tạnh",
+      "poem": [
+        "Tan ca mưa tạnh vừa hay",
+        "Áo mưa nằm cốp, khỏi bày ra phơi"
+      ],
+      "note": "Về thẳng nhà. Ghé thêm chỗ nào là trời đổi ý."
+    },
+    "q22": {
+      "name": "Miễn Phí Giao Hàng",
+      "poem": [
+        "Phí giao hôm ấy bằng không",
+        "Mua thêm ba món trong lòng vẫn vui"
+      ],
+      "note": "Tiết kiệm mười lăm nghìn, tiêu thêm ba trăm nghìn. Vẫn tính là Cát."
+    },
+    "q23": {
+      "name": "Có Người Đỡ Lời",
+      "poem": [
+        "Sếp tra đúng chỗ mình quên",
+        "Bạn bên đỡ giúp, ngồi yên mỉm cười"
+      ],
+      "note": "Trưa nay mời người ta ly nước. Ân tình công sở tính bằng trà đá."
+    },
+    "q24": {
+      "name": "Hai Ngày Nghỉ Nguyên Vẹn",
+      "poem": [
+        "Hai ngày nghỉ, máy tắt chuông",
+        "Không ai réo gọi, nằm suông cả ngày"
+      ],
+      "note": "Nếu hôm nay chưa phải cuối tuần thì cứ cất quẻ này để dành hy vọng."
+    },
+    "q25": {
+      "name": "Ngày Như Mọi Ngày",
+      "poem": [
+        "Đi làm rồi lại về nhà",
+        "Giữa chừng có uống ly trà, thế thôi"
+      ],
+      "note": "Không có gì xảy ra cả. Khối người đang mong được như bạn."
+    },
+    "q26": {
+      "name": "Họp Để Hẹn Họp",
+      "poem": [
+        "Họp xong hẹn họp kỳ sau",
+        "Bàn xem kỳ trước bàn đâu tới rồi"
+      ],
+      "note": "Biên bản ghi: đã thống nhất là sẽ thống nhất."
+    },
+    "q27": {
+      "name": "Cơm Trưa Quen Mặt",
+      "poem": [
+        "Trưa nay ăn giống hôm qua",
+        "Hôm qua cũng giống bữa ba hôm rồi"
+      ],
+      "note": "Chủ quán đã thôi hỏi bạn ăn gì từ tháng trước."
+    },
+    "q28": {
+      "name": "Đã Xem",
+      "poem": [
+        "Nhắn tin khách đã xem rồi",
+        "Ba hôm vẫn thấy khách ngồi lặng im"
+      ],
+      "note": "Im lặng là đồng ý, trừ khi bạn làm theo."
+    },
+    "q29": {
+      "name": "Cà Phê Nước Ba",
+      "poem": [
+        "Cà phê nhạt tựa nước mưa",
+        "Uống xong vẫn ngáp từ trưa tới chiều"
+      ],
+      "note": "Máy pha không hỏng. Có người pha lại bã tới lần thứ ba."
+    },
+    "q30": {
+      "name": "Bản Chốt Lần Tư",
+      "poem": [
+        "File ghi bản chốt hôm nay",
+        "Ngày mai lại chốt bản này lần tư"
+      ],
+      "note": "Đặt tên file là \"cuối cùng thật sự\" cũng không giúp được gì."
+    },
+    "q31": {
+      "name": "Chuông Reo Năm Lần",
+      "poem": [
+        "Chuông reo với tắt năm lần",
+        "Lần sau cùng mới đặt chân xuống giường"
+      ],
+      "note": "Vẫn kịp giờ làm, chỉ không kịp chải đầu."
+    },
+    "q32": {
+      "name": "Đồng Phục Ngày Đầu Tuần",
+      "poem": [
+        "Thứ Hai đồng phục chỉnh tề",
+        "Thứ Ba áo cũ, dép lê, quần đùi"
+      ],
+      "note": "Phòng Nhân Sự có nhìn thấy. Phòng Nhân Sự cũng đang đi dép lê."
+    },
+    "q33": {
+      "name": "Bận Cả Ngày",
+      "poem": [
+        "Ngồi làm hết sức cả ngày",
+        "Chiều nghe hỏi: sáng tới nay làm gì"
+      ],
+      "note": "Việc thì có, chỉ là không biết kể từ đâu."
+    },
+    "q34": {
+      "name": "Chậu Cây Đồng Môn",
+      "poem": [
+        "Chậu cây nửa héo nửa tươi",
+        "Nhìn ta nó cũng mỉm cười đồng môn"
+      ],
+      "note": "Hai bên cùng thiếu nắng và cùng được tưới bằng trà nguội."
+    },
+    "q35": {
+      "name": "Chung Thang Với Sếp",
+      "poem": [
+        "Thang lên gặp sếp một mình",
+        "Hai người chăm chú làm thinh nhìn đèn"
+      ],
+      "note": "Mười hai giây dài bằng một quý. Cả hai đều cư xử tốt."
+    },
+    "q36": {
+      "name": "Bốn Anh Long",
+      "poem": [
+        "Phòng ta có bốn anh Long",
+        "Gọi Long một tiếng cả phòng ngẩng lên"
+      ],
+      "note": "Từ nay gọi là Long Máy In, Long Áo Đỏ, Long Nợ Tiền và Long."
+    },
+    "q37": {
+      "name": "Đang Cập Nhật",
+      "poem": [
+        "Máy đòi cập nhật giữa trưa",
+        "Đi ăn về vẫn còn chưa nửa đường"
+      ],
+      "note": "Máy báo còn một phút. Nó báo như vậy đã bốn mươi phút."
+    },
+    "q38": {
+      "name": "Quỹ Phòng",
+      "poem": [
+        "Quỹ phòng thu đúng hai trăm",
+        "Còn ai chưa đóng, hỏi thăm cả tuần"
+      ],
+      "note": "Người chưa đóng chính là người đang đi hỏi."
+    },
+    "q39": {
+      "name": "Hôm Khác Cà Phê",
+      "poem": [
+        "Bạn rằng hôm khác cà phê",
+        "Ba năm hôm khác chưa hề tới nơi"
+      ],
+      "note": "Hôm khác là một ngày có thật, chỉ chưa ai từng gặp."
+    },
+    "q40": {
+      "name": "Đường Đông",
+      "poem": [
+        "Đường đông nhích nửa bánh xe",
+        "Nghe xong cả truyện, cả vè, cả thơ"
+      ],
+      "note": "Đến nơi hơi trễ nhưng hiểu biết hơn hẳn."
+    },
+    "q41": {
+      "name": "Pin Đỏ",
+      "poem": [
+        "Pin còn một vạch đỏ hoe",
+        "Sạc quên ở chỗ quán chè hôm qua"
+      ],
+      "note": "Đúng lúc này mẹ sẽ gọi. Đi mượn sạc trước đi."
+    },
+    "q42": {
+      "name": "Gửi Lộn Nhóm Chung",
+      "poem": [
+        "Kêu than gửi lộn nhóm chung",
+        "Thu tin không kịp, sếp cùng đọc ngay"
+      ],
+      "note": "Thả thêm một trái tim vào cho giống cố ý."
+    },
+    "q43": {
+      "name": "Máy In Dỗi",
+      "poem": [
+        "Cần in gấp, máy kẹt liền",
+        "Mở ra đóng lại, hết tiền mực luôn"
+      ],
+      "note": "Nó biết bạn đang vội. Giả vờ thong thả rồi bấm in lại."
+    },
+    "q44": {
+      "name": "Họp Lúc Năm Giờ",
+      "poem": [
+        "Năm giờ kém bốn thu đồ",
+        "Tin rơi: họp gấp, ngồi vô đủ người"
+      ],
+      "note": "Người đặt lịch họp giờ này chắc cũng chưa ai chờ cơm. Thương họ một chút."
+    },
+    "q45": {
+      "name": "Quên Bấm Lưu",
+      "poem": [
+        "Viết xong quên nhấn lưu bài",
+        "Điện đi một cái, công dài hóa không"
+      ],
+      "note": "Bản viết lại luôn ngắn hơn và thường hay hơn. Thường thôi nhé."
+    },
+    "q46": {
+      "name": "Ít Đường Nghe Thành Ba",
+      "poem": [
+        "Đặt trà đường ít thôi mà",
+        "Quán nghe thành gấp đường ba bốn lần"
+      ],
+      "note": "Uống xong thức tới sáng, tiện tay làm nốt việc hôm kia."
+    },
+    "q47": {
+      "name": "Tuyệt Vời, Sửa Lại",
+      "poem": [
+        "Khách khen đẹp lắm, tuyệt vời",
+        "Rồi xin sửa lại từ thời ban sơ"
+      ],
+      "note": "Bản khách chọn sau cùng sẽ là bản đầu tiên. Đừng xóa."
+    },
+    "q48": {
+      "name": "Tất Xanh Tất Đỏ",
+      "poem": [
+        "Sáng ra tất lẻ một bên",
+        "Bên xanh bên đỏ, xỏ lên đi làm"
+      ],
+      "note": "Ai hỏi thì bảo mốt năm nay. Nói chắc giọng vào."
+    },
+    "q49": {
+      "name": "Lên Hình Bất Ngờ",
+      "poem": [
+        "Họp xa máy mở hình luôn",
+        "Đầu chưa kịp chải, áo chuồn đi đâu"
+      ],
+      "note": "Cứ nói mạng yếu rồi tắt hình. Câu này cả thế giới đang dùng."
+    },
+    "q50": {
+      "name": "Hết Sườn",
+      "poem": [
+        "Xếp hàng tới lượt mình ngay",
+        "Sườn vừa mới hết, còn khay nước dùng"
+      ],
+      "note": "Người đứng trước lấy hai suất. Mai tới sớm hơn người đó."
+    },
+    "q51": {
+      "name": "Ô Nằm Ở Công Ty",
+      "poem": [
+        "Trời mưa mới nhớ tới ô",
+        "Ô nằm công sở, mình vô quán ngồi"
+      ],
+      "note": "Ô luôn nằm ở nơi trời đang nắng. Đây là định luật."
+    },
+    "q52": {
+      "name": "Hạn Là Hôm Qua",
+      "poem": [
+        "Hạn còn hai bữa, tưởng xa",
+        "Tin ra: hạn đúng hôm qua mất rồi"
+      ],
+      "note": "Deadline dời lên sớm hai ngày. Đã muộn sẵn thì khỏi chạy, đi bộ thôi."
+    },
+    "q53": {
+      "name": "Xóa Nhầm Bản Gốc",
+      "poem": [
+        "Dọn kho xóa rác cho xinh",
+        "Ai ngờ bản gốc của mình nằm trong"
+      ],
+      "note": "Thùng rác máy tính là nơi cất tài sản quý nhất công ty. Vào đó tìm."
+    },
+    "q54": {
+      "name": "Khán Giả Phía Sau",
+      "poem": [
+        "Đang xem phim dở hồi hay",
+        "Ngoảnh ra sếp đứng khoanh tay xem cùng"
+      ],
+      "note": "Sếp chưa nói gì vì phim đang tới đoạn hay thật."
+    },
+    "q55": {
+      "name": "Hai Phòng Một Giờ",
+      "poem": [
+        "Hai phòng cùng họp một giờ",
+        "Phòng nào cũng bảo đang chờ mình thôi"
+      ],
+      "note": "Ra hành lang đứng giữa hai cửa và gật đầu về cả hai phía."
+    },
+    "q56": {
+      "name": "Gãi Đầu Nhận Việc",
+      "poem": [
+        "Gãi đầu đúng lúc sếp nhìn",
+        "Tưởng giơ tay nhận, sếp tin giao liền"
+      ],
+      "note": "Từ nay ngứa đâu cũng để yên đó tới hết buổi họp."
+    },
+    "q57": {
+      "name": "Thang Hư Ngày Chuyển Phòng",
+      "poem": [
+        "Thang hư đúng bữa chuyển phòng",
+        "Mười hai tầng, bảy lượt vòng xuống lên"
+      ],
+      "note": "Tiền tập gym tháng này coi như lấy lại đủ vốn."
+    },
+    "q58": {
+      "name": "Con Mèo Đội Khăn",
+      "poem": [
+        "Đang lên trình chiếu thì treo",
+        "Hiện ra màn khóa ảnh mèo đội khăn"
+      ],
+      "note": "Khách nhớ con mèo, không nhớ số liệu. Có khi vậy lại hay."
+    },
+    "q59": {
+      "name": "Mười Sáu Nồi Niêu",
+      "poem": [
+        "Nửa đêm tay bấm mua liều",
+        "Sáng ra mười sáu nồi niêu tới nhà"
+      ],
+      "note": "Nhà có hai người ăn cơm. Thôi thì mở quán."
+    },
+    "q60": {
+      "name": "Lương Ghé Qua Chơi",
+      "poem": [
+        "Lương về chưa kịp nhìn qua",
+        "Nợ kia đã kéo cả nhà tới chia"
+      ],
+      "note": "Nó ở lại với bạn được bốn phút. Bốn phút ấy rất đẹp."
+    },
+    "t01": {
+      "name": "Lớn Rồi Vẫn Có Lì Xì",
+      "poem": [
+        "Cháu đông, túi vẫn còn đầy",
+        "Cô dì dúi lại thêm dày phong bao"
+      ],
+      "note": "Đi làm rồi vẫn được lì xì. Giữ kín chuyện này với mấy đứa nhỏ."
+    },
+    "t02": {
+      "name": "Không Ai Hỏi Lương",
+      "poem": [
+        "Họ hàng ngồi chật ba gian",
+        "Không ai hỏi tới lương, toàn rủ ăn"
+      ],
+      "note": "Cũng không ai hỏi bao giờ cưới. Xem lại coi có vào đúng nhà không."
+    },
+    "t03": {
+      "name": "Sếp Chúc Rồi Thôi",
+      "poem": [
+        "Giao thừa sếp nhắn chúc xuân",
+        "Cuối tin chẳng có kèm phần việc chi"
+      ],
+      "note": "Đọc lại lần nữa cho chắc. Đúng là không có file đính kèm."
+    },
+    "t04": {
+      "name": "Góc Bánh Nhiều Nhân",
+      "poem": [
+        "Cắt ra tám miếng đều nhau",
+        "Góc nhiều thịt nhất tới đầu đũa ta"
+      ],
+      "note": "Cả năm được phần có nhân. Nhớ chừa một miếng cho người rửa bát."
+    },
+    "t05": {
+      "name": "Đường Về Thênh Thang",
+      "poem": [
+        "Đường về xe cộ thênh thang",
+        "Bên kia kẹt cứng một hàng tới đêm"
+      ],
+      "note": "Vẫy tay chào bên kia một lần là lịch sự. Vẫy lần hai là trêu."
+    },
+    "t06": {
+      "name": "Hộp Bánh Có Bánh",
+      "poem": [
+        "Mở ra hộp bánh nhà bà",
+        "Đúng là bánh thật, không là chỉ kim"
+      ],
+      "note": "Hộp thiếc đựng đúng thứ in trên nắp. Điềm lành hiếm gặp."
+    },
+    "t07": {
+      "name": "Chậu Quất Ba Mươi",
+      "poem": [
+        "Ba mươi quất rớt nửa tiền",
+        "Khuân về đặt giữa hàng hiên khoe làng"
+      ],
+      "note": "Đừng khoe giá với người mua từ hôm hai mươi ba."
+    },
+    "t08": {
+      "name": "Toàn Mặt Sáu",
+      "poem": [
+        "Đầu năm cờ cá ngựa chơi",
+        "Đổ ra toàn sáu, về nơi trước liền"
+      ],
+      "note": "Vận may cả năm dùng vào cá ngựa thì hơi phí, nhưng vui."
+    },
+    "t09": {
+      "name": "Ngủ Nướng Hợp Lệ",
+      "poem": [
+        "Mùng ba ngủ tới trưa trờ",
+        "Không ai réo dậy, ai ngờ sướng ghê"
+      ],
+      "note": "Cả nhà đi chúc Tết hết rồi. Ngủ nốt đi, chiều họ về."
+    },
+    "t10": {
+      "name": "Còn Vé Cạnh Cửa Sổ",
+      "poem": [
+        "Quê xa còn đúng vé ngồi",
+        "Ghế bên cửa sổ, một trời núi xanh"
+      ],
+      "note": "Cầu cho hàng ghế sau không ai mang loa."
+    },
+    "t11": {
+      "name": "Có Người Giành Rửa Bát",
+      "poem": [
+        "Ăn xong toan rửa chồng tô",
+        "Có người giành mất, mời vô uống trà"
+      ],
+      "note": "Từ chối đúng một lần cho phải phép. Đừng từ chối lần hai."
+    },
+    "t12": {
+      "name": "Nồi Thịt Không Vơi",
+      "poem": [
+        "Thịt kho hâm lại mùng năm",
+        "Mai hâm lần nữa, vẫn nằm trong xoong"
+      ],
+      "note": "Càng ăn càng thấy còn nhiều. Khoa học chưa giải thích được."
+    },
+    "t13": {
+      "name": "Chúc Xong Mới Hỏi",
+      "poem": [
+        "Chúc nhau sức khỏe, an khang",
+        "Chúc xong quên mất họ hàng bên ai"
+      ],
+      "note": "Cứ gọi bằng bác. Gọi lên một bậc thì không ai giận."
+    },
+    "t14": {
+      "name": "Phim Chiếu Lại",
+      "poem": [
+        "Mở lên phim cũ mười năm",
+        "Cả nhà thuộc thoại vẫn chăm chú ngồi"
+      ],
+      "note": "Ai đổi kênh thì người đó rửa bát."
+    },
+    "t15": {
+      "name": "Ảnh Hoa Sen",
+      "poem": [
+        "Nhóm nhà gửi ảnh hoa sen",
+        "Kèm câu chúc phúc, đọc quen thuộc lòng"
+      ],
+      "note": "Đáp lại bằng một ảnh hoa sen khác. Vậy là đủ lễ."
+    },
+    "t16": {
+      "name": "Bao Lì Xì Cạn",
+      "poem": [
+        "Mùng hai mới tới nửa ngày",
+        "Xấp bao cạn sạch, cháu vây hàng dài"
+      ],
+      "note": "Chuyển sang lì xì bằng lời khuyên. Đám trẻ sẽ tự giải tán."
+    },
+    "t17": {
+      "name": "Ba Câu Một Lèo",
+      "poem": [
+        "Vừa ngồi chưa ấm cái mâm",
+        "Lương, nhà, chuyện cưới hỏi thăm một lèo"
+      ],
+      "note": "Hỏi ngược lại chuyện học của con họ. Buổi chất vấn kết thúc ngay."
+    },
+    "t18": {
+      "name": "Bánh Luộc Non Lửa",
+      "poem": [
+        "Canh nồi thức trắng đêm dài",
+        "Vớt ra lá chín, nếp ngoài còn trơ"
+      ],
+      "note": "Cắt lát đem rán. Món gì rán lên cũng thành có chủ ý."
+    },
+    "t19": {
+      "name": "Xách Máy Về Quê",
+      "poem": [
+        "Về quê lỡ xách máy theo",
+        "Mùng hai sếp nhắn: có kèo việc đây"
+      ],
+      "note": "\"Quê em sóng yếu lắm.\" Tập nói câu này từ bây giờ."
+    },
+    "t20": {
+      "name": "Thua Sạch Hạt Dưa",
+      "poem": [
+        "Chơi cờ cược hạt dưa thôi",
+        "Thua luôn cả hộp, lại ngồi nợ thêm"
+      ],
+      "note": "Nợ mười hai hạt dưa thì trả trước rằm cho nhẹ người."
+    }
+  }
+}

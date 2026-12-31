@@ -1,0 +1,157 @@
+{
+ "id": "dieu_thuyen",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    39.03,
+    18.88
+   ],
+   "pos": [
+    -47.87,
+    -107.39
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    45.79,
+    11.94
+   ],
+   "pos": [
+    47.52,
+    -107.39
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    93.85,
+    141.38
+   ],
+   "pos": [
+    13.88,
+    -136.41
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    44.17,
+    16.27
+   ],
+   "pos": [
+    -68.0,
+    -107.28
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    44.47,
+    8.27
+   ],
+   "pos": [
+    -18.01,
+    53.4
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    92.45,
+    198.81
+   ],
+   "pos": [
+    -26.16,
+    -124.78
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    17.31,
+    13.87
+   ],
+   "pos": [
+    39.82,
+    -107.7
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    2.08,
+    20.28
+   ],
+   "pos": [
+    19.93,
+    48.5
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    27.24,
+    189.99
+   ],
+   "pos": [
+    50.9,
+    -0.12
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "backArm",
+  "frontArm",
+  "torso",
+  "frontLeg",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

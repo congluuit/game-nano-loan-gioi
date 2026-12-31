@@ -1,0 +1,286 @@
+{
+  "$comment": "Chữ màn Sự kiện. Giữ đủ khóa của EventsText; mỗi sự kiện trong events.json phải có chữ cùng id. {time} là đếm ngược, {n} là số. Mô tả sự kiện nói đúng luật đang có trong events.json, không hứa số cụ thể của mốc vì số còn dò. (data-events): chữ 4 ô tuần mới, Tân Thủ, 5 lễ mới (8/3 và 1/6 giọng nhẹ nhàng), luật của GameEvent mới, khối locked (thẻ mờ chưa mở tính năng), board (Đua Top), boss (Boss Sự Kiện). Lễ Ông Táo (mốc gọi là trang báo cáo qua trường milestone), Thứ Sáu Đen 1 ngày giảm 50%, tên trận Boss Sự Kiện theo lễ (bossTitle) và tên hiển thị theo lễ của quái trong đội boss (bossNames), sự kiện Gỡ Quảng Cáo của stunt Hội chiếm app.",
+  "title": "Sự Kiện",
+  "intro": "Nhóm Tuần này chạy trọn tuần, kèm một sự kiện xoay. Thứ Hai đổi hết.",
+  "endsIn": "Còn {time}",
+  "startsIn": "Mở sau {time}",
+  "ended": "Hết giờ rồi, nhận nốt quà đã đạt",
+  "points": "Điểm",
+  "claim": "Nhận",
+  "claimed": "Đã nhận",
+  "buy": "Đổi",
+  "soldOut": "Hết lượt",
+  "goTo": "Đi tới",
+  "pick": "Chọn một tướng về làm",
+  "loginDay": "Ngày {n}",
+  "boosts": {
+    "drop": "Rơi đồ gấp {n}",
+    "shop_discount": "Giảm thêm {n}%",
+    "shop_free_refresh": "Làm mới miễn phí {n} lần",
+    "puzzle_reward": "Thưởng câu đố gấp {n}",
+    "points_mult": "Điểm tích gấp {n}",
+    "shop_extra": "Thêm {n} suất mua",
+    "currency_mult": "{item} nhận gấp {n}",
+    "pet_nest": "Ổ Linh Thú sinh gấp {n}",
+    "formation": "{name} mạnh thêm {n}%"
+  },
+  "boostTargets": {
+    "dungeon": "ở phó bản",
+    "elite": "ở Tinh Anh",
+    "idle_equip": "khi treo máy",
+    "chest": "từ rương",
+    "tower": "ở Tháp",
+    "boss": "ở Săn Boss",
+    "expedition": "khi đi Công Tác"
+  },
+  "kindSeal": {
+    "points": "Tích điểm",
+    "milestone": "Mốc",
+    "login": "Đăng nhập",
+    "shop": "Cửa hàng",
+    "double": "Gấp đôi", "loto": "Lô tô", "ca_ngua": "Cá ngựa", "ghep_tranh": "Ghép tranh"
+  },
+  "rulesHead": "Cách lấy điểm",
+  "rules": {
+    "chest_opened": "Mở một rương",
+    "dungeon_cleared": "Qua một lượt phó bản",
+    "shop_bought": "Mua một món ở cửa hàng",
+    "gacha_pulled": "Mỗi lượt chiêu mộ",
+    "puzzle_solved": "Giải một câu đố",
+    "tower_floor": "Lên một tầng tháp",
+    "battle_end": "Thắng một trận",
+    "elite_cleared": "Qua một ải Tinh Anh",
+    "quest_claimed": "Nhận một nhiệm vụ",
+    "arena_fought": "Đánh một trận Đấu trường",
+    "gate_fought": "Đánh một lượt Giữ Cổng",
+    "expedition_done": "Xong một lượt công tác",
+    "gem_spent": "Mỗi kim cương tiêu",
+    "ticket_spent": "Mỗi phù đã dùng",
+    "topup_gems": "Mỗi kim cương nạp",
+    "stage_cleared": "Qua một ải mới",
+    "hero_obtained": "Có thêm một tướng",
+    "minigame_played": "Chơi một ván mini game",
+    "boss_fought": "Đánh một lượt Săn Boss",
+    "clip_exported": "Xuất một clip ở Rạp",
+    "pet_hatched": "Ấp một quả trứng",
+    "pet_leveled": "Lên một cấp Linh Thú",
+    "friend_heart_sent": "Tặng bạn một Tim",
+    "event_boss_fought": "Đánh một lượt Boss Sự Kiện"
+  },
+  "ruleBanner": "Mỗi lượt quay banner sự kiện",
+  "events": {
+    "tet_loto": { "name": "Lô Tô Xóm Chợ", "desc": "Mỗi tờ 25 số, trúng một hàng là có quà, kín cả tờ thì quà to. Làm nhiệm vụ ngày lấy lượt kêu, thiếu thì đổi Xu Lì Xì." },
+    "trung_thu_loto": { "name": "Lô Tô Đêm Trăng", "desc": "Chị Hằng cầm loa, Cuội giữ túi số. Trúng một hàng có quà, kín cả tờ thì quà to. Lượt kêu lấy từ nhiệm vụ ngày." },
+    "thieu_nhi_ca_ngua": { "name": "Cá Ngựa Sân Trường", "desc": "Đổ xúc xắc, chạy vòng 40 ô, nhặt quà dọc đường. Vòng sau quà to hơn vòng trước, chạy xa thì lên bảng." },
+    "mua_he_ca_ngua": { "name": "Cá Ngựa Bãi Biển", "desc": "Ngựa ra biển vẫn phải chạy đủ 40 ô. Về đích là có thưởng, gặp sếp giữa đường thì lùi 3 ô." },
+    "dien_anh_30_4_ghep_tranh": { "name": "Ghép Tranh Tháng Tư", "desc": "Bốn bức khắc gỗ bị xé thành 36 mảnh. Săn Boss, làm nhiệm vụ lấy túi mảnh, thiếu thì xin bạn bè." },
+    "dien_anh_2_9_ghep_tranh": { "name": "Ghép Tranh Mùa Thu", "desc": "Bốn bức tranh ngày mùa đang chờ người ghép. Mảnh thừa đổi được mảnh thiếu, ba lấy một." },
+    "ong_tao_ghep_tranh": { "name": "Ghép Tranh Bếp Nhà", "desc": "Dọn bếp lòi ra bốn bức tranh rách. Ghép xong treo lên cho Ông Táo có cái mà báo cáo." },
+    "tuan_ruong": {
+      "name": "Tuần Rương",
+      "desc": "Phó bản, Tinh Anh và treo máy rơi đồ gấp đôi. Mở rương tích điểm, đủ mốc có quà."
+    },
+    "tuan_cho_den": {
+      "name": "Tuần Chợ Đen",
+      "desc": "Chợ Đen giảm thêm, làm mới miễn phí. Nguồn hàng vẫn không hỏi."
+    },
+    "tich_quay": {
+      "name": "Tích Quay",
+      "desc": "Mỗi lượt quay Banner Tuần một điểm, kèm Xu Tuần. Mốc cuối có mảnh UR."
+    },
+    "tich_tieu": {
+      "name": "Tích Tiêu",
+      "desc": "Kim cương, phù tiêu ở đâu cũng tính. Kế toán tiếc của, sếp có quà."
+    },
+    "tich_nap": {
+      "name": "Tích Nạp",
+      "desc": "Máy chủ ghi kim cương nạp trong tuần. Không nạp vẫn đủ chơi, chỉ chậm."
+    },
+    "doi_thuong_tuan": {
+      "name": "Đổi Thưởng Tuần",
+      "desc": "Xu Tuần đổi mảnh UR, mảnh SSR, đá. Thứ Hai xu dư tự thành vàng."
+    },
+    "tuan_chieu_mo": {
+      "name": "Tuần Chiêu Mộ",
+      "desc": "Quay banner nào cũng tích điểm. Tích Quay nhân đôi, Quầy Phù thêm suất mua. Tích phù hay xả đây?"
+    },
+    "tuan_tran_phap": {
+      "name": "Tuần Trận Pháp",
+      "desc": "Câu đố trận pháp thưởng gấp đôi. Giải đố, leo tháp, thắng trận có điểm."
+    },
+    "ra_mat_na_tra": {
+      "name": "Na Tra Giáng Thế",
+      "desc": "Ba đầu sáu tay xin vào làm. Quay banner Na Tra tích điểm, mốc tặng mảnh."
+    },
+    "tet_2027": {
+      "name": "Tết Lang Liêu",
+      "desc": "Vào game mỗi ngày nhận lì xì. Gom Bánh Chưng đổi phù và mảnh SSR.",
+      "currency": "Bánh Chưng"
+    },
+    "tet": {
+      "name": "Tết Lang Liêu",
+      "desc": "Vào game mỗi ngày nhận Bao Lì Xì. Cả máy chủ cùng đánh Niên Thú, ai chăm thì lên top. Gom phong bao đổi phù, mảnh và chút Ấn Thiên Mệnh.",
+      "currency": "Lì Xì",
+      "shop": "Phong bao đỏ đổi lấy lộc đầu năm. Mỗi món có hạn, ai nhanh thì được.",
+      "bossTitle": "Đuổi Niên Thú",
+      "bossNames": {
+        "hong_hai_nhi": "Hồng Hài Nhi Đòi Lì Xì",
+        "tru_bat_gioi": "Trư Bát Giới Ăn Tết Sớm"
+      }
+    },
+    "dien_anh_30_4": {
+      "name": "Liên Hoan Điện Ảnh Tháng Tư",
+      "desc": "Tướng nào cũng muốn lên phim. Đánh trận, quay clip, gom Vé Điện Ảnh đổi quà.",
+      "currency": "Vé Điện Ảnh",
+      "shop": "Quầy vé mở cửa. Vé xem không được, nhưng đổi quà thì được."
+    },
+    "dien_anh_2_9": {
+      "name": "Liên Hoan Điện Ảnh Mùa Thu",
+      "desc": "Đoàn phim quay lại trường quay. Mỗi ngày vào điểm danh, gom Vé Điện Ảnh đổi quà.",
+      "currency": "Vé Điện Ảnh",
+      "shop": "Đạo diễn dặn: đổi quà xong nhớ ra rạp, đừng ngồi lại sau màn hình."
+    },
+    "trung_thu": {
+      "name": "Trung Thu Chú Cuội",
+      "desc": "Cuội hứa mang bánh về từ cung trăng, chị Hằng xuống hộ tống, Bờm rước đèn đi trước. Cả máy chủ cùng đánh, ai chăm thì lên top.",
+      "currency": "Bánh Nướng",
+      "shop": "Bánh Nướng đổi quà, giá niêm yết rõ ràng. Cuội không được đứng quầy.",
+      "bossTitle": "Cuội Về Muộn",
+      "bossNames": {
+        "thang_bom": "Thằng Bờm Rước Đèn"
+      }
+    },
+    "halloween": {
+      "name": "Đêm Bạch Cốt Tinh",
+      "desc": "Bạch Cốt Tinh hóa trang ba lần vẫn bị nhận ra, năm nay ra làm boss cho cả máy chủ đánh. Thắng trận gom Kẹo Bí Ngô đổi quà.",
+      "currency": "Kẹo Bí Ngô",
+      "shop": "Kẹo Bí Ngô đổi quà, không ăn được, cũng không dọa được ai.",
+      "bossTitle": "Đêm Hóa Trang",
+      "bossNames": {
+        "tieu_yeu_tuan_nui": "Tiểu Yêu Hóa Trang",
+        "linh_quang_cao_chot": "Lính Quảng Cáo Đội Mặt Nạ"
+      }
+    },
+    "doc_than": {
+      "name": "Ngày Độc Thân",
+      "desc": "Một mình vẫn cân cả bản đồ. Thắng trận, leo tháp, vào Đấu trường gom Que Độc Thân. Thắng mà chỉ mang một tướng thì điểm cộng thêm.",
+      "currency": "Que Độc Thân",
+      "shop": "Quầy dành cho người đi một mình. Không bán theo cặp, không giảm giá cho đôi."
+    },
+    "noel": {
+      "name": "Noel Và Năm Mới",
+      "desc": "Hội cho Ông Già Tuyết Hàng Nhái đi phát túi quà rỗng. Vào mỗi ngày nhận Hộp Quà Noel thật, đánh boss, đua top tới Tết dương.",
+      "currency": "Chuông Bạc",
+      "shop": "Chuông Bạc đổi quà cuối năm. Hết năm thì hết chuông, đừng để dành.",
+      "bossTitle": "Bắt Ông Già Tuyết Giả",
+      "bossNames": {
+        "bot_dem_tim": "Bot Đếm Tim Đội Mũ Noel"
+      }
+    },
+    "ra_mat_ur": {
+      "name": "Ra Mắt {hero}",
+      "desc": "{hero} lần đầu lên Banner Tuần. Làm Nhập Môn từng bước, chưa có tướng vẫn nhận mảnh.",
+      "steps": [
+        "Quay Banner Tuần 10 lượt chào {hero}",
+        "Qua 3 ải chiến dịch",
+        "Nhận thưởng treo máy 3 lần",
+        "Xem {hero} trong Thiên Thư Lục",
+        "Cường hóa trang bị 5 cấp",
+        "Quay thêm 10 lượt Banner Tuần",
+        "Nhận thưởng 5 nhiệm vụ"
+      ]
+    },
+    "tuan_dau_truong": {
+      "name": "Tuần Đấu Trường",
+      "desc": "Đánh Đấu trường, giữ Cổng đều có điểm. Danh Vọng và Gạch Cổng nhận thêm một nửa, khán đài kín chỗ."
+    },
+    "tuan_leo_thap": {
+      "name": "Tuần Leo Tháp",
+      "desc": "Leo tháp, săn boss, càn Tinh Anh tích điểm. Thưởng tháp và Săn Boss rơi thêm, thang máy thì vẫn đang sửa."
+    },
+    "tuan_linh_thu": {
+      "name": "Tuần Linh Thú",
+      "desc": "Ổ Linh Thú sinh gấp đôi. Ấp trứng, cho thú ăn lên cấp đều có điểm. Thú no rồi vẫn kêu đói.",
+      "shop": "Xu Sự Kiện đổi Trứng và Linh Thực. Hàng tươi, không bán chịu."
+    },
+    "tuan_giang_ho": {
+      "name": "Tuần Giang Hồ",
+      "desc": "Làm nhiệm vụ, đi công tác, chơi mini game đều có điểm. Công tác về được thưởng thêm, sếp ký duyệt là xong."
+    },
+    "tan_thu": {
+      "name": "Bảy Ngày Tân Thủ",
+      "desc": "Bảy ngày đầu nhậm chức. Qua ải mới, thêm tướng mới là có điểm, mốc cuối có quà to. Hết bảy ngày là hết, không gia hạn."
+    },
+    "thu_sau_den": {
+      "name": "Thứ Sáu Đen",
+      "desc": "Chỉ hôm nay: mọi cửa hàng giảm 50%, mỗi cửa hàng làm mới miễn phí một lần. Vào game nhận Túi Mua Sắm. Ví thì sếp tự lo."
+    },
+    "phu_nu": {
+      "name": "Ngày Quốc Tế Phụ Nữ",
+      "desc": "Mùng Tám tháng Ba, Thiên Thư gửi hoa tới các nữ tướng. Thắng trận, giải đố gom Hoa Mùng Tám, mốc cuối có mảnh Tấm.",
+      "currency": "Hoa Mùng Tám",
+      "shop": "Hoa Mùng Tám đổi quà. Quà gói sẵn, nơ thắt rồi."
+    },
+    "thieu_nhi": {
+      "name": "Tết Thiếu Nhi",
+      "desc": "Na Tra, Thánh Gióng, Hồng Hài Nhi được nghỉ học một hôm. Chơi mini game, giải đố, thắng trận gom Kẹo đổi quà.",
+      "currency": "Kẹo Thiếu Nhi",
+      "shop": "Kẹo đổi quà. Mỗi bạn một phần, xếp hàng ngay ngắn."
+    },
+    "doan_ngo": {
+      "name": "Tết Đoan Ngọ",
+      "desc": "Mùng Năm tháng Năm, giết sâu bọ. Thắng trận, quét phó bản, càn Tinh Anh gom Bánh Tro đổi quà.",
+      "currency": "Bánh Tro",
+      "shop": "Bánh Tro đổi quà. Chấm mật mía thì ngon, đổi quà thì lợi."
+    },
+    "that_tich": {
+      "name": "Thất Tịch",
+      "desc": "Quạ Ô Thước bắc cầu cho Ngưu Lang gặp Chức Nữ. Tặng Tim bạn bè, thắng trận gom lông quạ, mưa ngâu không tính phí.",
+      "currency": "Lông Quạ Ô Thước",
+      "shop": "Lông quạ đổi quà. Quạ rụng lông vì việc tốt, sếp dùng cho đáng."
+    },
+    "ong_tao": {
+      "name": "Tiễn Ông Công Ông Táo",
+      "desc": "Hăm ba tháng Chạp, Ông Táo cưỡi cá chép lên trời nộp báo cáo cuối năm. Thắng trận, nhận nhiệm vụ, Săn Boss là có thêm trang báo cáo. Gom Xu Cá Chép đổi mảnh Ông Táo.",
+      "currency": "Xu Cá Chép",
+      "shop": "Xu Cá Chép đổi quà. Cá chép thả về sông rồi, xu thì vẫn tiêu được.",
+      "milestone": "Trang báo cáo {n}"
+    },
+    "ngay_me": {
+      "name": "Ngày Của Mẹ",
+      "desc": "Chủ Nhật thứ hai tháng Năm, các tướng gọi điện về nhà. Nhận nhiệm vụ, quét phó bản, thắng trận gom Cẩm Chướng đổi quà. Mẹ hỏi ăn cơm chưa thì nhớ trả lời.",
+      "currency": "Cẩm Chướng",
+      "shop": "Cẩm Chướng đổi quà. Mẹ bảo không cần đâu, nhưng vẫn nhận."
+    },
+    "mua_he": {
+      "name": "Lễ Hội Mùa Hè",
+      "desc": "Giữa tháng Bảy, cả bản đồ xin nghỉ mát. Chơi mini game, leo tháp ngắm cảnh, thắng trận gom Que Kem đổi quà. Kem tan thì que vẫn còn.",
+      "currency": "Que Kem",
+      "shop": "Que Kem đổi quà. Ăn trúng que hay không thì vẫn đổi được."
+    },
+    "go_quang_cao": {
+      "name": "Gỡ Quảng Cáo",
+      "desc": "Hội chiếm app, dán biển quảng cáo khắp nơi. Thắng một trận gỡ một biển, cả máy chủ gỡ đủ thì app sạch sớm, ai góp tay cũng có quà.",
+      "bossTitle": "Gỡ Biển Thông Báo Cập Nhật",
+      "bossNames": {
+        "thong_bao_cap_nhat": "Biển Thông Báo Cập Nhật"
+      }
+    }
+  },
+  "locked": "{label}. Sếp đánh tiếp đi, sự kiện vẫn chờ.",
+  "board": {
+    "title": "Đua Top",
+    "rank": "Hạng {rank}",
+    "reward": "Thưởng hạng",
+    "empty": "Chưa có điểm thì chưa có tên trên bảng.",
+    "offline": "Bảng xếp hạng cần mạng. Có sóng rồi quay lại xem hạng."
+  },
+  "boss": {
+    "title": "Boss Sự Kiện",
+    "fight": "Đánh",
+    "left": "Còn {n} lượt",
+    "shared": "Cả máy chủ đã bào {pct}%",
+    "milestone": "Mốc {pct}%"
+  },
+  "empty": "Hôm nay chưa có sự kiện. Sếp treo máy tạm, phòng sự kiện đang họp."
+}

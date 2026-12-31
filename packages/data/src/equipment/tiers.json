@@ -1,0 +1,52 @@
+{
+  "tiers": [
+    { "tier": 1, "chapter": 1 },
+    { "tier": 2, "chapter": 2 },
+    { "tier": 3, "chapter": 4 },
+    { "tier": 4, "chapter": 6 },
+    { "tier": 5, "chapter": 8 },
+    { "tier": 6, "chapter": 10 },
+    { "tier": 7, "chapter": 14 },
+    { "tier": 8, "chapter": 18 }
+  ],
+  "mainGrowth": 1.35,
+  "subGrowth": 1.25,
+  "rarities": [
+    { "id": "common", "name": "Thường", "color": "#d8d6e6", "subs": 0, "mainMult": 1 },
+    { "id": "uncommon", "name": "Tốt", "color": "#5fe08a", "subs": 1, "mainMult": 1.05 },
+    { "id": "rare", "name": "Hiếm", "color": "#4fa8ff", "subs": 2, "mainMult": 1.1 },
+    { "id": "epic", "name": "Sử Thi", "color": "#b56cff", "subs": 3, "mainMult": 1.15 },
+    { "id": "legendary", "name": "Truyền Thuyết", "color": "#ff9a2e", "subs": 4, "mainMult": 1.2 }
+  ],
+  "main": { "atk": 0.05, "hp": 0.06, "def": 0.06, "spd": 0.02 },
+  "subs": {
+    "hp": [0.01, 0.03],
+    "atk": [0.01, 0.025],
+    "def": [0.01, 0.03],
+    "spd": [0.005, 0.012],
+    "crit": [0.004, 0.012],
+    "dodge": [0.004, 0.012],
+    "rageGain": [0.01, 0.03]
+  },
+  "enhance": {
+    "maxPlus": 15,
+    "rate": 0.06,
+    "gold": [400, 600, 900, 1300, 1800, 2400, 3200, 4200, 5400, 6800, 8500, 10500, 13000, 16000, 20000],
+    "stone": [1, 1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16],
+    "tierCostGrowth": 1.25
+  },
+  "transfer": { "goldPerPlus": 800 },
+  "merge": { "gold": [2000, 5000, 10000, 20000, 40000, 70000, 120000] },
+  "dismantle": {
+    "dust": { "common": 1, "uncommon": 2, "rare": 4, "epic": 10, "legendary": 25 },
+    "gold": { "common": 100, "uncommon": 200, "rare": 400, "epic": 1000, "legendary": 2500 },
+    "tierGrowth": 1.5,
+    "stoneRefund": 0.8
+  },
+  "forge": {
+    "gold": [1000, 3000, 6000, 12000, 25000, 50000, 90000, 150000],
+    "blueprints": 1
+  },
+  "bag": { "base": 200, "step": 50, "gem": 100, "max": 500 },
+  "score": { "refLevel": 50, "refStar": 4, "rageGainAsAtk": 1 }
+}

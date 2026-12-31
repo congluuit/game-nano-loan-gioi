@@ -1,0 +1,20 @@
+{
+  "$comment": "Đi Làm Lại. Đã qua ải stage và vắng từ awayDays ngày game thì mở một đợt, cách đợt trước ít nhất againDays ngày. idle: bù hoursPerDay giờ treo máy cho mỗi ngày vắng, tối đa maxHours giờ. boost: trong days ngày đầu, claim_idle cộng thêm pct phần trăm thưởng gốc (không áp cho quick_idle). chain: mỗi ngày game làm đủ tasks thì xong một ngày, đủ days ngày nhận final; đợt mở trong windowDays ngày nên lỡ vài hôm vẫn kịp. call: gọi người vắng từ awayDays ngày, perWeek lượt mỗi tuần; người đó quay lại trong returnDays ngày thì hai bên nhận reward.",
+  "stage": 30,
+  "awayDays": 7,
+  "againDays": 30,
+  "idle": { "hoursPerDay": 4, "maxHours": 72 },
+  "boost": { "days": 3, "pct": 100 },
+  "chain": {
+    "days": 7,
+    "windowDays": 14,
+    "tasks": [
+      { "id": "fight", "event": "battle_end", "target": 3, "goto": "campaign" },
+      { "id": "pull", "event": "gacha_pulled", "target": 1, "goto": "summon" },
+      { "id": "level", "event": "hero_leveled", "target": 1, "goto": "heroes" }
+    ],
+    "daily": [{ "item": "kimcuong", "qty": 30 }, { "item": "phu_thuong", "qty": 1 }],
+    "final": [{ "item": "phu_thienthu", "qty": 10 }, { "item": "manh_ssr", "qty": 1 }]
+  },
+  "call": { "perWeek": 5, "returnDays": 7, "reward": [{ "item": "tim", "qty": 10 }] }
+}

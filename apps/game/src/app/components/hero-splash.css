@@ -1,0 +1,275 @@
+/* Kiểu riêng cho HeroSplash (tranh ngầu ở màn Tướng chi tiết) và khung thẻ theo bậc của màn đó
+   (màu bậc; tông Sơn Thủy). Khung tranh viền mực bo góc, nền màu phe trầm khi ảnh
+   chưa tải, lớp mực lam tối dần ở đáy để chữ đè lên đọc được. */
+
+.hero-splash {
+  --fc: var(--color-man);
+  position: relative;
+  height: clamp(270px, 41vh, 380px);
+  border: 3px solid var(--color-outline);
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 55% 30%, color-mix(in srgb, var(--fc) 38%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fc) 26%, var(--color-panel-2)) 0%, var(--color-ink) 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--fc) 55%, transparent), 0 4px 0 var(--color-outline);
+}
+/* Thức tỉnh: vòng son mảnh, quầng nhỏ ấm (không glow lớn). */
+.hero-splash.is-awakened {
+  box-shadow: 0 0 0 3px var(--color-son), 0 0 8px color-mix(in srgb, var(--color-son) 55%, transparent), 0 4px 0 var(--color-outline);
+}
+
+.hero-splash-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mặt nằm ở phần ba trên của tranh 3:4 và khung thẻ rộng hơn tranh: neo sát đỉnh, chỉ cắt ở đáy (chỗ chữ đè lên). */
+  object-position: 50% 0%;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.25s ease-out, transform 0.45s ease-out;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-splash-img.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* LivingArt: khung theo nơi gọi, ảnh tĩnh nằm dưới làm dự phòng, canvas WebGL phủ lên khi đã vẽ
+   khung đầu (lúc đó ảnh tĩnh ẩn để không lộ viền khi tranh lệch). */
+:where(.living-art) { position: relative; overflow: hidden; }
+.living-art-img,
+.living-art-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.living-art-img { object-fit: cover; }
+.living-art-cv { opacity: 0; }
+.living-art.is-live .living-art-cv { opacity: 1; }
+.living-art.is-live .living-art-img { visibility: hidden; }
+
+/* Chưa có tranh: chân dung chibi vuông, đứng bên phải khung. */
+.hero-splash-portrait.portrait {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: auto;
+  height: 58%;
+  border-radius: 14px;
+}
+
+.hero-splash-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--color-ink) 72%, transparent) 66%, color-mix(in srgb, var(--color-ink) 94%, transparent) 100%),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 38%, transparent) 0%, transparent 45%);
+}
+
+.hero-splash.is-locked .hero-splash-img,
+.hero-splash.is-locked .hero-splash-portrait {
+  filter: grayscale(1) brightness(0.7);
+  opacity: 0.55;
+}
+
+/* Tướng đứng idle (prop idle của HeroSplash): phông Sơn Thủy chung (stage.webp của Bảng Phong Thần)
+   hơi trong suốt trên nền màu phe của khung nên mỗi phe vẫn có sắc riêng; trôi phóng rất chậm bằng CSS. Nhân vật là
+   LivingSplash tỉ lệ 2:3 rộng 88% khung, đầu sát mép trên, thân dưới tới quanh gối thì ra khỏi khung (chân ở dưới, gót vẫn
+   là gốc uốn lắc của shader). Mép dưới chìm vào lớp bóng chữ (hero-splash-shade). */
+.hero-splash-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+  animation: hs-backdrop-drift 26s ease-in-out infinite alternate;
+}
+@keyframes hs-backdrop-drift {
+  from { transform: scale(1.04) translate(-0.8%, 0); }
+  to { transform: scale(1.09) translate(0.8%, -1%); }
+}
+.hero-splash-idle {
+  position: absolute;
+  left: 6%;
+  top: 2%;
+  width: 88%;
+  height: auto;
+  aspect-ratio: 640 / 960;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.hero-splash-idle.is-loaded { opacity: 1; }
+.hero-splash.is-locked .hero-splash-idle { filter: grayscale(1) brightness(0.7); opacity: 0.55; }
+html[data-reduce-motion] .hero-splash-backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hero-splash-backdrop { animation: none; } }
+
+/* Khung thẻ theo bậc (màn Tướng chi tiết)
+   Màu bậc qua --rc (rarityVar), đinh góc qua --stud, viền trong qua --rim. R ngọc ánh sương, SR mận ánh bạc,
+   SSR vàng kim đá son kèm vệt sáng quét chậm, UR son lửa và vàng kim, viền trong đổi sắc chậm. */
+.hd-frame {
+  --rc: var(--color-r);
+  --stud: var(--color-paper-3);
+  --rim: var(--color-paper-3);
+  position: relative;
+  padding: 7px;
+  border: 3px solid var(--color-outline);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--rc) 72%, var(--color-cream)) 0%, var(--rc) 30%,
+      color-mix(in srgb, var(--rc) 78%, var(--color-outline)) 70%, color-mix(in srgb, var(--rc) 55%, var(--color-outline)) 100%);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, #fff 45%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--color-outline) 35%, transparent), 0 4px 0 color-mix(in srgb, var(--color-outline) 80%, transparent);
+}
+.hd-frame .hero-splash {
+  border-radius: 13px;
+  box-shadow: 0 0 0 2px var(--rim), 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent);
+}
+.hd-frame .hero-splash.is-awakened {
+  box-shadow: 0 0 0 2px var(--color-son), 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent), 0 0 8px 3px color-mix(in srgb, var(--color-son) 50%, transparent);
+}
+/* Đinh góc: bốn chấm tròn viền mực ở bốn góc khung. */
+.hd-frame::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 3;
+  pointer-events: none;
+  --d: 12px;
+  background:
+    radial-gradient(circle at var(--d) var(--d), var(--stud) 0 4.5px, var(--color-outline) 4.5px 6.5px, transparent 7px),
+    radial-gradient(circle at calc(100% - var(--d)) var(--d), var(--stud) 0 4.5px, var(--color-outline) 4.5px 6.5px, transparent 7px),
+    radial-gradient(circle at var(--d) calc(100% - var(--d)), var(--stud) 0 4.5px, var(--color-outline) 4.5px 6.5px, transparent 7px),
+    radial-gradient(circle at calc(100% - var(--d)) calc(100% - var(--d)), var(--stud) 0 4.5px, var(--color-outline) 4.5px 6.5px, transparent 7px);
+}
+.hd-frame.hd-sr { --stud: color-mix(in srgb, var(--color-sr) 25%, var(--color-paper)); --rim: color-mix(in srgb, var(--color-sr) 30%, var(--color-paper)); }
+.hd-frame.hd-ssr { --stud: var(--color-son); --rim: color-mix(in srgb, var(--color-ssr) 35%, var(--color-paper)); }
+.hd-frame.hd-ur {
+  --stud: var(--color-gold);
+  --rim: var(--color-gold);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-outline) 25%, transparent), color-mix(in srgb, var(--color-outline) 55%, transparent)),
+    var(--grad-ur-conic);
+}
+/* UR: viền trong đổi sắc chậm qua bảy sắc (thay vàng kim và son lửa). */
+.hd-frame.hd-ur .hero-splash { animation: hd-ur-rim 4s ease-in-out infinite; }
+@keyframes hd-ur-rim {
+  0%, 100% { box-shadow: 0 0 0 2px #d9605a, 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent); }
+  20% { box-shadow: 0 0 0 2px #d8c552, 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent); }
+  40% { box-shadow: 0 0 0 2px #6fb27a, 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent); }
+  60% { box-shadow: 0 0 0 2px #4f9fc0, 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent); }
+  80% { box-shadow: 0 0 0 2px #a96fbe, 0 0 0 4px color-mix(in srgb, var(--color-outline) 55%, transparent); }
+}
+/* SSR và UR: vệt sáng nhạt quét chậm qua tranh. */
+.hd-frame.hd-ssr .hero-splash::after,
+.hd-frame.hd-ur .hero-splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, #fff 22%, transparent) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  animation: hd-sweep 5.5s ease-in-out infinite;
+}
+@keyframes hd-sweep {
+  0%, 62% { background-position: 140% 0; }
+  100% { background-position: -140% 0; }
+}
+
+/* Nhãn bậc to góc trên trái: chữ bút lông trên tấm màu bậc. */
+.hd-tier {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 4;
+  min-width: 58px;
+  padding: 3px 9px 1px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px 4px 12px 4px;
+  font-family: var(--font-brush);
+  font-size: 26px;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 70%, var(--color-cream)), var(--rc) 45%, color-mix(in srgb, var(--rc) 70%, var(--color-outline)));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, #fff 45%, transparent), 0 3px 0 var(--color-outline);
+}
+.hd-ssr .hd-tier { color: var(--color-son); -webkit-text-stroke-color: var(--color-cream); text-shadow: 0 2px 0 var(--color-outline); }
+.hd-ur .hd-tier {
+  color: var(--color-cream);
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 22%, transparent), transparent 45%, color-mix(in srgb, var(--color-outline) 30%, transparent)), var(--grad-ur);
+}
+
+/* Huy hiệu phe góc trên phải: ô tròn viền màu phe trầm, ảnh GameIcon fac_<phe> hoặc chữ. */
+.hd-faction {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 3px solid var(--color-outline);
+  border-radius: 999px;
+  /* Màu nền là token phe (style inline); lớp sáng và bóng phủ lên bằng background-image. */
+  background-image: radial-gradient(circle at 50% 30%, color-mix(in srgb, #fff 45%, transparent), transparent 60%), linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--color-outline) 35%, transparent));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, #fff 35%, transparent), 0 3px 0 var(--color-outline);
+}
+/* Chưa có ảnh huy hiệu (GameIcon hiện chữ): ô đổi thành tấm dấu triện màu phe, chữ bút lông ngà viền mực, một dòng.
+   Ghi đè cỡ và nền mà GameIcon đặt inline cho ô chữ tròn. */
+.hd-faction:has(.game-icon-fallback) {
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  padding: 3px 9px 2px;
+  transform: rotate(-3deg);
+}
+.hd-faction .game-icon-fallback {
+  width: auto !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-family: var(--font-brush);
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+  color: var(--color-cream) !important;
+  -webkit-text-stroke: 0.16em var(--color-outline);
+  paint-order: stroke fill;
+}
+
+/* Công tắc Tranh / Trong trận đặt trên tranh: rãnh đá mực nhỏ, mục đang chọn ngọc bích. */
+.hd-view { display: flex; overflow: hidden; border: 2px solid var(--color-outline); border-radius: 999px; background: color-mix(in srgb, var(--color-ink) 82%, transparent); font-size: 11px; font-weight: 800; }
+.hd-view > button { padding: 3px 9px; color: var(--color-muted); }
+.hd-view > button.is-on { color: var(--color-outline); background: linear-gradient(180deg, color-mix(in srgb, var(--color-ngoc) 62%, #fff), var(--color-ngoc) 60%, var(--color-ngoc-deep)); }
+
+/* Khung nút đáy: đá mực, vân của kit (--tex-wood) phủ nhẹ. */
+.hd-dock {
+  border-top: 3px solid var(--color-outline);
+  background-color: var(--color-panel);
+  background-image: var(--tex-wood), linear-gradient(180deg, var(--color-panel-2) 0%, var(--color-panel) 100%);
+  background-size: 220px auto, 100% 100%;
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--color-ngoc) 22%, transparent);
+}
+
+/* Thân tab: tờ giấy nối liền với tab đang chọn. */
+.hd-sheet { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hd-frame.hd-ur .hero-splash, .hd-frame.hd-ssr .hero-splash::after, .hd-frame.hd-ur .hero-splash::after { animation: none; }
+}

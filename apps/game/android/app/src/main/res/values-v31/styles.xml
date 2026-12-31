@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Android 12 trở lên: màn khởi động hệ thống là icon app trên nền giấy sương, tắt ngay khi có khung native đầu.
+      Sau đó NxtSplashPlugin phủ tranh splash toàn màn hình tới khi game vẽ xong.
+    -->
+    <style name="AppTheme.NoActionBarLaunch" parent="AppTheme.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/nxt_paper</item>
+        <item name="android:windowBackground">@color/nxt_paper</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NANO Loạn Giới</string>
+    <string name="title_activity_main">NANO Loạn Giới</string>
+    <string name="package_name">vn.nanoxeptran.game</string>
+    <!-- Scheme deep link: trùng DEEP_LINK_SCHEME của apps/game/src/platform/app-native.ts. -->
+    <string name="custom_url_scheme">nxt</string>
+    <!-- Tên miền App Links (production): trùng APP_LINK_HOSTS của app-native.ts và applinks: trong ios App.entitlements. -->
+    <string name="app_link_host" translatable="false">game.example.com</string>
+    <!-- Id ứng dụng AdMob thử của Google. Thay bằng id thật (AdMob, Ứng dụng, Cài đặt ứng dụng) trước khi phát hành. -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

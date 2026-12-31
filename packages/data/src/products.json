@@ -1,0 +1,329 @@
+{
+  "$comment": "Gói nạp. price là VND; mua xong cộng grants, điểm VIP (price x vipPerVnd vào vip_exp) và quyền lợi entitlement nếu có. limit là số lượt mỗi kỳ (day, week, month theo ngày game, season theo mùa pass, life trọn đời). firstDouble: gói kim cương nhân đôi kim cương lần mua đầu. Nạp Đầu (firstTopup) mở khi tổng nạp từ minPrice, quà chia ba mốc nhận tay: mốc 1 nhận ngay là hero (đã có thì heroShards mảnh) cộng reward; days[i] là mốc đăng nhập ngày i + 2 tính theo ngày game từ ngày nhận mốc 1, cho heroShards mảnh của chính hero cộng reward. Thẻ Tháng (monthlyCard): days ngày, gemDaily kim cương mỗi ngày game (claim_monthly), cộng idleHours vào trần treo máy, quickExtra lượt nhận nhanh; ô Công Tác thêm ở expeditions.json slotsMonthly. Quỹ Trưởng Thành (growthFund): mốc theo ải đã qua (chưa có cấp tài khoản). Dò số (core-entitlements, quy ra kim cương theo giá Chợ Đen): gói kim cương khoảng 10 kim cương mỗi 1.000 VND, gói to lợi hơn chút; gói Ngày, Tuần, Tháng 14 đến 15; Thẻ Tháng, Quỹ khoảng 30; Pass trả phí lợi nhất (test packages/data/test/monetize-balance.test.ts). Gói quyền lợi một lần (Quỹ, Bỏ Quảng Cáo, Pass trong mùa) đang có thì grant_product từ chối; Thẻ Tháng mua lúc còn hạn thì nối tiếp. Chữ mô tả ở text/monetize.vi.json.",
+  "vipPerVnd": 0.001,
+  "firstTopup": {
+    "minPrice": 25000,
+    "hero": "lu_bo",
+    "heroShards": 30,
+    "reward": [
+      {
+        "item": "kimcuong",
+        "qty": 300
+      }
+    ],
+    "days": [
+      {
+        "heroShards": 10,
+        "reward": [
+          {
+            "item": "da_dotpha",
+            "qty": 30
+          }
+        ]
+      },
+      {
+        "heroShards": 10,
+        "reward": [
+          {
+            "item": "kinhnghiem",
+            "qty": 50000
+          }
+        ]
+      }
+    ]
+  },
+  "monthlyCard": {
+    "days": 30,
+    "gemDaily": 100,
+    "idleHours": 4,
+    "quickExtra": 1
+  },
+  "growthFund": {
+    "milestones": [
+      {
+        "stage": 30,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 500
+          }
+        ]
+      },
+      {
+        "stage": 60,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 700
+          }
+        ]
+      },
+      {
+        "stage": 90,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 900
+          }
+        ]
+      },
+      {
+        "stage": 120,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 1100
+          }
+        ]
+      },
+      {
+        "stage": 180,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 1300
+          }
+        ]
+      },
+      {
+        "stage": 240,
+        "reward": [
+          {
+            "item": "kimcuong",
+            "qty": 1500
+          }
+        ]
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "the_thang",
+      "kind": "entitlement",
+      "entitlement": "monthly_card",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 300
+        }
+      ]
+    },
+    {
+      "id": "quy_truong_thanh",
+      "kind": "entitlement",
+      "entitlement": "growth_fund",
+      "price": 199000,
+      "grants": [],
+      "limit": {
+        "n": 1,
+        "per": "life"
+      }
+    },
+    {
+      "id": "pass_mua",
+      "kind": "entitlement",
+      "entitlement": "pass",
+      "price": 149000,
+      "grants": [],
+      "limit": {
+        "n": 1,
+        "per": "season"
+      },
+      "feature": "pass"
+    },
+    {
+      "id": "pass_mua_plus",
+      "kind": "entitlement",
+      "entitlement": "pass_plus",
+      "price": 299000,
+      "grants": [],
+      "limit": {
+        "n": 1,
+        "per": "season"
+      },
+      "feature": "pass"
+    },
+    {
+      "id": "bo_quang_cao",
+      "kind": "entitlement",
+      "entitlement": "no_ads",
+      "price": 99000,
+      "grants": [],
+      "limit": {
+        "n": 1,
+        "per": "life"
+      }
+    },
+    {
+      "id": "goi_ngay",
+      "kind": "pack",
+      "price": 25000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 150
+        },
+        {
+          "item": "phu_thuong",
+          "qty": 2
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "day"
+      }
+    },
+    {
+      "id": "goi_tuan",
+      "kind": "pack",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 600
+        },
+        {
+          "item": "phu_thienthu",
+          "qty": 2
+        },
+        {
+          "item": "da_dotpha",
+          "qty": 30
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "week"
+      }
+    },
+    {
+      "id": "goi_thang",
+      "kind": "pack",
+      "price": 499000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 3000
+        },
+        {
+          "item": "phu_thienthu",
+          "qty": 10
+        },
+        {
+          "item": "manh_ssr",
+          "qty": 20
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "month"
+      }
+    },
+    {
+      "id": "goi_thu_sau_den",
+      "kind": "pack",
+      "holiday": "thu_sau_den",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 1200
+        },
+        {
+          "item": "phu_thienthu",
+          "qty": 4
+        },
+        {
+          "item": "da_dotpha",
+          "qty": 60
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "month"
+      }
+    },
+    {
+      "id": "kc_60",
+      "kind": "gems",
+      "price": 25000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 250
+        }
+      ],
+      "firstDouble": true
+    },
+    {
+      "id": "kc_300",
+      "kind": "gems",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 1000
+        }
+      ],
+      "firstDouble": true
+    },
+    {
+      "id": "kc_980",
+      "kind": "gems",
+      "price": 499000,
+      "grants": [
+        {
+          "item": "kimcuong",
+          "qty": 5200
+        }
+      ],
+      "firstDouble": true
+    },
+    {
+      "id": "skin_lu_bo_chu_re",
+      "kind": "skin",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "skin_lu_bo_chu_re",
+          "qty": 1
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "life"
+      }
+    },
+    {
+      "id": "skin_gia_cat_luong_ong_do",
+      "kind": "skin",
+      "price": 49000,
+      "grants": [
+        {
+          "item": "skin_gia_cat_luong_ong_do",
+          "qty": 1
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "life"
+      }
+    },
+    {
+      "id": "skin_chu_du_phao_hoa",
+      "kind": "skin",
+      "price": 99000,
+      "grants": [
+        {
+          "item": "skin_chu_du_phao_hoa",
+          "qty": 1
+        }
+      ],
+      "limit": {
+        "n": 1,
+        "per": "life"
+      }
+    }
+  ]
+}

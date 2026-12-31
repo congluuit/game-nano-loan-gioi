@@ -1,0 +1,17 @@
+/* Màn lật thẻ (CardReveal): canvas Pixi dùng chung phủ kín host. Host do màn Chiêu Mộ đặt cỡ và vị trí. */
+.card-reveal-host {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-reveal-host > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

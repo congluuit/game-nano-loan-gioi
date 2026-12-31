@@ -1,0 +1,219 @@
+{
+  "feature": "elite",
+  "ticket": "ve_tinhanh",
+  "maxTime": 90,
+  "starAdd": 2,
+  "epoch": "2026-01-05",
+  "chapters": [
+    {
+      "chapter": 1,
+      "modifiers": [{"kind":"ultLock","side":0,"until":12}],
+      "stages": [
+        {"at":10,"heroes":["lu_bo","gia_cat_luong","tru_bat_gioi"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":900}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":1.38},
+        {"at":20,"heroes":["chu_du","luu_bi","luc_ton"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"tamquoc","min":3}],"reward":[{"item":"vang","qty":1400}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.6},
+        {"at":30,"heroes":["truong_phi","truong_lieu","trieu_van"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":3000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.13}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":6000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_sr","qty":10}]}
+      ]
+    },
+    {
+      "chapter": 2,
+      "modifiers": [{"kind":"ultPower","side":0,"pct":-0.3}],
+      "stages": [
+        {"at":10,"heroes":["luc_nhi_mi_hau","na_tra","nhi_lang_than"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":4200}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.29},
+        {"at":20,"heroes":["khuong_tu_nha","duong_tang","bach_cot_tinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":2}],"reward":[{"item":"vang","qty":5700}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.09},
+        {"at":30,"heroes":["thai_bach_kim_tinh","hong_hai_nhi","nguu_ma_vuong"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":10800}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.27}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":21600}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_sr","qty":10}]}
+      ]
+    },
+    {
+      "chapter": 3,
+      "modifiers": [{"kind":"ragePulse","side":1,"every":10,"value":15}],
+      "stages": [
+        {"at":10,"heroes":["vo_tong","ngo_dung","doi_tong"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":8700}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.23},
+        {"at":20,"heroes":["ly_quy","cong_ton_thang","lo_tri_tham"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"luongson","min":1}],"reward":[{"item":"vang","qty":10100}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.13},
+        {"at":30,"heroes":["yen_thanh","lu_bo","hoa_vinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":17300}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.27}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":34500}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_sr","qty":10}]}
+      ]
+    },
+    {
+      "chapter": 4,
+      "modifiers": [{"kind":"rowSlow","side":0,"row":2,"pct":0.3}],
+      "stages": [
+        {"at":10,"heroes":["nguy_quan_tu","lao_dien_nui_sau","kiem_khach_huong_noi"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":12300}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.02},
+        {"at":20,"heroes":["gia_cat_luong","bang_chu_an_xin","lao_dien_nui_sau"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"giangho","min":1}],"reward":[{"item":"vang","qty":12900}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"starAdd":1,"bonus":-0.2},
+        {"at":30,"heroes":["ni_co_nga_mi","tieu_luu_manh","duong_tang"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":20300}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"starAdd":0,"bonus":-0.21}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":40500}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_sr","qty":10}]}
+      ]
+    },
+    {
+      "chapter": 5,
+      "modifiers": [{"kind":"noHeal"}],
+      "stages": [
+        {"at":10,"heroes":["chu_cuoi","son_tinh","thuy_tinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":14000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.11},
+        {"at":20,"heroes":["luu_bi","lang_lieu","tam"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"datviet","min":2}],"reward":[{"item":"vang","qty":14500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.02},
+        {"at":30,"heroes":["thach_sanh","thanh_giong","mai_an_tiem"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":22500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.12}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":45000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_sr","qty":10}]}
+      ]
+    },
+    {
+      "chapter": 6,
+      "modifiers": [{"kind":"slowZone","x":360,"y":675,"r":170,"pct":0.4}],
+      "stages": [
+        {"at":10,"heroes":["tam","trang_quynh","thanh_giong"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":15400}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.15},
+        {"at":20,"heroes":["mai_an_tiem","thach_sanh","luc_van_tien"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"datviet","min":2}],"reward":[{"item":"vang","qty":15600}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.09},
+        {"at":30,"heroes":["coc_kien_troi","chu_cuoi","ong_tao"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":23700}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.29}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":47400}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 7,
+      "modifiers": [{"kind":"escalate","side":1,"every":10,"stat":"atk","value":0.1}],
+      "stages": [
+        {"at":10,"heroes":["lo_tri_tham","tong_giang","ngo_dung"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":16100}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.18},
+        {"at":20,"heroes":["doi_tong","hoa_vinh","an_dao_toan"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"luongson","min":2}],"reward":[{"item":"vang","qty":16300}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.05},
+        {"at":30,"heroes":["ho_tam_nuong","vo_tong","yen_thanh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":24800}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.22,"starAdd":1}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":49500}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 8,
+      "modifiers": [{"kind":"stat","side":1,"stat":"atk","value":0.25}],
+      "stages": [
+        {"at":10,"heroes":["hang_nga","nhi_lang_than","thai_thuong_lao_quan"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":17000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.13},
+        {"at":20,"heroes":["than_cong_bao","nguu_ma_vuong","khuong_tu_nha"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":3}],"reward":[{"item":"vang","qty":17500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.15},
+        {"at":30,"heroes":["thiet_phien_cong_chua","luc_nhi_mi_hau","hong_hai_nhi"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":27000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.27}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":54000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 9,
+      "modifiers": [{"kind":"thorns","side":1,"pct":0.2}],
+      "stages": [
+        {"at":10,"heroes":["trieu_van","truong_phi","tu_ma_y"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":18600}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.51},
+        {"at":20,"heroes":["truong_lieu","dieu_thuyen","chu_du"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"tamquoc","min":4}],"reward":[{"item":"vang","qty":19200}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.56},
+        {"at":30,"heroes":["tu_ma_y","hoa_da","dieu_thuyen"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":29700}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.21}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":59400}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 10,
+      "modifiers": [{"kind":"hazard","side":0,"every":8,"pct":0.05},{"kind":"stat","side":1,"stat":"spd","value":0.2}],
+      "stages": [
+        {"at":10,"heroes":["kiem_khach_huong_noi","lang_bam_giang_ho","bang_chu_an_xin"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":20400}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":1.16},
+        {"at":20,"heroes":["tieu_luu_manh","ni_co_nga_mi","nu_hiep_lai_nhai"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"giangho","min":2}],"reward":[{"item":"vang","qty":20900}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.23},
+        {"at":30,"heroes":["hoa_thuong_thieu_lam","cong_tu_si_tinh","dao_si_vo_dang"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":32300}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.25}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":64500}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 11,
+      "modifiers": [{"kind":"ultLock","side":0,"until":10},{"kind":"ragePulse","side":1,"every":12,"value":10}],
+      "stages": [
+        {"at":10,"heroes":["bach_cot_tinh","hang_nga","luc_nhi_mi_hau"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":22000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.03},
+        {"at":20,"heroes":["nhi_lang_than","bach_cot_tinh","thai_bach_kim_tinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":3}],"reward":[{"item":"vang","qty":22500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.22},
+        {"at":30,"heroes":["lang_bam_giang_ho","ho_tam_nuong","nguy_quan_tu"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":34500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.27}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":69000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 12,
+      "modifiers": [{"kind":"rowSlow","side":0,"row":0,"pct":0.25},{"kind":"hazard","side":0,"every":10,"pct":0.03}],
+      "stages": [
+        {"at":10,"heroes":["ong_tao","coc_kien_troi","lang_lieu"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":23500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.26},
+        {"at":20,"heroes":["son_tinh","luc_van_tien","trang_quynh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"datviet","min":2}],"reward":[{"item":"vang","qty":24000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.09},
+        {"at":30,"heroes":["thuy_tinh","ong_tao","son_tinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":36800}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.25}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":73600}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 13,
+      "modifiers": [{"kind":"hazard","every":6,"pct":0.03},{"kind":"escalate","side":1,"every":10,"stat":"atk","value":0.08}],
+      "stages": [
+        {"at":10,"heroes":["na_tra","than_cong_bao","hang_nga"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":25000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.35},
+        {"at":20,"heroes":["duong_tang","khuong_tu_nha","thiet_phien_cong_chua"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":2}],"reward":[{"item":"vang","qty":25500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.18},
+        {"at":30,"heroes":["luc_ton","dao_si_vo_dang","tong_giang"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":39000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.09}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":78000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 14,
+      "modifiers": [{"kind":"slowZone","x":360,"y":675,"r":170,"pct":0.35},{"kind":"thorns","side":1,"pct":0.15}],
+      "stages": [
+        {"at":10,"heroes":["thai_thuong_lao_quan","thai_bach_kim_tinh","na_tra"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":26500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.18},
+        {"at":20,"heroes":["hong_hai_nhi","thai_thuong_lao_quan","cong_tu_si_tinh"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":3}],"reward":[{"item":"vang","qty":27000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":-0.13},
+        {"at":30,"heroes":["an_dao_toan","hoa_thuong_thieu_lam","gia_cat_luong"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":41200}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.14}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":82400}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    },
+    {
+      "chapter": 15,
+      "modifiers": [{"kind":"ultLock","side":0,"until":12},{"kind":"ultPower","side":0,"pct":-0.2}],
+      "stages": [
+        {"at":10,"heroes":["tru_bat_gioi","thiet_phien_cong_chua","than_cong_bao"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":28000}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.45},
+        {"at":20,"heroes":["nguu_ma_vuong","tru_bat_gioi","hoa_da"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"faction","faction":"thanma","min":3}],"reward":[{"item":"vang","qty":28500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":20}],"bonus":0.06},
+        {"at":30,"heroes":["cong_ton_thang","ly_quy","ho_tam_nuong"],"stars":[{"kind":"win"},{"kind":"noDeaths"},{"kind":"time","max":45}],"reward":[{"item":"vang","qty":43500}],"shards":{"qty":3,"chance":1},"firstClear":[{"item":"kimcuong","qty":50}],"bonus":-0.15}
+      ],
+      "chests": [
+        {"stars":3,"reward":[{"item":"kimcuong","qty":30},{"item":"vang","qty":87000}]},
+        {"stars":6,"reward":[{"item":"kimcuong","qty":50},{"item":"ve_tinhanh","qty":1}]},
+        {"stars":9,"reward":[{"item":"phu_thienthu","qty":1},{"item":"manh_ssr","qty":5}]}
+      ]
+    }
+  ]
+}

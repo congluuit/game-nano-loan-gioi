@@ -1,0 +1,132 @@
+/* Màn Thử Thách Trận Pháp. Lớp riêng dùng tiền tố pz-; ô lưới phe ta dùng .fcell chung ở styles.css.
+   Tông Sơn Thủy, tem Đã giải như dấu mực ngọc trên giấy sương, thẻ tướng đá mực. */
+
+/* Khung đề: tem "Đã giải" đóng chéo góc phải. */
+.pz-head { position: relative; }
+.pz-stamp {
+  position: absolute;
+  right: 2px;
+  top: -22px;
+  z-index: 2;
+  padding: 2px 8px;
+  border: 3px solid var(--color-ngoc-deep);
+  border-radius: 8px;
+  color: var(--color-ngoc-deep);
+  font-family: var(--font-display, inherit);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  background: rgba(238, 241, 234, 0.9);
+  box-shadow: inset 0 0 0 1.5px rgba(29, 97, 80, 0.35);
+  pointer-events: none;
+}
+
+/* Độ khó: ba chấm, sáng theo level. */
+.pz-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px 1px 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--color-inkbrown);
+}
+.pz-level.lv1 { background: var(--color-win); color: #172b10; }
+.pz-level.lv2 { background: var(--color-gold); }
+.pz-level.lv3 { background: var(--color-son); color: #f4f8f1; }
+.pz-level > span:last-child { margin-left: 3px; }
+.pz-pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-outline);
+  background: rgba(14, 20, 19, 0.35);
+}
+.pz-pip.on { background: var(--color-cream); }
+
+/* Bốn ô trạng thái hôm nay. */
+.pz-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.pz-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 2px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: rgba(12, 18, 17, 0.6);
+  line-height: 1.1;
+}
+.pz-stats b { font-size: 14px; font-weight: 900; }
+.pz-stats > div > span:last-child { margin-top: 2px; font-size: 9px; font-weight: 800; color: var(--color-muted); }
+
+/* Luật thêm của câu. */
+.pz-rule {
+  padding: 1px 8px;
+  border: 2px solid var(--color-gold);
+  border-radius: 999px;
+  background: rgba(216, 187, 114, 0.14);
+  color: var(--color-gold);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* Ô lưới địch. */
+.pz-ecell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 4px;
+  border: 2px dashed var(--color-line);
+  border-radius: 12px;
+}
+.pz-ecell.is-filled { border: 2px solid var(--color-outline); background: rgba(208, 80, 60, 0.1); }
+.pz-ecell.is-boss { border: 2px solid var(--color-son); background: rgba(200, 64, 44, 0.18); }
+
+/* Nhãn cận hay xa trên chân dung. */
+.pz-range {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  padding: 0 4px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.pz-range.is-melee { background: #d0743a; color: var(--color-inkbrown); }
+.pz-range.is-ranged { background: var(--color-ngoc); color: #112c26; }
+
+/* Thẻ tướng cho sẵn, xếp một hàng ở thanh dưới. */
+.pz-roster { display: grid; gap: 6px; }
+.pz-card {
+  position: relative;
+  min-width: 0;
+  padding: 3px 2px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--color-panel-3), #1f2b29);
+  box-shadow: 0 3px 0 var(--color-outline);
+  text-align: center;
+  transition: transform 0.12s cubic-bezier(0.2, 1.6, 0.4, 1), box-shadow 0.15s, opacity 0.15s;
+}
+.pz-card:active { transform: scale(0.96); }
+.pz-card.is-selected { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--color-gold), 0 3px 0 var(--color-outline); }
+.pz-card.is-placed { opacity: 0.55; }
+
+/* Ô lưới phe ta gọn hơn ô Xếp trận để cả sa bàn vừa một màn 390x844. */
+.pz-grid .fcell { min-height: 62px; }
+
+/* Thanh đội cho sẵn nằm ngay trên hàng đáy của ScreenShell; nền mực mờ liền với dải đáy thay cho viền đá. */
+.pz-bar { background: linear-gradient(180deg, rgba(14, 20, 19, 0.55) 0%, rgba(14, 20, 19, 0.82) 100%); }

@@ -1,0 +1,6 @@
+{
+  "$comment": "Thanh toán web. orderMinutes: đơn sống bao lâu. pollMs: game hỏi trạng thái đơn mỗi bấy nhiêu ms khi quay về.",
+  "orderMinutes": 15,
+  "pollMs": 2000,
+  "pollMax": 30
+}

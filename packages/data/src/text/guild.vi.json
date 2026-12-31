@@ -1,0 +1,182 @@
+{
+  "$comment": "Chữ của Bang (giữ file này và guild_text.ts). system: câu hệ thống trong chat và nhật ký, chỗ thay {name}, {role}, {boss}, {level}. names: tên bang gợi ý khi tạo. badges, stickers: tên theo id trong guild.json. ui: chữ cố định của màn Bang, {n} {max} {name} thay bằng số hoặc tên.",
+  "names": [
+    "Vườn Đào",
+    "Tam Cố Thảo Lư",
+    "Ngũ Hổ Nghỉ",
+    "Quạt Mo Bang",
+    "Thục Ca Đêm",
+    "Ngụy Tăng Ca",
+    "Ngô Online",
+    "Không Thành Kế",
+    "Thuyền Cỏ",
+    "Tây Du Đi Muộn",
+    "Ship Kinh",
+    "Cân Đẩu Vân",
+    "Hoa Quả Sơn",
+    "Tám Mốt Nạn",
+    "Bát Giới Ăn",
+    "Lương Sơn Bạc",
+    "Trăm Lẻ Tám",
+    "Tụ Nghĩa Sảnh",
+    "Tống Giang Họp",
+    "Phòng Nhân Sự",
+    "Hội Treo Máy",
+    "Họp Vắng",
+    "Chấm Công Hộ",
+    "Lương Về Rồi",
+    "Deadline Mai",
+    "Nghỉ Trưa Mãi",
+    "Gốc Đa Cuội",
+    "Bảy Nong Cơm",
+    "Nhân Phẩm Âm",
+    "Quay Ra Mảnh"
+  ],
+  "system": {
+    "join": [
+      "{name} vừa vào bang, mang theo nụ cười và chưa mang quà",
+      "Chào mừng {name} gia nhập, nhớ điểm danh mỗi ngày",
+      "{name} đã ký hợp đồng lao động với bang"
+    ],
+    "leave": [
+      "{name} đã rời bang, chúc đồng chí tìm được lương cao hơn",
+      "{name} xin nghỉ việc, bàn giao xong chưa thì không ai biết",
+      "{name} đi rồi, ghế vẫn còn ấm"
+    ],
+    "kick": [
+      "{name} đã bị mời ra khỏi bang, có lý do cả",
+      "{name} bị cho nghỉ việc không lương, vĩnh viễn",
+      "Bang tạm biệt {name}, hẹn không gặp lại"
+    ],
+    "role": [
+      "{name} được bổ nhiệm làm {role}, tiệc khao để sau",
+      "{name} giờ là {role}, quyền to trách nhiệm cũng to",
+      "Quyết định mới: {name} giữ chức {role}"
+    ],
+    "leader_change": [
+      "{name} lên làm Bang chủ, thời đại mới bắt đầu",
+      "Ấn bang chủ đã trao cho {name}, ai có ý kiến thì gửi thư",
+      "{name} nhận chức Bang chủ, nhớ tăng lương cho anh em"
+    ],
+    "create": [
+      "{name} lập bang, cửa đã mở, ghế còn trống",
+      "Bang được {name} thành lập, kết nghĩa vườn đào bản văn phòng",
+      "{name} vừa treo biển bang, chờ người tới ứng tuyển"
+    ],
+    "level_up": [
+      "Bang lên cấp {level}, thêm ghế cho người mới",
+      "Chúc mừng bang đạt cấp {level}, công sức cả nhà đó",
+      "Cấp {level} rồi, bang mình sắp to bằng công ty"
+    ],
+    "boss_kill": [
+      "{boss} đã bị hạ, cả bang được thưởng",
+      "{name} tung đòn cuối hạ {boss}, công đầu thuộc về đồng chí",
+      "{boss} gục rồi, mai nó lại đi làm như thường"
+    ],
+    "contribute": [
+      "{name} vừa cống hiến cho bang, quỹ dày thêm một chút",
+      "{name} góp quỹ bang, tình nghĩa đo bằng vàng",
+      "Cảm ơn {name} đã đóng góp, sổ sách đã ghi"
+    ],
+    "request": [
+      "{name} đang xin mảnh tướng, ai dư thì giúp một tay",
+      "{name} cần mảnh, hứa trả bằng lời cảm ơn",
+      "Đơn xin mảnh của {name} đã lên bảng"
+    ],
+    "donate": [
+      "{name} vừa tặng mảnh, người tốt việc tốt",
+      "{name} cho mảnh, bang mình đúng là ấm áp",
+      "Mảnh đã gửi, {name} được cộng điểm nhân phẩm"
+    ]
+  },
+  "badges": {
+    "but_long": "Bút Lông",
+    "quat_mo": "Quạt Mo",
+    "chuong_dong": "Chuông Đồng",
+    "den_long": "Đèn Lồng",
+    "trong_dong": "Trống Đồng",
+    "thuyen_rong": "Thuyền Rồng"
+  },
+  "stickers": {
+    "cuoi_lan": "Cười lăn",
+    "khoc_thet": "Khóc thét",
+    "quat_mo": "Phe phẩy quạt mo",
+    "het_to": "Hét to",
+    "chot_don": "Chốt đơn",
+    "cam_on": "Cảm ơn",
+    "xin_manh": "Xin mảnh",
+    "danh_boss": "Đánh boss",
+    "ngu_gat": "Ngủ gật",
+    "an_mung": "Ăn mừng",
+    "hoi_cham": "Hả gì cơ",
+    "bai_lay": "Bái lạy"
+  },
+  "ui": {
+    "title": "Bang",
+    "tab_info": "Thông tin",
+    "tab_members": "Thành viên",
+    "tab_chat": "Chat",
+    "tab_boss": "Boss Bang",
+    "tab_request": "Xin mảnh",
+    "tab_shop": "Cửa hàng",
+    "tab_log": "Nhật ký",
+    "btn_create": "Lập bang",
+    "btn_join": "Xin vào",
+    "btn_search": "Tìm bang",
+    "btn_leave": "Rời bang",
+    "btn_kick": "Đuổi",
+    "btn_promote": "Bổ nhiệm",
+    "btn_transfer": "Nhường chức",
+    "btn_contribute": "Cống hiến",
+    "btn_fight": "Đánh",
+    "btn_request": "Xin mảnh",
+    "btn_donate": "Tặng",
+    "btn_send": "Gửi",
+    "btn_edit": "Sửa thông tin",
+    "role_leader": "Bang chủ",
+    "role_deputy": "Phó bang",
+    "role_member": "Thành viên",
+    "label_name": "Tên bang",
+    "label_notice": "Thông báo bang",
+    "label_badge": "Huy hiệu",
+    "label_level": "Cấp {n}",
+    "label_members": "Thành viên {n}/{max}",
+    "label_exp": "Kinh nghiệm bang",
+    "label_fights_left": "Còn {n} lượt đánh",
+    "label_donate_left": "Hôm nay còn tặng được {n} lần",
+    "name_hint": "Từ 2 đến 14 ký tự",
+    "name_random": "Gợi ý tên",
+    "empty_no_guild": "Sếp chưa có bang. Một mình treo máy thì buồn lắm.",
+    "empty_search": "Không tìm thấy bang nào, thử tên khác xem.",
+    "empty_chat": "Chưa ai nói gì. Sếp mở lời trước đi.",
+    "empty_request": "Chưa ai xin mảnh. Bang mình giàu quá.",
+    "empty_log": "Nhật ký còn trắng tinh.",
+    "offline": "Mất mạng rồi, bang tạm đóng cửa. Có mạng lại sẽ tự nối.",
+    "offline_chat": "Chat đang chờ mạng.",
+    "last_seen": "Vào lần cuối {n} trước",
+    "online": "Đang trực tuyến",
+    "confirm_leave_title": "Rời bang",
+    "confirm_leave": "Sếp chắc muốn rời {name}? Công Đức vẫn giữ, nhưng phải chờ {hours} giờ mới vào bang khác.",
+    "confirm_kick_title": "Đuổi khỏi bang",
+    "confirm_kick": "Mời {name} ra khỏi bang? Việc này không hoàn tác được.",
+    "confirm_transfer_title": "Nhường chức Bang chủ",
+    "confirm_transfer": "Trao ấn Bang chủ cho {name}? Sếp sẽ thành thành viên thường.",
+    "confirm_yes": "Đồng ý",
+    "confirm_no": "Thôi",
+    "boss_dead": "Boss đã gục, mai nó quay lại.",
+    "request_done": "Đã xin hôm nay rồi, mai xin tiếp.",
+    "join_pending": "Đã gửi đơn, chờ bang duyệt.",
+    "error_name_taken": "Tên bang đã có người dùng.",
+    "error_name_length": "Tên bang phải từ 2 đến 14 ký tự.",
+    "error_full": "Bang đã đủ người.",
+    "error_cooldown": "Sếp vừa rời bang, chờ thêm {n} nữa."
+  },
+  "mail": {
+    "donate_title": "Mảnh tướng từ bang",
+    "donate_body": "{donor} ở bang {guild} tặng bạn {qty} mảnh {hero}.",
+    "refund_title": "Trả lại mảnh tướng",
+    "refund_body": "Yêu cầu đã đủ mảnh hoặc không còn, {qty} mảnh {hero} được trả lại cho bạn.",
+    "boss_kill_title": "Boss Bang đã ngã",
+    "boss_kill_body": "Bang {guild} đã hạ {boss} ngày {date}. Quà cho người đã ra tay."
+  }
+}

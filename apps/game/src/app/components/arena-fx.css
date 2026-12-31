@@ -1,0 +1,314 @@
+/* Hiệu ứng Đấu trường: màn VS (ArenaVersus.tsx, lớp avs-) và lên hạng (RankUpFx.tsx, lớp rufx-, chạy trong khuôn Ceremony).
+   Tông Sơn Thủy: giấy sương, mực lam đen, son trầm, chàm; không quầng lớn, không neon. Chỉ animate transform và opacity
+   (trừ vòng enso của lên hạng: stroke-dashoffset trên một path nhỏ, và chữ tên hạng mở bằng clip-path). Cỡ theo cqw, cqh
+   của lớp phủ. Thời gian khớp VERSUS_MS, RANKUP_MS. */
+
+/* Màn VS */
+
+.avs {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  container-type: size;
+  contain: layout style paint;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  animation: avs-out 0.3s ease-in 1.8s forwards;
+}
+.avs-reduced { animation: avs-out 0.28s linear 1.32s forwards; }
+.avs-stage { position: absolute; inset: 0; pointer-events: none; animation: avs-shake 0.24s linear 0.84s both; }
+.avs-stage > *, .avs > .avs-veil, .avs > .avs-hint { position: absolute; pointer-events: none; will-change: transform, opacity; }
+
+.avs-veil {
+  inset: 0;
+  background:
+    radial-gradient(80% 36% at 50% 47%, rgba(70, 85, 126, 0.26) 0%, transparent 70%),
+    radial-gradient(120% 80% at 50% 50%, rgba(18, 28, 30, 0.9) 0%, rgba(14, 20, 19, 0.97) 100%);
+  opacity: 0;
+  animation: avs-fade 0.16s ease-out forwards;
+}
+
+/* Nét bút mực quệt chéo giữa màn, mở từ trái sang. */
+.avs-slash {
+  left: -20cqw;
+  top: 47cqh;
+  width: 140cqw;
+  height: 17cqw;
+  margin-top: -8.5cqw;
+  transform-origin: 0 50%;
+  transform: rotate(-9deg) scaleX(0);
+  animation: avs-slash 0.2s cubic-bezier(0.3, 0.8, 0.4, 1) 0.5s forwards;
+}
+.avs-slash path { fill: #46557e; opacity: 0.62; }
+.avs-slash .avs-slash-dry { fill: none; stroke: #2b3350; stroke-width: 1.8; stroke-linecap: round; opacity: 0.9; }
+
+/* Dải giấy: rộng hơn khung để hai đầu khuất ngoài màn, đầu rách bằng clip-path tĩnh. */
+.avs-band {
+  left: -12cqw;
+  width: 124cqw;
+  transform-origin: 50% 50%;
+}
+.avs-band.is-foe { top: 12cqh; transform: rotate(-4deg) translateX(125cqw); animation: avs-band 0.4s cubic-bezier(0.18, 0.9, 0.25, 1.06) 0.06s forwards; }
+.avs-band.is-me { top: 61cqh; transform: rotate(-4deg) translateX(-125cqw); animation: avs-band 0.4s cubic-bezier(0.18, 0.9, 0.25, 1.06) 0.14s forwards; }
+.avs-paper {
+  position: relative;
+  padding: 2.4cqw 15cqw 2.8cqw;
+  color: var(--color-inkbrown);
+  background-color: var(--color-paper);
+  background-image: linear-gradient(180deg, rgba(248, 251, 247, 0.5) 0%, transparent 30%, rgba(86, 104, 98, 0.18) 100%), var(--tex-paper);
+  background-size: 100% 100%, 220px 220px;
+  border-top: 3px solid var(--color-outline);
+  border-bottom: 3px solid var(--color-outline);
+  clip-path: polygon(0 4%, 1.2% 0, 98.6% 2%, 100% 18%, 99% 34%, 100% 52%, 98.8% 70%, 100% 88%, 99% 100%, 1.4% 97%, 0 80%, 1% 62%, 0 44%, 1.2% 26%);
+}
+/* Dải màu bên: son cho đối thủ (mép dưới), ngọc cho ta (mép trên). */
+.avs-paper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.4cqw;
+  background: var(--avs-c);
+  opacity: 0.85;
+}
+.is-foe .avs-paper { --avs-c: var(--color-son); }
+.is-foe .avs-paper::after { bottom: 0; }
+.is-me .avs-paper { --avs-c: var(--color-ngoc-deep); }
+.is-me .avs-paper::after { top: 0; }
+
+.avs-head { display: flex; align-items: center; gap: 2cqw; margin-bottom: 1.6cqw; }
+.avs-meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6cqw; }
+.is-me .avs-meta { align-items: flex-start; }
+.avs-name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-brush);
+  font-size: 6.4cqw;
+  line-height: 1.25;
+  color: var(--color-inkbrown);
+}
+.is-me .avs-head { flex-direction: row-reverse; }
+.is-me .avs-name { text-align: right; }
+.avs-tier {
+  flex: none;
+  padding: 0 1.8cqw;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 2.9cqw;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--color-paper);
+  background: var(--color-son-deep);
+}
+/* Lực chiến hai bên: PowerNumber (ta nắm đấm kim nhũ, địch kiếm son), cỡ theo khung. */
+.avs-power { flex: none; display: flex; line-height: 1; }
+.avs-power .pw-md { font-size: 5.6cqw; }
+.avs-team { display: flex; justify-content: center; gap: 1.8cqw; }
+.avs-team .avs-pt { width: 15.4cqw; flex: none; border-width: 2.5px; border-radius: 2.6cqw; box-shadow: 0 0.8cqw 0 var(--color-outline); }
+
+/* Câu đối thủ nói: tờ giấy nhỏ có đuôi chỉ lên dải đối thủ. */
+.avs-line {
+  right: 7cqw;
+  top: 31.5cqh;
+  max-width: 74cqw;
+  transform-origin: 85% 0;
+  transform: scale(0.5);
+  opacity: 0;
+  animation: avs-pop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1) 0.95s forwards;
+}
+.avs-line span {
+  position: relative;
+  display: block;
+  padding: 1.6cqw 3.2cqw;
+  font-size: 3.8cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-inkbrown);
+  background: var(--color-paper);
+  border: 2.5px solid var(--color-outline);
+  border-radius: 3cqw;
+  box-shadow: 0 0.9cqw 0 var(--color-outline);
+}
+.avs-line span::before {
+  content: '';
+  position: absolute;
+  right: 9cqw;
+  top: -2.2cqw;
+  width: 3.6cqw;
+  height: 3.6cqw;
+  background: var(--color-paper);
+  border-left: 2.5px solid var(--color-outline);
+  border-top: 2.5px solid var(--color-outline);
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+
+/* Dấu son VS: rơi từ to xuống, đóng lệch góc như dấu tay; chạm giấy ở 0,84 giây, khớp VERSUS_STAMP_AT của audio/arena.ts. */
+.avs-seal {
+  left: 50%;
+  top: 47cqh;
+  width: 34cqw;
+  height: 34cqw;
+  margin: -17cqw 0 0 -17cqw;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(2.7) rotate(-22deg);
+  animation: avs-stamp 0.32s linear 0.62s forwards;
+}
+.avs-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0.9cqw 0 rgba(11, 17, 16, 0.85)); }
+.avs-seal-body { fill: var(--color-son); }
+.avs-seal-rim { fill: none; stroke: var(--color-paper); stroke-width: 2.4; opacity: 0.85; }
+.avs-seal-text {
+  position: relative;
+  font-family: var(--font-brush);
+  font-size: 17cqw;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-paper);
+  transform: translateY(-0.4cqw);
+}
+
+/* Mẩu giấy ngà và giọt son văng lúc dấu đóng (mực đen chìm trên nền tối). */
+.avs-drop {
+  left: 50%;
+  top: 47cqh;
+  width: 3.2cqw;
+  height: 2.6cqw;
+  margin: -1.3cqw 0 0 -1.6cqw;
+  border-radius: 50% 46% 52% 44%;
+  background: #c9d3cb;
+  opacity: 0;
+  transform: rotate(var(--a)) translateX(14cqw) scale(0);
+  animation: avs-drop 0.5s cubic-bezier(0.15, 0.8, 0.3, 1) calc(0.83s + var(--t) * 0.06s) forwards;
+}
+.avs-drop:nth-child(3n) { background: var(--color-son); }
+
+.avs-hint {
+  left: 0;
+  right: 0;
+  bottom: 4.5cqh;
+  text-align: center;
+  font-size: 3.4cqw;
+  font-weight: 700;
+  color: var(--color-muted);
+  opacity: 0;
+  animation: avs-fade 0.3s ease-out 1s forwards;
+}
+
+/* Giảm chuyển động: mọi thứ hiện mờ tại chỗ, không trượt, không rung. */
+.avs-reduced .avs-stage { animation: none; }
+.avs-reduced .avs-band.is-foe, .avs-reduced .avs-band.is-me { transform: rotate(-4deg); opacity: 0; animation: avs-fade 0.22s ease-out forwards; }
+.avs-reduced .avs-slash { transform: rotate(-9deg); opacity: 0; animation: avs-fade 0.22s ease-out forwards; }
+.avs-reduced .avs-seal { transform: rotate(-8deg); animation: avs-fade 0.22s ease-out 0.15s forwards; }
+.avs-reduced .avs-line { transform: none; animation: avs-fade 0.22s ease-out 0.3s forwards; }
+.avs-reduced .avs-hint { animation-delay: 0.3s; }
+
+@keyframes avs-fade { to { opacity: 1; } }
+@keyframes avs-out { to { opacity: 0; } }
+@keyframes avs-slash { to { transform: rotate(-9deg) scaleX(1); } }
+@keyframes avs-band { to { transform: rotate(-4deg) translateX(0); } }
+@keyframes avs-pop { to { transform: scale(1); opacity: 1; } }
+@keyframes avs-stamp {
+  0% { opacity: 0; transform: scale(2.7) rotate(-22deg); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); }
+  20% { opacity: 1; }
+  70% { opacity: 1; transform: scale(0.9) rotate(-7deg); animation-timing-function: ease-out; }
+  86% { transform: scale(1.05) rotate(-8.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@keyframes avs-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.2cqw, 0.9cqw); }
+  40% { transform: translate(1cqw, -0.7cqw); }
+  60% { transform: translate(-0.6cqw, 0.5cqw); }
+  80% { transform: translate(0.3cqw, -0.2cqw); }
+}
+@keyframes avs-drop {
+  0% { opacity: 0.95; transform: rotate(var(--a)) translateX(14cqw) scale(0); }
+  45% { opacity: 0.95; transform: rotate(var(--a)) translateX(calc(16cqw + var(--d) * 15cqw)) scale(var(--s)); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(18cqw + var(--d) * 17cqw)) scale(calc(var(--s) * 0.8)); }
+}
+
+/* Lên hạng (chạy trong khuôn Ceremony, ceremony.css lo nền, chữ, nhịp) */
+/* Huy hiệu cũ nhỏ và nhạt bên trái mũi tên, huy hiệu mới đóng dấu xuống bên phải (chạm ở 1,34 giây, khớp STAMP_AT),
+   vòng enso nét bút quét quanh, giọt mực văng. Cỡ theo cqw của lớp phủ .cer. */
+
+.rufx-wait { position: absolute; inset: 0; z-index: 60; background: var(--color-ink); opacity: 0.85; }
+
+.rufx-old { position: relative; width: 22cqw; height: 22cqw; }
+.rufx-new { position: relative; width: 42cqw; height: 42cqw; }
+.rufx-new > * { position: absolute; pointer-events: none; }
+.rufx-new-badge {
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.9) rotate(-8deg);
+  animation: rufx-stamp 0.22s cubic-bezier(0.55, 0, 0.9, 0.5) 1.12s forwards, rufx-tremble 0.2s linear 1.34s;
+  will-change: transform, opacity;
+}
+
+.rufx-badge { position: absolute; inset: 0; }
+.rufx-badge img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 1.2cqw 0 rgba(11, 17, 16, 0.7)); }
+.rufx-badge svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1.2cqw 0 rgba(11, 17, 16, 0.7)); }
+.rufx-fb-disc { fill: #dfe7df; }
+.rufx-fb-ring { fill: var(--ru-c); }
+.rufx-fb-rim { fill: none; stroke: #2b3a37; stroke-width: 1.4; opacity: 0.7; }
+.rufx-fb-text { font-family: var(--font-brush); fill: var(--color-inkbrown); text-anchor: middle; dominant-baseline: central; }
+
+.rufx-ring { inset: -12%; width: 124%; height: 124%; overflow: visible; transform: rotate(-100deg); }
+.rufx-ring circle { fill: none; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.rufx-ring .r1 { stroke: #2b3a37; stroke-width: 2.6; opacity: 0.85; animation: rufx-enso 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) 1.34s forwards; }
+.rufx-ring .r2 { stroke: var(--ru-c); stroke-width: 1.4; opacity: 0.8; animation: rufx-enso 0.55s cubic-bezier(0.3, 0.7, 0.4, 1) 1.44s forwards; }
+
+.rufx-drop {
+  left: 50%;
+  top: 50%;
+  width: 3cqw;
+  height: 2.4cqw;
+  margin: -1.2cqw 0 0 -1.5cqw;
+  border-radius: 50% 46% 52% 44%;
+  background: #4a5f59;
+  opacity: 0;
+  transform: rotate(var(--a)) translateX(14cqw) scale(0);
+  animation: rufx-drop 0.6s cubic-bezier(0.15, 0.8, 0.3, 1) calc(1.34s + var(--t) * 0.08s) forwards;
+}
+.rufx-drop:nth-child(3n) { background: var(--ru-c); }
+
+.rufx-name { font-size: 13cqw; line-height: 1.2; text-align: center; }
+.rufx-name.is-top { color: color-mix(in srgb, var(--color-gold) 70%, var(--color-cream)); }
+.rufx-line {
+  max-width: 82cqw;
+  padding: 0.6em 1em;
+  border-radius: 10px;
+  background: rgba(27, 38, 37, 0.78);
+  font-size: 3.9cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-cream);
+}
+
+.cer-reduced .rufx-new-badge { transform: none; animation: avs-fade 0.25s linear 0.15s forwards; }
+.cer-reduced .rufx-ring circle { stroke-dashoffset: 0; animation: none; }
+.cer-reduced .rufx-drop { display: none; }
+
+@keyframes rufx-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-8deg); }
+  25% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes rufx-tremble {
+  0%, 100% { translate: 0 0; }
+  25% { translate: -0.8cqw 0.4cqw; }
+  50% { translate: 0.7cqw -0.3cqw; }
+  75% { translate: -0.3cqw 0.2cqw; }
+}
+@keyframes rufx-enso { to { stroke-dashoffset: 0; } }
+@keyframes rufx-drop {
+  0% { opacity: 0.95; transform: rotate(var(--a)) translateX(14cqw) scale(0); }
+  45% { opacity: 0.95; transform: rotate(var(--a)) translateX(calc(18cqw + var(--d) * 10cqw)) scale(var(--s)); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(calc(20cqw + var(--d) * 12cqw)) scale(calc(var(--s) * 0.8)); }
+}
+
+/* Chân dung VS trong khung bậc có VFX (HeroPortraitFrame). */
+.avs-team .hf.avs-pt { width: 16.5cqw; border: 0; border-radius: 0; box-shadow: none; }

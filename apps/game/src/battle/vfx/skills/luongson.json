@@ -1,0 +1,1085 @@
+{
+  "heroes": {
+    "vo_tong": {"trail": {"color": "#ffa94d", "core": "#fff3e0"}},
+    "lo_tri_tham": {"trail": {"color": "#ff9f6a", "core": "#fff0e0", "base": 0.2}},
+    "lam_xung": {"trail": {"color": "#b8d8ff", "core": "#ffffff", "base": 0.3}},
+    "ly_quy": {"trail": {"color": "#9aa0c8", "core": "#e6e8ff", "base": 0.35}},
+    "thoi_thien": {"trail": {"color": "#9cff8a", "core": "#f0fff0"}},
+    "co_dai_tau": {"trail": {"color": "#ff8f8f", "core": "#fff0f0"}},
+    "lu_tuan_nghia": {"trail": {"color": "#c4d0dc", "core": "#f4f8ff", "base": 0.3}},
+    "doi_tong": {"trail": {"color": "#e8c070", "core": "#fff4dc"}},
+    "ho_tam_nuong": {"trail": {"color": "#e09090", "core": "#fff0ee"}},
+    "an_dao_toan": {"trail": {"color": "#9ad8b0", "core": "#f0fff4"}}
+  },
+  "skills": {
+    "vt_basic": {
+      "anim": "vo_tong_drunk", "hit": "blunt", "power": 1.05,
+      "trail": {"alpha": 0},
+      "timeline": [
+        {"t": -0.12, "fx": "burst", "at": "casterCenter", "dx": 30, "dy": -40, "frame": "glow", "count": 3, "color": "#ffd27a", "speed": [30,80], "life": [0.3,0.5], "gravity": -80, "size": 0.5, "size2": 1.2, "alpha": 0.5, "priority": 0},
+        {"t": 0, "fx": "sprite", "at": "target", "frame": "ring", "color": "#ffa94d", "from": 0.2, "to": 0.9, "dur": 0.2},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 5, "color": "#ffffff", "color2": "#ffa94d", "speed": [250,600], "life": [0.12,0.25], "angle": 0, "spread": 70, "gravity": 600, "stretch": 0.8, "size": 0.5, "priority": 2}
+      ]
+    },
+    "vt_ult": {
+      "anim": "vo_tong_tiger", "hit": "blunt", "power": 1.4,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.46, "fx": "sigil", "at": "caster", "ramp": "ls_ho", "size": 230, "dur": 1.3, "power": 1.1},
+        {"t": -0.46, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ho", "count": 4, "radius": 75, "size": 115, "dur": 0.6, "inward": true, "velocity": 5.0, "power": 1.0},
+        {"t": -0.34, "fx": "burst", "at": "casterCenter", "dy": -60, "frame": "tear", "count": 5, "color": "#ffb347", "speed": [120, 260], "life": [0.4, 0.6], "angle": -90, "spread": 70, "gravity": 700, "size": 0.45, "priority": 0},
+        {"t": -0.3, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Ực!", "color": "#ffd27a", "size": 44, "dur": 0.6},
+        {"t": -0.3, "fx": "flames", "at": "caster", "ramp": "ls_ho", "count": 6, "radius": 40, "height": 100, "dur": 0.25, "life": [0.5, 0.5], "power": 1.1},
+        {"t": -0.26, "fx": "x_vo_tong_v2fly", "at": "caster", "params": {"frame": "ls_tiger", "ramp": "ls_ho", "from": "center", "back": 170, "up": 40, "fly": 0.26, "arc": 90, "size": 280, "inten": 0.95, "over": 0.12, "trail": 0.045, "trailFrame": "puff", "trailSize": 80, "trailInten": 0.6, "max": 1, "ink": true}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_ho", "size": 170, "dy": -36, "rot": 150, "dur": 0.45, "fadeAt": 0.3, "power": 0.8, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_ho", "size": 190, "rot": 150, "dur": 0.45, "fadeAt": 0.3, "power": 0.85, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_ho", "size": 160, "dy": 36, "rot": 150, "dur": 0.45, "fadeAt": 0.3, "power": 0.8, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_ho", "size": 320, "flat": 0.42, "from": 0.3, "to": 1.2, "spin": [1.0, 1.0], "dur": 0.9, "fadeAt": 0.4, "power": 1.05, "ink": true},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "ls_ho", "size": 200, "from": 0.4, "to": 1.2, "dur": 0.3, "fadeAt": 0.2, "power": 1.0},
+        {"t": 0, "fx": "flash", "color": "#ff9a4a", "alpha": 0.06, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.6},
+        {"t": 0, "fx": "hitstop", "ms": 100},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "ls_ho", "count": 3, "radius": 90, "size": 125, "dur": 0.9, "velocity": 4.2, "power": 1.0},
+        {"t": 0.05, "fx": "flames", "at": "targetsFeet", "ramp": "ls_ho", "count": 9, "radius": 110, "height": 90, "dur": 0.7, "life": [0.6, 0.6], "power": 1.0},
+        {"t": 0.1, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40, 90], "life": [0.6, 0.9], "spread": 360, "gravity": -30, "size": 0.45, "size2": 0.2, "priority": 1},
+        {"t": 0.35, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ho", "count": 3, "radius": 70, "size": 110, "dur": 0.8, "velocity": -3.2, "power": 0.95},
+        {"t": 0.45, "fx": "flames", "at": "targetsFeet", "ramp": "ember", "count": 5, "radius": 100, "height": 65, "dur": 0.5, "life": [0.55, 0.55], "power": 0.9}
+      ],
+      "timeline": [
+        {"t": -0.34, "fx": "ring", "at": "caster", "color": "#ff7b2a", "from": 0.3, "to": 2, "dur": 0.45},
+        {"t": -0.34, "fx": "burst", "at": "casterCenter", "dy": -60, "frame": "tear", "count": 6, "color": "#ffb347", "speed": [120,260], "life": [0.4,0.6], "angle": -90, "spread": 70, "gravity": 700, "size": 0.45, "priority": 0},
+        {"t": -0.3, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Ực!", "color": "#ffd27a", "size": 44, "dur": 0.6},
+        {"t": -0.22, "fx": "burst", "at": "caster", "frame": "fire", "count": 10, "color": "#ffb040", "color2": "#ff5a10", "speed": [40,150], "life": [0.3,0.55], "gravity": -460, "size": 0.5, "size2": 0.2, "radius": 44, "fadeIn": 0.15, "dy": -16, "alpha": 0.75, "priority": 0},
+        {"t": -0.14, "fx": "x_vo_tong_tiger", "at": "target", "params": {"dur": 0.14, "width": 240}},
+        {"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#ffb36b", "from": 0.4, "to": 1.4, "flat": 0.5, "dur": 0.22, "alpha": 0.3},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "fire", "count": 9, "color": "#ff9a40", "color2": "#ff4010", "speed": [200,520], "life": [0.25,0.45], "angle": 0, "spread": 160, "gravity": -200, "drag": 2.5, "size": 0.5, "size2": 0.2, "alpha": 0.7},
+        {"t": 0, "fx": "flash", "color": "#ff8a3a", "alpha": 0.12, "dur": 0.2},
+        {"t": 0, "fx": "bloom", "scale": 1.3, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.6},
+        {"t": 0, "fx": "hitstop", "ms": 100},
+        {"t": 0, "fx": "shockwave", "at": "target", "dur": 0.6, "amplitude": 18, "wavelength": 120},
+        {"t": 0.04, "fx": "crack", "at": "targetFeet", "color": "#ff7b2a", "size": 0.9, "dur": 1.2},
+        {"t": 0.1, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40,90], "life": [0.6,0.9], "spread": 360, "gravity": -30, "size": 0.45, "size2": 0.2, "priority": 1}
+      ]
+    },
+    "passive_vo_tong": {
+      "timeline": [
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -110, "text": "Ực", "color": "#ffd27a", "size": 35, "dur": 0.6},
+        {"t": 0, "fx": "burst", "at": "casterCenter", "dy": -50, "frame": "tear", "count": 5, "color": "#ffb347", "speed": [100,220], "life": [0.35,0.55], "angle": -90, "spread": 60, "gravity": 650, "size": 0.4, "priority": 0},
+        {"t": 0.05, "fx": "aura", "at": "caster", "color": "#7dff8a", "radius": 60, "dur": 0.7, "alpha": 0.6},
+        {"t": 0.1, "fx": "burst", "at": "casterCenter", "frame": "glow", "count": 6, "color": "#7dff8a", "speed": [30,90], "life": [0.5,0.8], "gravity": -140, "radius": 40, "size": 0.35, "size2": 0.1, "priority": 0}
+      ]
+    },
+
+    "ltt_basic": {
+      "anim": "lo_tri_tham_staff", "hit": "blunt", "power": 1.1,
+      "trail": {"color": "#ff9f6a", "core": "#fff0e0", "life": 0.2, "width": 1.15, "window": [0.8,0.2], "alpha": 0.75},
+      "timeline": [
+        {"t": 0, "fx": "ring", "at": "targetFeet", "color": "#ff9f6a", "from": 0.3, "to": 1.4, "dur": 0.35},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "layer": "normal", "frame": "dust", "count": 5, "color": "#a99cb8", "speed": [80,200], "life": [0.35,0.6], "flat": 0.35, "gravity": -40, "size": 0.7, "size2": 1.5, "alpha": 0.7, "priority": 0}
+      ]
+    },
+    "ltt_ult": {
+      "anim": "lo_tri_tham_willow", "hit": "blunt", "power": 1.3,
+      "trail": {"color": "#8fdc5a", "core": "#eaffd0", "life": 0.26, "base": 0.2, "width": 1.3, "window": [0.8,0.25], "alpha": 0.6},
+      "timelineV2": [
+        {"t": -0.5, "fx": "x_lo_tri_tham_willow", "at": "caster", "params": {"dur": 1.55}},
+        {"t": -0.5, "fx": "sigil", "at": "caster", "ramp": "ls_lieu", "size": 230, "dur": 1.3, "power": 1.05},
+        {"t": -0.5, "fx": "mat", "at": "caster", "dx": 30, "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 200, "flat": 0.45, "from": 0.5, "to": 1.2, "dur": 0.8, "fadeAt": 0.4, "power": 0.8, "ink": true},
+        {"t": -0.5, "fx": "burst", "at": "caster", "dx": 30, "layer": "normal", "frame": "rock", "count": 5, "color": "#8a6a4a", "speed": [200, 420], "life": [0.5, 0.8], "angle": -90, "spread": 80, "gravity": 1200, "size": 0.6, "floor": true, "priority": 0},
+        {"t": -0.46, "fx": "crack", "at": "caster", "dx": 30, "color": "#6a5a2a", "size": 0.8, "dur": 1.2},
+        {"t": -0.46, "fx": "wisp", "at": "casterCenter", "ramp": "ls_lieu", "count": 4, "radius": 90, "size": 120, "dur": 0.6, "inward": true, "velocity": 4.5, "power": 1.0},
+        {"t": -0.14, "fx": "band", "at": "caster", "ramp": "ls_lieu", "radius": 200, "width": 120, "flat": 0.4, "arcFrom": 200, "arcTo": -40, "dur": 0.18, "hold": 0.45, "fade": 0.55, "velocity": 2.0, "power": 1.05},
+        {"t": -0.1, "fx": "x_lo_tri_tham_v2stream", "at": "caster", "params": {"frame": "ls_willow", "ramp": "ls_lieu", "count": 2, "rate": 0.05, "fly": 0.14, "arc": 40, "size": 150, "inten": 1.1, "spread": 40}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "ls_willow", "ramp": "ls_lieu", "size": 250, "from": 0.6, "to": 1.2, "dur": 0.7, "fadeAt": 0.35, "power": 1.05, "velocity": -1.6},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "ls_lieu", "size": 340, "flat": 0.4, "from": 0.3, "to": 1.3, "dur": 0.6, "fadeAt": 0.3, "power": 1.1, "ink": true},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "ls_lieu", "size": 160, "from": 0.4, "to": 1.15, "dur": 0.28, "fadeAt": 0.2, "power": 0.95},
+        {"t": 0, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "leaf", "count": 9, "color": "#8fdc5a", "speed": [150, 420], "life": [0.7, 1.1], "angle": -90, "spread": 160, "gravity": 300, "drag": 1.5, "spin": [3, 8], "size": 0.7, "size2": 0.6, "priority": 0},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#5a7a2a", "size": 1.0, "dur": 1.3},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 90},
+        {"t": 0, "fx": "shockwave", "at": "targetsFeet", "dur": 0.7, "amplitude": 20, "wavelength": 140},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "ls_lieu", "count": 3, "radius": 95, "size": 125, "dur": 1.0, "velocity": 3.5, "power": 1.0},
+        {"t": 0.08, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40, 100], "life": [0.7, 1], "spread": 360, "gravity": -30, "size": 0.5, "size2": 0.2, "priority": 1},
+        {"t": 0.3, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 320, "flat": 0.4, "from": 0.6, "to": 1.2, "dur": 0.9, "fadeAt": 0.4, "power": 0.7, "ink": true},
+        {"t": 0.4, "fx": "wisp", "at": "casterCenter", "ramp": "ls_lieu", "count": 3, "radius": 80, "size": 110, "dur": 0.8, "velocity": -3.0, "power": 0.9},
+        {"t": 0.26, "fx": "burst", "at": "caster", "dx": 40, "dy": -120, "layer": "normal", "frame": "leaf", "count": 5, "color": "#8fdc5a", "speed": [120, 300], "life": [0.6, 0.9], "angle": -90, "spread": 120, "gravity": 300, "drag": 1.5, "spin": [3, 8], "size": 0.6, "size2": 0.5, "priority": 0},
+        {"t": 0.26, "fx": "shake", "amount": 0.25},
+        {"t": 0.48, "fx": "sprite", "at": "target", "frame": "cut", "color": "#8fdc5a", "from": 0.6, "to": 1.4, "flat": 0.5, "rot": 10, "dur": 0.2, "alpha": 0.85},
+        {"t": 0.48, "fx": "burst", "at": "target", "layer": "normal", "frame": "leaf", "count": 4, "color": "#8fdc5a", "speed": [150, 360], "life": [0.6, 0.9], "angle": 0, "spread": 90, "gravity": 300, "drag": 1.5, "spin": [3, 8], "size": 0.6, "size2": 0.5, "priority": 0},
+        {"t": 0.48, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.5, "fx": "x_lo_tri_tham_willow", "at": "caster", "params": {"dur": 1.55}},
+        {"t": -0.5, "fx": "burst", "at": "caster", "dx": 30, "layer": "normal", "frame": "rock", "count": 6, "color": "#8a6a4a", "speed": [200,420], "life": [0.5,0.8], "angle": -90, "spread": 80, "gravity": 1200, "size": 0.6, "floor": true, "priority": 0},
+        {"t": -0.5, "fx": "burst", "at": "caster", "dx": 30, "layer": "normal", "frame": "dust", "count": 8, "color": "#a99cb8", "speed": [80,220], "life": [0.4,0.7], "flat": 0.4, "gravity": -40, "size": 0.8, "size2": 1.6, "alpha": 0.7, "priority": 0},
+        {"t": -0.46, "fx": "crack", "at": "caster", "dx": 30, "color": "#8a5a2a", "size": 0.8, "dur": 1.2},
+        {"t": -0.12, "fx": "arc", "at": "caster", "dy": -60, "color": "#8fdc5a", "color2": "#eaffd0", "radius": 200, "inner": 0.45, "flat": 0.4, "arcFrom": 200, "arcTo": -30, "tail": 160, "dur": 0.14, "hold": 0.2, "grow": 1.12},
+        {"t": 0, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "leaf", "count": 14, "color": "#8fdc5a", "speed": [150,420], "life": [0.7,1.1], "angle": -90, "spread": 160, "gravity": 300, "drag": 1.5, "spin": [3,8], "size": 0.7, "size2": 0.6, "priority": 0},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#8fdc5a", "size": 1.1, "dur": 1.3},
+        {"t": 0, "fx": "ring", "at": "targetsFeet", "color": "#8fdc5a", "from": 0.4, "to": 2.6, "dur": 0.5},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "layer": "normal", "frame": "rock2", "count": 3, "color": "#8a6a4a", "speed": [180,360], "life": [0.5,0.8], "angle": -90, "spread": 90, "gravity": 1300, "size": 0.5, "floor": true, "priority": 0},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 90},
+        {"t": 0, "fx": "bloom", "scale": 1.2, "dur": 0.3},
+        {"t": 0, "fx": "shockwave", "at": "targetsFeet", "dur": 0.7, "amplitude": 20, "wavelength": 140},
+        {"t": 0.08, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40,100], "life": [0.7,1], "spread": 360, "gravity": -30, "size": 0.5, "size2": 0.2, "priority": 1},
+        {"t": 0.26, "fx": "burst", "at": "caster", "dx": 40, "dy": -120, "layer": "normal", "frame": "leaf", "count": 5, "color": "#8fdc5a", "speed": [120, 300], "life": [0.6, 0.9], "angle": -90, "spread": 120, "gravity": 300, "drag": 1.5, "spin": [3, 8], "size": 0.6, "size2": 0.5, "priority": 0},
+        {"t": 0.26, "fx": "shake", "amount": 0.25},
+        {"t": 0.48, "fx": "sprite", "at": "target", "frame": "cut", "color": "#8fdc5a", "from": 0.6, "to": 1.4, "flat": 0.5, "rot": 10, "dur": 0.2, "alpha": 0.85},
+        {"t": 0.48, "fx": "burst", "at": "target", "layer": "normal", "frame": "leaf", "count": 4, "color": "#8fdc5a", "speed": [150, 360], "life": [0.6, 0.9], "angle": 0, "spread": 90, "gravity": 300, "drag": 1.5, "spin": [3, 8], "size": 0.6, "size2": 0.5, "priority": 0},
+        {"t": 0.48, "fx": "shake", "amount": 0.25}
+      ]
+    },
+
+    "lxung_basic": {
+      "anim": "lam_xung_twirl", "hit": "pierce", "power": 1.1,
+      "trail": {"color": "#c8e2ff", "core": "#e8f2ff", "life": 0.18, "width": 1.1, "window": [0.8,0.2], "alpha": 0.75},
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "target", "frame": "star", "count": 5, "color": "#ffffff", "color2": "#c8e2ff", "speed": [120,300], "life": [0.3,0.5], "angle": 0, "spread": 60, "gravity": 120, "size": 0.4, "size2": 0.15, "priority": 0}
+      ]
+    },
+    "lxung_ult": {
+      "anim": "lam_xung_leopard", "hit": "ice", "power": 1.35,
+      "trail": {"color": "#9fcaff", "core": "#cfe6ff", "life": 0.26, "base": 0.25, "width": 1.2, "window": [0.8,0.3], "alpha": 0.6},
+      "timelineV2": [
+        {"t": -0.4, "fx": "sigil", "at": "caster", "ramp": "frost", "size": 220, "dur": 1.1, "power": 1.05},
+        {"t": -0.4, "fx": "wisp", "at": "casterCenter", "ramp": "frost", "count": 4, "radius": 80, "size": 115, "dur": 0.5, "inward": true, "velocity": 6.0, "power": 1.0},
+        {"t": -0.36, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "puff", "ramp": "frost", "size": 220, "flat": 0.42, "from": 0.5, "to": 1.2, "dur": 0.7, "fadeAt": 0.4, "power": 0.55},
+        {"t": -0.14, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.5, "color": "#9fcaff"},
+        {"t": -0.26, "fx": "x_lam_xung_v2fly", "at": "caster", "params": {"frame": "ls_leopard", "ramp": "frost", "from": "center", "back": 150, "fly": 0.26, "arc": 12, "size": 330, "inten": 1.0, "over": 0.12, "trail": 0.02, "trailFrame": "streak", "trailSize": 90, "max": 1, "ink": true}},
+        {"t": -0.04, "fx": "x_lam_xung_v2tether", "at": "caster", "params": {"ramp": "frost", "from": "hand", "width": 34, "dur": 0.55, "seg": 7, "inten": 0.9}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "streak", "ramp": "frost", "size": 240, "from": 0.4, "to": 1.1, "dur": 0.3, "fadeAt": 0.3, "power": 0.9, "velocity": -3, "stretch": 1},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "frost", "size": 300, "flat": 0.42, "from": 0.4, "to": 1.15, "spin": [0.5, 0.5], "dur": 0.9, "fadeAt": 0.45, "power": 1.05, "ink": true},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "frost", "size": 150, "from": 0.4, "to": 1.15, "dur": 0.28, "fadeAt": 0.2, "power": 0.85},
+        {"t": 0, "fx": "flash", "color": "#bfe0ff", "alpha": 0.06, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.55},
+        {"t": 0, "fx": "hitstop", "ms": 80},
+        {"t": 0, "fx": "zoom", "at": "targets", "strength": 0.07, "dur": 0.18},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "frost", "count": 3, "radius": 90, "size": 120, "dur": 0.9, "velocity": 4.0, "power": 0.95},
+        {"t": 0.08, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "frost", "size": 380, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 1.1, "fadeAt": 0.45, "power": 0.6},
+        {"t": 0.35, "fx": "wisp", "at": "casterCenter", "ramp": "frost", "count": 3, "radius": 70, "size": 105, "dur": 0.8, "velocity": -3.2, "power": 0.9},
+        {"t": 0.4, "fx": "sigil", "at": "targetsFeet", "ramp": "frost", "size": 280, "dur": 0.9, "power": 0.9},
+        {"t": 0.22, "fx": "mat", "at": "targets", "v2frame": "streak", "ramp": "frost", "size": 200, "from": 0.4, "to": 1.0, "dur": 0.22, "fadeAt": 0.3, "power": 0.75, "velocity": -3, "stretch": 0.8},
+        {"t": 0.22, "fx": "burst", "at": "target", "frame": "shard", "count": 3, "color": "#ffffff", "color2": "#9fcaff", "speed": [200, 460], "life": [0.2, 0.35], "angle": 0, "spread": 60, "gravity": 600, "size": 0.5, "size2": 0.25, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.25},
+        {"t": 0.42, "fx": "mat", "at": "targets", "v2frame": "streak", "ramp": "frost", "size": 250, "from": 0.4, "to": 1.1, "dur": 0.26, "fadeAt": 0.3, "power": 0.85, "velocity": -3, "stretch": 1},
+        {"t": 0.42, "fx": "burst", "at": "target", "frame": "shard", "count": 4, "color": "#ffffff", "color2": "#9fcaff", "speed": [220, 520], "life": [0.2, 0.4], "angle": 0, "spread": 70, "gravity": 600, "size": 0.55, "size2": 0.25, "priority": 0},
+        {"t": 0.42, "fx": "shake", "amount": 0.3}
+      ],
+      "timeline": [
+        {"t": -0.36, "fx": "burst", "at": "casterCenter", "frame": "star", "count": 14, "color": "#ffffff", "color2": "#9fcaff", "speed": [60,180], "life": [0.6,1], "radius": 90, "gravity": 60, "drag": 1, "size": 0.35, "size2": 0.2, "priority": 0},
+        {"t": -0.36, "fx": "gust", "at": "casterCenter", "swirl": true, "count": 3, "radius": 80, "width": 8, "dur": 0.5, "color": "#cfe6ff", "alpha": 0.6},
+        {"t": -0.3, "fx": "ring", "at": "caster", "color": "#9fcaff", "from": 0.3, "to": 2, "dur": 0.45},
+        {"t": -0.08, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.5, "color": "#9fcaff"},
+        {"t": 0, "fx": "beam", "at": "caster", "dy": -50, "color": "#9fcaff", "length": 520, "width": 1, "dur": 0.35},
+        {"t": 0, "fx": "sprite", "at": "targets", "frame": "flare", "color": "#cfe6ff", "from": 0.4, "to": 1.6, "flat": 0.5, "dur": 0.25, "alpha": 0.6},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "shard", "count": 6, "color": "#ffffff", "color2": "#9fcaff", "speed": [250,600], "life": [0.25,0.45], "angle": 0, "spread": 70, "gravity": 700, "size": 0.6, "size2": 0.3, "priority": 2},
+        {"t": 0, "fx": "flash", "color": "#bfe0ff", "alpha": 0.1, "dur": 0.2},
+        {"t": 0, "fx": "bloom", "scale": 1.3, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.55},
+        {"t": 0, "fx": "hitstop", "ms": 80},
+        {"t": 0, "fx": "zoom", "at": "targets", "strength": 0.07, "dur": 0.18},
+        {"t": 0.05, "fx": "burst", "at": "targetsFeet", "dy": -160, "frame": "star", "count": 10, "color": "#ffffff", "color2": "#cfe6ff", "speed": [10,50], "life": [0.8,1.2], "radius": 130, "gravity": 90, "size": 0.35, "size2": 0.25, "fadeIn": 0.2, "priority": 0},
+        {"t": 0.22, "fx": "sprite", "at": "target", "frame": "flare", "color": "#cfe6ff", "from": 0.3, "to": 1.2, "flat": 0.5, "dur": 0.18, "alpha": 0.6},
+        {"t": 0.22, "fx": "burst", "at": "target", "frame": "shard", "count": 3, "color": "#ffffff", "color2": "#9fcaff", "speed": [200,460], "life": [0.2,0.35], "angle": 0, "spread": 60, "gravity": 600, "size": 0.5, "size2": 0.25, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.25},
+        {"t": 0.42, "fx": "sprite", "at": "target", "frame": "flare", "color": "#cfe6ff", "from": 0.4, "to": 1.5, "flat": 0.5, "dur": 0.22, "alpha": 0.65},
+        {"t": 0.42, "fx": "burst", "at": "target", "frame": "shard", "count": 4, "color": "#ffffff", "color2": "#9fcaff", "speed": [220,520], "life": [0.2,0.4], "angle": 0, "spread": 70, "gravity": 600, "size": 0.55, "size2": 0.25, "priority": 0},
+        {"t": 0.42, "fx": "shake", "amount": 0.3}
+      ]
+    },
+    "passive_lam_xung": {
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "casterCenter", "dy": -40, "frame": "star", "count": 8, "color": "#ffffff", "color2": "#b8d8ff", "speed": [10,40], "life": [0.8,1.2], "radius": 70, "gravity": 50, "size": 0.35, "size2": 0.2, "fadeIn": 0.2, "priority": 0},
+        {"t": 0, "fx": "aura", "at": "caster", "color": "#b8d8ff", "radius": 70, "dur": 1, "alpha": 0.6},
+        {"t": 0, "fx": "sprite", "at": "casterCenter", "frame": "ring", "color": "#9fcaff", "from": 0.3, "to": 1.4, "dur": 0.4}
+      ]
+    },
+
+    "ndung_basic": {
+      "anim": "ngo_dung_flick", "hit": "wind", "power": 1,
+      "trail": {"color": "#7fe0ff", "core": "#ffffff", "life": 0.15, "alpha": 0.7},
+      "projectile": {
+        "kind": "wave", "color": "#7fe0ff", "color2": "#e8fbff", "size": 1,
+        "trail": {"color": "#7fe0ff", "width": 10, "life": 0.2, "alpha": 0.8},
+        "muzzle": [{"t": 0, "fx": "burst", "at": "weapon", "frame": "glow", "count": 4, "color": "#bff3ff", "speed": [80,200], "life": [0.15,0.3], "angle": 0, "spread": 60, "size": 0.4, "size2": 0.1, "priority": 1}],
+        "impact": [{"t": 0, "fx": "sprite", "at": "target", "frame": "ring", "color": "#7fe0ff", "from": 0.3, "to": 1.2, "flat": 0.6, "dur": 0.25}]
+      }
+    },
+    "ndung_ult": {
+      "anim": "ngo_dung_scheme", "hit": "magic", "power": 1.1,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "ls_ke", "size": 190, "dur": 1.1, "power": 1.0},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ke", "count": 3, "radius": 60, "size": 100, "dur": 0.6, "inward": true, "velocity": 4.5, "power": 0.95},
+        {"t": -0.3, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Có kế!", "color": "#a6ecff", "size": 44, "dur": 0.7},
+        {"t": -0.24, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ls_board", "ramp": "ls_ke", "size": 400, "flat": 0.55, "from": 0.85, "to": 1.05, "dur": 1.6, "fadeIn": 0.2, "fadeAt": 0.7, "power": 1.0, "ink": true},
+        {"t": -0.14, "fx": "x_ngo_dung_v2stream", "at": "caster", "params": {"frame": "dot", "ramp": "ls_ke", "from": "head", "count": 5, "rate": 0.03, "fly": 0.16, "arc": 50, "size": 46, "inten": 1.2, "spread": 20}},
+        {"t": -0.04, "fx": "x_ngo_dung_v2tether", "at": "caster", "params": {"ramp": "ls_ke", "from": "head", "width": 26, "dur": 0.5, "seg": 8, "sag": 60, "inten": 1.05}},
+        {"t": 0, "fx": "x_ngo_dung_swap", "at": "target", "params": {"dur": 0.8}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "vortex", "ramp": "ls_ke", "size": 180, "from": 0.4, "to": 1.1, "spin": [6, 6], "dur": 0.5, "fadeAt": 0.3, "power": 1.1},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "ls_ke", "size": 140, "from": 0.4, "to": 1.1, "dur": 0.26, "fadeAt": 0.2, "power": 0.9},
+        {"t": 0.6, "fx": "text", "at": "casterCenter", "dy": -125, "text": "Suỵt!", "color": "#a6ecff", "size": 35, "dur": 0.7},
+        {"t": 0, "fx": "shake", "amount": 0.3},
+        {"t": 0.05, "fx": "wisp", "at": "targets", "ramp": "ls_ke", "count": 2, "radius": 75, "size": 110, "dur": 0.8, "velocity": 5.0, "power": 0.95},
+        {"t": 0.3, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "ls_ke", "size": 320, "flat": 0.42, "from": 0.4, "to": 1.2, "dur": 0.7, "fadeAt": 0.35, "power": 0.9},
+        {"t": 0.5, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ke", "count": 2, "radius": 60, "size": 100, "dur": 0.8, "velocity": -3.0, "power": 0.9},
+        {"t": 0.18, "fx": "mat", "at": "target", "v2frame": "vortex", "ramp": "ls_ke", "size": 130, "from": 0.4, "to": 1.0, "spin": [6, 6], "dur": 0.3, "fadeAt": 0.3, "power": 0.8},
+        {"t": 0.18, "fx": "shake", "amount": 0.25},
+        {"t": 0.36, "fx": "mat", "at": "targets", "v2frame": "vortex", "ramp": "ls_ke", "size": 150, "from": 0.4, "to": 1.05, "spin": [-6, -6], "dur": 0.32, "fadeAt": 0.3, "power": 0.85},
+        {"t": 0.36, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.42, "fx": "burst", "at": "casterCenter", "dy": -60, "frame": "star", "count": 6, "color": "#ffffff", "color2": "#a6ecff", "speed": [40,120], "life": [0.4,0.7], "spread": 360, "gravity": -100, "size": 0.45, "size2": 0.1, "priority": 0},
+        {"t": -0.3, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Có kế!", "color": "#a6ecff", "size": 44, "dur": 0.7},
+        {"t": -0.2, "fx": "x_ngo_dung_board", "at": "targetsFeet", "params": {"dur": 1.4}},
+        {"t": 0, "fx": "gust", "at": "casterCenter", "count": 4, "dur": 0.5, "width": 8, "length": 220, "velocity": 900, "amplitude": 20, "spread": 80, "color": "#bff3ff", "alpha": 0.6},
+        {"t": 0, "fx": "x_ngo_dung_swap", "at": "target", "params": {"dur": 0.8}},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "shard", "count": 5, "color": "#ffffff", "color2": "#a6ecff", "speed": [150,380], "life": [0.25,0.45], "spread": 360, "gravity": 300, "size": 0.5, "size2": 0.2, "priority": 2},
+        {"t": 0.6, "fx": "text", "at": "casterCenter", "dy": -125, "text": "Suỵt!", "color": "#a6ecff", "size": 35, "dur": 0.7},
+        {"t": 0, "fx": "bloom", "scale": 1.2, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.3},
+        {"t": 0.1, "fx": "burst", "at": "allies", "frame": "star", "count": 3, "color": "#ffe066", "speed": [50,140], "life": [0.4,0.7], "angle": -90, "spread": 100, "gravity": -140, "size": 0.4, "size2": 0.1, "priority": 0},
+        {"t": 0.18, "fx": "burst", "at": "target", "frame": "shard", "count": 3, "color": "#ffffff", "color2": "#a6ecff", "speed": [120,300], "life": [0.2,0.4], "spread": 360, "gravity": 300, "size": 0.45, "size2": 0.2, "priority": 0},
+        {"t": 0.18, "fx": "shake", "amount": 0.25},
+        {"t": 0.36, "fx": "gust", "at": "casterCenter", "count": 2, "dur": 0.35, "width": 6, "length": 160, "velocity": 900, "amplitude": 16, "spread": 60, "color": "#bff3ff", "alpha": 0.5},
+        {"t": 0.36, "fx": "shake", "amount": 0.25}
+      ]
+    },
+    "passive_ngo_dung": {
+      "timeline": [
+        {"t": 0, "fx": "sprite", "at": "casterCenter", "frame": "ring", "color": "#7fe0ff", "from": 0.3, "to": 1.4, "dur": 0.4},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -110, "text": "Kế đã bày", "color": "#a6ecff", "size": 35, "dur": 0.8},
+        {"t": 0.1, "fx": "burst", "at": "allies", "frame": "star", "count": 3, "color": "#ffe066", "speed": [50,140], "life": [0.4,0.7], "angle": -90, "spread": 100, "gravity": -140, "size": 0.4, "size2": 0.1, "priority": 0}
+      ]
+    },
+
+    "ythanh_basic": {
+      "anim": "yen_thanh_crossbow", "hit": "pierce", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {"kind": "arrow", "color": "#ffb0e0", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#ffb0e0", "width": 5, "life": 0.14, "alpha": 0.85}, "muzzle": [{"t": 0, "fx": "burst", "at": "weapon", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#ffb0e0", "speed": [150,320], "life": [0.08,0.16], "angle": 0, "spread": 40, "stretch": 0.6, "size": 0.4, "priority": 1}], "impact": [{"t": 0, "fx": "burst", "at": "target", "layer": "normal", "frame": "leaf", "count": 2, "color": "#ffb0e0", "speed": [100,240], "life": [0.5,0.8], "angle": 0, "spread": 90, "gravity": 160, "drag": 1.5, "spin": [3,7], "size": 0.5, "size2": 0.5, "priority": 0}]}
+    },
+    "ythanh_ult": {
+      "anim": "yen_thanh_flip", "hit": "pierce", "power": 1.3,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.4, "fx": "sigil", "at": "caster", "ramp": "sakura", "size": 200, "dur": 1, "power": 1},
+        {"t": -0.38, "fx": "wisp", "at": "casterCenter", "ramp": "sakura", "count": 4, "radius": 70, "flat": 0.9, "size": 110, "dur": 0.5, "inward": true, "velocity": 7, "power": 1},
+        {"t": -0.34, "fx": "burst", "at": "casterCenter", "layer": "normal", "frame": "leaf", "count": 6, "color": "#ff9ad5", "speed": [80,220], "life": [0.7,1.1], "spread": 360, "gravity": 100, "drag": 1.5, "spin": [3,7], "size": 0.55, "size2": 0.5, "priority": 0},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 4, "interval": 0.05, "alpha": 0.55, "color": "#ff7ac8"},
+        {"t": -0.3, "fx": "mat", "at": "casterCenter", "dy": -30, "v2frame": "slashArc", "ramp": "sakura", "size": 230, "rot": -110, "dur": 0.4, "fadeAt": 0.3, "power": 1.05, "velocity": -2.2, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "sakura", "size": 150, "from": 0.4, "to": 1.1, "dur": 0.26, "fadeAt": 0.2, "power": 0.9},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "sakura", "size": 290, "flat": 0.42, "from": 0.3, "to": 1.2, "dur": 0.6, "fadeAt": 0.3, "power": 1, "ink": true},
+        {"t": 0, "fx": "burst", "at": "target", "layer": "normal", "frame": "leaf", "count": 6, "color": "#ff9ad5", "speed": [200,500], "life": [0.6,1], "angle": 0, "spread": 80, "gravity": 160, "drag": 1.6, "spin": [4,9], "size": 0.55, "size2": 0.5, "priority": 0},
+        {"t": 0.54, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Quên ví!", "color": "#ff9ad5", "size": 40, "dur": 0.7},
+        {"t": 0, "fx": "shake", "amount": 0.5},
+        {"t": 0, "fx": "hitstop", "ms": 80},
+        {"t": 0, "fx": "x_yen_thanh_v2fly", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "sakura", "from": "weapon", "fly": 0.07, "arc": 0, "size": 110, "inten": 1.2, "over": 0.03, "trail": 0.015, "trailFrame": "streak", "trailSize": 55, "max": 1}},
+        {"t": 0.02, "fx": "mat", "at": "targets", "v2frame": "streak", "ramp": "sakura", "size": 180, "from": 0.4, "to": 1.1, "dur": 0.26, "fadeAt": 0.3, "power": 0.9, "velocity": -3, "stretch": 0.5},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "sakura", "count": 3, "radius": 85, "size": 115, "dur": 0.9, "velocity": 4.5, "power": 0.95},
+        {"t": 0.055, "fx": "x_yen_thanh_v2fly", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "sakura", "from": "weapon", "fly": 0.07, "arc": 0, "size": 110, "inten": 1.2, "over": 0.03, "trail": 0.015, "trailFrame": "streak", "trailSize": 55, "max": 1}},
+        {"t": 0.06, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40,100], "life": [0.6,0.9], "spread": 360, "gravity": -30, "size": 0.45, "size2": 0.2, "priority": 1},
+        {"t": 0.11, "fx": "x_yen_thanh_v2fly", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "sakura", "from": "weapon", "fly": 0.07, "arc": 0, "size": 110, "inten": 1.2, "over": 0.03, "trail": 0.015, "trailFrame": "streak", "trailSize": 55, "max": 1}},
+        {"t": 0.125, "fx": "hit", "at": "target", "type": "pierce", "power": 0.9},
+        {"t": 0.18, "fx": "hit", "at": "target", "type": "pierce", "power": 0.9},
+        {"t": 0.3, "fx": "wisp", "at": "casterCenter", "ramp": "sakura", "count": 3, "radius": 65, "size": 100, "dur": 0.8, "velocity": -3, "power": 0.9},
+        {"t": 0.45, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "sakura", "size": 300, "flat": 0.4, "from": 0.5, "to": 1.15, "dur": 0.8, "fadeAt": 0.4, "power": 0.55},
+        {"t": 0.3, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#c8b8c0", "speed": [60,160], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.54, "fx": "burst", "at": "casterCenter", "dy": -40, "frame": "star", "count": 3, "color": "#ffe066", "speed": [30,80], "life": [0.4,0.6], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.12, "priority": 0}
+      ],
+      "timeline": [
+        {"t": -0.34, "fx": "burst", "at": "casterCenter", "layer": "normal", "frame": "leaf", "count": 10, "color": "#ff9ad5", "speed": [80,220], "life": [0.7,1.1], "spread": 360, "gravity": 100, "drag": 1.5, "spin": [3,7], "size": 0.55, "size2": 0.5, "priority": 0},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 4, "interval": 0.05, "alpha": 0.55, "color": "#ff7ac8"},
+        {"t": -0.3, "fx": "arc", "at": "caster", "dy": -90, "color": "#ff7ac8", "color2": "#ffe0f2", "radius": 90, "inner": 0.35, "flat": 0.95, "arcFrom": 90, "arcTo": -210, "tail": 200, "dur": 0.2, "hold": 0.08, "alpha": 0.8},
+        {"t": 0, "fx": "sprite", "at": "target", "frame": "ring", "color": "#ff7ac8", "from": 0.3, "to": 1.4, "dur": 0.3},
+        {"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#ffb0e0", "from": 0.3, "to": 1.4, "flat": 0.5, "dur": 0.22, "alpha": 0.6},
+        {"t": 0, "fx": "burst", "at": "target", "layer": "normal", "frame": "leaf", "count": 8, "color": "#ff9ad5", "speed": [200,500], "life": [0.6,1], "angle": 0, "spread": 80, "gravity": 160, "drag": 1.6, "spin": [4,9], "size": 0.55, "size2": 0.5, "priority": 0},
+        {"t": 0.54, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Quên ví!", "color": "#ff9ad5", "size": 40, "dur": 0.7},
+        {"t": 0, "fx": "shake", "amount": 0.5},
+        {"t": 0, "fx": "hitstop", "ms": 80},
+        {"t": 0, "fx": "bloom", "scale": 1.2, "dur": 0.28},
+        {"t": 0, "fx": "projectile", "at": "weapon", "projectile": {"kind": "arrow", "color": "#ff9ad5", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#ff9ad5", "width": 5, "life": 0.14, "alpha": 0.85}}, "dur": 0.07},
+        {"t": 0.055, "fx": "projectile", "at": "weapon", "projectile": {"kind": "arrow", "color": "#ff9ad5", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#ff9ad5", "width": 5, "life": 0.14, "alpha": 0.85}}, "dur": 0.07},
+        {"t": 0.06, "fx": "burst", "at": "target", "dy": -70, "frame": "star", "count": 4, "color": "#ffe066", "speed": [40,100], "life": [0.6,0.9], "spread": 360, "gravity": -30, "size": 0.45, "size2": 0.2, "priority": 1},
+        {"t": 0.11, "fx": "projectile", "at": "weapon", "projectile": {"kind": "arrow", "color": "#ff9ad5", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#ff9ad5", "width": 5, "life": 0.14, "alpha": 0.85}}, "dur": 0.07},
+        {"t": 0.3, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#c8b8c0", "speed": [60,160], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.54, "fx": "burst", "at": "casterCenter", "dy": -40, "frame": "star", "count": 3, "color": "#ffe066", "speed": [30,80], "life": [0.4,0.6], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.12, "priority": 0}
+      ]
+    },
+
+    "lquy_basic": {
+      "anim": "ly_quy_double_chop", "hit": "cut", "power": 1.1,
+      "trail": {"color": "#b4bad8", "core": "#ffffff", "life": 0.18, "width": 1.2, "window": [0.3,0.2]},
+      "timeline": [
+        {"t": -0.1, "fx": "sprite", "at": "target", "frame": "cut", "color": "#b4bad8", "from": 0.3, "to": 1, "dur": 0.15, "rot": 60},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#8a90b8", "speed": [250,550], "life": [0.12,0.25], "angle": 0, "spread": 100, "gravity": 900, "stretch": 0.8, "size": 0.5, "priority": 2}
+      ]
+    },
+    "lquy_ult": {
+      "anim": "ly_quy_whirlwind", "hit": "cut", "power": 1.3,
+      "trail": {"color": "#7a80b8", "core": "#b8bce8", "life": 0.3, "base": 0.3, "width": 1.4, "window": [0.1,0.25], "alpha": 0.6},
+      "timelineV2": [
+        {"t": -0.46, "fx": "burst", "at": "caster", "layer": "normal", "frame": "dust", "count": 10, "color": "#3b3d52", "speed": [100, 220], "life": [0.5, 0.8], "radius": 70, "flat": 0.5, "gravity": -120, "size": 0.9, "size2": 1.8, "alpha": 0.7, "priority": 0},
+        {"t": -0.46, "fx": "sigil", "at": "caster", "ramp": "ls_thiet", "size": 240, "dur": 1.4, "power": 1.05},
+        {"t": -0.46, "fx": "wisp", "at": "casterCenter", "ramp": "ls_thiet", "count": 6, "radius": 100, "size": 130, "dur": 0.8, "velocity": 9.0, "power": 1.0},
+        {"t": -0.4, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.06, "alpha": 0.45, "color": "#3b3d52"},
+        {"t": -0.38, "fx": "band", "at": "caster", "ramp": "ls_thiet", "radius": 150, "width": 100, "flat": 0.38, "arcFrom": 180, "arcTo": -180, "dur": 0.2, "hold": 0.08, "fade": 0.35, "velocity": 2.6, "power": 1.0},
+        {"t": -0.2, "fx": "band", "at": "caster", "ramp": "ls_thiet", "radius": 175, "width": 110, "flat": 0.38, "arcFrom": 180, "arcTo": -180, "dur": 0.18, "hold": 0.1, "fade": 0.4, "velocity": 2.6, "power": 1.05},
+        {"t": -0.18, "fx": "x_ly_quy_v2fly", "at": "caster", "params": {"frame": "ls_axe", "ramp": "ls_thiet", "from": "hand", "fly": 0.2, "arc": 60, "size": 150, "inten": 1.25, "spin": 20, "over": 0.08, "trail": 0.02, "trailFrame": "streak", "trailSize": 60, "max": 3}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_thiet", "size": 210, "from": 0.7, "to": 1.1, "rot": 140, "dur": 0.45, "fadeAt": 0.3, "power": 0.85, "velocity": -2.2, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "vortex", "ramp": "ls_thiet", "size": 320, "flat": 0.42, "from": 0.4, "to": 1.2, "spin": [3, 3], "dur": 0.8, "fadeAt": 0.4, "power": 1.0, "ink": true},
+        {"t": 0, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "dust", "count": 8, "color": "#3b3d52", "speed": [150, 350], "life": [0.4, 0.7], "flat": 0.4, "gravity": -60, "size": 0.9, "size2": 1.8, "alpha": 0.7, "priority": 0},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#5a6088", "size": 1, "dur": 1.2},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 100},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "ls_thiet", "count": 3, "radius": 90, "size": 120, "dur": 0.7, "velocity": 8.0, "power": 1.0},
+        {"t": 0.3, "fx": "wisp", "at": "casterCenter", "ramp": "ls_thiet", "count": 4, "radius": 110, "size": 120, "dur": 0.9, "velocity": -5.0, "power": 0.9},
+        {"t": 0.4, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "puff", "ramp": "ls_thiet", "size": 300, "flat": 0.4, "from": 0.6, "to": 1.2, "dur": 0.8, "fadeAt": 0.4, "power": 0.55}
+      ],
+      "timeline": [
+        {"t": -0.42, "fx": "burst", "at": "caster", "layer": "normal", "frame": "dust", "count": 12, "color": "#3b3d52", "speed": [100,220], "life": [0.5,0.8], "radius": 70, "flat": 0.5, "gravity": -120, "size": 0.9, "size2": 1.8, "alpha": 0.8, "priority": 0},
+        {"t": -0.42, "fx": "gust", "at": "casterCenter", "swirl": true, "count": 6, "radius": 110, "width": 12, "dur": 0.7, "color": "#7a80b8", "alpha": 0.85},
+        {"t": -0.4, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.06, "alpha": 0.45, "color": "#3b3d52"},
+        {"t": -0.38, "fx": "arc", "at": "caster", "dy": -50, "color": "#8a90b8", "color2": "#ffffff", "radius": 150, "inner": 0.4, "flat": 0.35, "arcFrom": 180, "arcTo": -180, "tail": 300, "dur": 0.2, "hold": 0.06},
+        {"t": -0.18, "fx": "arc", "at": "caster", "dy": -50, "color": "#8a90b8", "color2": "#ffffff", "radius": 170, "inner": 0.4, "flat": 0.35, "arcFrom": 180, "arcTo": -180, "tail": 300, "dur": 0.18, "hold": 0.06},
+        {"t": 0, "fx": "slashwave", "at": "caster", "dy": -60, "color": "#b4bad8", "color2": "#ffffff", "width": 30, "length": 300, "velocity": 1000},
+        {"t": 0, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "dust", "count": 10, "color": "#3b3d52", "speed": [150,350], "life": [0.4,0.7], "flat": 0.4, "gravity": -60, "size": 0.9, "size2": 1.8, "alpha": 0.8, "priority": 0},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#8a90b8", "size": 1, "dur": 1.2},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 6, "color": "#ffffff", "color2": "#8a90b8", "speed": [300,700], "life": [0.15,0.3], "angle": 0, "spread": 140, "gravity": 1200, "stretch": 0.9, "size": 0.55, "priority": 2},
+        {"t": 0, "fx": "bloom", "scale": 1.3, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 100}
+      ]
+    },
+    "passive_ly_quy": {
+      "timeline": [
+        {"t": 0, "fx": "aura", "at": "caster", "color": "#ff5a5a", "radius": 80, "dur": 1.2, "alpha": 0.7},
+        {"t": 0, "fx": "gust", "at": "casterCenter", "swirl": true, "count": 3, "radius": 70, "width": 9, "dur": 0.6, "color": "#8a90b8", "alpha": 0.7},
+        {"t": 0, "fx": "burst", "at": "caster", "layer": "normal", "frame": "dust", "count": 8, "color": "#3b3d52", "speed": [60,160], "life": [0.5,0.8], "radius": 50, "flat": 0.5, "gravity": -150, "size": 0.8, "size2": 1.6, "alpha": 0.8, "priority": 0},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -110, "text": "Điên rồi!", "color": "#ff7070", "size": 40, "dur": 0.8}
+      ]
+    },
+
+    "hvinh_basic": {
+      "anim": "bow", "hit": "pierce", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {
+        "kind": "arrow", "color": "#ffe066", "color2": "#fff8d0", "size": 1.15, "arc": 20,
+        "trail": {"color": "#ffe066", "width": 6, "life": 0.18, "alpha": 0.9},
+        "muzzle": [{"t": 0, "fx": "burst", "at": "weapon", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#ffe066", "speed": [150,350], "life": [0.1,0.2], "angle": 0, "spread": 40, "stretch": 0.6, "size": 0.4, "priority": 1}],
+        "impact": [{"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#ffe066", "from": 0.3, "to": 1.1, "flat": 0.4, "dur": 0.18}]
+      }
+    },
+    "hvinh_ult": {
+      "anim": "hoa_vinh_volley", "hit": "pierce", "power": 1.4,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "gold", "size": 200, "dur": 1.0, "power": 1.0},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "gold", "count": 3, "radius": 65, "size": 105, "dur": 0.5, "inward": true, "velocity": 5.0, "power": 0.95},
+        {"t": -0.26, "fx": "x_hoa_vinh_v2up", "at": "weapon", "params": {"frame": "ls_arrow", "ramp": "gold", "size": 120, "angle": 14, "speed": 1500, "inten": 1.2}},
+        {"t": -0.2, "fx": "x_hoa_vinh_v2up", "at": "weapon", "params": {"frame": "ls_arrow", "ramp": "gold", "size": 120, "angle": 20, "speed": 1500, "inten": 1.2}},
+        {"t": -0.13, "fx": "x_hoa_vinh_v2up", "at": "weapon", "params": {"frame": "ls_arrow", "ramp": "gold", "size": 120, "angle": 26, "speed": 1500, "inten": 1.2}},
+        {"t": -0.16, "fx": "x_hoa_vinh_v2rain", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "gold", "count": 4, "gap": 0.1, "fall": 0.16, "height": 440, "slant": 150, "size": 130, "inten": 1.1, "scatter": 26, "splash": 64}},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "gold", "size": 270, "flat": 0.42, "from": 0.3, "to": 1.2, "dur": 0.6, "fadeAt": 0.3, "power": 1.0, "ink": true},
+        {"t": 0, "fx": "flash", "color": "#ffe9a0", "alpha": 0.05, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.4},
+        {"t": 0, "fx": "hitstop", "ms": 60},
+        {"t": 0.1, "fx": "wisp", "at": "targets", "ramp": "gold", "count": 2, "radius": 80, "size": 110, "dur": 0.7, "velocity": 4.5, "power": 0.95},
+        {"t": 0.45, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "gold", "size": 280, "flat": 0.42, "from": 0.5, "to": 1.1, "spin": [0.6, 0.6], "dur": 0.8, "fadeAt": 0.4, "power": 0.85},
+        {"t": 0.5, "fx": "wisp", "at": "casterCenter", "ramp": "gold", "count": 2, "radius": 60, "size": 100, "dur": 0.8, "velocity": -3.0, "power": 0.9}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "ring", "at": "caster", "color": "#ffe066", "from": 0.3, "to": 1.8, "dur": 0.4},
+        {"t": -0.38, "fx": "burst", "at": "casterCenter", "frame": "star", "count": 6, "color": "#ffffff", "color2": "#ffe066", "speed": [40,120], "life": [0.4,0.7], "spread": 360, "gravity": -100, "size": 0.4, "size2": 0.1, "priority": 0},
+        {"t": -0.24, "fx": "x_hoa_vinh_skyshot", "at": "weapon"},
+        {"t": -0.18, "fx": "x_hoa_vinh_skyshot", "at": "weapon"},
+        {"t": -0.11, "fx": "x_hoa_vinh_skyshot", "at": "weapon"},
+        {"t": -0.02, "fx": "burst", "at": "weapon", "frame": "spark", "count": 5, "color": "#ffffff", "color2": "#fff08a", "speed": [200,450], "life": [0.1,0.2], "angle": 0, "spread": 40, "stretch": 0.7, "size": 0.45, "priority": 1},
+        {"t": 0, "fx": "x_hoa_vinh_arrowfall", "at": "target", "params": {"delay": 0.04}},
+        {"t": 0.06, "fx": "ring", "at": "targetFeet", "color": "#fff08a", "from": 0.2, "to": 1.1, "dur": 0.3},
+        {"t": 0.06, "fx": "bloom", "scale": 1.2, "dur": 0.25},
+        {"t": 0.06, "fx": "shake", "amount": 0.4},
+        {"t": 0.06, "fx": "hitstop", "ms": 60}
+      ]
+    },
+
+    "tgiang_basic": {
+      "anim": "tong_giang_token", "hit": "holy", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {
+        "kind": "coin", "color": "#f2c14e", "color2": "#fff3c0", "size": 1.4, "spin": 3, "arc": 30,
+        "trail": {"color": "#ffd76a", "width": 7, "life": 0.2, "alpha": 0.8},
+        "impact": [{"t": 0, "fx": "burst", "at": "target", "frame": "star", "count": 4, "color": "#ffffff", "color2": "#f2c14e", "speed": [100,260], "life": [0.2,0.4], "spread": 360, "gravity": 200, "size": 0.45, "size2": 0.1, "priority": 1}]
+      }
+    },
+    "tgiang_ult": {
+      "anim": "tong_giang_decree", "hit": "holy", "power": 1.2,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.42, "fx": "x_tong_giang_scroll", "at": "casterCenter", "dy": -150, "params": {"dur": 1.3, "stamp": 0.42}},
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "gold", "v2frame": "ls_seal", "size": 250, "dur": 1.6, "spin": [0.3, 0.3], "power": 1.0},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "gold", "count": 4, "radius": 75, "size": 110, "dur": 0.6, "inward": true, "velocity": 4.5, "power": 0.95},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -220, "text": "KÝ!", "color": "#ff5a3a", "size": 48, "dur": 0.6},
+        {"t": 0, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "ls_seal", "ramp": "gold", "size": 320, "flat": 0.42, "from": 1.35, "to": 1.0, "dur": 0.9, "fadeAt": 0.45, "power": 1.35, "ink": true},
+        {"t": 0, "fx": "shake", "amount": 0.2},
+        {"t": 0, "fx": "x_tong_giang_v2fly", "at": "caster", "params": {"side": "allies", "frame": "dot", "ramp": "gold", "from": "center", "fly": 0.3, "arc": 80, "size": 95, "inten": 1.4, "over": 0.04, "trail": 0.02, "trailFrame": "puff", "trailSize": 50, "trailInten": 1.0, "stagger": 0.04}},
+        {"t": 0.02, "fx": "x_tong_giang_v2stream", "at": "caster", "params": {"side": "allies", "frame": "streak", "ramp": "gold", "count": 3, "rate": 0.04, "fly": 0.3, "arc": 60, "size": 60, "inten": 1.1}},
+        {"t": 0.3, "fx": "sigil", "at": "allies", "ramp": "gold", "v2frame": "ls_seal", "size": 175, "dur": 1.0, "spin": [0.6, 0.6], "power": 1.25},
+        {"t": 0.3, "fx": "mat", "at": "allies", "v2frame": "streak", "ramp": "gold", "size": 260, "rot": -90, "from": 0.6, "to": 1.0, "dur": 0.5, "fadeAt": 0.35, "power": 1.05, "velocity": 1.6, "stretch": 1},
+        {"t": 0.3, "fx": "flash", "color": "#ffd76a", "alpha": 0.05, "dur": 0.2},
+        {"t": 0.32, "fx": "wisp", "at": "allies", "ramp": "gold", "count": 2, "radius": 50, "size": 90, "dur": 0.8, "velocity": 4.0, "power": 0.9},
+        {"t": 0.4, "fx": "flames", "at": "allies", "ramp": "gold", "count": 3, "radius": 30, "height": 60, "dur": 0.5, "life": [0.6, 0.6], "power": 0.9}
+      ],
+      "timeline": [
+        {"t": -0.42, "fx": "x_tong_giang_scroll", "at": "casterCenter", "dy": -150, "params": {"dur": 1.3, "stamp": 0.42}},
+        {"t": -0.42, "fx": "ring", "at": "caster", "color": "#ffd76a", "from": 0.3, "to": 2, "dur": 0.45},
+        {"t": -0.3, "fx": "burst", "at": "casterCenter", "frame": "star", "count": 6, "color": "#ffffff", "color2": "#ffd76a", "speed": [40,120], "life": [0.4,0.7], "spread": 360, "gravity": -120, "size": 0.4, "size2": 0.1, "priority": 0},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -220, "text": "KÝ!", "color": "#ff5a3a", "size": 48, "dur": 0.6},
+        {"t": 0, "fx": "dome", "at": "allies", "color": "#ffd76a", "radius": 70, "dur": 1.2},
+        {"t": 0, "fx": "pillar", "at": "allies", "color": "#ffe9a0", "width": 40, "height": 220, "dur": 0.5},
+        {"t": 0, "fx": "sprite", "at": "allies", "frame": "ringSoft", "color": "#ffd76a", "from": 0.3, "to": 1.3, "dur": 0.4},
+        {"t": 0, "fx": "burst", "at": "allies", "frame": "star", "count": 4, "color": "#fff3c0", "speed": [60,160], "life": [0.4,0.7], "angle": -90, "spread": 100, "gravity": -150, "size": 0.4, "size2": 0.1, "priority": 1},
+        {"t": 0, "fx": "flash", "color": "#ffd76a", "alpha": 0.08, "dur": 0.2},
+        {"t": 0, "fx": "bloom", "scale": 1.2, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.2},
+        {"t": 0.15, "fx": "burst", "at": "allies", "frame": "glow", "count": 3, "color": "#ff7a4a", "speed": [40,100], "life": [0.4,0.6], "gravity": -200, "radius": 30, "size": 0.3, "size2": 0.1, "priority": 0}
+      ]
+    },
+    "passive_tong_giang": {
+      "timeline": [
+        {"t": 0, "fx": "rain", "at": "allies", "frame": "tear", "count": 10, "radius": 50, "dur": 0.8, "color": "#8fd8ff"},
+        {"t": 0, "fx": "burst", "at": "allies", "dy": -130, "frame": "tear", "count": 6, "color": "#8fd8ff", "speed": [300,500], "life": [0.2,0.35], "angle": 90, "spread": 20, "radius": 40, "gravity": 600, "size": 0.4, "priority": 0},
+        {"t": 0.2, "fx": "sprite", "at": "allies", "frame": "ringSoft", "color": "#7dff8a", "from": 0.3, "to": 1.2, "dur": 0.4},
+        {"t": 0.2, "fx": "burst", "at": "allies", "frame": "glow", "count": 6, "color": "#7dff8a", "speed": [30,90], "life": [0.5,0.8], "gravity": -140, "radius": 40, "size": 0.35, "size2": 0.1, "priority": 0}
+      ]
+    },
+
+    "ctt_basic": {
+      "anim": "cast", "hit": "shock", "power": 1,
+      "projectile": {
+        "kind": "talisman", "color": "#ffe36a", "color2": "#a6c8ff", "size": 1.1,
+        "trail": {"color": "#a6c8ff", "width": 6, "life": 0.25, "alpha": 0.8},
+        "muzzle": [{"t": 0, "fx": "burst", "at": "weapon", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#a6c8ff", "speed": [120,280], "life": [0.1,0.2], "spread": 360, "stretch": 0.5, "size": 0.35, "priority": 1}],
+        "impact": [{"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#a6c8ff", "speed": [200,450], "life": [0.1,0.22], "spread": 360, "stretch": 0.6, "size": 0.4, "priority": 2}]
+      }
+    },
+    "ctt_ult": {
+      "anim": "cong_ton_thang_storm", "hit": "shock", "power": 1.2,
+      "trail": {"color": "#c6dcff", "core": "#e6efff", "life": 0.2, "alpha": 0.35, "window": [0.85,0.2]},
+      "timelineV2": [
+        {"t": -0.46, "fx": "mat", "at": "targetsFeet", "dy": -270, "v2frame": "ls_cloud", "ramp": "thunder", "size": 400, "from": 0.8, "to": 1.15, "dur": 1.8, "fadeIn": 0.2, "fadeAt": 0.7, "power": 0.85},
+        {"t": -0.46, "fx": "burst", "at": "targetsFeet", "dy": -250, "layer": "normal", "frame": "dust", "count": 10, "color": "#4a5078", "speed": [10, 40], "life": [1.3, 1.7], "radius": 160, "flat": 0.35, "gravity": 0, "size": 2.2, "size2": 2.8, "fadeIn": 0.25, "alpha": 0.6, "priority": 0},
+        {"t": -0.46, "fx": "sigil", "at": "caster", "ramp": "thunder", "size": 210, "dur": 1.3, "power": 1.0},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "thunder", "count": 4, "radius": 70, "size": 110, "dur": 0.5, "inward": true, "velocity": 8.0, "power": 1.0},
+        {"t": -0.2, "fx": "flash", "color": "#1a2040", "alpha": 0.12, "dur": 0.4},
+        {"t": -0.06, "fx": "x_cong_ton_thang_v2tether", "at": "caster", "params": {"ramp": "thunder", "from": "hand", "width": 24, "dur": 0.45, "seg": 8, "sag": -30, "inten": 1.2}},
+        {"t": 0, "fx": "x_cong_ton_thang_v2strikes", "at": "caster", "params": {"ramp": "thunder", "times": "0,0.16,0.34", "height": 440, "width": 1, "inten": 1.0}},
+        {"t": 0, "fx": "lightning", "at": "target", "color": "#c6dcff", "width": 8, "count": 1, "dur": 0.24},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#6a80b8", "size": 0.9, "dur": 1.1},
+        {"t": 0, "fx": "flash", "color": "#e6efff", "alpha": 0.07, "dur": 0.12},
+        {"t": 0, "fx": "shake", "amount": 0.6},
+        {"t": 0, "fx": "hitstop", "ms": 70},
+        {"t": 0, "fx": "rain", "at": "targetsFeet", "frame": "tear", "count": 10, "radius": 180, "dur": 0.8, "color": "#9fc2ff"},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "thunder", "count": 2, "radius": 80, "size": 100, "dur": 0.5, "velocity": 12.0, "power": 1.0},
+        {"t": 0.16, "fx": "lightning", "at": "target", "color": "#e6efff", "width": 6, "count": 1, "dur": 0.15},
+        {"t": 0.34, "fx": "lightning", "at": "target", "color": "#c6dcff", "width": 6, "count": 1, "dur": 0.15},
+        {"t": 0.4, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "thunder", "size": 340, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 0.9, "fadeAt": 0.4, "power": 0.55},
+        {"t": 0.55, "fx": "wisp", "at": "casterCenter", "ramp": "thunder", "count": 2, "radius": 65, "size": 100, "dur": 0.8, "velocity": -3.5, "power": 0.9}
+      ],
+      "timeline": [
+        {"t": -0.45, "fx": "burst", "at": "targetsFeet", "dy": -250, "layer": "normal", "frame": "dust", "count": 14, "color": "#4a5078", "speed": [10,40], "life": [1.3,1.7], "radius": 160, "flat": 0.35, "gravity": 0, "size": 2.2, "size2": 2.8, "fadeIn": 0.25, "alpha": 0.85, "priority": 0},
+        {"t": -0.42, "fx": "burst", "at": "casterCenter", "frame": "spark", "count": 6, "color": "#ffffff", "color2": "#a6c8ff", "speed": [120,300], "life": [0.1,0.25], "spread": 360, "stretch": 0.6, "size": 0.4, "priority": 0},
+        {"t": -0.38, "fx": "gust", "at": "casterCenter", "swirl": true, "count": 3, "radius": 70, "width": 8, "dur": 0.5, "color": "#c6dcff", "alpha": 0.7},
+        {"t": -0.2, "fx": "flash", "color": "#1a2040", "alpha": 0.15, "dur": 0.4},
+        {"t": 0, "fx": "lightning", "at": "target", "color": "#c6dcff", "width": 10, "count": 1, "dur": 0.28},
+        {"t": 0, "fx": "rain", "at": "targetsFeet", "frame": "tear", "count": 14, "radius": 180, "dur": 0.8, "color": "#9fc2ff"},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 6, "color": "#ffffff", "color2": "#a6c8ff", "speed": [300,700], "life": [0.12,0.28], "spread": 360, "gravity": 600, "stretch": 0.8, "size": 0.5, "priority": 2},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#a6c8ff", "size": 0.9, "dur": 1.1},
+        {"t": 0, "fx": "flash", "color": "#e6efff", "alpha": 0.14, "dur": 0.12},
+        {"t": 0, "fx": "bloom", "scale": 1.2, "dur": 0.3},
+        {"t": 0, "fx": "shake", "amount": 0.6},
+        {"t": 0, "fx": "hitstop", "ms": 70},
+        {"t": 0.12, "fx": "lightning", "at": "target", "color": "#e6efff", "width": 7, "count": 1, "dur": 0.15}
+      ]
+    },
+    "passive_cong_ton_thang": {
+      "timeline": [
+        {"t": 0, "fx": "aura", "at": "caster", "color": "#a6c8ff", "radius": 60, "dur": 0.8, "alpha": 0.6},
+        {"t": 0, "fx": "burst", "at": "casterCenter", "frame": "shard", "count": 4, "color": "#ffe36a", "speed": [40,120], "life": [0.5,0.8], "radius": 50, "spread": 360, "gravity": -60, "spin": [2,5], "size": 0.45, "size2": 0.3, "priority": 0},
+        {"t": 0, "fx": "lightning", "at": "target", "color": "#c6dcff", "width": 9, "count": 1, "dur": 0.2},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#a6c8ff", "speed": [250,550], "life": [0.1,0.22], "spread": 360, "gravity": 600, "stretch": 0.7, "size": 0.45, "priority": 2},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#a6c8ff", "size": 0.6, "dur": 0.8}
+      ]
+    },
+
+    "tthien_basic": {
+      "anim": "dash_strike", "hit": "cut", "power": 1,
+      "trail": {"color": "#9cff8a", "core": "#f0fff0", "life": 0.16, "window": [0.5,0.15]},
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "target", "frame": "shard", "count": 3, "color": "#ffe066", "speed": [120,260], "life": [0.4,0.6], "angle": -90, "spread": 90, "gravity": 700, "spin": [4,9], "size": 0.4, "size2": 0.35, "priority": 0}
+      ]
+    },
+    "passive_thoi_thien": {
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "caster", "layer": "normal", "frame": "dust", "count": 10, "color": "#2a3a2a", "speed": [40,120], "life": [0.5,0.8], "radius": 40, "gravity": -60, "dy": -30, "size": 1.2, "size2": 2, "alpha": 0.8, "priority": 0},
+        {"t": 0, "fx": "sprite", "at": "casterCenter", "frame": "ringSoft", "color": "#7aff6a", "from": 0.3, "to": 1.3, "dur": 0.35},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -110, "text": "Biến!", "color": "#9cff8a", "size": 35, "dur": 0.6}
+      ]
+    },
+
+    "tnn_basic": {
+      "anim": "throw", "hit": "blunt", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {
+        "kind": "rock", "color": "#fff4e6", "color2": "#ffc79a", "size": 1, "spin": 1.5, "arc": 90, "tex": "/vfx/ton_nhi_nuong_bun.webp",
+        "trail": {"color": "#ffe0c0", "width": 5, "life": 0.15, "alpha": 0.5},
+        "impact": [
+          {"t": 0, "fx": "burst", "at": "target", "layer": "normal", "frame": "dust", "count": 4, "color": "#fff6e6", "speed": [60,160], "life": [0.4,0.7], "gravity": -60, "size": 0.8, "size2": 1.5, "alpha": 0.6, "priority": 0},
+          {"t": 0, "fx": "burst", "at": "target", "layer": "normal", "frame": "bun", "count": 2, "color": "#ffffff", "speed": [150,300], "life": [0.4,0.6], "angle": -90, "spread": 100, "gravity": 900, "spin": [4,8], "size": 0.35, "size2": 0.35, "priority": 0}
+        ]
+      }
+    },
+
+    "cdt_basic": {
+      "anim": "co_dai_tau_ladle", "hit": "blunt", "power": 1.1,
+      "trail": {"color": "#ff8f8f", "core": "#fff0f0", "life": 0.16, "width": 1.1},
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "target", "dy": -40, "frame": "star", "count": 3, "color": "#ffe066", "speed": [80,180], "life": [0.4,0.6], "angle": -90, "spread": 120, "gravity": 200, "size": 0.4, "size2": 0.15, "priority": 0}
+      ]
+    },
+    "passive_co_dai_tau": {
+      "timeline": [
+        {"t": 0, "fx": "aura", "at": "caster", "color": "#ff6b6b", "radius": 70, "dur": 1, "alpha": 0.6},
+        {"t": 0, "fx": "burst", "at": "casterCenter", "frame": "shard", "count": 6, "color": "#ff8f8f", "speed": [40,120], "life": [0.5,0.8], "radius": 60, "spread": 360, "gravity": -40, "spin": [2,5], "size": 0.5, "size2": 0.3, "priority": 0},
+        {"t": 0, "fx": "text", "at": "casterCenter", "dy": -110, "text": "Ăn phải trả tiền", "color": "#ffd54a", "size": 35, "dur": 0.8}
+      ]
+    },
+
+    "ltt_tc": {
+      "anim": "lo_tri_tham_tc", "hit": "blunt", "power": 1.2,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.45, "fx": "sigil", "at": "caster", "ramp": "ls_phat", "size": 240, "dur": 1.5, "power": 1.05},
+        {"t": -0.45, "fx": "text", "at": "casterCenter", "dy": -175, "text": "Hức!", "color": "#e8c890", "size": 30, "dur": 0.5},
+        {"t": -0.45, "fx": "x_lo_tri_tham_v2mat", "at": "casterCenter", "params": {"frame": "ls35_jar", "ramp": "ls_ho", "dx": 44, "dy": -105, "size": 140, "dur": 0.46, "rot": -25, "rot2": 30, "wobble": 7, "wobbleHz": 4, "follow": true, "from": 0.6, "to": 1, "fadeAt": 0.65, "inten": 1.4}},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "ls_phat", "count": 4, "radius": 95, "size": 120, "dur": 0.5, "inward": true, "velocity": 5.0, "power": 1.0},
+        {"t": -0.36, "fx": "x_lo_tri_tham_bell", "at": "caster", "params": {"ramp": "ls_phat", "size": 210, "dur": 1.3, "ring": 0.38, "up": 2.3, "back": 70, "inten": 1.1}},
+        {"t": -0.24, "fx": "x_lo_tri_tham_v2palm", "at": "targetsFeet", "params": {"ramp": "ls_phat", "fall": 0.24, "hold": 0.45, "size": 400, "inten": 0.72, "drop": 620, "sink": 16}},
+        {"t": -0.14, "fx": "mat", "at": "caster", "dx": 40, "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 160, "flat": 0.45, "from": 0.5, "to": 1.1, "dur": 0.5, "fadeAt": 0.4, "power": 0.6},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_phat", "size": 380, "flat": 0.42, "from": 0.3, "to": 1.25, "spin": [0.8, 0.8], "dur": 1.0, "fadeAt": 0.4, "power": 0.67, "ink": true},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "ls_phat", "size": 420, "flat": 0.4, "from": 0.2, "to": 1.3, "dur": 0.55, "fadeAt": 0.3, "power": 0.57},
+        {"t": 0, "fx": "mat", "at": "caster", "dx": 46, "layer": "ground", "v2frame": "ring", "ramp": "ls_phat", "size": 220, "flat": 0.4, "from": 0.2, "to": 1.2, "dur": 0.45, "fadeAt": 0.3, "power": 0.64},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#7a5a2a", "size": 1.1, "dur": 1.3},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "layer": "normal", "frame": "rock", "count": 3, "color": "#8a6a4a", "speed": [200, 420], "life": [0.5, 0.8], "angle": -90, "spread": 90, "gravity": 1300, "size": 0.55, "floor": true, "priority": 0},
+        {"t": 0, "fx": "shockwave", "at": "targetsFeet", "dur": 0.6, "amplitude": 16, "wavelength": 150},
+        {"t": 0, "fx": "flash", "color": "#e0c080", "alpha": 0.042, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.85},
+        {"t": 0, "fx": "hitstop", "ms": 100},
+        {"t": 0.04, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 400, "flat": 0.4, "from": 0.5, "to": 1.3, "dur": 1.0, "fadeAt": 0.4, "power": 0.53, "ink": true},
+        {"t": 0.04, "fx": "wisp", "at": "targets", "ramp": "ls_phat", "count": 2, "radius": 100, "size": 125, "dur": 0.9, "velocity": 3.5, "power": 0.78},
+        {"t": 0.1, "fx": "sigil", "at": "targetsFeet", "v2frame": "ls_seal", "ramp": "ls_phat", "size": 320, "dur": 1.1, "power": 0.7},
+        {"t": 0.12, "fx": "wisp", "at": "casterCenter", "ramp": "ls_phat", "count": 3, "radius": 75, "size": 110, "dur": 1.0, "velocity": -3.0, "power": 0.7},
+        {"t": 0.12, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "sigil", "ramp": "ls_phat", "size": 200, "flat": 0.4, "from": 0.6, "to": 1.0, "spin": [-0.8, -0.8], "dur": 1.2, "fadeAt": 0.6, "power": 0.74},
+        {"t": 0.66, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Mai tu tiếp!", "color": "#e8c890", "size": 34, "dur": 0.9},
+        {"t": 0.45, "fx": "flames", "at": "targetsFeet", "ramp": "ls_phat", "count": 5, "radius": 150, "flat": 0.35, "height": 60, "dur": 0.4, "life": [0.6, 0.6], "power": 0.8},
+        {"t": 0.2, "fx": "mat", "at": "caster", "dx": 70, "layer": "ground", "v2frame": "ring", "ramp": "ls_phat", "size": 220, "flat": 0.4, "from": 0.2, "to": 1.1, "dur": 0.35, "fadeAt": 0.3, "power": 0.6},
+        {"t": 0.2, "fx": "burst", "at": "caster", "dx": 70, "layer": "normal", "frame": "rock", "count": 3, "color": "#8a6a4a", "speed": [160, 320], "life": [0.4, 0.7], "angle": -90, "spread": 90, "gravity": 1300, "size": 0.45, "floor": true, "priority": 0},
+        {"t": 0.2, "fx": "shake", "amount": 0.25},
+        {"t": 0.4, "fx": "wisp", "at": "casterCenter", "dy": -90, "ramp": "ls_phat", "count": 2, "radius": 70, "size": 100, "dur": 0.3, "velocity": 6.0, "power": 0.7},
+        {"t": 0.4, "fx": "shake", "amount": 0.25},
+        {"t": 0.66, "fx": "x_lo_tri_tham_v2mat", "at": "casterCenter", "params": {"frame": "ls35_jar", "ramp": "ls_ho", "dx": 14, "dy": -58, "size": 100, "dur": 0.42, "rot": -40, "rot2": -100, "follow": true, "from": 0.8, "to": 1, "fadeAt": 0.7, "inten": 1.4}}
+      ],
+      "timeline": [
+        {"t": -0.42, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Hức!", "color": "#e8c890", "size": 28, "dur": 0.5},
+        {"t": -0.3, "fx": "burst", "at": "casterCenter", "dy": -40, "layer": "normal", "frame": "bub", "count": 4, "color": "#d8c090", "alpha": 0.7, "speed": [30,80], "life": [0.5,0.8], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.15, "priority": 0},
+        {"t": -0.2, "fx": "x_lo_tri_tham_palm", "at": "targetsFeet", "params": {"fall": 0.2, "dur": 0.85, "height": 1.3}},
+        {"t": 0, "fx": "crack", "at": "targetsFeet", "color": "#c8a878", "size": 1.4, "dur": 1.2},
+        {"t": 0, "fx": "ring", "at": "targetsFeet", "color": "#b0845c", "from": 0.4, "to": 2.6, "dur": 0.5},
+        {"t": 0, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "dust", "count": 8, "color": "#9a8c7c", "alpha": 0.6, "speed": [60,200], "life": [0.4,0.7], "angle": -90, "spread": 160, "flat": 0.35, "gravity": -40, "drag": 3, "size": 0.6, "size2": 1.8, "priority": 0, "radius": 60},
+        {"t": 0, "fx": "shockwave", "at": "targetsFeet", "dur": 0.5, "amplitude": 10, "wavelength": 120},
+        {"t": 0, "fx": "shake", "amount": 0.55},
+        {"t": 0, "fx": "hitstop", "ms": 60},
+        {"t": 0.05, "fx": "burst", "at": "target", "dy": -50, "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#d8a070", "speed": [120,260], "life": [0.2,0.35], "angle": -90, "spread": 120, "gravity": 600, "size": 0.5, "size2": 0.2},
+        {"t": 0.08, "fx": "aura", "at": "caster", "color": "#b0845c", "radius": 70, "dur": 1.4, "alpha": 0.55},
+        {"t": 0.66, "fx": "text", "at": "casterCenter", "dy": -140, "text": "Mai tu tiếp!", "color": "#e8c890", "size": 32, "dur": 0.85},
+        {"t": 0.2, "fx": "ring", "at": "caster", "dx": 70, "color": "#b0845c", "from": 0.3, "to": 1.6, "dur": 0.35},
+        {"t": 0.2, "fx": "burst", "at": "caster", "dx": 70, "layer": "normal", "frame": "rock", "count": 3, "color": "#8a6a4a", "speed": [160,320], "life": [0.4,0.7], "angle": -90, "spread": 90, "gravity": 1300, "size": 0.45, "floor": true, "priority": 0},
+        {"t": 0.2, "fx": "shake", "amount": 0.25},
+        {"t": 0.4, "fx": "burst", "at": "casterCenter", "dy": -90, "frame": "dust", "count": 4, "color": "#c8b090", "speed": [60,160], "life": [0.3,0.5], "spread": 360, "gravity": -40, "size": 0.5, "size2": 1.0, "alpha": 0.6, "priority": 0},
+        {"t": 0.4, "fx": "shake", "amount": 0.25},
+        {"t": 0.66, "fx": "burst", "at": "casterCenter", "dy": -90, "layer": "normal", "frame": "bub", "count": 3, "color": "#d8c090", "alpha": 0.7, "speed": [30,80], "life": [0.5,0.8], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.15, "priority": 0}
+      ]
+    },
+    "lxung_tc": {
+      "anim": "lam_xung_tc", "hit": "ice", "power": 1.1,
+      "trail": {"color": "#b8cde0", "core": "#f4f8ff", "life": 0.16, "width": 1.1, "alpha": 0.8},
+      "timelineV2": [
+        {"t": -0.36, "fx": "sigil", "at": "caster", "ramp": "ls_tuyet", "size": 230, "dur": 1.2, "power": 1.0},
+        {"t": -0.36, "fx": "flames", "at": "caster", "dx": -80, "ramp": "ember", "count": 8, "radius": 34, "height": 60, "dur": 0.32, "life": [0.45, 0.45], "power": 1.0},
+        {"t": -0.34, "fx": "x_lam_xung_blizzard", "at": "caster", "params": {"ramp": "ls_tuyet", "count": 2, "rate": 0.08, "fly": 0.5, "size": 320, "inten": 0.75, "spread": 60, "over": 60}},
+        {"t": -0.22, "fx": "wisp", "at": "casterCenter", "ramp": "ls_tuyet", "count": 5, "radius": 95, "size": 125, "dur": 0.4, "inward": true, "velocity": -9.0, "power": 1.0},
+        {"t": -0.2, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.5, "color": "#b8cde0"},
+        {"t": -0.08, "fx": "band", "at": "caster", "ramp": "ls_tuyet", "radius": 260, "width": 130, "flat": 0.36, "arcFrom": 200, "arcTo": -40, "dur": 0.14, "hold": 0.4, "fade": 0.55, "velocity": 2.4, "power": 1.1},
+        {"t": -0.06, "fx": "band", "at": "caster", "ramp": "ember", "radius": 250, "width": 26, "flat": 0.36, "arcFrom": 200, "arcTo": -40, "dur": 0.14, "hold": 0.2, "fade": 0.35, "velocity": 3.0, "power": 0.8},
+        {"t": -0.05, "fx": "x_lam_xung_blizzard", "at": "caster", "params": {"ramp": "ls_tuyet", "count": 5, "rate": 0.04, "fly": 0.42, "size": 470, "inten": 0.55, "spread": 80, "over": 280, "snow": 1.4, "flakes": 45}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_tuyet", "size": 290, "rot": 170, "from": 0.6, "to": 1.15, "dur": 0.45, "fadeAt": 0.3, "power": 0.55, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_tuyet", "size": 360, "flat": 0.42, "from": 0.4, "to": 1.2, "spin": [0.5, 0.5], "dur": 1.0, "fadeAt": 0.45, "power": 0.91, "ink": true},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "ls_tuyet", "size": 144, "from": 0.4, "to": 1.15, "dur": 0.28, "fadeAt": 0.2, "power": 0.7},
+        {"t": 0, "fx": "flash", "color": "#d0e0f0", "alpha": 0.042, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 90},
+        {"t": 0, "fx": "zoom", "at": "targets", "strength": 0.05, "dur": 0.16},
+        {"t": 0.05, "fx": "wisp", "at": "targets", "ramp": "ls_tuyet", "count": 3, "radius": 95, "size": 120, "dur": 0.9, "velocity": 4.0, "power": 0.74},
+        {"t": 0.08, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "ls_tuyet", "size": 460, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 1.3, "fadeAt": 0.45, "power": 0.52},
+        {"t": 0.1, "fx": "x_lam_xung_speed", "at": "caster", "params": {"side": "self", "dur": 0.7, "rate": 0.05, "size": 120, "ramp": "ls_tuyet"}},
+        {"t": 0.1, "fx": "flames", "at": "caster", "dx": -80, "ramp": "ember", "count": 3, "radius": 30, "height": 45, "dur": 0.3, "life": [0.4, 0.4], "power": 0.7},
+        {"t": 0.68, "fx": "text", "at": "casterCenter", "dy": -140, "text": "Giáo vẫn ấm", "color": "#c8daea", "size": 32, "dur": 0.9},
+        {"t": 0.35, "fx": "sigil", "at": "targetsFeet", "ramp": "ls_tuyet", "size": 300, "dur": 1.0, "power": 0.66},
+        {"t": 0.4, "fx": "wisp", "at": "casterCenter", "ramp": "ls_tuyet", "count": 3, "radius": 70, "size": 105, "dur": 0.8, "velocity": -3.2, "power": 0.7},
+        {"t": 0.2, "fx": "mat", "at": "targets", "v2frame": "slashArc", "ramp": "ls_tuyet", "size": 230, "rot": -10, "from": 0.6, "to": 1.1, "dur": 0.3, "fadeAt": 0.3, "power": 0.5, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0.2, "fx": "shake", "amount": 0.25},
+        {"t": 0.4, "fx": "mat", "at": "caster", "dx": 90, "layer": "ground", "v2frame": "ring", "ramp": "ls_tuyet", "size": 260, "flat": 0.4, "from": 0.2, "to": 1.15, "dur": 0.4, "fadeAt": 0.3, "power": 0.75},
+        {"t": 0.4, "fx": "burst", "at": "caster", "dx": 90, "frame": "star", "count": 8, "color": "#f0f6ff", "speed": [80, 220], "life": [0.4, 0.7], "angle": -90, "spread": 120, "gravity": 200, "size": 0.32, "size2": 0.15, "priority": 0},
+        {"t": 0.4, "fx": "shake", "amount": 0.3},
+        {"t": 0.64, "fx": "flames", "at": "caster", "dx": 50, "dy": -20, "ramp": "ember", "count": 3, "radius": 20, "height": 30, "dur": 0.3, "life": [0.4, 0.4], "power": 0.6}
+      ],
+      "timeline": [
+        {"t": -0.32, "fx": "burst", "at": "caster", "dy": -60, "frame": "star", "count": 8, "color": "#f0f6ff", "speed": [40,120], "life": [0.5,0.8], "radius": 70, "spread": 360, "gravity": 60, "drag": 2, "size": 0.32, "size2": 0.15, "priority": 0},
+        {"t": -0.06, "fx": "arc", "at": "caster", "dy": -30, "radius": 200, "inner": 0.5, "flat": 0.36, "arcFrom": 200, "arcTo": -30, "color": "#c8daea", "color2": "#ffffff", "tail": 160, "dur": 0.16},
+        {"t": 0, "fx": "arc", "at": "caster", "dy": -10, "radius": 240, "inner": 0.62, "flat": 0.32, "arcFrom": 160, "arcTo": -40, "color": "#e6eef6", "tail": 200, "dur": 0.2, "alpha": 0.6},
+        {"t": 0, "fx": "ring", "at": "targetFeet", "color": "#c8daea", "from": 0.3, "to": 1.5, "dur": 0.5},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "fire", "count": 3, "color": "#ffd0a0", "color2": "#c87050", "speed": [40,120], "life": [0.3,0.5], "angle": -90, "spread": 60, "gravity": -160, "size": 0.45, "size2": 0.15, "priority": 0},
+        {"t": 0, "fx": "shake", "amount": 0.4},
+        {"t": 0, "fx": "hitstop", "ms": 50},
+        {"t": 0.05, "fx": "burst", "at": "targetsFeet", "dy": -170, "frame": "star", "count": 12, "color": "#f0f6ff", "speed": [20,60], "life": [0.8,1.2], "radius": 130, "spread": 360, "gravity": 120, "size": 0.32, "size2": 0.2, "priority": 0},
+        {"t": 0.1, "fx": "burst", "at": "caster", "dy": -20, "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#c8daea", "speed": [160,320], "life": [0.2,0.35], "angle": -90, "spread": 30, "gravity": 0, "stretch": 1, "size": 0.5, "size2": 0.2, "priority": 0},
+        {"t": 0.68, "fx": "text", "at": "casterCenter", "dy": -130, "text": "Giáo vẫn ấm", "color": "#c8daea", "size": 30, "dur": 0.85},
+        {"t": 0.2, "fx": "sprite", "at": "target", "frame": "cut", "color": "#c8daea", "from": 0.6, "to": 1.4, "flat": 0.4, "rot": -10, "dur": 0.2, "alpha": 0.85},
+        {"t": 0.2, "fx": "shake", "amount": 0.25},
+        {"t": 0.4, "fx": "ring", "at": "caster", "dx": 90, "color": "#c8daea", "from": 0.3, "to": 1.6, "dur": 0.4},
+        {"t": 0.4, "fx": "burst", "at": "caster", "dx": 90, "frame": "star", "count": 8, "color": "#f0f6ff", "speed": [80,220], "life": [0.4,0.7], "angle": -90, "spread": 120, "gravity": 200, "size": 0.32, "size2": 0.15, "priority": 0},
+        {"t": 0.4, "fx": "shake", "amount": 0.3},
+        {"t": 0.64, "fx": "burst", "at": "caster", "dx": 50, "dy": -40, "frame": "fire", "count": 3, "color": "#ffd0a0", "color2": "#c87050", "speed": [20,60], "life": [0.3,0.5], "angle": -90, "spread": 40, "gravity": -120, "size": 0.35, "size2": 0.12, "priority": 0}
+      ]
+    },
+    "ndung_tc": {
+      "anim": "ngo_dung_tc", "hit": "magic", "power": 0.8,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "ls_ke", "size": 220, "dur": 1.3, "power": 1.0},
+        {"t": -0.4, "fx": "text", "at": "casterCenter", "dy": -185, "text": "Mời!", "color": "#c9dbe2", "size": 32, "dur": 0.6},
+        {"t": -0.38, "fx": "x_ngo_dung_v2mat", "at": "casterCenter", "params": {"frame": "ls35_jar", "ramp": "ls_men", "dx": 40, "dy": -110, "size": 160, "dur": 0.46, "rot": -32, "rot2": 12, "wobble": 5, "follow": true, "from": 0.5, "to": 1, "fadeAt": 0.7, "inten": 1.5}},
+        {"t": -0.34, "fx": "wisp", "at": "casterCenter", "ramp": "ls_men", "count": 4, "radius": 80, "size": 115, "dur": 0.5, "inward": true, "velocity": 4.5, "power": 1.0},
+        {"t": -0.3, "fx": "x_ngo_dung_v2orbit", "at": "caster", "params": {"frame": "sh_cup", "ramp": "ls_men", "count": 3, "radius": 70, "radius2": 40, "flat": 0.4, "speed": 5, "size": 70, "dur": 0.32, "inten": 1.3, "up": 0.6, "fadeAt": 0.8}},
+        {"t": 0, "fx": "mat", "at": "casterCenter", "dx": 30, "v2frame": "slashArc", "ramp": "ls_ke", "size": 190, "rot": -60, "from": 0.6, "to": 1.1, "dur": 0.3, "fadeAt": 0.3, "power": 0.74, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0, "fx": "x_ngo_dung_v2fly", "at": "caster", "params": {"frame": "sh_cup", "ramp": "ls_men", "from": "hand", "aim": "head", "fly": 0.24, "arc": 90, "size": 96, "inten": 1.09, "spin": 9, "over": 0.04, "trail": 0.025, "trailFrame": "puff", "trailSize": 50, "trailInten": 0.6, "stagger": 0.03}},
+        {"t": 0, "fx": "shake", "amount": 0.25},
+        {"t": 0.02, "fx": "x_ngo_dung_v2mat", "at": "targetsFeet", "params": {"frame": "ls35_jar", "ramp": "ls_men", "dx": -40, "dy": -230, "size": 300, "dur": 0.75, "rot": -40, "rot2": 25, "wobble": 4, "from": 0.6, "to": 1, "grow": 0.25, "fadeAt": 0.55, "inten": 1.01, "ink": false}},
+        {"t": 0.24, "fx": "x_ngo_dung_v2mat", "at": "target", "params": {"frame": "ls35_haze", "ramp": "ls_men", "dy": -50, "size": 270, "dur": 1.8, "from": 0.4, "to": 1.15, "grow": 0.3, "spin": 50, "wobble": 8, "follow": true, "fadeAt": 0.6, "inten": 1.01}},
+        {"t": 0.24, "fx": "mat", "at": "target", "v2frame": "dot", "ramp": "ls_men", "size": 160, "from": 0.4, "to": 1.2, "dur": 0.3, "fadeAt": 0.2, "power": 0.86},
+        {"t": 0.24, "fx": "mat", "at": "target", "v2frame": "vortex", "ramp": "ls_men", "size": 200, "from": 0.4, "to": 1.1, "spin": [5, 5], "dur": 0.6, "fadeAt": 0.3, "power": 0.86},
+        {"t": 0.24, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "ls_men", "size": 680, "flat": 0.36, "from": 0.4, "to": 1.15, "dur": 1.9, "fadeAt": 0.5, "power": 0.74, "ink": true},
+        {"t": 0.24, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "ls_men", "size": 560, "flat": 0.4, "from": 0.2, "to": 1.25, "dur": 0.6, "fadeAt": 0.3, "power": 0.82},
+        {"t": 0.24, "fx": "flash", "color": "#b8a0d0", "alpha": 0.042, "dur": 0.22},
+        {"t": 0.24, "fx": "shake", "amount": 0.55},
+        {"t": 0.24, "fx": "hitstop", "ms": 70},
+        {"t": 0.3, "fx": "text", "at": "targets", "dy": -130, "text": "Say rồi!", "color": "#b8a0d0", "size": 38, "dur": 1.0},
+        {"t": 0.32, "fx": "sigil", "at": "targetsFeet", "v2frame": "ls_seal", "ramp": "ls_men", "size": 420, "dur": 1.6, "power": 0.74},
+        {"t": 0.36, "fx": "x_ngo_dung_v2orbit", "at": "caster", "params": {"side": "targets", "frame": "dot", "ramp": "ls_men", "count": 3, "radius": 36, "flat": 0.35, "speed": 6, "size": 32, "dur": 1.4, "inten": 1.17, "up": 1.05}},
+        {"t": 0.42, "fx": "x_ngo_dung_drain", "at": "caster", "params": {"ramp": "ls_men", "ramp2": "gold", "count": 3, "fly": 0.32, "size": 50, "arc": 80, "relay": 0.36}},
+        {"t": 0.5, "fx": "wisp", "at": "targets", "ramp": "ls_men", "count": 2, "radius": 75, "size": 110, "dur": 1.4, "velocity": 2.5, "power": 0.7},
+        {"t": 0.78, "fx": "mat", "at": "allies", "v2frame": "dot", "ramp": "gold", "size": 104, "from": 0.4, "to": 1.1, "dur": 0.3, "fadeAt": 0.25, "power": 0.7},
+        {"t": 0.8, "fx": "sigil", "at": "allies", "ramp": "gold", "size": 150, "dur": 0.8, "power": 0.58},
+        {"t": 0.18, "fx": "mat", "at": "casterCenter", "dx": 40, "v2frame": "slashArc", "ramp": "ls_men", "size": 170, "rot": 60, "from": 0.6, "to": 1.1, "dur": 0.28, "fadeAt": 0.3, "power": 0.6, "velocity": -2.4, "stretch": 0.9},
+        {"t": 0.18, "fx": "shake", "amount": 0.25},
+        {"t": 0.36, "fx": "mat", "at": "casterCenter", "dx": 46, "v2frame": "dot", "ramp": "ls_men", "size": 90, "from": 0.4, "to": 1.05, "dur": 0.26, "fadeAt": 0.25, "power": 0.7}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "text", "at": "casterCenter", "dy": -120, "text": "Mời!", "color": "#c9dbe2", "size": 30, "dur": 0.6},
+        {"t": -0.04, "fx": "burst", "at": "weapon", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#7aaebe", "speed": [80,200], "life": [0.2,0.3], "gravity": 0, "size": 0.45, "size2": 0.15, "priority": 0},
+        {"t": 0, "fx": "projectile", "at": "weapon", "dur": 0.32, "projectile": {"kind": "bottle", "size": 1.6, "arc": 120, "spin": 2.5, "trail": {"color": "#b8a0d0", "width": 6, "life": 0.16, "alpha": 0.45}, "impact": [{"t": 0, "fx": "burst", "at": "target", "dy": -40, "layer": "normal", "frame": "bub", "count": 4, "color": "#b8a0d0", "alpha": 0.8, "speed": [30,90], "life": [0.6,0.9], "angle": -90, "spread": 90, "gravity": -70, "size": 0.4, "size2": 0.2, "priority": 0}]}},
+        {"t": 0.08, "fx": "burst", "at": "allies", "frame": "spark", "count": 3, "color": "#ffe0b0", "color2": "#e0a060", "speed": [140,260], "life": [0.25,0.4], "angle": -90, "spread": 30, "gravity": -100, "stretch": 1, "size": 0.45, "size2": 0.15, "priority": 0},
+        {"t": 0.36, "fx": "text", "at": "targets", "dy": -110, "text": "Say rồi!", "color": "#b8a0d0", "size": 32, "dur": 0.85},
+        {"t": 0.18, "fx": "gust", "at": "casterCenter", "count": 2, "dur": 0.35, "width": 6, "length": 160, "velocity": 900, "amplitude": 16, "spread": 60, "color": "#c8b0e0", "alpha": 0.5},
+        {"t": 0.18, "fx": "shake", "amount": 0.25},
+        {"t": 0.36, "fx": "burst", "at": "casterCenter", "dx": 46, "frame": "star", "count": 3, "color": "#ffffff", "color2": "#b8a0d0", "speed": [30,80], "life": [0.4,0.6], "angle": -90, "spread": 80, "gravity": -60, "size": 0.3, "size2": 0.1, "priority": 0}
+      ]
+    },
+    "ythanh_tc": {
+      "anim": "yen_thanh_tc", "hit": "pierce", "power": 1.15,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.34, "fx": "sigil", "at": "caster", "ramp": "sakura", "size": 220, "dur": 1.2, "power": 1.0},
+        {"t": -0.32, "fx": "x_yen_thanh_v2orbit", "at": "caster", "params": {"frame": "ls35_petals", "ramp": "sakura", "count": 3, "radius": 55, "radius2": 95, "flat": 0.45, "speed": 7, "size": 150, "dur": 0.5, "inten": 1.1, "up": 0.5}},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 5, "interval": 0.04, "alpha": 0.5, "color": "#e6a8c8", "layer": "add", "dur": 0.3},
+        {"t": -0.28, "fx": "x_yen_thanh_v2mat", "at": "casterCenter", "params": {"frame": "ls35_petals", "ramp": "sakura", "dx": -34, "size": 200, "dur": 0.42, "rot": -30, "spin": -140, "from": 0.5, "to": 1.2, "fadeAt": 0.4, "nvx": -2, "inten": 1.1}},
+        {"t": -0.28, "fx": "mat", "at": "caster", "dx": -34, "layer": "ground", "v2frame": "ring", "ramp": "sakura", "size": 170, "flat": 0.4, "from": 0.3, "to": 1.1, "dur": 0.35, "fadeAt": 0.3, "power": 0.9},
+        {"t": -0.22, "fx": "x_yen_thanh_v2mat", "at": "casterCenter", "params": {"frame": "ls35_petals", "ramp": "sakura", "dx": 26, "dy": -20, "size": 200, "dur": 0.42, "rot": 40, "spin": 140, "from": 0.5, "to": 1.2, "fadeAt": 0.4, "nvx": -2, "inten": 1.1}},
+        {"t": -0.22, "fx": "mat", "at": "caster", "dx": 26, "layer": "ground", "v2frame": "ring", "ramp": "sakura", "size": 170, "flat": 0.4, "from": 0.3, "to": 1.1, "dur": 0.35, "fadeAt": 0.3, "power": 0.9},
+        {"t": -0.07, "fx": "x_yen_thanh_v2mat", "at": "casterCenter", "params": {"frame": "wispThin", "ramp": "sakura", "dx": 30, "size": 240, "dur": 0.26, "rot": 180, "from": 0.6, "to": 1.1, "fadeAt": 0.3, "nvx": -3, "inten": 0.94}},
+        {"t": -0.06, "fx": "x_yen_thanh_v2fly", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "sakura", "from": "weapon", "fly": 0.06, "arc": 0, "size": 170, "inten": 1.09, "over": 0.05, "trail": 0.008, "trailFrame": "sh_flower", "trailSize": 48, "trailInten": 0.95, "max": 1}},
+        {"t": -0.03, "fx": "x_yen_thanh_v2ribbon", "at": "caster", "params": {"frame": "ls35_petals", "ramp": "sakura", "from": "weapon", "max": 1, "size": 170, "dur": 0.7, "inten": 0.86, "rotOff": 0, "fadeAt": 0.5}},
+        {"t": -0.03, "fx": "x_yen_thanh_v2ribbon", "at": "caster", "params": {"frame": "band", "ramp": "sakura", "from": "feet", "aim": "feet", "max": 1, "size": 90, "dur": 0.8, "inten": 0.87, "fadeAt": 0.5, "layer": "ground"}},
+        {"t": 0, "fx": "x_yen_thanh_v2mat", "at": "target", "params": {"frame": "ls35_petals", "ramp": "sakura", "size": 290, "dur": 0.8, "from": 0.3, "to": 1.3, "grow": 0.3, "spin": 220, "fadeAt": 0.45, "inten": 0.8}},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "sh_flower", "ramp": "sakura", "size": 210, "from": 0.3, "to": 1.2, "spin": [3, 3], "dur": 0.6, "fadeAt": 0.35, "power": 0.75},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "dot", "ramp": "sakura", "size": 176, "from": 0.4, "to": 1.2, "dur": 0.28, "fadeAt": 0.2, "power": 0.86},
+        {"t": 0, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "flameRing", "ramp": "sakura", "size": 380, "flat": 0.42, "from": 0.3, "to": 1.2, "spin": [0.8, 0.8], "dur": 1.0, "fadeAt": 0.4, "power": 0.95, "ink": true},
+        {"t": 0, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "ring", "ramp": "sakura", "size": 400, "flat": 0.4, "from": 0.2, "to": 1.25, "dur": 0.55, "fadeAt": 0.3, "power": 0.6},
+        {"t": 0, "fx": "flash", "color": "#f0b8d0", "alpha": 0.036, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 0.7},
+        {"t": 0, "fx": "hitstop", "ms": 110},
+        {"t": 0, "fx": "zoom", "at": "target", "strength": 0.07, "dur": 0.2},
+        {"t": 0.04, "fx": "wisp", "at": "target", "ramp": "sakura", "count": 3, "radius": 95, "size": 125, "dur": 1.0, "velocity": 4.5, "power": 0.78},
+        {"t": 0.05, "fx": "x_yen_thanh_v2orbit", "at": "caster", "params": {"side": "targets", "frame": "ls35_petals", "ramp": "sakura", "count": 3, "radius": 70, "radius2": 120, "flat": 0.42, "speed": 3.5, "size": 190, "dur": 1.4, "inten": 0.78, "up": 0.5, "max": 1}},
+        {"t": 0.46, "fx": "text", "at": "casterCenter", "dy": -135, "text": "Né đẹp chưa?", "color": "#e6b4cc", "size": 34, "dur": 1.0},
+        {"t": 0.08, "fx": "x_yen_thanh_v2orbit", "at": "caster", "params": {"frame": "ls35_petals", "ramp": "sakura", "count": 2, "radius": 75, "flat": 0.4, "speed": 3, "size": 130, "dur": 1.4, "inten": 0.74, "up": 0.45}},
+        {"t": 0.2, "fx": "sigil", "at": "target", "ramp": "sakura", "size": 300, "dur": 1.3, "power": 0.7},
+        {"t": 0.4, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "puff", "ramp": "sakura", "size": 360, "flat": 0.4, "from": 0.5, "to": 1.15, "dur": 1.1, "fadeAt": 0.4, "power": 0.52},
+        {"t": 0.22, "fx": "x_yen_thanh_v2fly", "at": "caster", "params": {"frame": "ls_arrow", "ramp": "sakura", "from": "weapon", "fly": 0.07, "arc": 0, "size": 120, "inten": 1.1, "over": 0.03, "trail": 0.015, "trailFrame": "streak", "trailSize": 55, "max": 1}},
+        {"t": 0.29, "fx": "burst", "at": "target", "frame": "petal", "count": 5, "color": "#e6a8c8", "speed": [120,280], "life": [0.4,0.7], "spread": 360, "gravity": 200, "drag": 2, "spin": [4,9], "size": 0.45, "size2": 0.35, "priority": 0},
+        {"t": 0.29, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.32, "fx": "afterimage", "count": 4, "interval": 0.05, "alpha": 0.45, "color": "#d8a8c4", "dur": 0.3, "layer": "add"},
+        {"t": -0.3, "fx": "burst", "at": "casterCenter", "frame": "petal", "count": 8, "color": "#e6a8c8", "speed": [60,160], "life": [0.5,0.8], "radius": 40, "spread": 360, "gravity": 80, "drag": 1.5, "spin": [3,7], "size": 0.5, "size2": 0.4, "priority": 0},
+        {"t": -0.12, "fx": "afterimage", "count": 3, "interval": 0.04, "alpha": 0.4, "color": "#d8a8c4", "dur": 0.25, "layer": "add"},
+        {"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#ffe8f2", "from": 0.4, "to": 1.8, "dur": 0.16, "alpha": 0.8},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "petal", "count": 8, "color": "#e6a8c8", "speed": [160,340], "life": [0.5,0.8], "spread": 360, "gravity": 200, "drag": 2, "spin": [4,9], "size": 0.5, "size2": 0.4, "priority": 0},
+        {"t": 0, "fx": "shake", "amount": 0.35},
+        {"t": 0, "fx": "hitstop", "ms": 60},
+        {"t": 0, "fx": "projectile", "at": "weapon", "projectile": {"kind": "arrow", "color": "#e6a8c8", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#e6a8c8", "width": 5, "life": 0.14, "alpha": 0.85}}, "dur": 0.06},
+        {"t": 0.46, "fx": "text", "at": "casterCenter", "dy": -130, "text": "Né đẹp chưa?", "color": "#e6b4cc", "size": 30, "dur": 0.85},
+        {"t": 0.08, "fx": "aura", "at": "caster", "color": "#d8a8c4", "radius": 60, "dur": 1.2, "alpha": 0.4},
+        {"t": 0.22, "fx": "projectile", "at": "weapon", "projectile": {"kind": "arrow", "color": "#e6a8c8", "color2": "#fff0f8", "size": 1.05, "arc": 4, "trail": {"color": "#e6a8c8", "width": 5, "life": 0.14, "alpha": 0.85}}, "dur": 0.06},
+        {"t": 0.28, "fx": "burst", "at": "target", "frame": "petal", "count": 5, "color": "#e6a8c8", "speed": [120,280], "life": [0.4,0.7], "spread": 360, "gravity": 200, "drag": 2, "spin": [4,9], "size": 0.45, "size2": 0.35, "priority": 0},
+        {"t": 0.28, "fx": "shake", "amount": 0.25}
+      ]
+    },
+
+    "ltn_basic": {
+      "anim": "lu_tuan_nghia_thrust", "hit": "pierce", "power": 1.05,
+      "trail": {"color": "#c4d0dc", "core": "#f4f8ff", "life": 0.16, "width": 1.1, "window": [0.8,0.2], "alpha": 0.8},
+      "timeline": [
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "ls_thiet", "size": 170, "from": 0.4, "to": 1.1, "dur": 0.22, "fadeAt": 0.3, "power": 0.85, "velocity": -3, "stretch": 0.5},
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#c4d0dc", "speed": [160,380], "life": [0.12,0.24], "angle": 0, "spread": 50, "gravity": 300, "stretch": 0.7, "size": 0.4, "priority": 0}
+      ]
+    },
+    "ltn_ult": {
+      "anim": "lu_tuan_nghia_ult", "hit": "cut", "power": 1,
+      "trail": {"color": "#b4c4d6", "core": "#eef4ff", "life": 0.26, "base": 0.3, "width": 1.25, "window": [0.6,0.3], "alpha": 0.75},
+      "timelineV2": [
+        {"t": -0.45, "fx": "sigil", "at": "caster", "ramp": "ls_thiet", "size": 230, "dur": 1.4, "power": 1},
+        {"t": -0.43, "fx": "wisp", "at": "casterCenter", "ramp": "ls_thiet", "count": 4, "radius": 90, "size": 120, "dur": 0.45, "inward": true, "velocity": 6, "power": 1},
+        {"t": -0.38, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "puff", "ramp": "ls_thiet", "size": 220, "flat": 0.42, "from": 0.5, "to": 1.2, "dur": 0.6, "fadeAt": 0.4, "power": 0.55},
+        {"t": -0.36, "fx": "x_lu_tuan_nghia_qilin", "at": "caster", "params": {"frame": "ls32_qilin", "path": "row", "ramp": "ls_thiet", "dur": 0.72, "span": 620, "size": 360, "lift": 0.55, "inten": 0.6, "bob": 9, "trail": 0.08, "fadeAt": 0.45}},
+        {"t": -0.14, "fx": "band", "at": "caster", "ramp": "ls_thiet", "radius": 230, "flat": 0.38, "arcFrom": 200, "arcTo": -50, "dur": 0.16, "hold": 0.4, "fade": 0.5, "width": 100, "power": 0.75},
+        {"t": -0.1, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.45, "color": "#b4c4d6"},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "streak", "ramp": "ls_thiet", "size": 240, "from": 0.4, "to": 1.1, "dur": 0.26, "fadeAt": 0.3, "power": 0.65, "velocity": -3, "stretch": 0.6},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_thiet", "size": 300, "flat": 0.42, "from": 0.4, "to": 1.15, "spin": [0.5,0.5], "dur": 0.9, "fadeAt": 0.45, "power": 0.65, "ink": true},
+        {"t": 0, "fx": "x_lu_tuan_nghia_v2stream", "at": "caster", "params": {"frame": "streak", "ramp": "ls_thiet", "from": "weapon", "count": 2, "rate": 0.04, "fly": 0.16, "arc": 20, "size": 80, "inten": 0.9}},
+        {"t": 0, "fx": "shake", "amount": 0.5},
+        {"t": 0, "fx": "hitstop", "ms": 70},
+        {"t": 0, "fx": "zoom", "at": "targets", "strength": 0.035, "dur": 0.16},
+        {"t": 0.06, "fx": "wisp", "at": "targets", "ramp": "ls_thiet", "count": 2, "radius": 90, "size": 100, "dur": 0.7, "velocity": 4, "power": 0.7},
+        {"t": 0.1, "fx": "sigil", "at": "caster", "ramp": "ls_thiet", "size": 190, "dur": 1.1, "power": 0.75},
+        {"t": 0.12, "fx": "mat", "at": "caster", "dy": -60, "v2frame": "ring", "ramp": "ls_thiet", "size": 190, "flat": 1, "from": 0.6, "to": 1, "dur": 1, "fadeAt": 0.6, "power": 0.4},
+        {"t": 0.14, "fx": "wisp", "at": "casterCenter", "ramp": "ls_thiet", "count": 2, "radius": 80, "size": 100, "dur": 0.9, "velocity": -3.2, "power": 0.6},
+        {"t": 0.8, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Phó làm hết!", "color": "#c4d0dc", "size": 34, "dur": 0.9},
+        {"t": 0.2, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "ls_thiet", "size": 360, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 1, "fadeAt": 0.45, "power": 0.55},
+        {"t": 0.4, "fx": "sigil", "at": "targetsFeet", "ramp": "ls_thiet", "size": 260, "dur": 0.8, "power": 0.8},
+        {"t": 0.24, "fx": "sprite", "at": "target", "frame": "cut", "color": "#c4d0dc", "from": 0.6, "to": 1.4, "flat": 0.5, "rot": -40, "dur": 0.2, "alpha": 0.85},
+        {"t": 0.24, "fx": "burst", "at": "target", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#b4c4d6", "speed": [240, 560], "life": [0.14, 0.28], "gravity": 900, "stretch": 0.9, "size": 0.4, "size2": 0.2, "priority": 0},
+        {"t": 0.24, "fx": "shake", "amount": 0.25},
+        {"t": 0.44, "fx": "sprite", "at": "target", "frame": "cut", "color": "#c4d0dc", "from": 0.5, "to": 1.2, "flat": 0.35, "rot": 0, "dur": 0.18, "alpha": 0.85},
+        {"t": 0.44, "fx": "burst", "at": "target", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#b4c4d6", "speed": [240, 560], "life": [0.14, 0.28], "gravity": 900, "stretch": 0.9, "size": 0.4, "size2": 0.2, "priority": 0},
+        {"t": 0.44, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "ring", "at": "caster", "color": "#c4d0dc", "from": 0.3, "to": 2, "dur": 0.45},
+        {"t": -0.08, "fx": "arc", "at": "caster", "dy": -30, "radius": 220, "inner": 0.45, "flat": 0.36, "arcFrom": 200, "arcTo": -40, "color": "#c4d0dc", "color2": "#ffffff", "tail": 170, "dur": 0.16},
+        {"t": 0, "fx": "sprite", "at": "targets", "frame": "flare", "color": "#e0e8f4", "from": 0.4, "to": 1.6, "flat": 0.5, "dur": 0.25, "alpha": 0.6},
+        {"t": 0, "fx": "shake", "amount": 0.5},
+        {"t": 0, "fx": "hitstop", "ms": 70},
+        {"t": 0.1, "fx": "dome", "at": "caster", "color": "#b4c8dc", "radius": 100, "dur": 1.1, "alpha": 0.35},
+        {"t": 0.8, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Phó làm hết!", "color": "#c4d0dc", "size": 34, "dur": 0.9},
+        {"t": 0.24, "fx": "sprite", "at": "target", "frame": "cut", "color": "#c4d0dc", "from": 0.6, "to": 1.4, "flat": 0.5, "rot": -40, "dur": 0.2, "alpha": 0.85},
+        {"t": 0.24, "fx": "burst", "at": "target", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#b4c4d6", "speed": [240, 560], "life": [0.14, 0.28], "gravity": 900, "stretch": 0.9, "size": 0.4, "size2": 0.2, "priority": 0},
+        {"t": 0.24, "fx": "shake", "amount": 0.25},
+        {"t": 0.44, "fx": "sprite", "at": "target", "frame": "cut", "color": "#c4d0dc", "from": 0.5, "to": 1.2, "flat": 0.35, "rot": 0, "dur": 0.18, "alpha": 0.85},
+        {"t": 0.44, "fx": "burst", "at": "target", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#b4c4d6", "speed": [240, 560], "life": [0.14, 0.28], "gravity": 900, "stretch": 0.9, "size": 0.4, "size2": 0.2, "priority": 0},
+        {"t": 0.44, "fx": "shake", "amount": 0.25}
+      ]
+    },
+    "ltn_tc": {
+      "anim": "lu_tuan_nghia_tc", "hit": "blunt", "power": 1.15,
+      "trail": {"color": "#a8b8c8", "core": "#eef4ff", "life": 0.12, "width": 0.9, "window": [0.5,0.25], "alpha": 0.5},
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "ls_ngoc", "size": 250, "dur": 1.6, "power": 1.05},
+        {"t": -0.42, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ngoc", "count": 4, "radius": 95, "size": 125, "dur": 0.4, "inward": true, "velocity": 6.0, "power": 1.0},
+        {"t": -0.4, "fx": "x_lu_tuan_nghia_loom", "at": "caster", "params": {"ramp": "ls_ngoc", "size": 400, "lunge": 0.22, "strike": 0.3, "beats": "0.15,0.27", "inten": 0.85, "up": 1.25, "back": 60, "aimX": 170, "aimUp": 1.3, "dim": 0.55}},
+        {"t": -0.36, "fx": "mat", "at": "caster", "layer": "ground", "v2frame": "puff", "ramp": "ls_ngoc", "size": 230, "flat": 0.42, "from": 0.5, "to": 1.2, "dur": 0.6, "fadeAt": 0.4, "power": 0.55},
+        {"t": -0.25, "fx": "hit", "at": "target", "type": "blunt", "power": 0.7},
+        {"t": -0.25, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "ls_ngoc", "size": 220, "from": 0.4, "to": 1.1, "dur": 0.22, "fadeAt": 0.3, "power": 1.0, "velocity": -3, "stretch": 0.5},
+        {"t": -0.25, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "ring", "ramp": "ls_ngoc", "size": 200, "flat": 0.4, "from": 0.3, "to": 1.1, "dur": 0.35, "fadeAt": 0.3, "power": 0.9},
+        {"t": -0.25, "fx": "shake", "amount": 0.25},
+        {"t": -0.25, "fx": "hitstop", "ms": 40},
+        {"t": -0.13, "fx": "hit", "at": "target", "type": "blunt", "power": 0.8},
+        {"t": -0.15, "fx": "x_lu_tuan_nghia_v2mat", "at": "target", "params": {"frame": "ls35_staff", "ramp": "ls_ngoc", "dx": -40, "dy": -30, "size": 260, "dur": 0.3, "rot": 200, "from": 0.7, "to": 1.05, "grow": 0.2, "fadeAt": 0.4, "inten": 1.35, "nvx": -2}},
+        {"t": -0.13, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "ring", "ramp": "ls_ngoc", "size": 240, "flat": 0.4, "from": 0.3, "to": 1.15, "dur": 0.4, "fadeAt": 0.3, "power": 0.95},
+        {"t": -0.13, "fx": "shake", "amount": 0.35},
+        {"t": -0.13, "fx": "hitstop", "ms": 50},
+        {"t": -0.08, "fx": "x_lu_tuan_nghia_v2mat", "at": "target", "params": {"frame": "ls35_staff", "ramp": "ls_ngoc", "dx": -105, "dy": -135, "size": 460, "dur": 0.55, "rot": 0, "from": 0.8, "to": 1.05, "grow": 0.12, "fadeAt": 0.5, "inten": 1.1, "nvx": -2, "fadeIn": 0.05}},
+        {"t": 0, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_ngoc", "size": 400, "flat": 0.42, "from": 0.3, "to": 1.2, "spin": [0.7, 0.7], "dur": 1.0, "fadeAt": 0.45, "power": 0.78, "ink": true},
+        {"t": 0, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "ring", "ramp": "ls_ngoc", "size": 440, "flat": 0.4, "from": 0.2, "to": 1.3, "dur": 0.6, "fadeAt": 0.3, "power": 0.53},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "dot", "ramp": "ls_ngoc", "size": 136, "from": 0.4, "to": 1.2, "dur": 0.3, "fadeAt": 0.2, "power": 0.66},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#5a7a74", "size": 1.25, "dur": 1.3},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "frame": "rock2", "count": 5, "color": "#ffffff", "speed": [220, 460], "life": [0.4, 0.7], "angle": -90, "spread": 100, "gravity": 1700, "size": 0.5, "size2": 0.7, "floor": true, "priority": 1},
+        {"t": 0, "fx": "shockwave", "at": "targetFeet", "dur": 0.7, "amplitude": 22, "wavelength": 150},
+        {"t": 0, "fx": "flash", "color": "#c6e2dc", "alpha": 0.048, "dur": 0.2},
+        {"t": 0, "fx": "shake", "amount": 1.0},
+        {"t": 0, "fx": "hitstop", "ms": 120},
+        {"t": 0, "fx": "zoom", "at": "target", "strength": 0.09, "dur": 0.22},
+        {"t": 0.03, "fx": "sigil", "at": "target", "v2frame": "ls_seal", "ramp": "ls_ngoc", "size": 300, "dur": 1.2, "power": 0.78},
+        {"t": 0.06, "fx": "wisp", "at": "target", "ramp": "ls_ngoc", "count": 3, "radius": 95, "size": 120, "dur": 0.9, "velocity": 4.0, "power": 0.74},
+        {"t": 0.22, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Nghiệm thu!", "color": "#c6e2dc", "size": 40, "dur": 0.95},
+        {"t": 0.12, "fx": "x_lu_tuan_nghia_v2orbit", "at": "caster", "params": {"side": "targets", "frame": "dot", "ramp": "ls_ngoc", "count": 3, "radius": 34, "flat": 0.35, "speed": 7, "size": 34, "dur": 0.9, "inten": 1.09, "up": 1.05, "max": 1}},
+        {"t": 0.2, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 400, "flat": 0.4, "from": 0.5, "to": 1.25, "dur": 1.0, "fadeAt": 0.45, "power": 0.46, "ink": true},
+        {"t": 0.3, "fx": "wisp", "at": "casterCenter", "ramp": "ls_ngoc", "count": 3, "radius": 80, "size": 105, "dur": 0.9, "velocity": -3.2, "power": 0.66},
+        {"t": 0.22, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "ring", "ramp": "ls_ngoc", "size": 260, "flat": 0.4, "from": 0.2, "to": 1.15, "dur": 0.4, "fadeAt": 0.3, "power": 0.75},
+        {"t": 0.22, "fx": "burst", "at": "targetFeet", "frame": "rock2", "count": 3, "color": "#ffffff", "speed": [160, 340], "life": [0.35, 0.6], "angle": -90, "spread": 90, "gravity": 1700, "size": 0.45, "size2": 0.5, "floor": true, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.3}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "wisp", "at": "casterCenter", "ramp": "ls_thiet", "count": 3, "radius": 70, "size": 100, "dur": 0.35, "inward": true, "velocity": 6, "power": 0.9},
+        {"t": -0.36, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#b4aca0", "speed": [40,120], "life": [0.4,0.6], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.7, "size2": 1.3, "alpha": 0.6, "priority": 0},
+        {"t": -0.25, "fx": "hit", "at": "target", "type": "blunt", "power": 0.7},
+        {"t": -0.25, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "ls_thiet", "size": 170, "from": 0.4, "to": 1.1, "dur": 0.2, "fadeAt": 0.3, "power": 0.9, "velocity": -3, "stretch": 0.5},
+        {"t": -0.25, "fx": "shake", "amount": 0.15},
+        {"t": -0.13, "fx": "hit", "at": "target", "type": "blunt", "power": 0.8},
+        {"t": -0.13, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "ls_thiet", "size": 170, "rot": -50, "from": 0.4, "to": 1.1, "dur": 0.2, "fadeAt": 0.3, "power": 0.9, "stretch": 0.5},
+        {"t": -0.13, "fx": "shake", "amount": 0.2},
+        {"t": -0.06, "fx": "afterimage", "at": "caster", "count": 2, "interval": 0.04, "alpha": 0.45, "color": "#a8b8c8"},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "ls_thiet", "size": 200, "rot": 90, "from": 0.4, "to": 1.15, "dur": 0.24, "fadeAt": 0.3, "power": 0.95, "stretch": 0.6},
+        {"t": 0, "fx": "mat", "at": "targetFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_thiet", "size": 240, "flat": 0.42, "from": 0.3, "to": 1.1, "spin": [0.6,0.6], "dur": 0.7, "fadeAt": 0.45, "power": 0.95, "ink": true},
+        {"t": 0, "fx": "crack", "at": "targetFeet", "color": "#8fa1b3", "size": 0.8, "dur": 1},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "frame": "rock2", "count": 5, "color": "#ffffff", "speed": [200,420], "life": [0.4,0.7], "angle": -90, "spread": 100, "gravity": 1700, "size": 0.7, "size2": 0.7, "floor": true, "priority": 1},
+        {"t": 0, "fx": "shake", "amount": 0.4},
+        {"t": 0, "fx": "hitstop", "ms": 50},
+        {"t": 0.22, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Nghiệm thu!", "color": "#c4d0dc", "size": 32, "dur": 0.85},
+        {"t": 0.12, "fx": "wisp", "at": "target", "ramp": "ls_thiet", "count": 2, "radius": 60, "size": 90, "dur": 0.6, "velocity": 4, "power": 0.8},
+        {"t": 0.22, "fx": "ring", "at": "targetFeet", "color": "#c4d0dc", "from": 0.3, "to": 1.5, "dur": 0.4},
+        {"t": 0.22, "fx": "burst", "at": "targetFeet", "frame": "rock2", "count": 3, "color": "#ffffff", "speed": [160,340], "life": [0.35,0.6], "angle": -90, "spread": 90, "gravity": 1700, "size": 0.45, "size2": 0.5, "floor": true, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.3}
+      ]
+    },
+
+    "dto_basic": {
+      "anim": "doi_tong_toss", "hit": "holy", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {"kind": "talisman", "color": "#e2b45c", "color2": "#fff0d0", "size": 1.1, "trail": {"color": "#e2b45c", "width": 6, "life": 0.18, "alpha": 0.8}, "impact": [{"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#f0d090", "from": 0.3, "to": 1.1, "flat": 0.4, "dur": 0.18}]}
+    },
+    "dto_ult": {
+      "anim": "doi_tong_ult", "hit": "wind", "power": 0.9,
+      "timelineV2": [
+        {"t": -0.4, "fx": "sigil", "at": "caster", "ramp": "gold", "size": 200, "dur": 1.2, "power": 0.9},
+        {"t": -0.36, "fx": "x_doi_tong_horse", "at": "caster", "params": {"frame": "ls32_horse", "path": "aim", "ramp": "gold", "dur": 0.48, "reach": 0.75, "back": 140, "size": 300, "lift": 0.5, "inten": 1, "bob": 7}},
+        {"t": -0.34, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "self", "stick": 1.4, "size": 46, "ramp": "gold", "inten": 0.85}},
+        {"t": -0.24, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "self", "dur": 0.3, "rate": 0.04, "size": 110, "ramp": "gold"}},
+        {"t": -0.22, "fx": "wisp", "at": "casterCenter", "ramp": "gold", "count": 3, "radius": 80, "size": 110, "dur": 0.4, "inward": true, "velocity": 6, "power": 0.9},
+        {"t": 0, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "allies", "fly": 0.2, "stick": 1.4, "size": 46, "ramp": "gold", "inten": 0.85}},
+        {"t": 0, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "allies", "dur": 1.4, "rate": 0.08, "size": 120, "ramp": "gold"}},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "gold", "size": 200, "from": 0.4, "to": 1.1, "dur": 0.25, "fadeAt": 0.3, "power": 0.85, "velocity": -3, "stretch": 0.6},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "gold", "size": 300, "flat": 0.42, "from": 0.4, "to": 1.15, "spin": [0.6,0.6], "dur": 0.7, "fadeAt": 0.45, "power": 0.85, "ink": true},
+        {"t": 0, "fx": "flash", "color": "#f0d090", "alpha": 0.05, "dur": 0.18},
+        {"t": 0, "fx": "shake", "amount": 0.3},
+        {"t": 0.04, "fx": "aura", "at": "allies", "color": "#f0c060", "radius": 60, "dur": 1.6, "alpha": 0.55},
+        {"t": 0.6, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Hỏa tốc!", "color": "#f0c878", "size": 36, "dur": 0.9},
+        {"t": 0.1, "fx": "burst", "at": "allies", "frame": "star", "count": 4, "color": "#ffffff", "color2": "#f0c060", "speed": [30,90], "life": [0.5,0.8], "angle": -90, "spread": 60, "gravity": -80, "size": 0.35, "size2": 0.15, "priority": 0},
+        {"t": 0.3, "fx": "sigil", "at": "caster", "ramp": "gold", "size": 180, "dur": 0.8, "power": 0.7},
+        {"t": 0.24, "fx": "burst", "at": "casterCenter", "dy": -140, "frame": "star", "count": 5, "color": "#ffffff", "color2": "#f0c060", "speed": [60,160], "life": [0.3,0.5], "spread": 360, "gravity": 60, "size": 0.35, "size2": 0.12, "priority": 0},
+        {"t": 0.24, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.36, "fx": "ring", "at": "caster", "color": "#f0c878", "from": 0.3, "to": 2, "dur": 0.45},
+        {"t": -0.1, "fx": "gust", "at": "casterCenter", "count": 5, "length": 380, "width": 10, "dur": 0.5, "color": "#f6dca0", "alpha": 0.6},
+        {"t": 0, "fx": "sprite", "at": "targets", "frame": "flare", "color": "#f6dca0", "from": 0.4, "to": 1.4, "flat": 0.5, "dur": 0.22, "alpha": 0.6},
+        {"t": 0, "fx": "shake", "amount": 0.3},
+        {"t": 0.04, "fx": "aura", "at": "allies", "color": "#f0c060", "radius": 60, "dur": 1.6, "alpha": 0.55},
+        {"t": 0.6, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Hỏa tốc!", "color": "#f0c878", "size": 36, "dur": 0.9},
+        {"t": 0.24, "fx": "burst", "at": "casterCenter", "dy": -140, "frame": "star", "count": 5, "color": "#ffffff", "color2": "#f0c060", "speed": [60,160], "life": [0.3,0.5], "spread": 360, "gravity": 60, "size": 0.35, "size2": 0.12, "priority": 0},
+        {"t": 0.24, "fx": "shake", "amount": 0.25}
+      ]
+    },
+    "dto_tc": {
+      "anim": "doi_tong_tc", "hit": "holy", "power": 1,
+      "timelineV2": [
+        {"t": -0.4, "fx": "sigil", "at": "caster", "ramp": "gold", "size": 220, "dur": 1.4, "power": 1.0},
+        {"t": -0.38, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "self", "stick": 1.0, "size": 50, "ramp": "gold", "inten": 0.95}},
+        {"t": -0.36, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "self", "dur": 0.36, "rate": 0.03, "size": 120, "ramp": "gold"}},
+        {"t": -0.36, "fx": "x_doi_tong_gallop", "at": "caster", "params": {"side": "targets", "from": "back", "back": 200, "arrive": 0.36, "dur": 0.5, "size": 330, "lift": 0.45, "fps": 20, "ramp": "gold", "inten": 1.0}},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.45, "color": "#e2b45c"},
+        {"t": -0.3, "fx": "wisp", "at": "casterCenter", "ramp": "gold", "count": 3, "radius": 80, "size": 110, "dur": 0.4, "inward": true, "velocity": 6.0, "power": 0.9},
+        {"t": 0, "fx": "mat", "at": "target", "v2frame": "streak", "ramp": "gold", "size": 280, "from": 0.4, "to": 1.15, "dur": 0.3, "fadeAt": 0.3, "power": 0.78, "velocity": -3, "stretch": 0.7},
+        {"t": 0, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "flameRing", "ramp": "gold", "size": 330, "flat": 0.42, "from": 0.4, "to": 1.2, "spin": [0.7, 0.7], "dur": 0.8, "fadeAt": 0.45, "power": 0.87, "ink": true},
+        {"t": 0, "fx": "burst", "at": "targetFeet", "layer": "normal", "frame": "dust", "count": 6, "color": "#a99c8c", "speed": [100, 260], "life": [0.4, 0.7], "flat": 0.4, "gravity": -60, "size": 0.8, "size2": 1.6, "alpha": 0.6, "priority": 0},
+        {"t": 0, "fx": "shake", "amount": 0.55},
+        {"t": 0, "fx": "hitstop", "ms": 90},
+        {"t": 0, "fx": "zoom", "at": "target", "strength": 0.05, "dur": 0.18},
+        {"t": 0.02, "fx": "x_doi_tong_gallop", "at": "caster", "params": {"side": "allies", "from": "target", "arrive": 0.3, "dur": 0.42, "size": 300, "lift": 0.45, "fps": 22, "ramp": "gold", "inten": 0.74}},
+        {"t": 0.02, "fx": "x_doi_tong_v2tether", "at": "caster", "params": {"side": "allies", "ramp": "gold", "from": "center", "width": 30, "dur": 0.6, "seg": 7, "sag": 50, "inten": 0.78, "max": 1}},
+        {"t": 0.14, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "allies", "fly": 0.18, "stick": 1.2, "size": 50, "ramp": "gold", "inten": 0.9, "max": 1}},
+        {"t": 0.32, "fx": "x_doi_tong_v2mat", "at": "allies", "params": {"frame": "streak", "ramp": "gold", "dy": -60, "size": 300, "stretch": 1.8, "rot": -90, "dur": 0.55, "from": 0.6, "to": 1, "fadeAt": 0.4, "nvx": 1.6, "inten": 0.86}},
+        {"t": 0.32, "fx": "sigil", "at": "allies", "ramp": "gold", "size": 170, "dur": 0.9, "power": 0.7},
+        {"t": 0.34, "fx": "mat", "at": "allies", "v2frame": "dot", "ramp": "gold", "size": 112, "from": 0.4, "to": 1.1, "dur": 0.3, "fadeAt": 0.25, "power": 0.7},
+        {"t": 0.36, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "allies", "dur": 0.6, "rate": 0.06, "size": 120, "ramp": "gold"}},
+        {"t": 0.5, "fx": "text", "at": "allies", "dy": -140, "text": "Ship tận nơi!", "color": "#f0c878", "size": 32, "dur": 0.9},
+        {"t": 0.6, "fx": "sigil", "at": "caster", "ramp": "gold", "size": 180, "dur": 0.8, "power": 0.55},
+        {"t": 0.16, "fx": "burst", "at": "casterCenter", "dy": -150, "frame": "star", "count": 4, "color": "#ffffff", "color2": "#f0c060", "speed": [60,160], "life": [0.3,0.5], "spread": 360, "gravity": 60, "size": 0.35, "size2": 0.12, "priority": 0},
+        {"t": 0.16, "fx": "shake", "amount": 0.25},
+        {"t": 0.32, "fx": "afterimage", "at": "caster", "count": 2, "interval": 0.04, "alpha": 0.45, "color": "#e2b45c"},
+        {"t": 0.4, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#c8b8a0", "speed": [60,160], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.4, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.38, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.04, "alpha": 0.45, "color": "#e2b45c"},
+        {"t": -0.38, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "self", "dur": 0.34, "rate": 0.035, "size": 110, "ramp": "gold"}},
+        {"t": -0.34, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#c8b8a0", "speed": [60,160], "life": [0.4,0.6], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.7, "size2": 1.3, "alpha": 0.6, "priority": 0},
+        {"t": -0.3, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "self", "both": false, "stick": 0.8, "size": 44, "ramp": "gold", "inten": 0.85}},
+        {"t": 0, "fx": "x_doi_tong_charm", "at": "caster", "params": {"side": "allies", "fly": 0.18, "stick": 1.1, "size": 50, "ramp": "gold", "inten": 0.9}},
+        {"t": 0, "fx": "x_doi_tong_speed", "at": "caster", "params": {"side": "allies", "dur": 0.6, "rate": 0.05, "size": 120, "ramp": "gold"}},
+        {"t": 0, "fx": "x_doi_tong_v2fly", "at": "caster", "params": {"frame": "sh_talisman", "ramp": "gold", "from": "hand", "fly": 0.14, "arc": 30, "size": 70, "inten": 1.1, "trail": 0.03, "trailFrame": "streak", "trailSize": 50, "max": 1}},
+        {"t": 0.05, "fx": "burst", "at": "allies", "frame": "star", "count": 6, "color": "#ffffff", "color2": "#b8e0a0", "speed": [30,100], "life": [0.5,0.9], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.15, "priority": 0},
+        {"t": 0.05, "fx": "ring", "at": "allies", "color": "#f6dca0", "from": 0.3, "to": 1.4, "dur": 0.45},
+        {"t": 0.5, "fx": "text", "at": "allies", "dy": -140, "text": "Ship tận nơi!", "color": "#f0c878", "size": 28, "dur": 0.85},
+        {"t": 0.14, "fx": "shake", "amount": 0.15},
+        {"t": 0.16, "fx": "burst", "at": "casterCenter", "dy": -150, "frame": "star", "count": 4, "color": "#ffffff", "color2": "#f0c060", "speed": [60,160], "life": [0.3,0.5], "spread": 360, "gravity": 60, "size": 0.35, "size2": 0.12, "priority": 0},
+        {"t": 0.16, "fx": "shake", "amount": 0.25},
+        {"t": 0.32, "fx": "afterimage", "at": "caster", "count": 2, "interval": 0.04, "alpha": 0.45, "color": "#e2b45c"},
+        {"t": 0.4, "fx": "burst", "at": "caster", "frame": "dust", "count": 4, "color": "#c8b8a0", "speed": [60,160], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.4, "fx": "shake", "amount": 0.25}
+      ]
+    },
+
+    "htn_basic": {
+      "anim": "ho_tam_nuong_slash", "hit": "cut", "power": 1,
+      "trail": {"color": "#e09090", "core": "#fff0ee", "life": 0.16, "width": 1, "alpha": 0.8},
+      "timeline": [
+        {"t": 0, "fx": "burst", "at": "target", "frame": "spark", "count": 4, "color": "#ffffff", "color2": "#e09090", "speed": [150,360], "life": [0.12,0.24], "angle": 0, "spread": 70, "gravity": 400, "stretch": 0.6, "size": 0.4, "priority": 0}
+      ]
+    },
+    "htn_ult": {
+      "anim": "ho_tam_nuong_lasso", "hit": "blunt", "power": 1.1,
+      "trail": {"alpha": 0},
+      "timelineV2": [
+        {"t": -0.44, "fx": "sigil", "at": "caster", "ramp": "blood", "size": 180, "dur": 0.9, "power": 0.75},
+        {"t": -0.4, "fx": "x_ho_tam_nuong_lasso", "at": "caster", "params": {"dur": 0.4, "release": 0.3, "size": 175, "ramp": "sakura", "inten": 1.35}},
+        {"t": -0.38, "fx": "wisp", "at": "casterCenter", "ramp": "blood", "count": 3, "radius": 80, "size": 110, "dur": 0.4, "inward": true, "velocity": 6, "power": 0.85},
+        {"t": 0, "fx": "x_ho_tam_nuong_rope", "at": "caster", "params": {"dur": 0.9, "sag": 70, "max": 1}},
+        {"t": 0, "fx": "x_ho_tam_nuong_v2tether", "at": "caster", "params": {"ramp": "blood", "from": "hand", "width": 26, "dur": 0.45, "seg": 7, "inten": 0.95, "max": 1}},
+        {"t": 0, "fx": "x_ho_tam_nuong_bind", "at": "caster", "params": {"dur": 1.1, "size": 125, "ramp": "sakura", "inten": 1.3}},
+        {"t": 0, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "blood", "size": 150, "from": 0.4, "to": 1.1, "dur": 0.25, "fadeAt": 0.2, "power": 0.8},
+        {"t": 0, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "flameRing", "ramp": "blood", "size": 230, "flat": 0.42, "from": 0.4, "to": 1.1, "spin": [0.6,0.6], "dur": 0.6, "fadeAt": 0.45, "power": 0.65, "ink": true},
+        {"t": 0, "fx": "shake", "amount": 0.4},
+        {"t": 0, "fx": "hitstop", "ms": 60},
+        {"t": 0.08, "fx": "wisp", "at": "targets", "ramp": "blood", "count": 2, "radius": 70, "size": 100, "dur": 0.7, "velocity": -4, "power": 0.85},
+        {"t": 0.96, "fx": "text", "at": "targets", "dy": -150, "text": "Lên báo!", "color": "#f0a8a0", "size": 34, "dur": 0.9},
+        {"t": 0.3, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 280, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 0.8, "fadeAt": 0.45, "power": 0.5},
+        {"t": 0.5, "fx": "sigil", "at": "targetsFeet", "ramp": "blood", "size": 200, "dur": 0.8, "power": 0.7},
+        {"t": 0.22, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "dust", "count": 4, "color": "#a99c8c", "speed": [60,180], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "ring", "at": "caster", "color": "#f0a8a0", "from": 0.3, "to": 1.8, "dur": 0.45},
+        {"t": 0, "fx": "x_ho_tam_nuong_rope", "at": "caster", "params": {"dur": 0.9, "sag": 70, "max": 1}},
+        {"t": 0, "fx": "sprite", "at": "targets", "frame": "flare", "color": "#f0b0a8", "from": 0.4, "to": 1.4, "flat": 0.5, "dur": 0.22, "alpha": 0.6},
+        {"t": 0, "fx": "shake", "amount": 0.4},
+        {"t": 0.96, "fx": "text", "at": "targets", "dy": -150, "text": "Lên báo!", "color": "#f0a8a0", "size": 34, "dur": 0.9},
+        {"t": 0.22, "fx": "burst", "at": "targetsFeet", "layer": "normal", "frame": "dust", "count": 4, "color": "#a99c8c", "speed": [60,180], "life": [0.3,0.5], "angle": -90, "spread": 120, "flat": 0.35, "gravity": -40, "size": 0.6, "size2": 1.2, "alpha": 0.6, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.25}
+      ]
+    },
+    "htn_tc": {
+      "anim": "ho_tam_nuong_tc", "hit": "blunt", "power": 0.85, "hitRamp": "ls_tam",
+      "trail": {"color": "#d89088", "core": "#fff0ee", "life": 0.18, "width": 1, "alpha": 0.7},
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "ls_tam", "size": 230, "dur": 1.4, "power": 1.0},
+        {"t": -0.4, "fx": "x_ho_tam_nuong_v2orbit", "at": "caster", "params": {"frame": "ls32_lasso", "ramp": "ls_tam", "count": 2, "radius": 85, "radius2": 50, "flat": 0.35, "speed": 11, "size": 160, "dur": 0.42, "inten": 1.3, "up": 0.5, "fadeAt": 0.75}},
+        {"t": -0.36, "fx": "wisp", "at": "casterCenter", "ramp": "ls_tam", "count": 4, "radius": 90, "size": 120, "dur": 0.4, "inward": true, "velocity": 8.0, "power": 1.0},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 3, "interval": 0.05, "alpha": 0.45, "color": "#d89088"},
+        {"t": 0, "fx": "x_ho_tam_nuong_rope", "at": "caster", "params": {"hand": "both", "dur": 1.2, "sag": 60, "max": 2}},
+        {"t": 0, "fx": "x_ho_tam_nuong_v2tether", "at": "caster", "params": {"ramp": "ls_tam", "from": "hand", "width": 34, "dur": 0.6, "seg": 7, "inten": 0.9, "max": 2}},
+        {"t": 0, "fx": "x_ho_tam_nuong_v2fly", "at": "caster", "params": {"frame": "ls32_lasso", "ramp": "ls_tam", "from": "hand", "fly": 0.1, "arc": 40, "size": 150, "inten": 1.01, "spin": 10, "over": 0.02, "max": 2, "trail": 0}},
+        {"t": 0.08, "fx": "x_ho_tam_nuong_bind", "at": "caster", "params": {"frame": "ls35_bind", "rows": "0.5", "dur": 1.6, "size": 190, "from": 1.7, "to": 1.0, "flat": 1, "ramp": "ls_tam", "inten": 1.25, "max": 2}},
+        {"t": 0.1, "fx": "x_ho_tam_nuong_link", "at": "caster", "params": {"ramp": "ls_tam", "width": 44, "dur": 1.3, "seg": 9, "inten": 1.15, "pull": 0.11, "sag": 50}},
+        {"t": 0.08, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "flameRing", "ramp": "ls_tam", "size": 290, "flat": 0.42, "from": 0.4, "to": 1.2, "spin": [0.6, 0.6], "dur": 1.1, "fadeAt": 0.45, "power": 0.91, "ink": true},
+        {"t": 0.08, "fx": "mat", "at": "target", "v2frame": "dot", "ramp": "ls_tam", "size": 152, "from": 0.4, "to": 1.15, "dur": 0.28, "fadeAt": 0.2, "power": 0.78},
+        {"t": 0.08, "fx": "shake", "amount": 0.4},
+        {"t": 0.21, "fx": "mat", "at": "target", "v2frame": "dot", "ramp": "ls_tam", "size": 192, "from": 0.4, "to": 1.2, "dur": 0.3, "fadeAt": 0.2, "power": 0.9},
+        {"t": 0.21, "fx": "mat", "at": "target", "v2frame": "vortex", "ramp": "ls_tam", "size": 190, "from": 0.4, "to": 1.1, "spin": [-6, -6], "dur": 0.55, "fadeAt": 0.3, "power": 0.7},
+        {"t": 0.21, "fx": "mat", "at": "targetsFeet", "layer": "ground", "v2frame": "ring", "ramp": "ls_tam", "size": 520, "flat": 0.4, "from": 0.2, "to": 1.25, "dur": 0.55, "fadeAt": 0.3, "power": 0.82},
+        {"t": 0.21, "fx": "flash", "color": "#e0a0a0", "alpha": 0.042, "dur": 0.2},
+        {"t": 0.21, "fx": "shake", "amount": 0.7},
+        {"t": 0.21, "fx": "hitstop", "ms": 90},
+        {"t": 0.24, "fx": "x_ho_tam_nuong_drain", "at": "caster", "params": {"ramp": "ls_tam", "count": 3, "fly": 0.32, "size": 50, "arc": 50, "relay": -1}},
+        {"t": 0.42, "fx": "text", "at": "targets", "dy": -150, "text": "Trói luôn!", "color": "#f0a8a0", "size": 38, "dur": 1.0},
+        {"t": 0.3, "fx": "sigil", "at": "targetsFeet", "v2frame": "ls_seal", "ramp": "ls_tam", "size": 400, "dur": 1.5, "power": 0.74},
+        {"t": 0.35, "fx": "wisp", "at": "target", "ramp": "ls_tam", "count": 2, "radius": 80, "size": 110, "dur": 1.2, "velocity": -3.5, "power": 0.7},
+        {"t": 0.5, "fx": "mat", "at": "target", "layer": "ground", "v2frame": "puff", "ramp": "earth", "size": 300, "flat": 0.4, "from": 0.5, "to": 1.2, "dur": 1.0, "fadeAt": 0.45, "power": 0.48},
+        {"t": 0.4, "fx": "mat", "at": "targets", "v2frame": "dot", "ramp": "ls_tam", "size": 130, "from": 0.4, "to": 1.05, "dur": 0.26, "fadeAt": 0.2, "power": 0.75},
+        {"t": 0.4, "fx": "shake", "amount": 0.25}
+      ],
+      "timeline": [
+        {"t": -0.34, "fx": "wisp", "at": "casterCenter", "ramp": "blood", "count": 2, "radius": 64, "size": 96, "dur": 0.3, "velocity": 6, "power": 0.8},
+        {"t": -0.3, "fx": "afterimage", "at": "caster", "count": 2, "interval": 0.05, "alpha": 0.4, "color": "#d89088"},
+        {"t": 0, "fx": "x_ho_tam_nuong_rope", "at": "caster", "params": {"hand": "both", "dur": 0.85, "sag": 60, "max": 2}},
+        {"t": 0, "fx": "x_ho_tam_nuong_bind", "at": "caster", "params": {"dur": 1.2, "size": 118, "ramp": "sakura", "inten": 1.25, "max": 2}},
+        {"t": 0, "fx": "ring", "at": "targetFeet", "color": "#f0b8b0", "from": 0.3, "to": 1.3, "dur": 0.45},
+        {"t": 0, "fx": "shake", "amount": 0.25},
+        {"t": 0.08, "fx": "burst", "at": "target", "frame": "glow", "count": 4, "color": "#ffb0a0", "speed": [30,80], "life": [0.5,0.8], "angle": -90, "spread": 90, "gravity": -120, "size": 0.35, "size2": 0.1, "priority": 0},
+        {"t": 0.42, "fx": "text", "at": "targets", "dy": -150, "text": "Trói luôn!", "color": "#f0a8a0", "size": 32, "dur": 0.85},
+        {"t": 0.22, "fx": "burst", "at": "target", "frame": "spark", "count": 3, "color": "#ffffff", "color2": "#d89088", "speed": [120,260], "life": [0.15,0.3], "spread": 360, "gravity": 300, "size": 0.4, "size2": 0.15, "priority": 0},
+        {"t": 0.22, "fx": "shake", "amount": 0.25},
+        {"t": 0.4, "fx": "ring", "at": "targetFeet", "color": "#f0b8b0", "from": 0.3, "to": 1.2, "dur": 0.35},
+        {"t": 0.4, "fx": "shake", "amount": 0.25}
+      ]
+    },
+
+    "adt_basic": {
+      "anim": "bless", "hit": "holy", "power": 0.9,
+      "trail": {"alpha": 0},
+      "timeline": [
+        {"t": 0, "fx": "x_an_dao_toan_v2rain", "at": "caster", "params": {"side": "allies", "frame": "streak", "count": 1, "fall": 0.1, "height": 260, "size": 60, "splash": 60, "slant": 30, "ramp": "jade", "inten": 1.1, "aim": "center"}},
+        {"t": 0.05, "fx": "burst", "at": "allies", "frame": "star", "count": 5, "color": "#ffffff", "color2": "#9ad8b0", "speed": [30,90], "life": [0.5,0.8], "angle": -90, "spread": 80, "gravity": -60, "size": 0.32, "size2": 0.12, "priority": 0}
+      ]
+    },
+    "adt_ult": {
+      "anim": "an_dao_toan_bless", "hit": "holy", "power": 1,
+      "timelineV2": [
+        {"t": -0.42, "fx": "sigil", "at": "caster", "ramp": "jade", "size": 200, "dur": 1.2, "power": 0.9},
+        {"t": -0.4, "fx": "wisp", "at": "casterCenter", "ramp": "jade", "count": 3, "radius": 80, "size": 110, "dur": 0.4, "inward": true, "velocity": 6, "power": 0.9},
+        {"t": -0.36, "fx": "x_an_dao_toan_fan", "at": "caster", "params": {"count": 7, "dur": 0.42, "radius": 80, "size": 70, "ramp": "jade", "inten": 1.2}},
+        {"t": -0.14, "fx": "x_an_dao_toan_v2fly", "at": "caster", "params": {"side": "allies", "frame": "streak", "from": "center", "aim": "center", "fly": 0.14, "arc": 30, "size": 80, "ramp": "jade", "inten": 1.2, "trail": 0}},
+        {"t": -0.02, "fx": "x_an_dao_toan_v2rain", "at": "caster", "params": {"side": "allies", "frame": "streak", "count": 3, "gap": 0.06, "fall": 0.1, "height": 300, "size": 70, "splash": 70, "slant": 40, "ramp": "jade", "inten": 1.15, "aim": "center"}},
+        {"t": 0.15, "fx": "mat", "at": "allies", "v2frame": "dot", "ramp": "jade", "size": 130, "from": 0.4, "to": 1.1, "dur": 0.3, "fadeAt": 0.25, "power": 0.8},
+        {"t": 0.18, "fx": "burst", "at": "allies", "frame": "dust", "count": 3, "color": "#4a3c52", "speed": [40,100], "life": [0.5,0.8], "angle": -90, "spread": 70, "gravity": -120, "size": 0.6, "size2": 1.2, "alpha": 0.5, "priority": 0},
+        {"t": 0.2, "fx": "wisp", "at": "allies", "ramp": "jade", "count": 2, "radius": 60, "size": 90, "dur": 0.7, "velocity": 3, "power": 0.8},
+        {"t": 0.24, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Hết bệnh!", "color": "#a8e0bc", "size": 34, "dur": 0.9},
+        {"t": 0.3, "fx": "burst", "at": "allies", "frame": "leaf", "count": 3, "color": "#a8d8a0", "speed": [30,80], "life": [0.6,1], "angle": -90, "spread": 90, "gravity": -30, "drag": 1.5, "spin": [2,5], "size": 0.5, "size2": 0.4, "priority": 0},
+        {"t": 0.35, "fx": "sigil", "at": "allies", "ramp": "jade", "size": 150, "dur": 0.8, "power": 0.75}
+      ],
+      "timeline": [
+        {"t": -0.4, "fx": "ring", "at": "caster", "color": "#a8e0bc", "from": 0.3, "to": 1.8, "dur": 0.45},
+        {"t": 0, "fx": "pillar", "at": "allies", "color": "#a8e0bc", "width": 70, "height": 260, "dur": 0.6, "alpha": 0.7},
+        {"t": 0.05, "fx": "burst", "at": "allies", "frame": "star", "count": 6, "color": "#ffffff", "color2": "#9ad8b0", "speed": [30,100], "life": [0.5,0.9], "angle": -90, "spread": 80, "gravity": -60, "size": 0.35, "size2": 0.15, "priority": 0},
+        {"t": 0.24, "fx": "text", "at": "casterCenter", "dy": -150, "text": "Hết bệnh!", "color": "#a8e0bc", "size": 34, "dur": 0.9}
+      ]
+    },
+
+    "tth_basic": {
+      "anim": "throw", "hit": "blunt", "power": 1,
+      "trail": {"alpha": 0},
+      "projectile": {"kind": "rock", "color": "#a9a39a", "color2": "#e0dad0", "size": 1.15, "spin": 3, "impact": [{"t": 0, "fx": "burst", "at": "target", "frame": "rock2", "count": 3, "color": "#ffffff", "speed": [160,320], "life": [0.35,0.55], "angle": -90, "spread": 110, "gravity": 1500, "size": 0.55, "size2": 0.55, "priority": 0},{"t": 0, "fx": "sprite", "at": "target", "frame": "flare", "color": "#e8e0d0", "from": 0.3, "to": 1, "flat": 0.4, "dur": 0.16}]}
+    }
+  }
+}

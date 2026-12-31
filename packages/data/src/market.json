@@ -1,0 +1,23 @@
+{
+  "$comment": "Chợ Phiên Giành Sạp. sessions là giờ game (giờ địa phương của economy.daily) mở phiên, phiên kéo tới lúc phiên kế mở. tiers theo bậc 1 đến 5: weight là trọng số ra kiện, minutes thời gian gánh, coins Xu Chợ khi giao. raid.share là phần Xu Chợ người giành được lấy, phần còn lại chủ sạp giữ. raid.home cộng sinh lực, tấn công cho đội giữ sạp, trận đòi nợ thì cho đội đi đòi. Đo thất thoát bằng pnpm --filter @nxt/data market.",
+  "feature": "market",
+  "bg": "bg/ch04.webp",
+  "coin": "xu_cho",
+  "shop": "cho_phien",
+  "sessions": [12, 18, 21],
+  "slots": 6,
+  "tiers": [
+    { "weight": 28, "minutes": 10, "coins": 12 },
+    { "weight": 27, "minutes": 20, "coins": 16 },
+    { "weight": 23, "minutes": 30, "coins": 22 },
+    { "weight": 14, "minutes": 45, "coins": 30 },
+    { "weight": 8, "minutes": 60, "coins": 40 }
+  ],
+  "fast": { "rarity": "R", "mult": 0.8 },
+  "raid": { "minTier": 3, "perDay": 5, "lostPerDay": 3, "share": 0.6, "shieldMinutes": 120, "marginSeconds": 60, "team": 3, "maxTime": 60, "home": 0.1 },
+  "guard": { "minutes": 30, "reward": [{ "item": "tim", "qty": 1 }] },
+  "debt": { "days": 3, "max": 20 },
+  "neighbors": 8,
+  "keepDays": 2,
+  "levels": [0, 60, 300]
+}

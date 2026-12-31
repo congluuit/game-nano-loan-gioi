@@ -1,0 +1,82 @@
+/* Lớp phủ Xem thử trang phục (SkinPreview.tsx): nền phòng thay đồ phủ tối, khung xem 3:4 giữa, hàng nút động tác, đáy tên và nút Mua. */
+.skp {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-ink);
+  animation: wd-in 0.2s ease-out both;
+}
+.skp-bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 45%, transparent), color-mix(in srgb, var(--color-ink) 82%, transparent) 70%), var(--wd-bg);
+  background-size: 100% 100%, cover;
+  background-position: center, center top;
+}
+.skp-head { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 0 12px 2px; }
+.skp-title { font-size: 24px; line-height: 1.1; color: var(--color-cream); -webkit-text-stroke: 4px var(--color-outline); paint-order: stroke fill; }
+.skp-tabs { position: relative; z-index: 2; margin: 2px 12px 0; }
+/* Người dùng: chữ Chiêu, Tranh, Động tác nằm giữa thân cờ (chừa đuôi én khoảng 24 px dưới cùng), không dính mép trên. */
+.skp-tabs .gb-co { justify-content: center; padding: 8px 4px 24px; }
+.skp-stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 8px;
+}
+.skp-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 420px;
+  border: 3px solid var(--color-outline);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-panel);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sk-tint) 65%, transparent), 0 5px 0 var(--color-outline);
+}
+.skp-frame .skp-splash { height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.skp-quote {
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-inkbrown);
+  background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+}
+.skp-moves { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; }
+.skp-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 10px;
+}
+.skp-name { font-size: 21px; line-height: 1.2; color: var(--color-cream); }
+.skp-sub { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--color-muted); }
+.skp-buy { flex: none; min-width: 120px; }
+.skp-buy-price { margin-left: 6px; font-size: 0.85em; }
+.skp-owned { flex: none; padding: 3px 12px; border: 2px solid var(--color-ngoc); border-radius: 8px; font-family: var(--font-brush); font-size: 18px; color: var(--color-ngoc); transform: rotate(-4deg); }
+/* Phần Chiêu (chỗ bán hàng chính): viền màu skin dày hơn; chiêu đang diễn trong vòng Tự chạy thì chữ kim nhũ. */
+.skp-frame.is-skill { box-shadow: 0 0 0 3px color-mix(in srgb, var(--sk-tint) 80%, var(--color-gold)), 0 5px 0 var(--color-outline); }
+.skp-moves .is-cur .gb-in { color: var(--color-gold); }
+.skp-need { flex: none; max-width: 40%; padding: 3px 8px; border: 2px solid var(--color-son); border-radius: 8px; font-size: 12px; font-weight: 800; line-height: 1.3; text-align: center; color: var(--color-cream); background: var(--color-son-deep); }
+/* Sân chiêu: canvas rộng 160% khung xem, neo mép trái và cắt bên phải để BattleView (phủ theo bề rộng) phóng tướng và VFX lên.
+   Neo trái (không canh giữa) để dải tên tuyệt kỹ, vốn chỉ giữ mình trong mép canvas, không tràn ra ngoài khung bên trái. */
+.skp-arena { position: absolute; top: 0; bottom: 0; left: 0; width: 160%; }

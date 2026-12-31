@@ -1,0 +1,14 @@
+{
+  "m_welcome": { "title": "Chào mừng Chủ Thiên Thư", "body": "Công ty Thiên Thư chào mừng sếp nhận việc. Kèm theo đây là quà nhập môn, không phải quảng cáo. Thực Tập Sinh đã kiểm tra hai lần." },
+  "m_chapter1": { "title": "Tổng kết chương 1", "body": "Sếp đã gỡ xong vụ Tam Quốc gộp nhầm. Lữ Bố gửi lời cảm ơn, kèm đơn xin việc lần thứ năm. Phòng kế toán gửi thưởng theo thư này." },
+  "m_chapter3": { "title": "Thưởng giữ ghế Lương Sơn", "body": "Lương Sơn vẫn đủ 36 vị, không ai bị xóa thêm. Tống Giang muốn chiêu an luôn cả sếp, phòng nhân sự đã từ chối giúp. Quà cảm ơn đính kèm." },
+  "m_chapter5": { "title": "Thưởng nửa chặng đường", "body": "Sếp đã nghe hết chuyện của Cuội mà không tin câu nào. Đó là kỹ năng hiếm. Công ty gửi thưởng nửa mùa, cái này là thật." },
+  "m_chapter10": { "title": "Thưởng phá đảo mùa 1", "body": "Chốt Rút đã rút lui, Thiên Thư ổn định được 70%. Phần còn lại để mùa sau. Cả công ty cảm ơn sếp, quà đính kèm không cần xem quảng cáo." },
+  "m_weekly_coin": { "title": "Xu Tuần đã quy ra vàng", "body": "Tuần cũ còn {n} Xu Tuần chưa tiêu. Phòng kế toán đổi thành {gold} vàng, sếp nhận nhé." },
+  "m_holiday_coin": { "title": "{coin} dư đã quy ra vàng", "body": "Lễ đã qua, sếp còn {n} {coin} chưa tiêu. Phòng kế toán đổi thành {gold} vàng, hẹn sếp lễ năm sau." },
+  "m_stunt_go_quang_cao": { "title": "Xin lỗi vụ Hội chiếm app", "body": "Sếp ơi, mấy ngày qua Hội dán quảng cáo khắp app, em gỡ không kịp. Cảm ơn sếp và cả máy chủ đã gỡ từng biển một. Hộp thoại Cập nhật đã bị đuổi ra, nếu nó quay lại thì cứ bấm Để sau. Quà bù kèm thư, lần này là quà thật." },
+  "m_season_new": { "title": "Mùa {season} đã mở: {theme}", "body": "Pass đổi chủ đề, Đấu trường chốt bảng cũ và mở bảng mới. Thực Tập Sinh đã dọn bàn, kèm quà mở mùa, mời sếp vào ca." },
+  "code_nanoxeptran": { "title": "Quà mã NANOXEPTRAN", "body": "Sếp đã nhập đúng mã. Bộ phận phát quà xác nhận mã này có thật, khác hẳn quảng cáo. Mời sếp nhận." },
+  "code_chaomung2026": { "title": "Quà mừng ra mắt", "body": "Thiên Thư chính thức mở cửa, dù vẫn đang gộp server. Đây là quà cho người đến sớm. Hạn dùng ghi rõ, không kéo dài như patch note." },
+  "code_hethanroi": { "title": "Mã đã hết hạn", "body": "Mã này hết hạn từ lâu rồi. Nếu sếp vẫn đọc được thư này thì đồng hồ máy chủ đang chạy lùi. Chắc Xe Kéo Ngược vừa đi ngang qua." }
+}

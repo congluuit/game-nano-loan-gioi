@@ -1,0 +1,61 @@
+{
+  "$comment": "Trang phục tướng. Mỗi skin thuộc một tướng (heroId), chỉ đổi hình và tiếng, không đổi chỉ số. kind: shop (bán bằng gói nạp product, nhận vật phẩm item), pass (thưởng cấp cuối nhánh trả phí của mùa pass season, nhận vật phẩm item; đã có skin rồi thì nhận passFallback thay, cùng giá trị gói skin rẻ nhất 49.000 tức khoảng 500 kim cương theo giá gói kim cương), awaken (tự có khi tướng đã Thức Tỉnh, không có item). Có skin là có vật phẩm item trong kho (qty từ 1) hoặc, với awaken, tướng đã thức tỉnh. Art theo id skin: rig ở public/rigs/<id>/ (khóa trong rigs/manifest.json, cùng tên xương với rig gốc của tướng nên dùng chung động tác), tranh public/ui/splash/<id>.webp, ảnh nhỏ public/ui/avatars/<id>.webp, ảnh thẻ Phòng Thay Đồ public/ui/skins/<id>.webp. ultRamp: dải màu 4 nấc (tối tới sáng) thay màu VFX tuyệt kỹ và Chiêu Thiên Mệnh của tướng khi mặc skin. tint: màu chủ đạo cho viền thẻ, chữ tên. Chữ (tên, danh hiệu, mô tả, câu thoại, barks) ở text/skins.vi.json. Ưu tiên SSR (đầu game chỉ có R, SR, SSR), skin UR làm sau khi UR ra. Mùa 2 thêm Chu Du Pháo Hoa Giao Thừa (gói 99.000, bán theo release.json) và Nhị Lang Thần Múa Lân (cấp 50 nhánh trả phí Pass mùa 2, có rồi thì 500 kim cương); dữ liệu có trước, rig, tranh, VFX riêng, thoại làm ở, chưa có art thì client dùng art gốc của tướng.",
+  "feature": "heroes",
+  "price": { "min": 49000, "max": 199000 },
+  "skins": [
+    {
+      "id": "lu_bo_chu_re",
+      "heroId": "lu_bo",
+      "kind": "shop",
+      "item": "skin_lu_bo_chu_re",
+      "product": "skin_lu_bo_chu_re",
+      "tint": "#a8432f",
+      "ultRamp": ["#2a0c08", "#8a2b1d", "#d39a4a", "#f6e6c8"]
+    },
+    {
+      "id": "gia_cat_luong_ong_do",
+      "heroId": "gia_cat_luong",
+      "kind": "shop",
+      "item": "skin_gia_cat_luong_ong_do",
+      "product": "skin_gia_cat_luong_ong_do",
+      "tint": "#9a3a2c",
+      "ultRamp": ["#120c0a", "#5b2a22", "#c0794f", "#f3e3c3"]
+    },
+    {
+      "id": "na_tra_ruoc_den",
+      "heroId": "na_tra",
+      "kind": "pass",
+      "item": "skin_na_tra_ruoc_den",
+      "season": 1,
+      "passFallback": [{ "item": "kimcuong", "qty": 500 }],
+      "tint": "#c46a2a",
+      "ultRamp": ["#26100a", "#8c3f1c", "#e0a04c", "#f9ecc9"]
+    },
+    {
+      "id": "chu_du_phao_hoa",
+      "heroId": "chu_du",
+      "kind": "shop",
+      "item": "skin_chu_du_phao_hoa",
+      "product": "skin_chu_du_phao_hoa",
+      "tint": "#a8463a",
+      "ultRamp": ["#1d0c0a", "#7d2b22", "#c9934c", "#f4e4c6"]
+    },
+    {
+      "id": "nhi_lang_than_mua_lan",
+      "heroId": "nhi_lang_than",
+      "kind": "pass",
+      "item": "skin_nhi_lang_than_mua_lan",
+      "season": 2,
+      "passFallback": [{ "item": "kimcuong", "qty": 500 }],
+      "tint": "#b0573a",
+      "ultRamp": ["#1e0e09", "#88341f", "#d4a24e", "#f6ead0"]
+    },
+    {
+      "id": "thanh_giong_thuc_tinh",
+      "heroId": "thanh_giong",
+      "kind": "awaken",
+      "tint": "#4f5d68",
+      "ultRamp": ["#0d1114", "#33424d", "#8fa3ad", "#e8eef0"]
+    }
+  ]
+}

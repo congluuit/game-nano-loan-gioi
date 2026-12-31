@@ -1,0 +1,22 @@
+{
+  "$comment": "Độ thân mật tướng. battlePoints điểm cho mỗi tướng trong đội mỗi trận thắng, tối đa battleDailyCap điểm mỗi tướng mỗi ngày game (một tướng chủ lực lên bậc 5 sau khoảng 50 ngày chỉ bằng đánh trận). Quà tặng giới hạn giftsPerDay lần mỗi ngày cho mọi tướng cộng lại. Bậc ở levels điểm; thưởng một lần mỗi bậc, shards là mảnh riêng của chính tướng đó. Không cộng chỉ số chiến đấu. Mỗi tướng tối đa 170 kim cương và 30 mảnh; người không nạp nuôi 5 đến 8 tướng chính thì khoảng 17 đến 27 kim cương mỗi ngày trong khoảng 50 ngày, dưới 5% thu nhập kim cương ổn định.",
+  "battlePoints": 2,
+  "battleDailyCap": 20,
+  "giftsPerDay": 10,
+  "gifts": [
+    { "id": "tra_da", "name": "Trà Đá", "cost": [{ "item": "vang", "qty": 5000 }], "points": 5 },
+    { "id": "banh_mi", "name": "Bánh Mì Pa Tê", "cost": [{ "item": "vang", "qty": 20000 }], "points": 15 },
+    { "id": "hop_qua", "name": "Hộp Quà Sếp Tặng", "cost": [{ "item": "kimcuong", "qty": 20 }], "points": 40 },
+    { "id": "gio_qua", "name": "Giỏ Quà Quê", "cost": [{ "item": "gio_qua_que", "qty": 1 }], "points": 40 },
+    { "id": "gio_rau", "name": "Giỏ Rau Nhà Trồng", "cost": [{ "item": "gio_rau", "qty": 1 }], "points": 15 }
+  ],
+  "levels": [
+    { "points": 30, "reward": [{ "item": "kimcuong", "qty": 20 }] },
+    { "points": 100, "shards": 10 },
+    { "points": 250, "reward": [{ "item": "kimcuong", "qty": 50 }] },
+    { "points": 500, "shards": 20 },
+    { "points": 1000, "reward": [{ "item": "kimcuong", "qty": 100 }] }
+  ],
+  "bioLevels": [2, 4],
+  "names": ["Người lạ", "Đồng nghiệp", "Bạn cùng phòng", "Cạ cứng", "Tri kỷ", "Anh em cột chèo"]
+}

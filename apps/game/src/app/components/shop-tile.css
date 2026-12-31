@@ -1,0 +1,5 @@
+/* Lối sang tiệm (ShopTile.tsx): tiền của tiệm bên trái, Ô Chức Năng bên phải. Ô có margin-bottom cho dải nhãn chồm
+   xuống, nên phần tiền cũng chừa đúng chừng đó để hai bên canh giữa với nhau. */
+.shop-tile { display: flex; flex: none; align-items: center; gap: 8px; padding-top: 4px; }
+.shop-tile-coins { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 104px; margin-bottom: 12px; }
+.shop-tile .gb-o { margin-bottom: 12px; }

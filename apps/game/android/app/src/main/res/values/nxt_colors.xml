@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Màu tông Sơn Thủy cho vỏ native. -->
+<resources>
+    <color name="nxt_paper">#EEF1EA</color>
+    <color name="nxt_ink">#0E1413</color>
+    <color name="nxt_son">#C8402C</color>
+</resources>

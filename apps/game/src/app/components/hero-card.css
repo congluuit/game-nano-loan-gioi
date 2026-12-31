@@ -1,0 +1,811 @@
+/* Thẻ tướng dùng chung (HeroCard.tsx). Thẻ là ảnh khung theo bậc (public/ui/cards/frame_<bậc>.webp,
+   360x520) phủ lên ảnh thẻ nhỏ; ô ảnh, dải tên giấy và tấm nhãn bậc đặt theo biến từng bậc ở khối dưới (phần trăm của thẻ).
+   Cỡ chữ theo cqw (phần trăm bề rộng thẻ) nên ba cỡ dùng chung bố cục. Không filter trên thẻ lặp: thẻ chưa có chỉ hạ độ đục ảnh. */
+
+/* Biến khung theo bậc */
+.hcard-r { --wl: 8.33%; --wt: 5.58%; --ww: 83.33%; --wh: 75.38%; --nl: 8.33%; --nt: 82.31%; --nw: 83.33%; --nh: 11.92%; --tl: 2.22%; --tt: 1.54%; --tw: 34.72%; --th: 9.23%; }
+.hcard-sr { --wl: 6.94%; --wt: 5.77%; --ww: 85.83%; --wh: 74.42%; --nl: 8.06%; --nt: 81.92%; --nw: 83.89%; --nh: 12.69%; --tl: 6.94%; --tt: 1.92%; --tw: 32.22%; --th: 8.27%; }
+.hcard-ssr { --wl: 8.61%; --wt: 7.31%; --ww: 83.06%; --wh: 75.00%; --nl: 8.61%; --nt: 83.65%; --nw: 78.61%; --nh: 11.15%; --tl: 8.61%; --tt: 7.31%; --tw: 30.83%; --th: 7.12%; }
+.hcard-ur { --wl: 15.56%; --wt: 14.62%; --ww: 69.17%; --wh: 65.77%; --nl: 22.50%; --nt: 82.50%; --nw: 55.56%; --nh: 8.85%; --tl: 7.50%; --tt: 7.50%; --tw: 30.00%; --th: 8.85%; }
+/* khung:het */
+
+.hcard {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--color-cream);
+  -webkit-tap-highlight-color: transparent;
+}
+.hcard-row { width: 72px; }
+.hcard-large { width: 160px; }
+button.hcard:active .hcard-face { transform: translateY(1px); }
+
+.hcard-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 360 / 520;
+  container-type: inline-size;
+}
+
+/* Ô ảnh: nền mực pha màu phe để lúc ảnh chưa tải không thấy lỗ trống. */
+.hcard-win {
+  position: absolute;
+  left: var(--wl);
+  top: var(--wt);
+  width: var(--ww);
+  height: var(--wh);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--fcol) 28%, var(--color-ink));
+}
+.hcard-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+.hcard .hcard-portrait {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+}
+.hcard-shade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0), rgba(14, 20, 19, 0.82));
+  pointer-events: none;
+}
+.hcard-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Nhãn bậc to trên tấm góc trên trái của khung. */
+.hcard-tier {
+  position: absolute;
+  left: var(--tl);
+  top: var(--tt);
+  width: var(--tw);
+  height: var(--th);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-brush);
+  font-size: 13cqw;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.15em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 var(--color-outline);
+  pointer-events: none;
+}
+/* Chữ to hơn tấm nhãn một chút (tràn nhẹ trên dưới như dấu triện) để nhìn ra bậc ở cỡ lưới không cần đọc kỹ. */
+.hcard-r .hcard-tier { font-size: 16cqw; }
+.hcard-sr .hcard-tier { font-size: 14.5cqw; }
+.hcard-ssr .hcard-tier { font-size: 13cqw; color: var(--color-son); -webkit-text-stroke-color: #fff1c9; text-shadow: 0 0.08em 0 var(--color-gold-deep); }
+.hcard-ur .hcard-tier { font-size: 14.5cqw; color: #fff8e6; }
+
+/* Huy hiệu phe góc trên phải ô ảnh: ảnh GameIcon fac_<phe>, chưa có ảnh thì tròn màu phe. */
+.hcard-fac {
+  position: absolute;
+  right: calc(100% - var(--wl) - var(--ww) + 2cqw);
+  top: calc(var(--wt) + 2cqw);
+  width: 16cqw;
+  height: 16cqw;
+  pointer-events: none;
+}
+.hcard-fac .game-icon { width: 100% !important; height: 100% !important; }
+.hcard-fac .game-icon-fallback {
+  background: var(--fcol) !important;
+  border: max(1.5px, 1.6cqw) solid var(--color-outline) !important;
+  box-shadow: inset 0 -2cqw 0 rgba(11, 17, 16, 0.3);
+}
+
+/* Đang trên sân: chấm xanh dưới huy hiệu phe. */
+.hcard-onfield {
+  position: absolute;
+  right: calc(100% - var(--wl) - var(--ww) + 5cqw);
+  top: calc(var(--wt) + 20cqw);
+  width: max(8px, 10cqw);
+  height: max(8px, 10cqw);
+  border-radius: 999px;
+  border: 2px solid var(--color-outline);
+  background: var(--color-win);
+}
+
+.hcard-stars {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--wt) - var(--wh) + 1.5cqw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.hcard-level, .hcard-badge {
+  position: absolute;
+  bottom: calc(100% - var(--wt) - var(--wh) + 12cqw);
+  font-size: max(9px, 8.5cqw);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.22em var(--color-outline);
+  paint-order: stroke fill;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hcard-level { left: calc(var(--wl) + 3cqw); }
+.hcard-badge { right: calc(100% - var(--wl) - var(--ww) + 3cqw); }
+
+/* Tên trên dải giấy ở đáy khung. */
+.hcard-name {
+  position: absolute;
+  left: var(--nl);
+  top: var(--nt);
+  width: var(--nw);
+  height: var(--nh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--name-fs, 11cqw);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-inkbrown);
+  pointer-events: none;
+}
+/* FitText: tên dài co lại tới 0,85 cỡ rồi xuống hai dòng trong dải giấy, không ba chấm. */
+.hcard-name > .fit-text { max-width: 100%; padding: 0 2cqw; text-align: center; }
+
+/* Dòng dưới thẻ: lực chiến, hoặc mảnh khi chưa có. */
+.hcard-foot {
+  display: block;
+  overflow: hidden;
+  padding: 0 2px;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+.hcard-large .hcard-foot { font-size: 12px; }
+.hcard-foot b { color: var(--color-ngoc); }
+/* Lực chiến chân thẻ: PowerNumber rút gọn, dấu nắm đấm; đứng giữa, cỡ theo thẻ. */
+.hcard-power { display: flex; justify-content: center; overflow: visible; line-height: 1; padding-top: 1px; }
+.hcard-power .pw-sm { font-size: 13px; }
+.hcard-large .hcard-power .pw-sm { font-size: 16px; }
+.hcard-shards-row { display: flex; align-items: baseline; justify-content: space-between; }
+.hcard-shards-row b { color: var(--color-cream); }
+.hcard-shards-row .hcard-open { color: var(--color-win); }
+.hcard-bar {
+  display: block;
+  height: 6px;
+  margin-top: 1px;
+  overflow: hidden;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-ink);
+}
+.hcard-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--color-win); }
+
+/* Chấm đỏ góc thẻ: lên được gì đó. */
+.hcard-ready {
+  position: absolute;
+  right: -3px;
+  top: -3px;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid var(--color-outline);
+  background: var(--color-lose);
+}
+
+/* Trạng thái */
+.hcard.is-locked .hcard-win { background: var(--color-ink); }
+.hcard.is-locked .hcard-img, .hcard.is-locked .hcard-portrait { opacity: 0.3; }
+.hcard.is-locked .hcard-frame { opacity: 0.8; }
+.hcard.is-locked .hcard-name { color: var(--color-inkmuted); }
+.hcard.is-dim { opacity: 0.5; }
+
+/* Dải giấy ngang giữa ô ảnh cho tướng đang đi công tác (tím mận, ảnh mờ bớt) hay đang Cộng Hưởng (ngọc). */
+.hcard-tag {
+  position: absolute;
+  left: var(--wl);
+  width: var(--ww);
+  top: calc(var(--wt) + var(--wh) * 0.4);
+  padding: 1cqw 0 0.6cqw;
+  border-block: max(1.5px, 1.6cqw) solid var(--color-outline);
+  text-align: center;
+  font-size: max(8px, 8.5cqw);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.2em var(--color-outline);
+  paint-order: stroke fill;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hcard-tag-away { background: color-mix(in srgb, var(--color-man) 88%, var(--color-ink)); }
+.hcard-tag-res { background: color-mix(in srgb, var(--color-ngoc) 85%, var(--color-ink)); }
+.hcard.is-away .hcard-img, .hcard.is-away .hcard-portrait { opacity: 0.6; }
+
+/* Dấu Siêu Việt cạnh nhãn bậc: ấn son vuông xoay viền kim, số bậc chữ kem. Có trên SSR và UR đã Siêu Việt;
+   SSR Siêu Việt giữ khung SSR nên dấu này là chỗ phân biệt với UR. */
+.hcard-tc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.18em;
+  top: -0.42em;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.5em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  vertical-align: baseline;
+  z-index: 0;
+}
+.hcard-tc::before {
+  content: '';
+  position: absolute;
+  inset: 0.04em;
+  z-index: -1;
+  transform: rotate(45deg);
+  border-radius: 0.12em;
+  background: var(--color-son);
+  box-shadow: 0 0 0 0.09em var(--color-gold), 0 0.08em 0 0.09em var(--color-outline);
+}
+.hcard.is-selected { transform: translateY(-3px); }
+.hcard.is-selected .hcard-face { outline: 3px solid var(--color-gold); outline-offset: 1px; border-radius: 6px; }
+
+/* Hiệu ứng sáng theo bậc (viền có sáng, mỗi bậc một kiểu;:
+   chỉ thẻ quý động, theo đợt). Chỉ thẻ đã có.
+   - hcard-halo: bản sao ảnh khung nằm dưới cùng, drop-shadow tạo quầng ôm đúng đường viền (cả rồng, lửa, mây). Đứng yên
+     cho mọi bậc (filter chỉ vẽ một lần), thẻ sống sáng lên trong đợt.
+   - Thẻ sống (lớp is-live: SSR, UR, tướng đứng đầu lực chiến) có thêm hcard-glint, hcard-shine, hcard-sparks, chỉ chạy khi
+     mặt thẻ có lớp is-burst (HeroCard.tsx gắn 0,8 giây rồi nghỉ 3 đến 5 giây, tối đa 2 thẻ cùng lúc, chỉ thẻ trong khung nhìn).
+     glint: vệt sáng conic xoay một vòng, mask bằng chính ảnh khung nên chỉ chạy trên thân khung; shine: vệt quét qua tranh;
+     sparks: ba hạt lóe ở mép lệch nhịp nhau. Thẻ R, SR đứng yên để thẻ quý nổi lên.
+   Mọi chuyển động chỉ đổi transform hoặc opacity, chạy trên lớp ghép. */
+.hcard-halo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* Quầng bậc: một lớp drop-shadow mờ theo token, không phát sáng chói. R ngọc, SR mận, SSR kim nhũ, UR đổi sắc chậm. */
+.hcard-r .hcard-halo { filter: drop-shadow(0 0 1.2cqw var(--color-ngoc)); opacity: 0.6; }
+.hcard-sr .hcard-halo { filter: drop-shadow(0 0 1.3cqw var(--color-man)); opacity: 0.6; }
+.hcard-ssr .hcard-halo { filter: drop-shadow(0 0 1.4cqw var(--color-gold)); opacity: 0.55; }
+.hcard-ur .hcard-halo { filter: drop-shadow(0 0 1.6cqw #d9605a); opacity: 0.6; animation: hcard-ur-halo 6s linear infinite; }
+@keyframes hcard-ur-halo {
+  0%, 100% { filter: drop-shadow(0 0 1.6cqw #d9605a); }
+  17% { filter: drop-shadow(0 0 1.6cqw #e09a4c); }
+  33% { filter: drop-shadow(0 0 1.6cqw #d8c552); }
+  50% { filter: drop-shadow(0 0 1.6cqw #6fb27a); }
+  67% { filter: drop-shadow(0 0 1.6cqw #4f9fc0); }
+  83% { filter: drop-shadow(0 0 1.6cqw #a96fbe); }
+}
+@media (prefers-reduced-motion: reduce) { .hcard-ur .hcard-halo { animation: none; } }
+.hcard-face.is-burst .hcard-halo { animation: hcard-halo-burst 0.8s ease-in-out; }
+@keyframes hcard-halo-burst {
+  45% { opacity: 1; }
+}
+
+/* Vệt quét qua ô ảnh, chạy một lần trong đợt. */
+.hcard-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hcard-shine::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, rgba(255, 241, 201, 0), rgba(255, 241, 201, 0.3) 50%, rgba(255, 241, 201, 0));
+  transform: translateX(-140%) skewX(-18deg);
+}
+.hcard-face.is-burst .hcard-shine::before { animation: hcard-sweep 0.8s ease-in-out; }
+@keyframes hcard-sweep {
+  from { transform: translateX(-140%) skewX(-18deg); }
+  to { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* Vệt sáng chạy quanh khung. */
+.hcard-glint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  -webkit-mask: var(--frame) center / 100% 100% no-repeat;
+  mask: var(--frame) center / 100% 100% no-repeat;
+}
+.hcard-glint::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  /* Một đốm ngà vàng nhạt (SSR và tướng đứng đầu). */
+  background: conic-gradient(from 0deg,
+    transparent 0 58%, rgba(255, 244, 207, 0) 62%, rgba(255, 244, 207, 0.7) 71%, rgba(255, 252, 236, 0.95) 74%, rgba(255, 244, 207, 0.7) 77%, transparent 86%, transparent);
+}
+/* UR: hai đốm đối nhau, ngà sang lam rồi tím (bảy sắc). */
+.hcard-ur .hcard-glint::before {
+  background: repeating-conic-gradient(from 0deg,
+    transparent 0 26%, rgba(216, 197, 82, 0) 30%, rgba(111, 178, 122, 0.8) 34%, rgba(255, 252, 236, 1) 38%, rgba(79, 159, 192, 0.85) 42%, rgba(169, 111, 190, 0) 47%, transparent 50%);
+}
+.hcard-face.is-burst .hcard-glint { animation: hcard-glint-fade 0.8s ease-in-out; }
+.hcard-face.is-burst .hcard-glint::before { animation: hcard-orbit 0.8s cubic-bezier(0.45, 0, 0.3, 1); }
+@keyframes hcard-glint-fade {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes hcard-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Ba hạt lóe ở mép khung: chữ thập sáng nhỏ phóng ra rồi tắt, lệch nhịp nhau trong đợt. */
+.hcard-sparks { position: absolute; inset: 0; pointer-events: none; }
+.hcard-sparks > i {
+  position: absolute;
+  width: 11cqw;
+  height: 11cqw;
+  margin: -5.5cqw 0 0 -5.5cqw;
+  opacity: 0;
+  transform: scale(0.2) rotate(0deg);
+  background:
+    radial-gradient(closest-side, rgba(255, 250, 232, 0.95), rgba(255, 238, 196, 0) 70%) center / 40% 40% no-repeat,
+    linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 248, 228, 0.95) 50%, rgba(255, 244, 214, 0)) center / 100% 9% no-repeat,
+    linear-gradient(0deg, rgba(255, 244, 214, 0), rgba(255, 248, 228, 0.95) 50%, rgba(255, 244, 214, 0)) center / 9% 100% no-repeat;
+}
+.hcard-sparks > i:nth-child(1) { left: 88%; top: 9%; }
+.hcard-sparks > i:nth-child(2) { left: 6%; top: 46%; }
+.hcard-sparks > i:nth-child(3) { left: 82%; top: 80%; }
+.hcard-face.is-burst .hcard-sparks > i { animation: hcard-spark 0.42s ease-out both; }
+.hcard-face.is-burst .hcard-sparks > i:nth-child(2) { animation-delay: 0.18s; }
+.hcard-face.is-burst .hcard-sparks > i:nth-child(3) { animation-delay: 0.36s; }
+@keyframes hcard-spark {
+  0% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  40% { opacity: 1; transform: scale(1) rotate(25deg); }
+  100% { opacity: 0; transform: scale(0.5) rotate(45deg); }
+}
+
+/* Khung UR: rồng lấn vào góc dưới trái ô ảnh nên cấp và nhãn phụ dời sang phải; dải tên hẹp nên chữ nhỏ lại. */
+.hcard-ur .hcard-level { left: auto; right: calc(100% - var(--wl) - var(--ww) + 3cqw); }
+.hcard-ur .hcard-badge { bottom: calc(100% - var(--wt) - var(--wh) + 22cqw); }
+.hcard-ur .hcard-name { font-size: calc(var(--name-fs, 11cqw) * 0.82); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hcard-shine, .hcard-glint, .hcard-sparks { display: none; }
+  .hcard-halo { animation: none !important; }
+}
+
+/* Ux2-heroes: kiểu bleed (19.4b; HeroCard look="bleed")
+   Thẻ 2:3, tranh phủ kín mặt thẻ, khung bậc chỉ còn mép mỏng màu bậc (hcard-edge) và đá góc trên trái (art stone_<bậc>.webp)
+   mang nhãn bậc. Số cấp chữ cọ kim nhũ viền mực góc dưới trái là con số chính; tên và sao góc dưới phải. Dấu son "Ra trận"
+   góc trên phải, ruy băng son "Top N" vắt ngang dưới đá góc. Tranh thở: thẻ có lớp is-vis (heroCardLive.ts) phóng nhẹ
+   theo nhịp 3,2 giây lệch pha (--breath-delay); vài thẻ hiện rõ nhất dùng LivingArt (hcard-living) thay ảnh tĩnh. */
+.hcard-bleed .hcard-face { aspect-ratio: 2 / 3; }
+.hcard-bleed .hcard-win {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 5cqw;
+}
+.hcard-bleed .hcard-img { object-position: 50% 8%; transform-origin: 50% 100%; }
+.hcard-bleed .hcard-living { position: absolute; inset: 0; }
+.hcard-bleed .hcard-shade {
+  height: 44%;
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0), rgba(14, 20, 19, 0.55) 45%, rgba(14, 20, 19, 0.9));
+}
+/* Mép bậc: viền màu bậc mảnh, ngoài là nét mực, trong là bóng mực mờ để mép tách khỏi tranh. */
+.hcard-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 5cqw;
+  border: max(2px, 1.8cqw) solid color-mix(in srgb, var(--rc) 82%, var(--color-ink));
+  box-shadow: 0 0 0 1.5px var(--color-outline), inset 0 0 0 1px rgba(11, 17, 16, 0.65), inset 0 0 4cqw rgba(11, 17, 16, 0.45);
+  pointer-events: none;
+}
+/* UR bảy sắc: vòng màu chạy quanh mép thay màu đơn, nét mực ngoài và bóng trong giữ ở .hcard-edge. */
+.hcard-ur .hcard-edge { border-color: transparent; }
+.hcard-ur .hcard-edge::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * max(2px, 1.8cqw));
+  border-radius: inherit;
+  padding: max(2px, 1.8cqw);
+  background: var(--grad-ur-conic);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.92;
+}
+.hcard-stone {
+  position: absolute;
+  left: -2cqw;
+  top: -2cqw;
+  width: 36cqw;
+  aspect-ratio: 120 / 86;
+  pointer-events: none;
+}
+.hcard-stone > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hcard-stone-t {
+  position: absolute;
+  left: 10%;
+  top: 12%;
+  width: 72%;
+  height: 72%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-brush);
+  font-size: 13cqw;
+  line-height: 1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.16em var(--color-outline);
+  paint-order: stroke fill;
+}
+.hcard-ssr .hcard-stone-t { font-size: 11.5cqw; }
+.hcard-ur .hcard-stone-t { font-size: 12.5cqw; }
+.hcard-bleed .hcard-fac {
+  right: auto;
+  left: 4cqw;
+  top: 25cqw;
+  width: 14cqw;
+  height: 14cqw;
+}
+/* Dấu son "Ra trận": ảnh dấu triện trống, chữ cọ ngà đè lên, nghiêng như dấu đóng tay. */
+.hcard-seal {
+  position: absolute;
+  right: 3cqw;
+  top: 3cqw;
+  width: 24cqw;
+  aspect-ratio: 96 / 94;
+  display: grid;
+  place-items: center;
+  transform: rotate(5deg);
+  pointer-events: none;
+}
+.hcard-seal > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hcard-seal > span {
+  position: relative;
+  font-family: var(--font-brush);
+  font-size: 7.6cqw;
+  line-height: 0.95;
+  text-align: center;
+  color: #f3e6cf;
+  -webkit-text-stroke: 0.12em rgba(60, 14, 8, 0.85);
+  paint-order: stroke fill;
+}
+/* Huy hiệu hạng lực chiến 1, 2, 3 (art rank_<n>.webp bản 2): hạng 1 rồng cuộn đĩa kim nhũ trầm và song kiếm, hạng 2
+   hổ và hai kích trên đĩa bạc, hạng 3 phượng và đao trên đĩa đồng. Số chữ cọ ở tâm đĩa (--cx, --cy theo cut.py). Đứng trong
+   cột thông tin góc dưới phải, trên sao và tên, không đè mặt. Chuyển động (chỉ khi mặt thẻ có is-vis, tức thẻ đang trong
+   khung nhìn và không giảm chuyển động):
+   - hcard-rank-stamp: lúc thẻ vào khung nhìn, huy hiệu đập xuống như đóng dấu (to, nghiêng, rồi nảy về), một lần.
+   - hcard-rank-sway: treo lắc nhẹ quanh mép trên, 3,6 giây, lệch pha theo thẻ.
+   - hcard-rank-sheen: vệt ngà mờ lướt qua, mặt nạ bằng chính ảnh huy hiệu nên chỉ chạy trên hình, mỗi 4,8 giây một lần.
+   - Hạng 1 thêm nhịp nảy số và huy hiệu đúng lúc vệt lướt qua.
+   Chỉ đổi transform và opacity. */
+.hcard-rank {
+  position: relative;
+  width: 22cqw;
+  aspect-ratio: 128 / 179;
+  margin-right: -2cqw;
+  margin-bottom: -2cqw;
+  --cx: 49%;
+  --cy: 47%;
+}
+.hcard-rank-1 { width: 34cqw; aspect-ratio: 128 / 176; --cx: 51.4%; --cy: 45.3%; }
+.hcard-rank-2 { width: 29cqw; --cx: 48%; --cy: 50.5%; }
+.hcard-rank-3 { width: 30cqw; aspect-ratio: 128 / 162; --cx: 47.6%; --cy: 49.6%; }
+.hcard-rank-in {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 8%;
+  /* Viền mực kép và bóng đổ để huy hiệu màu trầm tách khỏi tranh rối phía sau. */
+  filter: drop-shadow(0 0 0.7px var(--color-outline)) drop-shadow(0 0 0.7px var(--color-outline)) drop-shadow(0 2px 3px rgba(11, 17, 16, 0.75));
+}
+.hcard-rank-in > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hcard-rank-sheen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: var(--rimg) center / 100% 100% no-repeat;
+  mask: var(--rimg) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.hcard-rank-sheen::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, rgba(255, 244, 214, 0), rgba(255, 244, 214, 0.5) 50%, rgba(255, 244, 214, 0));
+  transform: translateX(-160%) skewX(-20deg);
+}
+.hcard-rank-n {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  transform: translate(-50%, -52%);
+  font-family: var(--font-brush);
+  font-size: 14cqw;
+  line-height: 1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.17em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--color-outline);
+}
+.hcard-rank-1 .hcard-rank-n { font-size: 17cqw; }
+
+.hcard-face.is-vis .hcard-rank { animation: hcard-rank-stamp 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.hcard-face.is-vis .hcard-rank-in { animation: hcard-rank-sway 3.6s ease-in-out var(--breath-delay, 0s) infinite; }
+.hcard-face.is-vis .hcard-rank-sheen::before { animation: hcard-rank-sheen 4.8s ease-in-out var(--breath-delay, 0s) infinite; }
+/* Nảy đặt trên ảnh và lớp vệt (cùng nhịp) vì khung ngoài đã có hoạt cảnh đóng dấu, lớp trong có lắc. */
+.hcard-face.is-vis .hcard-rank-1 .hcard-rank-in > img, .hcard-face.is-vis .hcard-rank-1 .hcard-rank-sheen { animation: hcard-rank-beat 4.8s ease-out var(--breath-delay, 0s) infinite; }
+.hcard-face.is-vis .hcard-rank-1 .hcard-rank-n { animation: hcard-rank-n-beat 4.8s ease-out var(--breath-delay, 0s) infinite; }
+@keyframes hcard-rank-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes hcard-rank-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+/* Vệt chạy trong 0 đến 20% chu kỳ, còn lại nằm ngoài hình. */
+@keyframes hcard-rank-sheen {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  20%, 100% { transform: translateX(320%) skewX(-20deg); }
+}
+/* Hạng 1: nảy nhẹ đúng lúc vệt đi qua giữa hình (khoảng 10% chu kỳ). */
+@keyframes hcard-rank-beat {
+  0%, 6% { transform: scale(1); }
+  11% { transform: scale(1.09); }
+  18%, 100% { transform: scale(1); }
+}
+@keyframes hcard-rank-n-beat {
+  0%, 7% { transform: translate(-50%, -52%) scale(1); }
+  12% { transform: translate(-50%, -52%) scale(1.22); }
+  20%, 100% { transform: translate(-50%, -52%) scale(1); }
+}
+html[data-reduce-motion] .hcard-rank, html[data-reduce-motion] .hcard-rank-in,
+html[data-reduce-motion] .hcard-rank-n, html[data-reduce-motion] .hcard-rank-sheen, html[data-reduce-motion] .hcard-rank-sheen::before,
+html[data-reduce-motion] .hcard-rank-in > img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hcard-rank, .hcard-rank-in, .hcard-rank-in > img, .hcard-rank-n, .hcard-rank-sheen, .hcard-rank-sheen::before { animation: none !important; }
+}
+
+/* Số cấp: chữ cọ kim nhũ viền mực, con số chính của thẻ. */
+.hcard-lv {
+  position: absolute;
+  left: 4cqw;
+  bottom: 2.5cqw;
+  font-family: var(--font-brush);
+  font-size: 25cqw;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--color-gold);
+  -webkit-text-stroke: 0.13em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--color-outline);
+  pointer-events: none;
+}
+.hcard-lv.is-3 { font-size: 23cqw; letter-spacing: -0.04em; }
+.hcard-nm {
+  position: absolute;
+  right: 4cqw;
+  bottom: 4cqw;
+  width: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.5cqw;
+  pointer-events: none;
+}
+.hcard-bleed .hcard-stars { position: static; transform: none; }
+.hcard-nm-t {
+  max-width: 100%;
+  font-size: var(--name-fs, 10cqw);
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: right;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.2em var(--color-outline);
+  paint-order: stroke fill;
+}
+.hcard-nm-t > .fit-text { max-width: 100%; text-align: right; }
+.hcard-bleed .hcard-badge { right: 4cqw; bottom: auto; top: 30cqw; }
+.hcard-bleed .hcard-tag { left: 0; width: 100%; top: 54%; }
+.hcard-bleed .hcard-power .pw-sm { font-size: 11.5px; }
+.hcard-bleed.hcard-large .hcard-power .pw-sm { font-size: 14px; }
+.hcard-bleed.is-locked .hcard-edge { border-color: color-mix(in srgb, var(--rc) 40%, var(--color-ink)); }
+.hcard-bleed.is-locked .hcard-nm-t { color: var(--color-muted); }
+.hcard-bleed.is-selected .hcard-face { outline: 3px solid var(--color-gold); outline-offset: 1px; border-radius: 5cqw; }
+
+/* Thở: chỉ thẻ đang trong khung nhìn (is-vis), dừng khi ra ngoài. Biên độ nhỏ, neo đáy như người hít vào. */
+.hcard-bleed .hcard-face.is-vis .hcard-img { animation: hcard-breathe 3.2s ease-in-out var(--breath-delay, 0s) infinite; }
+.hcard-bleed.is-still .hcard-face .hcard-img { animation: none; }
+@keyframes hcard-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.022) translateY(-0.4%); }
+}
+html[data-reduce-motion] .hcard-bleed .hcard-img { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hcard-bleed .hcard-img { animation: none !important; }
+}
+
+/* Heroes: bleed bản mảnh (HeroCard slim, lưới màn Tướng)
+   Viền bậc 1,5px (UR giữ bảy sắc nhưng mảnh). Chân thẻ: hàng số cấp thư pháp vàng 20px (trái) và huy hiệu hạng, sao (phải),
+   dưới là dải mực mảnh mang tên thư pháp 13px ngà viền mực 2px. Nhãn chéo son "Trận" góc trên phải cho tướng trong đội chính.
+   Lực chiến dưới thẻ 12px không viền. */
+.hcard-slim .hcard-edge { border-width: 1.5px; box-shadow: 0 0 0 1px var(--color-outline), inset 0 0 3cqw rgba(11, 17, 16, 0.4); }
+.hcard-slim.hcard-ur .hcard-edge::after { inset: -1.5px; padding: 1.5px; }
+.hcard-slim .hcard-shade { height: 38%; }
+.hcard-sfoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.hcard-sfoot-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 3cqw 0 4cqw;
+  margin-bottom: -1px;
+}
+.hcard-slim .hcard-lv {
+  position: static;
+  font-size: 20px;
+  line-height: 0.95;
+  letter-spacing: 0;
+  -webkit-text-stroke: 3px var(--color-outline);
+  text-shadow: 0 1.5px 0 var(--color-outline);
+}
+.hcard-slim .hcard-nm {
+  position: static;
+  width: auto;
+  margin-left: auto;
+  gap: 1cqw;
+  padding-bottom: 1.5cqw;
+}
+.hcard-slim .hcard-rank { margin-right: -1cqw; margin-bottom: 0; }
+.hcard-strip {
+  display: block;
+  padding: 2px 4px 3px;
+  border-radius: 0 0 5cqw 5cqw;
+  background: linear-gradient(180deg, rgba(11, 17, 16, 0.55), rgba(11, 17, 16, 0.88) 40%);
+  border-top: 1px solid color-mix(in srgb, var(--rc) 45%, transparent);
+  text-align: center;
+}
+.hcard-strip-t {
+  font-family: var(--font-brush);
+  font-size: 13px;
+  line-height: 1.08;
+  text-align: center;
+  color: var(--color-cream);
+  -webkit-text-stroke: 2px var(--color-outline);
+  paint-order: stroke fill;
+}
+.hcard-strip-t.is-wrap { text-wrap: balance; }
+.hcard-slim.is-locked .hcard-strip-t { color: var(--color-muted); }
+/* Nhãn chéo "Trận": dải son vắt góc trên phải, khung vuông cắt phần thừa theo bo góc thẻ. */
+.hcard-corner {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 36cqw;
+  height: 36cqw;
+  overflow: hidden;
+  border-top-right-radius: 5cqw;
+  pointer-events: none;
+}
+.hcard-corner > span {
+  position: absolute;
+  right: -13cqw;
+  top: 6cqw;
+  width: 56cqw;
+  padding: 0.5cqw 0;
+  transform: rotate(45deg);
+  background: linear-gradient(180deg, #c2432e, #9c2c1d);
+  border-top: 1px solid var(--color-outline);
+  border-bottom: 1px solid var(--color-outline);
+  box-shadow: 0 1px 2px rgba(11, 17, 16, 0.6);
+  font-family: var(--font-brush);
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-cream);
+}
+.hcard-slim .hcard-power .pw-sm { font-size: 12px; }
+.hcard-slim .hcard-power .pw-num, .hcard-slim .hcard-power .pw-digits { font-family: var(--font-sans, inherit); font-weight: 700; -webkit-text-stroke: 0; text-shadow: none; transform: none; letter-spacing: 0; }
+
+/* Nhãn "Mới", nhãn Trận thở
+   hcard-new: dải son nhỏ bám mép phải thẻ (dưới huy hiệu phe, dưới nhãn chéo Trận), chữ thư pháp ngà. Khi hiện có vệt sáng ngà
+   lướt qua ba lần (0,9 giây mỗi lần) rồi đứng yên; nhãn còn tới khi bấm thẻ (HeroCard ghi mark_seen hero_new_<id>).
+   Nhãn Trận và dấu Ra trận có fx-breathe fx-breathe-lo của motion-kit, quầng son. Chỉ transform, opacity. */
+.hcard-new {
+  position: absolute;
+  right: -1px;
+  top: 40cqw;
+  z-index: 2;
+  overflow: hidden;
+  padding: 0.6cqw 3cqw 0.8cqw 3.6cqw;
+  border: 1px solid var(--color-outline);
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(180deg, #c2432e, #9c2c1d);
+  box-shadow: 0 1px 2px rgba(11, 17, 16, 0.6);
+  font-family: var(--font-brush);
+  font-size: max(10px, 9.5cqw);
+  line-height: 1.1;
+  color: var(--color-cream);
+  pointer-events: none;
+}
+.hcard:not(.hcard-bleed) .hcard-new { top: calc(var(--wt) + 22cqw); right: calc(100% - var(--wl) - var(--ww)); }
+.hcard-new > span { position: relative; }
+.hcard-new::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(90deg, rgba(255, 241, 201, 0), rgba(255, 241, 201, 0.75) 50%, rgba(255, 241, 201, 0));
+  transform: translateX(-120%) skewX(-18deg);
+  animation: hcard-new-shine 0.9s ease-in-out 0.4s 3 both;
+}
+@keyframes hcard-new-shine {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.hcard-corner > .fx-breathe, .hcard-seal > .fx-breathe { --breathe-c: rgba(232, 112, 84, 0.7); --breathe-r: 2px; }
+html.motion-off .hcard-new::after, html[data-reduce-motion] .hcard-new::after { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hcard-new::after { animation: none; opacity: 0; } }
+
+/* Sao lấp lánh: sao cỡ theo bề rộng thẻ (StarRow size em). Thẻ khung: 10 sao vừa ô ảnh (khoảng 8 px ở
+   thẻ 110 px); thẻ bleed slim: hàng sao cả bề ngang trong dải tên (khoảng 10 px ở thẻ 117 px, 9,5 px ở 106 px); bleed thường:
+   sao nhỏ trong cột tên. */
+.hcard:not(.hcard-bleed) .hcard-stars { font-size: min(13px, 7.4cqw); }
+.hcard.hcard-ur:not(.hcard-bleed) .hcard-stars { font-size: min(13px, 6.2cqw); }
+.hcard-bleed .hcard-stars { font-size: min(11px, 6.6cqw); }
+.hcard-sline { display: flex; justify-content: center; margin: 1px 0 2px; }
+.hcard-slim .hcard-sline .hcard-stars { font-size: min(11px, 8.4cqw); }

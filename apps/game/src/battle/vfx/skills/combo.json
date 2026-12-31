@@ -1,0 +1,900 @@
+{
+ "$comment": "Hợp Kích: timeline phần extra của từng cặp, khóa combo_<id cặp> (trường vfx trong packages/data/src/combos.json). Chạy như nội tại tự phát (mốc từ 0, lúc sim phát impact skill là id cặp). Ghép từ hiệu ứng thư viện có sẵn, màu trầm Sơn Thủy. Task ui-battle-combo giữ.",
+ "heroes": {},
+ "skills": {
+  "combo_hk_xich_bich": {
+   "hit": "fire",
+   "power": 1.3,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "gust",
+     "at": "casterCenter",
+     "count": 4,
+     "length": 260,
+     "width": 10,
+     "dur": 0.6,
+     "velocity": 900,
+     "amplitude": 18,
+     "spread": 60,
+     "interval": 0.05,
+     "color": "#d8e4e0"
+    },
+    {
+     "t": 0.05,
+     "fx": "flash",
+     "color": "#c8553d",
+     "alpha": 0.18,
+     "dur": 0.18
+    },
+    {
+     "t": 0.1,
+     "fx": "ring",
+     "at": "targetsFeet",
+     "color": "#c8553d",
+     "from": 0.3,
+     "to": 3.2,
+     "dur": 0.6
+    },
+    {
+     "t": 0.12,
+     "fx": "burst",
+     "at": "target",
+     "frame": "fire",
+     "count": 12,
+     "color": "#e07a4a",
+     "speed": [
+      120,
+      320
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 180,
+     "gravity": -260,
+     "size": 0.9,
+     "size2": 0.4,
+     "priority": 1,
+     "color2": "#8a2a1a"
+    },
+    {
+     "t": 0.15,
+     "fx": "hit",
+     "at": "target",
+     "type": "fire",
+     "power": 1.3
+    },
+    {
+     "t": 0.1,
+     "fx": "text",
+     "at": "targets",
+     "dy": -120,
+     "text": "Đông Phong",
+     "color": "#e8c9a0",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.15,
+     "fx": "shake",
+     "amount": 0.35
+    }
+   ]
+  },
+  "combo_hk_tieu_dao": {
+   "hit": "blunt",
+   "power": 1.4,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "crack",
+     "at": "targetsFeet",
+     "color": "#5b6b8c",
+     "size": 1.4,
+     "dur": 1.2
+    },
+    {
+     "t": 0,
+     "fx": "shockwave",
+     "at": "targets",
+     "dur": 0.6,
+     "amplitude": 22,
+     "wavelength": 140
+    },
+    {
+     "t": 0,
+     "fx": "ring",
+     "at": "targetsFeet",
+     "color": "#8a96b0",
+     "from": 0.3,
+     "to": 3,
+     "dur": 0.5
+    },
+    {
+     "t": 0.02,
+     "fx": "burst",
+     "at": "targetFeet",
+     "frame": "dust",
+     "count": 10,
+     "color": "#b8bcc4",
+     "speed": [
+      120,
+      300
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 160,
+     "gravity": 300,
+     "size": 0.9,
+     "size2": 1.6,
+     "priority": 0,
+     "layer": "normal"
+    },
+    {
+     "t": 0.05,
+     "fx": "hit",
+     "at": "target",
+     "type": "blunt",
+     "power": 1.5
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "targets",
+     "dy": -120,
+     "text": "Lui Binh",
+     "color": "#d4d8e0",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.05,
+     "fx": "shake",
+     "amount": 0.45
+    },
+    {
+     "t": 0.05,
+     "fx": "hitstop",
+     "ms": 70
+    }
+   ]
+  },
+  "combo_hk_do_doc": {
+   "hit": "fire",
+   "power": 1.3,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "projectile",
+     "at": "caster",
+     "projectile": {
+      "kind": "fireball",
+      "color": "#d0703a",
+      "color2": "#7a2a16",
+      "count": 3,
+      "spread": 18
+     }
+    },
+    {
+     "t": 0.25,
+     "fx": "ring",
+     "at": "targetsFeet",
+     "color": "#d0703a",
+     "from": 0.3,
+     "to": 2.8,
+     "dur": 0.5
+    },
+    {
+     "t": 0.28,
+     "fx": "burst",
+     "at": "target",
+     "frame": "fire",
+     "count": 12,
+     "color": "#e08a4a",
+     "speed": [
+      140,
+      360
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 180,
+     "gravity": -240,
+     "size": 0.9,
+     "size2": 0.4,
+     "priority": 1,
+     "color2": "#7a2a16"
+    },
+    {
+     "t": 0.3,
+     "fx": "hit",
+     "at": "target",
+     "type": "fire",
+     "power": 1.4
+    },
+    {
+     "t": 0.3,
+     "fx": "text",
+     "at": "targets",
+     "dy": -120,
+     "text": "Hỏa Công",
+     "color": "#ecd2b0",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.3,
+     "fx": "shake",
+     "amount": 0.3
+    }
+   ]
+  },
+  "combo_hk_chan_gia": {
+   "hit": "magic",
+   "power": 1.3,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "afterimage",
+     "at": "caster",
+     "count": 4,
+     "interval": 0.05,
+     "alpha": 0.5,
+     "color": "#b08a3e"
+    },
+    {
+     "t": 0.05,
+     "fx": "burst",
+     "at": "target",
+     "frame": "star",
+     "count": 12,
+     "color": "#d8c08a",
+     "speed": [
+      120,
+      300
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 360,
+     "gravity": 0,
+     "size": 0.6,
+     "size2": 0.3,
+     "priority": 1,
+     "color2": "#7a5a2a"
+    },
+    {
+     "t": 0.08,
+     "fx": "sprite",
+     "at": "target",
+     "frame": "ringSoft",
+     "color": "#b08a3e",
+     "dur": 0.6,
+     "from": 0.4,
+     "to": 1.6,
+     "alpha": 0.8
+    },
+    {
+     "t": 0.1,
+     "fx": "hit",
+     "at": "target",
+     "type": "magic",
+     "power": 1.3
+    },
+    {
+     "t": 0.08,
+     "fx": "text",
+     "at": "target",
+     "dy": -120,
+     "text": "Ai Thật",
+     "color": "#e6d6b0",
+     "size": 48,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_thien_binh": {
+   "hit": "shock",
+   "power": 1.4,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "lightning",
+     "at": "target",
+     "color": "#d8b0a0",
+     "width": 6,
+     "count": 2,
+     "dur": 0.35
+    },
+    {
+     "t": 0.02,
+     "fx": "flash",
+     "color": "#e8dcd0",
+     "alpha": 0.2,
+     "dur": 0.12
+    },
+    {
+     "t": 0.04,
+     "fx": "hit",
+     "at": "target",
+     "type": "shock",
+     "power": 1.4
+    },
+    {
+     "t": 0.04,
+     "fx": "burst",
+     "at": "targetFeet",
+     "frame": "spark",
+     "count": 12,
+     "color": "#e8c0b0",
+     "speed": [
+      200,
+      480
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 140,
+     "gravity": 600,
+     "size": 0.5,
+     "size2": 0.2,
+     "priority": 1,
+     "color2": "#c04848"
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "target",
+     "dy": -120,
+     "text": "Bắt Khỉ",
+     "color": "#ecd0c4",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.05,
+     "fx": "shake",
+     "amount": 0.35
+    }
+   ]
+  },
+  "combo_hk_phong_than": {
+   "hit": "holy",
+   "power": 1.3,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "pillar",
+     "at": "target",
+     "color": "#b098c0",
+     "width": 80,
+     "height": 340,
+     "dur": 0.8,
+     "alpha": 0.75
+    },
+    {
+     "t": 0.05,
+     "fx": "burst",
+     "at": "target",
+     "frame": "talisman",
+     "count": 6,
+     "color": "#e8dcc0",
+     "speed": [
+      100,
+      240
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 120,
+     "gravity": -40,
+     "size": 0.7,
+     "size2": 0.7,
+     "priority": 0,
+     "color2": "#8a5a9e",
+     "layer": "normal"
+    },
+    {
+     "t": 0.08,
+     "fx": "hit",
+     "at": "target",
+     "type": "holy",
+     "power": 1.3
+    },
+    {
+     "t": 0.08,
+     "fx": "text",
+     "at": "target",
+     "dy": -120,
+     "text": "Phong Ấn",
+     "color": "#e2d4ec",
+     "size": 48,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_chu_to": {
+   "hit": "magic",
+   "power": 1.0,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "dome",
+     "at": "allies",
+     "color": "#7aa088",
+     "radius": 70,
+     "dur": 1.1,
+     "alpha": 0.6
+    },
+    {
+     "t": 0,
+     "fx": "ring",
+     "at": "caster",
+     "color": "#4f7a5a",
+     "from": 0.3,
+     "to": 2.4,
+     "dur": 0.5
+    },
+    {
+     "t": 0.05,
+     "fx": "burst",
+     "at": "allies",
+     "frame": "glow",
+     "count": 6,
+     "color": "#a8c8b0",
+     "speed": [
+      40,
+      120
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 120,
+     "gravity": -120,
+     "size": 0.6,
+     "size2": 0.2,
+     "priority": 0
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "casterCenter",
+     "dy": -150,
+     "text": "Cả Phủ Ra Trận",
+     "color": "#dce8dc",
+     "size": 40,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_da_tru_lam": {
+   "hit": "blunt",
+   "power": 1.6,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "crack",
+     "at": "targetsFeet",
+     "color": "#6e7d3a",
+     "size": 1.3,
+     "dur": 1.2
+    },
+    {
+     "t": 0,
+     "fx": "burst",
+     "at": "targetFeet",
+     "frame": "rock",
+     "count": 10,
+     "color": "#8a8270",
+     "speed": [
+      240,
+      520
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 120,
+     "gravity": 1200,
+     "size": 0.7,
+     "size2": 0.6,
+     "priority": 1,
+     "color2": "#5a5444",
+     "layer": "normal"
+    },
+    {
+     "t": 0,
+     "fx": "burst",
+     "at": "targetFeet",
+     "frame": "leaf",
+     "count": 8,
+     "color": "#8a9a5a",
+     "speed": [
+      100,
+      280
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 180,
+     "gravity": 120,
+     "size": 0.7,
+     "size2": 0.7,
+     "priority": 0,
+     "layer": "normal"
+    },
+    {
+     "t": 0.02,
+     "fx": "hit",
+     "at": "target",
+     "type": "blunt",
+     "power": 1.6
+    },
+    {
+     "t": 0.02,
+     "fx": "text",
+     "at": "targets",
+     "dy": -120,
+     "text": "RẦM",
+     "color": "#e0dcc0",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.02,
+     "fx": "shake",
+     "amount": 0.5
+    },
+    {
+     "t": 0.02,
+     "fx": "hitstop",
+     "ms": 80
+    }
+   ]
+  },
+  "combo_hk_than_hanh": {
+   "hit": "wind",
+   "power": 1.0,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "gust",
+     "at": "allies",
+     "swirl": true,
+     "radius": 50,
+     "count": 2,
+     "dur": 0.6,
+     "width": 6,
+     "color": "#a8cccc"
+    },
+    {
+     "t": 0,
+     "fx": "aura",
+     "at": "allies",
+     "color": "#5a8a8a",
+     "radius": 60,
+     "dur": 0.9,
+     "alpha": 0.5
+    },
+    {
+     "t": 0,
+     "fx": "projectile",
+     "at": "caster",
+     "projectile": {
+      "kind": "talisman",
+      "color": "#e8e0c8",
+      "color2": "#5a8a8a"
+     }
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "casterCenter",
+     "dy": -150,
+     "text": "Thư Tới",
+     "color": "#dcecec",
+     "size": 42,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_kiem_go": {
+   "hit": "cut",
+   "power": 1.5,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "slashwave",
+     "at": "casterCenter",
+     "color": "#c8d0d8",
+     "width": 16,
+     "length": 200,
+     "velocity": 1400
+    },
+    {
+     "t": 0.15,
+     "fx": "sprite",
+     "at": "target",
+     "frame": "slash",
+     "color": "#e0e6ec",
+     "dur": 0.3,
+     "from": 0.6,
+     "to": 1.6,
+     "rot": -30
+    },
+    {
+     "t": 0.15,
+     "fx": "hit",
+     "at": "target",
+     "type": "cut",
+     "power": 1.6
+    },
+    {
+     "t": 0.15,
+     "fx": "text",
+     "at": "target",
+     "dy": -120,
+     "text": "Kiếm Nói Hộ",
+     "color": "#e4e8ec",
+     "size": 40,
+     "dur": 0.8
+    },
+    {
+     "t": 0.15,
+     "fx": "shake",
+     "amount": 0.3
+    },
+    {
+     "t": 0.15,
+     "fx": "hitstop",
+     "ms": 60
+    }
+   ]
+  },
+  "combo_hk_thuoc_gia": {
+   "hit": "poison",
+   "power": 1.2,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "projectile",
+     "at": "caster",
+     "projectile": {
+      "kind": "bottle",
+      "color": "#9a6a8a",
+      "color2": "#5a3a50"
+     }
+    },
+    {
+     "t": 0.3,
+     "fx": "burst",
+     "at": "target",
+     "frame": "bubble",
+     "count": 10,
+     "color": "#a8b880",
+     "speed": [
+      60,
+      200
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 140,
+     "gravity": -160,
+     "size": 0.5,
+     "size2": 0.7,
+     "priority": 0,
+     "color2": "#6a7a4a"
+    },
+    {
+     "t": 0.3,
+     "fx": "hit",
+     "at": "target",
+     "type": "poison",
+     "power": 1.2
+    },
+    {
+     "t": 0.3,
+     "fx": "text",
+     "at": "target",
+     "dy": -120,
+     "text": "Chốt Đơn",
+     "color": "#e4d4e0",
+     "size": 48,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_chinh_phai": {
+   "hit": "holy",
+   "power": 1.0,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "aura",
+     "at": "allies",
+     "color": "#c8b890",
+     "radius": 60,
+     "dur": 1.0,
+     "alpha": 0.55
+    },
+    {
+     "t": 0,
+     "fx": "ring",
+     "at": "caster",
+     "color": "#8a7a5a",
+     "from": 0.3,
+     "to": 2.8,
+     "dur": 0.6
+    },
+    {
+     "t": 0.05,
+     "fx": "burst",
+     "at": "allies",
+     "frame": "petal",
+     "count": 6,
+     "color": "#e8dcc0",
+     "speed": [
+      60,
+      160
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 160,
+     "gravity": 60,
+     "size": 0.6,
+     "size2": 0.6,
+     "priority": 0,
+     "color2": "#b8a070",
+     "layer": "normal"
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "casterCenter",
+     "dy": -150,
+     "text": "Giữ Đạo",
+     "color": "#ece4d0",
+     "size": 42,
+     "dur": 0.8
+    }
+   ]
+  },
+  "combo_hk_nuoc_dang": {
+   "hit": "water",
+   "power": 1.3,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "rain",
+     "at": "targets",
+     "frame": "tear",
+     "count": 18,
+     "radius": 180,
+     "dur": 0.6,
+     "color": "#8ab0c8"
+    },
+    {
+     "t": 0.1,
+     "fx": "ring",
+     "at": "targetsFeet",
+     "color": "#3e6e8e",
+     "from": 0.3,
+     "to": 3.4,
+     "dur": 0.6
+    },
+    {
+     "t": 0.15,
+     "fx": "crack",
+     "at": "targetsFeet",
+     "color": "#6a6450",
+     "size": 1.1,
+     "dur": 1.0
+    },
+    {
+     "t": 0.2,
+     "fx": "hit",
+     "at": "target",
+     "type": "water",
+     "power": 1.3
+    },
+    {
+     "t": 0.15,
+     "fx": "text",
+     "at": "targets",
+     "dy": -120,
+     "text": "Nước Dâng",
+     "color": "#d4e4ec",
+     "size": 48,
+     "dur": 0.8
+    },
+    {
+     "t": 0.2,
+     "fx": "shake",
+     "amount": 0.3
+    }
+   ]
+  },
+  "combo_hk_tram_trung": {
+   "hit": "holy",
+   "power": 1.0,
+   "timeline": [
+    {
+     "t": 0,
+     "fx": "dome",
+     "at": "allies",
+     "color": "#c0a070",
+     "radius": 72,
+     "dur": 1.2,
+     "alpha": 0.6
+    },
+    {
+     "t": 0,
+     "fx": "burst",
+     "at": "casterCenter",
+     "frame": "feather",
+     "count": 10,
+     "color": "#ece0c8",
+     "speed": [
+      80,
+      240
+     ],
+     "life": [
+      0.4,
+      0.8
+     ],
+     "angle": -90,
+     "spread": 200,
+     "gravity": 80,
+     "size": 0.7,
+     "size2": 0.7,
+     "priority": 0,
+     "layer": "normal"
+    },
+    {
+     "t": 0.05,
+     "fx": "pillar",
+     "at": "caster",
+     "color": "#c0a070",
+     "width": 70,
+     "height": 260,
+     "dur": 0.6,
+     "alpha": 0.6
+    },
+    {
+     "t": 0.05,
+     "fx": "text",
+     "at": "casterCenter",
+     "dy": -160,
+     "text": "Cả Nhà Ra Quân",
+     "color": "#ece0c8",
+     "size": 40,
+     "dur": 0.8
+    }
+   ]
+  }
+ }
+}

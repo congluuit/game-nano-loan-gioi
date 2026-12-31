@@ -1,0 +1,63 @@
+{
+  "$comment": "Tiến trình tướng. Mảng theo sao có chỉ số 0 bỏ trống để starMult[sao] đọc thẳng. Đổi số ở đây là đổi cân bằng, test balance phải cập nhật kèm. UR: rarityMult UR chốt 1 bằng SSR vì riêng Chiêu Thiên Mệnh từ 1 sao đã thắng soi gương khoảng 58 tới 62% (1,08 ra 68 tới 70%, vượt mốc 55 tới 62%), đo ở packages/core/test/ur-balance.test.ts; transcendSkill.urCut là giây hồi Thiên Mệnh giảm mỗi bậc Siêu Việt của UR.",
+  "starStart": { "R": 1, "SR": 2, "SSR": 3, "UR": 3 },
+  "starMax": { "R": 5, "SR": 7, "SSR": 10, "UR": 10 },
+  "levelCapByStar": [0, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220],
+  "starMult": [0, 1, 1.12, 1.26, 1.42, 1.6, 1.8, 2.02, 2.26, 2.52, 2.8],
+  "rarityMult": { "R": 0.82, "SR": 0.91, "SSR": 1, "UR": 1 },
+  "transcendMult": [1, 1.12, 1.24, 1.36, 1.48, 1.6],
+  "transcendSkill": { "unlock": 1, "cooldown": 12, "first": 6, "urCut": 0.5 },
+  "transcend": {
+    "$comment": "Siêu Việt: SSR đủ star sao lên bậc 1 tới max bằng Tinh Thể Siêu Việt và vàng; cost[i] là chi phí lên bậc i + 1. Nguồn Tinh Thể (chưa có bang): thưởng mùa Đấu trường từ Vàng (2, 5, 8, 12 theo hạng, arena.json) và cửa hàng danh_vong một viên mỗi tuần, người đánh đều tay cuối mùa ở Bạch Kim có 13 viên mỗi mùa 8 tuần; bậc 1 tốn 20 nên lên UR sau khoảng 1,5 mùa (Kim Cương 1,25, Vàng 2), cả 5 bậc 185 viên là đích dài hạn cho tới khi cửa hàng Bang thêm nguồn. Vàng là phần phụ so với giá lên cấp gần 200. transcendMult giữ 1,12 mỗi bậc cộng dồn: Siêu Việt 1 ngang một bước sao cuối (9 lên 10 sao +11%) cộng chiêu thứ 4, các bậc sau lợi tương đối giảm dần (+10,7% tới +8%) nên SSR thường vẫn đứng được cạnh UR.",
+    "star": 10,
+    "max": 5,
+    "cost": [
+      [{ "item": "tinh_sieuviet", "qty": 20 }, { "item": "vang", "qty": 500000 }],
+      [{ "item": "tinh_sieuviet", "qty": 25 }, { "item": "vang", "qty": 800000 }],
+      [{ "item": "tinh_sieuviet", "qty": 35 }, { "item": "vang", "qty": 1200000 }],
+      [{ "item": "tinh_sieuviet", "qty": 45 }, { "item": "vang", "qty": 1600000 }],
+      [{ "item": "tinh_sieuviet", "qty": 60 }, { "item": "vang", "qty": 2000000 }]
+    ]
+  },
+  "levelStatRate": 0.085,
+  "critPerStar": 0.005,
+  "dodgePerStar": 0.005,
+  "awakenStatRate": 0.1,
+  "level": { "goldBase": 80, "goldExp": 1.6, "expBase": 60, "expExp": 1.7 },
+  "breakthrough": {
+    "every": 20,
+    "stones": [5, 10, 20, 40, 60, 80, 100, 120, 140, 160],
+    "gold": [2000, 5000, 10000, 20000, 40000, 60000, 80000, 100000, 130000, 160000]
+  },
+  "starShards": {
+    "R": [10, 20, 30, 50],
+    "SR": [20, 40, 60, 80, 100],
+    "SSR": [30, 50, 80, 100, 120, 150, 200],
+    "UR": [40, 60, 100, 120, 150, 180, 240]
+  },
+  "universalShard": { "R": "manh_r", "SR": "manh_sr", "SSR": "manh_ssr" },
+  "universalMaxRate": 0.5,
+  "unlockShards": { "R": 10, "SR": 20, "SSR": 30, "UR": 50 },
+  "awaken": {
+    "star": 5,
+    "cost": [{ "item": "linh_thucthinh", "qty": 20 }, { "item": "vang", "qty": 200000 }]
+  },
+  "reset": { "gem": 50, "freePerWeek": 2 },
+  "codex": {
+    "pointsPerStar": { "R": 2, "SR": 3, "SSR": 5, "UR": 7 },
+    "awakenPoints": { "R": 5, "SR": 8, "SSR": 12, "UR": 16 },
+    "bonusPer100": 0.01,
+    "maxBonus": 0.3,
+    "milestones": [
+      { "points": 100, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+      { "points": 200, "reward": [{ "item": "kinhnghiem", "qty": 5000 }, { "item": "vang", "qty": 20000 }] },
+      { "points": 300, "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "da_dotpha", "qty": 30 }] },
+      { "points": 500, "reward": [{ "item": "manh_sr", "qty": 20 }] },
+      { "points": 800, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "manh_ssr", "qty": 10 }, { "item": "an_thienmenh", "qty": 10 }] },
+      { "points": 1200, "reward": [{ "item": "linh_thucthinh", "qty": 10 }] },
+      { "points": 1700, "reward": [{ "item": "kimcuong", "qty": 500 }, { "item": "manh_ssr", "qty": 20 }] },
+      { "points": 2300, "reward": [{ "item": "linh_thucthinh", "qty": 20 }, { "item": "da_dotpha", "qty": 100 }] },
+      { "points": 3000, "reward": [{ "item": "kimcuong", "qty": 1000 }, { "item": "manh_ssr", "qty": 30 }] }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$comment": "Chữ màn Chat (Thế Giới, Tuyển Bang, Hệ Thống, Riêng), ô soạn, đính kèm, thẻ người chơi, nút chia sẻ. Đọc qua t('chat.<khóa>'). Giọng: gọi người chơi là sếp, câu ngắn, không gạch dài, không emoji, không chữ ba chấm.",
+  "title": "Chat",
+  "tabs": { "world": "Thế Giới", "recruit": "Tuyển Bang", "system": "Hệ Thống", "dm": "Riêng" },
+  "status": {
+    "connecting": "Đang nối chat",
+    "online": "{n} người trong phòng {room}",
+    "online_dm": "Đang nối với {name}",
+    "offline": "Rớt mạng, đang nối lại",
+    "retry": "Thử ngay",
+    "closed": "Không vào được kênh này"
+  },
+  "mock": "Chat giả để thử giao diện. Nói gì cũng chỉ mình sếp nghe.",
+  "offline": {
+    "title": "Chat cần mạng",
+    "body": "Bản chơi không mạng chỉ có sếp với tướng nhà mình. Nối mạng để tán gẫu với người thật."
+  },
+  "locked": {
+    "title": "Chưa mở chat",
+    "body": "Qua ải {stage} mới lên được chat thế giới. Luật này chặn tài khoản rác, không phải chặn sếp."
+  },
+  "empty": {
+    "world": "Thế giới đang im lặng. Mở lời đi, không ai cắn đâu.",
+    "recruit": "Chưa bang nào đăng tin tuyển. Thị trường lao động đang trầm lắng.",
+    "system": "Chưa có tin hệ thống. Chưa ai ra UR, chưa ai lên top, mọi người đều bình thường.",
+    "dm": "Chưa có tin nào. Mở lời trước cho có khí thế."
+  },
+  "new_below": "{n} tin mới",
+  "you": "Bạn",
+  "sending": "Đang gửi",
+  "failed": "Không gửi được",
+  "masked": "Đã che từ cấm",
+  "system_tag": "Hệ Thống",
+  "composer": {
+    "hint_world": "Nói gì đó với cả thế giới",
+    "hint_recruit": "Viết lời mời vào bang",
+    "hint_dm": "Nhắn cho {name}",
+    "send": "Gửi",
+    "wait": "Chờ {s} giây",
+    "muted": "Sếp bị cấm chat tới {time}. Ngồi uống trà đã.",
+    "readonly": "Kênh Hệ Thống chỉ đọc. Ở đây máy nói, người nghe.",
+    "attach": "Kèm",
+    "sticker": "Sticker",
+    "remove": "Bỏ",
+    "no_conn": "Chưa nối được chat, đợi chút rồi gửi lại.",
+    "recruit_member": "Vào bang rồi mới đăng tin tuyển được. Giờ sếp cứ xem tin, ưng bang nào thì bấm Xin vào."
+  },
+  "attach_menu": {
+    "title": "Kèm vào tin",
+    "hero": "Thẻ tướng",
+    "hero_sub": "Chọn một tướng để khoe",
+    "team": "Đội hình",
+    "team_sub": "Đội chiến dịch đang xếp",
+    "clip": "Clip trận",
+    "clip_sub": "Quay clip ở Rạp chiếu sau trận rồi bấm Gửi vào Chat",
+    "no_team": "Đội chiến dịch đang trống, chưa có gì để khoe.",
+    "close": "Thôi"
+  },
+  "hero_pick": { "title": "Khoe tướng nào", "close": "Thôi" },
+  "default_text": {
+    "hero": "Khoe tướng nè.",
+    "team": "Đội của tôi đây, chê nhẹ thôi.",
+    "clip": "Xem trận này đi.",
+    "guild": "Bang đang tuyển người, vào là có việc ngay."
+  },
+  "card": {
+    "level": "Cấp {n}",
+    "star": "{n} sao",
+    "power": "Lực chiến",
+    "team": "Đội hình",
+    "clip": "Clip trận",
+    "clip_play": "Clip đang nằm ở máy người gửi. Rạp chiếu online chưa mở, xem caption đỡ nhé.",
+    "members": "{n} thành viên",
+    "min_stage": "Từ ải {n}",
+    "join": "Xin vào",
+    "joined": "Đã gửi đơn",
+    "in_guild": "Sếp đã có bang",
+    "need_stage": "Cần ải {n}",
+    "join_ok": "Đã vào bang {name}. Nhớ chào hỏi rồi mới xin mảnh.",
+    "join_applied": "Đã gửi đơn vào {name}. Chờ bang trưởng duyệt."
+  },
+  "recruit": {
+    "post": "Đăng tin tuyển",
+    "post_on": "Đang kèm thẻ bang",
+    "loading": "Đang lấy thẻ bang",
+    "no_guild": "Không lấy được thẻ bang."
+  },
+  "player": {
+    "code": "Mã",
+    "profile": "Xem hồ sơ",
+    "add": "Kết bạn",
+    "requested": "Đã gửi lời mời kết bạn.",
+    "dm": "Nhắn riêng",
+    "dm_need_friend": "Kết bạn trước rồi mới nhắn riêng được.",
+    "block": "Chặn",
+    "block_ask": "Chặn {name}? Tin của người này sẽ biến khỏi màn của sếp.",
+    "blocked": "Đã chặn {name}.",
+    "report": "Báo cáo tin",
+    "report_title": "Tin này có vấn đề gì",
+    "reasons": { "spam": "Spam, quảng cáo", "abuse": "Chửi bậy, xúc phạm", "scam": "Lừa đảo, mua bán tài khoản", "other": "Lý do khác" },
+    "reported": "Đã báo cáo. Ban quản trị sẽ đọc kỹ, đọc cả dấu chấm.",
+    "cancel": "Thôi",
+    "close": "Đóng"
+  },
+  "dm": {
+    "back": "Danh sách",
+    "loading": "Đang tải hội thoại",
+    "empty": "Chưa có hội thoại nào. Bấm tên một người bạn rồi chọn Nhắn riêng.",
+    "error": "Không tải được hội thoại",
+    "retry": "Thử lại",
+    "no_last": "Chưa có tin",
+    "friends_only": "Chỉ nhắn riêng được với bạn bè."
+  },
+  "share": {
+    "hero": "Khoe",
+    "team": "Khoe đội",
+    "clip": "Gửi vào Chat",
+    "locked": "Qua ải {stage} mới mở chat thế giới."
+  }
+}

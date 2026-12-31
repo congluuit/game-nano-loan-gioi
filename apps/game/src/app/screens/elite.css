@@ -1,0 +1,447 @@
+/* Tab Tinh Anh của màn Chiến dịch: thanh tab, hàng vé và sao, thanh rương sao, bảng luật, thẻ ải.
+   Tông Sơn Thủy: đá mực, Tinh Anh nhấn đỏ son (viền và dải son trên đá, không đổ nền đỏ nâu), rương và sao kim nhũ. */
+
+/* Hai tab ở đầu màn Chiến dịch */
+.el-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 3px solid var(--color-outline);
+  border-radius: 14px;
+  background: rgba(14, 20, 19, 0.8);
+  box-shadow: inset 0 0 0 2px rgba(201, 214, 207, 0.16);
+}
+.el-tab-btn {
+  position: relative;
+  height: 32px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.el-tab-btn.is-on {
+  border: 2px solid var(--color-outline);
+  background: linear-gradient(180deg, #f4f7f1 0%, var(--color-paper-2) 100%);
+  box-shadow: inset 0 2px 0 rgba(248, 251, 247, 0.6);
+  color: var(--color-inkbrown);
+}
+.el-tab-btn.is-elite.is-on {
+  background: linear-gradient(180deg, #e0735a 0%, var(--color-son) 50%, var(--color-son-deep) 100%);
+  box-shadow: inset 0 2px 0 rgba(244, 248, 241, 0.35);
+  color: #f4f8f1;
+  text-shadow: 0 1px 0 rgba(60, 20, 16, 0.7);
+}
+
+/* Câu đùa của chương nằm ở nửa trên sáng của nền sương: đặt trên dải mực mờ để chữ ngà đọc được trên mọi nền. */
+.el-quip {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 1px 10px 2px;
+  border-radius: 10px;
+  background: rgba(14, 20, 19, 0.58);
+  color: rgba(238, 243, 236, 0.9);
+}
+
+/* Thân tab */
+/* Không đặt position: Toast và Modal trong tab bám khung màn, không trôi theo cuộn. */
+.el-tab {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 12px 12px;
+}
+
+/* Vé và tổng sao */
+.el-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 14px;
+}
+.el-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Thanh rương sao: rương đặt đúng mốc trên thanh 0 đến tổng sao tối đa. */
+.el-track {
+  position: relative;
+  height: 76px;
+  margin: 2px 24px 0 8px;
+}
+.el-track-bar {
+  position: absolute;
+  inset: auto 0 22px 0;
+}
+.el-chest {
+  position: absolute;
+  bottom: 0;
+  width: 50px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.el-chest-img {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 0 rgba(14, 20, 19, 0.8));
+  transition: transform 0.15s;
+}
+.el-chest:active .el-chest-img { transform: scale(0.92); }
+.el-chest-at {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 13px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-panel);
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 15px;
+}
+.el-chest-glow {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-left: -30px;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-ngoc) 40%, transparent) 0%, color-mix(in srgb, var(--color-ngoc) 10%, transparent) 45%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.el-chest.is-ready .el-chest-img { animation: el-hop 1.1s ease-in-out infinite; }
+.el-chest.is-ready .el-chest-glow { animation: el-glow 1.1s ease-in-out infinite; }
+.el-chest.is-ready .el-chest-at { background: var(--color-gold); color: var(--color-inkbrown); }
+.el-chest.is-locked .el-chest-img { filter: drop-shadow(0 3px 0 rgba(14, 20, 19, 0.8)) brightness(0.7) saturate(0.7); }
+.el-chest.is-claimed .el-chest-img { opacity: 0.55; filter: drop-shadow(0 3px 0 rgba(14, 20, 19, 0.8)) saturate(0.5); }
+.el-chest.is-claimed .el-chest-at { color: var(--color-win); }
+
+@keyframes el-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  30% { transform: translateY(-6px) rotate(-4deg); }
+  45% { transform: translateY(-6px) rotate(4deg); }
+  60% { transform: translateY(0) rotate(0); }
+}
+@keyframes el-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Bảng luật biến đổi */
+.el-rules {
+  margin-top: 6px;
+  padding: 6px 10px 8px;
+  border-radius: 14px;
+  border: 2px solid var(--color-outline);
+  background: linear-gradient(180deg, rgba(200, 64, 44, 0.09) 0%, rgba(200, 64, 44, 0) 100%), var(--color-panel);
+  box-shadow: inset 0 0 0 2px rgba(200, 64, 44, 0.6);
+}
+.el-rules-h {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-son) 70%, var(--color-cream));
+}
+.el-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+}
+.el-rule-name {
+  flex: none;
+  max-width: 42%;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-son);
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  color: #f4f8f1;
+  text-shadow: 0 1px 0 var(--color-outline);
+}
+
+.el-chapter-lock {
+  margin-top: 8px;
+  border: 2px dashed color-mix(in srgb, var(--color-son) 60%, transparent);
+  border-radius: 12px;
+  padding: 6px 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--color-son) 70%, var(--color-cream));
+}
+
+/* Thẻ ải (components/EliteStage.tsx) */
+.el-stage {
+  margin-top: 8px;
+  border: 3px solid var(--color-outline);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a3a37 0%, #172221 100%);
+  box-shadow: inset 0 0 0 2px rgba(201, 214, 207, 0.22), 0 3px 0 rgba(6, 10, 9, 0.7);
+}
+.el-stage.is-full { box-shadow: inset 0 0 0 2px rgba(216, 187, 114, 0.7), 0 3px 0 rgba(6, 10, 9, 0.7); }
+.el-stage.is-next {
+  background: linear-gradient(180deg, rgba(200, 64, 44, 0.1) 0%, rgba(200, 64, 44, 0) 60px), linear-gradient(180deg, #2a3a37 0%, #172221 100%);
+  box-shadow: inset 0 0 0 2px var(--color-son), 0 3px 0 rgba(6, 10, 9, 0.7);
+}
+.el-stage.is-locked { background: #141d1c; box-shadow: inset 0 0 0 2px rgba(201, 214, 207, 0.18); }
+.el-stage.is-on:not(.is-next) { box-shadow: inset 0 0 0 2px var(--color-gold); }
+.el-stage-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  text-align: left;
+}
+.el-stage-n {
+  display: grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-panel-3);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-cream);
+}
+.el-stage-n.is-boss { background: var(--color-son-deep); }
+.el-stage.is-next .el-stage-n { background: var(--color-son); }
+.el-stage.is-full .el-stage-n { background: var(--color-gold-deep); }
+.el-stage.is-locked .el-stage-n { background: var(--color-panel); color: var(--color-muted); }
+.el-stage-sub {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+.el-stage.is-next .el-stage-sub { color: color-mix(in srgb, var(--color-son) 40%, var(--color-cream)); }
+.el-lock {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--color-son) 70%, var(--color-cream));
+}
+.el-stage-body {
+  padding: 0 8px 8px;
+  animation: rise 0.24s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+/* Điều kiện sao */
+.el-conds {
+  display: grid;
+  gap: 3px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: rgba(14, 20, 19, 0.5);
+  padding: 5px 8px;
+}
+.el-cond {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.el-cond.is-lit { color: var(--color-cream); }
+
+/* Đội địch */
+.el-enemies {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.el-enemy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 54px;
+}
+.el-enemy .portrait { width: 48px; border-radius: 12px; }
+.el-enemy.is-boss .portrait { border-color: var(--color-son-deep); box-shadow: 0 0 0 2px var(--color-son), inset 0 0 0 2px rgba(200, 64, 44, 0.8); }
+.el-enemy-lv {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 3px;
+  border-top-right-radius: 8px;
+  background: rgba(14, 20, 19, 0.85);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+}
+.el-enemy-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  color: var(--color-gold);
+}
+
+/* Mảnh tướng tuần này */
+.el-shard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(216, 187, 114, 0.2) 0%, rgba(14, 20, 19, 0.4) 70%);
+  padding: 5px 8px;
+}
+.el-shard-face { width: 44px; flex: none; border-radius: 10px; }
+
+/* Thưởng */
+.el-rewards {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+}
+.el-reward-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+.el-reward-label {
+  width: 58px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.el-reward-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+/* Đánh (Ấn Chiến, icon kiếm và nhãn -1 vé) rộng hơn hai nút Quét x1, Quét x3. */
+.el-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+}
+
+/* Sao ở màn kết quả (components/BattleResult.tsx) */
+.el-res {
+  margin-top: 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: rgba(14, 20, 19, 0.5);
+  padding: 6px 8px 8px;
+}
+.el-res-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  align-items: flex-end;
+}
+.el-res-star {
+  opacity: 0;
+  transform: scale(0.2);
+}
+.el-res-star.is-shown { animation: el-star-in 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
+.el-res-star:nth-child(2) { margin-bottom: 8px; }
+.el-res-star.is-shown.is-lit svg { filter: drop-shadow(0 0 6px rgba(216, 187, 114, 0.7)); }
+.el-res-conds {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+}
+.el-res-cond {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-muted);
+  opacity: 0.35;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+.el-res-cond.is-shown { opacity: 1; }
+.el-res-cond.is-shown.is-lit { color: var(--color-cream); }
+.el-res-mark {
+  flex: none;
+  width: 40px;
+  text-align: center;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  background: var(--color-panel-2);
+  color: var(--color-muted);
+}
+.el-res-cond.is-shown.is-lit .el-res-mark { background: var(--color-win); color: #1d3a12; }
+.el-res-cond.is-shown:not(.is-lit) .el-res-mark { background: var(--color-son-deep); color: #f3b0a0; }
+.el-res-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.el-res-new {
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-son);
+  padding: 0 4px;
+  font-size: 10px;
+  color: #f4f8f1;
+}
+.el-res-hint {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #dbe4dd;
+}
+
+@keyframes el-star-in {
+  0% { opacity: 0; transform: scale(0.2) rotate(-40deg); }
+  70% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-chest.is-ready .el-chest-img,
+  .el-chest.is-ready .el-chest-glow { animation: none; }
+  .el-chest.is-ready .el-chest-glow { opacity: 0.8; }
+  .el-res-star.is-shown { animation: none; opacity: 1; transform: none; }
+}

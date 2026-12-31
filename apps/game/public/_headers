@@ -1,0 +1,6 @@
+# Header riêng theo đường dẫn cho Workers Static Assets của production (apps/api/wrangler.toml env.production).
+# Workers đặt Content-Type theo đuôi file; apple-app-site-association không có đuôi nên phải khai ở đây.
+/.well-known/apple-app-site-association
+  Content-Type: application/json
+/.well-known/assetlinks.json
+  Content-Type: application/json

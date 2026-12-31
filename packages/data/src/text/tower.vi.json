@@ -1,0 +1,50 @@
+{
+  "$comment": "Chữ Tháp Thiên Thư và Tháp Phe. Luật viết bands là tên 19 khoảng theo đúng thứ tự bands của tower.json, mỗi tên gắn với luật của khoảng đó, tối đa 30 ký tự; đổi luật hay thêm khoảng ở tower.json thì sửa tên theo. climb (câu lên tầng) và milestone (câu tầng mốc) tối đa 60 ký tự. factions khóa là id phe trong faction_towers.json. Test ở test/tower-text.test.ts.",
+  "name": "Tháp Thiên Thư",
+  "tagline": "Leo không hết tầng. Thang máy đang bảo trì.",
+  "bands": [
+    "Tầng Xếp Hàng Trường Xà",
+    "Tầng Không Có Bảo Hiểm",
+    "Tầng Tam Quốc Nghỉ Phép",
+    "Tầng Cắt Giảm Biên Chế",
+    "Tầng Tam Tài Xếp Dọc",
+    "Tầng Khiên Đi Bảo Trì",
+    "Tầng Thần Ma Miễn Vào",
+    "Tầng Bay Theo Đàn Nhạn",
+    "Tầng Không Phép Không Thuốc",
+    "Tầng Bốn Người Hai Góc",
+    "Tầng Vắng Tam Quốc Lẫn Khiên",
+    "Tầng Ngũ Hành Đủ Năm",
+    "Tầng Cấm Đánh Lén Cấm Cổ Vũ",
+    "Tầng Đất Việt Đi Công Tác",
+    "Tầng Rắn Dài Không Yêu Ma",
+    "Tầng Không Chém Không Chữa",
+    "Tầng Tam Tài Không Tam Quốc",
+    "Tầng Bốn Con Nhạn Không Thuốc",
+    "Tầng Siết Ngân Sách Cuối Năm"
+  ],
+  "climb": [
+    "Lên một tầng. Thang máy vẫn treo biển bảo trì.",
+    "Thêm một tầng. Đầu gối báo cáo tiến độ: ổn.",
+    "Tầng mới, địch mới, cầu thang vẫn cũ.",
+    "Qua tầng. Thủ thư đã ghi tên sếp vào sổ.",
+    "Tầng này xong. Tầng trên nghe tiếng bước chân là run.",
+    "Lên tầng. Quảng cáo hứa thang cuốn, thực tế là bậc đá.",
+    "Một tầng nữa. Trang sách rơi lả tả, nhặt kịp thì nhặt.",
+    "Lên tầng. Phòng nhân sự đổi chức danh: Người Leo Thang."
+  ],
+  "milestone": [
+    "Tầng mốc. Rương mở, bảo vệ tháp vờ như không thấy.",
+    "Mười tầng tròn. Kế toán duyệt thưởng không cần họp.",
+    "Tầng mốc. Có rương, có pháo giấy, vẫn không có thang máy.",
+    "Mốc mới. Thủ thư gật đầu, hiếm như sách trả đúng hạn.",
+    "Tầng mốc. Đã ghi vào hồ sơ thi đua cuối năm."
+  ],
+  "factions": {
+    "tamquoc": { "name": "Tháp Tam Quốc", "tagline": "Chỉ người Tam Quốc. Ba nước tranh nhau một cầu thang." },
+    "thanma": { "name": "Tháp Thần Ma", "tagline": "Chỉ thần tiên, yêu quái. Biết bay cũng phải leo bộ." },
+    "luongson": { "name": "Tháp Lương Sơn", "tagline": "Chỉ hảo hán Lương Sơn. Một trăm lẻ tám người, một thang." },
+    "giangho": { "name": "Tháp Giang Hồ", "tagline": "Chỉ dân giang hồ. Không hỏi lai lịch, chỉ hỏi tầng." },
+    "datviet": { "name": "Tháp Đất Việt", "tagline": "Chỉ người Đất Việt. Thánh Gióng lớn tới đâu, tháp cao tới đó." }
+  }
+}

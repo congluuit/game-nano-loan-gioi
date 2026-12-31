@@ -1,0 +1,143 @@
+/* Bảng chia sẻ clip (ShareSheet). Tông Sơn Thủy: khung gỗ có góc đồng, clip 9:16 đặt trong khung phim gỗ tối,
+   caption trên tờ giấy dó, hàng nút đáy. Vừa màn 390x844: phim cao tối đa 36% chiều cao màn, thân không cuộn. */
+
+.share-modal { max-width: 360px; }
+/* Màn thấp (iPhone SE 667px) có lỗi và đủ ba nút thì bảng cao hơn màn: cho lớp phủ cuộn thay vì cắt đầu cuộn thư. */
+.modal-veil:has(> .share-modal) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 12px;
+}
+
+.share-sheet { position: relative; }
+
+/* Phim ở giữa, hàng số liệu (cỡ file, độ dài, định dạng) ngay dưới. */
+.share-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-film {
+  position: relative;
+  height: min(36vh, 320px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-ink);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--color-gold) 55%, transparent),
+    0 3px 0 var(--color-outline);
+}
+/* Lỗ phim hai mép, chỉ là nét trang trí mờ, không che hình. */
+.share-film::before,
+.share-film::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 7px;
+  background: repeating-linear-gradient(180deg, rgba(238, 243, 236, 0.22) 0 6px, transparent 6px 14px);
+  pointer-events: none;
+}
+.share-film::before { left: 3px; }
+.share-film::after { right: 3px; }
+
+.share-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.share-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.share-chip {
+  font-size: 13px;
+  color: var(--color-cream);
+}
+
+.share-paper {
+  position: relative;
+  padding: 8px 10px 10px;
+}
+.share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.share-label {
+  font-family: var(--font-brush);
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--color-inkbrown);
+}
+.share-text {
+  margin-top: 6px;
+  padding: 6px 8px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  border: 2px solid color-mix(in srgb, var(--color-outline) 55%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-paper-2) 70%, transparent);
+  color: var(--color-inkbrown);
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.share-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.share-msg {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-paper);
+  color: var(--color-inkbrown);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.share-msg.is-error {
+  background: color-mix(in srgb, var(--color-son) 22%, var(--color-paper));
+  color: var(--color-son-deep);
+  font-weight: 600;
+}
+
+.share-hint {
+  margin-top: 8px;
+  padding: 0 2px;
+  color: var(--color-muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Ảnh thẻ (ShareCardSheet): tỷ lệ 4:5 của shareCard.ts. */
+.share-card-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  width: min(100%, 44vh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-panel-2);
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.share-card-view img { display: block; width: 100%; height: 100%; object-fit: contain; }

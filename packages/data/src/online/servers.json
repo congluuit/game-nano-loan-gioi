@@ -1,0 +1,35 @@
+{
+  "$comment": "Nhiều máy chủ..ts. defaultCapacity: sức chứa máy chủ mới (số nhân vật). busyRatio: từ tỉ lệ này trở lên là Đông (vàng), dưới là Thông thoáng (xanh lá), đủ 100% là Đầy (đỏ). registryCacheMs: đệm sổ máy chủ (KV servers và bộ nhớ isolate). roleCacheMs: đệm kiểm X-Role trong requireSession. newDays: máy chủ mở trong bấy nhiêu ngày có nhãn Mới. urOpenWeeks: số tuần đầu của máy chủ (tính từ giờ mở) Banner Tuần chỉ có SSR tăng tỷ lệ, tỷ lệ UR dồn về SSR, không ra UR qua pity, không đếm pity UR; admin đè từng máy chủ bằng perks.urOpenWeeks (serverUrOpenAt ở servers.ts). alpha: dòng máy chủ Alpha Test lúc tạo (migration 0020 chèn đúng các số này; admin sửa ở trang Máy chủ); alpha.urOpenWeeks 0 là Alpha giữ vòng UR như banners.json. welcome là quà khởi đầu cấp bằng system_grant grantId srv:<id>:welcome khi tạo nhân vật.",
+  "defaultCapacity": 5000,
+  "busyRatio": 0.6,
+  "registryCacheMs": 30000,
+  "roleCacheMs": 60000,
+  "newDays": 14,
+  "urOpenWeeks": 4,
+  "ops": {
+    "$comment": "(gộp, xóa sạch máy chủ). waitMs: sau khi chuyển máy chủ sang Bảo trì hay wiping, chờ chừng này cho hết đệm nhân vật (roleCacheMs) và sổ máy chủ (registryCacheMs) rồi mới đụng dữ liệu. roleBatch: số nhân vật xử lý mỗi lượt alarm. objectBatch: số Durable Object thế giới xử lý mỗi lượt. keepJobs: số việc cũ giữ lại để xem. maxRetries: lỗi một lượt thì thử lại bấy nhiêu lần (cách retryMs) rồi mới dừng việc. legacyFrom: ngày game đầu tiên có dữ liệu thật (dò tên DO cũ của Alpha chưa có trong world_objects: bảng ngày, Boss thế giới, Giải Đỉnh Cao).",
+    "waitMs": 65000,
+    "roleBatch": 20,
+    "objectBatch": 25,
+    "keepJobs": 20,
+    "maxRetries": 5,
+    "retryMs": 10000,
+    "legacyFrom": "2026-10-01"
+  },
+  "alpha": {
+    "id": "alpha",
+    "name": "Alpha Test",
+    "worldId": "",
+    "capacity": 1000,
+    "urOpenWeeks": 0,
+    "perks": {
+      "beta": true,
+      "welcome": [
+        { "item": "kimcuong", "qty": 10000 },
+        { "item": "vang", "qty": 1000000 },
+        { "item": "phu_thienthu", "qty": 100 },
+        { "item": "phu_thuong", "qty": 100 }
+      ]
+    }
+  }
+}

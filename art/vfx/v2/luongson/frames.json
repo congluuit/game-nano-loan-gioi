@@ -1,0 +1,12 @@
+{
+  "frames": [
+    {"name": "ls_tiger", "sheet": "creatures_v1.png", "box": [0, 230, 740, 740], "max": 200, "gamma": 1.5, "fadeLeft": 0.08, "anchors": {"mouth": [580, 400]}},
+    {"name": "ls_leopard", "sheet": "creatures_v1.png", "box": [760, 320, 1536, 680], "max": 200, "gamma": 1.4, "fadeLeft": 0.12},
+    {"name": "ls_arrow", "sheet": "objects_v1.png", "box": [0, 150, 512, 340], "max": 200, "fadeLeft": 0.1},
+    {"name": "ls_axe", "sheet": "objects_v1.png", "box": [530, 20, 1000, 450], "max": 160, "gamma": 1.4},
+    {"name": "ls_willow", "sheet": "objects_v1.png", "box": [1010, 50, 1536, 440], "max": 180},
+    {"name": "ls_board", "sheet": "objects_v1.png", "box": [10, 520, 510, 930], "max": 200, "gamma": 1.3},
+    {"name": "ls_seal", "sheet": "objects_v1.png", "box": [520, 460, 1010, 1010], "max": 200, "gamma": 1.5},
+    {"name": "ls_cloud", "sheet": "objects_v1.png", "box": [1010, 510, 1536, 970], "max": 200, "gamma": 1.2}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "$comment": "Chế độ Beta test. startGems: Kim Cương khởi đầu mỗi tài khoản khi beta bật (admin đổi được bằng cờ beta_gems). maxGrantGems: trần một lần admin cấp thêm. maxGrantPlayers: số tài khoản tối đa một lần cấp.",
+  "startGems": 10000,
+  "maxGrantGems": 1000000,
+  "maxGrantPlayers": 100
+}

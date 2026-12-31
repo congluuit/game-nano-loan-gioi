@@ -1,0 +1,2725 @@
+[
+  {
+    "id": "vang",
+    "name": "Vàng",
+    "type": "currency",
+    "rarity": 1,
+    "short": "VG",
+    "desc": "Tiền tệ cơ bản. Treo máy ra vàng, vàng nuôi tướng, tướng lại treo máy. Vòng đời khép kín.",
+    "icon": "/ui/coin.webp",
+    "bar": true
+  },
+  {
+    "id": "kimcuong",
+    "name": "Kim Cương",
+    "type": "currency",
+    "rarity": 4,
+    "short": "KC",
+    "desc": "Đá quý lấp lánh, ai cũng thiếu. Dùng để chiêu mộ và những lúc không muốn chờ.",
+    "icon": "/ui/items/kimcuong.webp",
+    "bar": true
+  },
+  {
+    "id": "vip_exp",
+    "name": "Điểm VIP",
+    "type": "currency",
+    "rarity": 3,
+    "short": "VIP",
+    "desc": "Điểm nạp. Không tiêu được, chỉ để mở mốc quyền lợi. Càng cao càng được chào to hơn.",
+    "icon": "/ui/items/vip_exp.webp"
+  },
+  {
+    "id": "meme_ticket",
+    "name": "Meme Ticket",
+    "type": "currency",
+    "rarity": 3,
+    "short": "MT",
+    "desc": "Vé đổi sticker và khung chân dung. Đọc hết thoại mới có, lướt qua là mất.",
+    "icon": "/ui/items/meme_ticket.webp"
+  },
+  {
+    "id": "kinhnghiem",
+    "name": "Kinh Nghiệm Tướng",
+    "type": "material",
+    "rarity": 2,
+    "short": "KN",
+    "desc": "Bình kinh nghiệm. Tướng uống vào lên cấp, uống nhiều thì hiện bình to hơn chứ không say.",
+    "icon": "/ui/items/kinhnghiem_so.webp",
+    "iconTiers": [
+      {
+        "min": 0,
+        "icon": "/ui/items/kinhnghiem_so.webp"
+      },
+      {
+        "min": 500,
+        "icon": "/ui/items/kinhnghiem_trung.webp"
+      },
+      {
+        "min": 2000,
+        "icon": "/ui/items/kinhnghiem_cao.webp"
+      }
+    ]
+  },
+  {
+    "id": "da_dotpha",
+    "name": "Đá Đột Phá",
+    "type": "material",
+    "rarity": 3,
+    "short": "ĐP",
+    "desc": "Đá mở khóa cấp. Tướng kẹt cấp thì đập đá này, đừng đập đầu vào tường.",
+    "icon": "/ui/items/da_dotpha.webp"
+  },
+  {
+    "id": "manh_r",
+    "name": "Mảnh Vạn Năng R",
+    "type": "shard",
+    "rarity": 2,
+    "short": "VN",
+    "desc": "Mảnh thay thế cho mọi tướng R. Tối đa một nửa số mảnh mỗi lần lên sao.",
+    "icon": "/ui/items/manh_r.webp"
+  },
+  {
+    "id": "manh_sr",
+    "name": "Mảnh Vạn Năng SR",
+    "type": "shard",
+    "rarity": 3,
+    "short": "VN",
+    "desc": "Mảnh thay thế cho mọi tướng SR. Tối đa một nửa số mảnh mỗi lần lên sao.",
+    "icon": "/ui/items/manh_sr.webp"
+  },
+  {
+    "id": "manh_ssr",
+    "name": "Mảnh Vạn Năng SSR",
+    "type": "shard",
+    "rarity": 4,
+    "short": "VN",
+    "desc": "Mảnh thay thế cho mọi tướng SSR. Hiếm tới mức có người đóng khung treo tường.",
+    "icon": "/ui/items/manh_ssr.webp"
+  },
+  {
+    "id": "linh_thucthinh",
+    "name": "Linh Thức Tỉnh",
+    "type": "material",
+    "rarity": 5,
+    "short": "TT",
+    "desc": "Linh khí đánh thức tướng 5 sao. Tướng tỉnh dậy thay đồ mới, nội tại mạnh hơn.",
+    "icon": "/ui/items/linh_thucthinh.webp"
+  },
+  {
+    "id": "tinh_sieuviet",
+    "name": "Tinh Thể Siêu Việt",
+    "type": "material",
+    "rarity": 5,
+    "short": "SV",
+    "desc": "Tinh thể đưa SSR 10 sao lên UR. Chỉ bang hội và đấu trường hạng cao mới có.",
+    "icon": "/ui/items/tinh_sieuviet.webp"
+  },
+  {
+    "id": "an_thienmenh",
+    "name": "Ấn Thiên Mệnh",
+    "type": "material",
+    "rarity": 5,
+    "short": "TM",
+    "desc": "Con dấu trời cấp cho vài SSR được lên UR mà không cần quay. Có ở sự kiện tuần, Đổi Thưởng Tuần và Thiên Thư Lục.",
+    "icon": "/ui/items/an_thienmenh.webp"
+  },
+  {
+    "id": "manh_baovat",
+    "name": "Mảnh Bảo Vật",
+    "type": "material",
+    "rarity": 4,
+    "short": "BV",
+    "desc": "Mảnh vỡ của đồ gia truyền. Gom đủ thì mở Bảo Vật cho tướng 5 sao, gom tiếp thì nâng cấp. Có ở Tháp và Săn Boss.",
+    "icon": "/ui/items/manh_baovat.webp"
+  },
+  {
+    "id": "da_cuonghoa",
+    "name": "Đá Cường Hóa",
+    "type": "material",
+    "rarity": 2,
+    "short": "CH",
+    "desc": "Đá mài trang bị từ +1 tới +15. Mài nhiều quá thì trang bị sáng còn ví thì tối.",
+    "icon": "/ui/items/da_cuonghoa.webp"
+  },
+  {
+    "id": "bui_tinhluyen",
+    "name": "Bụi Tinh Luyện",
+    "type": "material",
+    "rarity": 2,
+    "short": "BT",
+    "desc": "Bụi còn lại sau khi phân rã trang bị. Gom đủ thì đổi được món mới, không phải quét đi.",
+    "icon": "/ui/items/bui_tinhluyen.webp"
+  },
+  {
+    "id": "ban_ve_t1",
+    "name": "Bản Vẽ Bậc 1",
+    "type": "material",
+    "rarity": 1,
+    "short": "B1",
+    "desc": "Bản vẽ rèn trang bị bậc 1. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t1.webp"
+  },
+  {
+    "id": "ban_ve_t2",
+    "name": "Bản Vẽ Bậc 2",
+    "type": "material",
+    "rarity": 1,
+    "short": "B2",
+    "desc": "Bản vẽ rèn trang bị bậc 2. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t2.webp"
+  },
+  {
+    "id": "ban_ve_t3",
+    "name": "Bản Vẽ Bậc 3",
+    "type": "material",
+    "rarity": 2,
+    "short": "B3",
+    "desc": "Bản vẽ rèn trang bị bậc 3. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t3.webp"
+  },
+  {
+    "id": "ban_ve_t4",
+    "name": "Bản Vẽ Bậc 4",
+    "type": "material",
+    "rarity": 2,
+    "short": "B4",
+    "desc": "Bản vẽ rèn trang bị bậc 4. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t4.webp"
+  },
+  {
+    "id": "ban_ve_t5",
+    "name": "Bản Vẽ Bậc 5",
+    "type": "material",
+    "rarity": 3,
+    "short": "B5",
+    "desc": "Bản vẽ rèn trang bị bậc 5. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t5.webp"
+  },
+  {
+    "id": "ban_ve_t6",
+    "name": "Bản Vẽ Bậc 6",
+    "type": "material",
+    "rarity": 3,
+    "short": "B6",
+    "desc": "Bản vẽ rèn trang bị bậc 6. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t6.webp"
+  },
+  {
+    "id": "ban_ve_t7",
+    "name": "Bản Vẽ Bậc 7",
+    "type": "material",
+    "rarity": 4,
+    "short": "B7",
+    "desc": "Bản vẽ rèn trang bị bậc 7. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t7.webp"
+  },
+  {
+    "id": "ban_ve_t8",
+    "name": "Bản Vẽ Bậc 8",
+    "type": "material",
+    "rarity": 4,
+    "short": "B8",
+    "desc": "Bản vẽ rèn trang bị bậc 8. Thợ rèn đọc được, người chơi thì tin là đọc được.",
+    "icon": "/ui/items/ban_ve_t8.webp"
+  },
+  {
+    "id": "phu_thuong",
+    "name": "Phù Chiêu Mộ Thường",
+    "type": "ticket",
+    "rarity": 2,
+    "short": "PT",
+    "desc": "Phù chiêu mộ cơ bản. Mỗi ngày một lượt miễn phí, còn lại dựa vào nhiệm vụ.",
+    "icon": "/ui/items/phu_thuong.webp"
+  },
+  {
+    "id": "phu_thienthu",
+    "name": "Phù Thiên Thư",
+    "type": "ticket",
+    "rarity": 4,
+    "short": "PTT",
+    "desc": "Phù chiêu mộ banner chính. Giấy thơm hơn, tỉ lệ cũng thơm hơn.",
+    "icon": "/ui/items/phu_thienthu.webp"
+  },
+  {
+    "id": "phu_phe",
+    "name": "Phù Phe",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "PP",
+    "desc": "Phù chiêu mộ theo phe chọn trước. Chọn xong rồi đừng đổi ý giữa chừng.",
+    "icon": "/ui/items/phu_phe.webp"
+  },
+  {
+    "id": "ve_vang",
+    "name": "Vé Phó Bản Vàng",
+    "type": "ticket",
+    "rarity": 2,
+    "short": "VV",
+    "desc": "Vé vào Kho Bạc. Mỗi ngày phát 2, tích tối đa 6.",
+    "icon": "/ui/items/ve_vang.webp",
+    "daily": 2,
+    "cap": 6,
+    "feature": "dungeon_gold",
+    "buyGem": [50, 100]
+  },
+  {
+    "id": "ve_kinhnghiem",
+    "name": "Vé Lò Luyện",
+    "type": "ticket",
+    "rarity": 2,
+    "short": "VL",
+    "desc": "Vé vào Lò Luyện lấy kinh nghiệm. Mỗi ngày phát 2, tích tối đa 6.",
+    "icon": "/ui/items/ve_kinhnghiem.webp",
+    "daily": 2,
+    "cap": 6,
+    "feature": "dungeon_exp",
+    "buyGem": [50, 100]
+  },
+  {
+    "id": "ve_ren",
+    "name": "Vé Lò Rèn",
+    "type": "ticket",
+    "rarity": 2,
+    "short": "VR",
+    "desc": "Vé vào Lò Rèn lấy vật liệu trang bị. Mỗi ngày phát 2, tích tối đa 6.",
+    "icon": "/ui/items/ve_ren.webp",
+    "daily": 2,
+    "cap": 6,
+    "feature": "dungeon_forge",
+    "buyGem": [50, 100]
+  },
+  {
+    "id": "ve_tinhanh",
+    "name": "Vé Tinh Anh",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VTA",
+    "desc": "Vé phó bản tinh anh, nơi rơi mảnh tướng riêng. Mỗi ngày 3, tích tối đa 9.",
+    "icon": "/ui/items/ve_tinhanh.webp",
+    "daily": 3,
+    "cap": 9,
+    "feature": "elite"
+  },
+  {
+    "id": "ve_thuthanh",
+    "name": "Vé Thủ Thành",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VTT",
+    "desc": "Vé Giữ Cổng Thiên Thư. Mỗi ngày 2.",
+    "icon": "/ui/items/ve_thuthanh.webp",
+    "daily": 2,
+    "cap": 2,
+    "feature": "gate"
+  },
+  {
+    "id": "ve_boss",
+    "name": "Vé Săn Boss",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VB",
+    "desc": "Vé đánh boss thế giới. Mỗi ngày 2. Boss không nghỉ, vé thì có hạn.",
+    "icon": "/ui/items/ve_boss.webp",
+    "daily": 2,
+    "cap": 2,
+    "feature": "world_boss"
+  },
+  {
+    "id": "ve_congtac",
+    "name": "Vé Công Tác",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VCT",
+    "desc": "Dùng cho một lượt Đi Công Tác đang đi, tướng về ngay và nhận thưởng luôn. Đổi bằng Tim ở Tiệm Tình Bạn.",
+    "icon": "/ui/items/ve_congtac.webp"
+  },
+  {
+    "id": "ve_dautruong",
+    "name": "Vé Đấu Trường",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VĐT",
+    "desc": "Vé khiêu chiến đấu trường. Mỗi ngày 5, tích tối đa 10.",
+    "icon": "/ui/items/ve_dautruong.webp",
+    "daily": 5,
+    "cap": 10,
+    "feature": "arena"
+  },
+  {
+    "id": "chia_khoa",
+    "name": "Chìa Khóa Quảng Cáo Láo",
+    "type": "ticket",
+    "rarity": 2,
+    "short": "CK",
+    "desc": "Chìa mở mini game rút chốt. Quảng cáo láo nhưng chìa là thật.",
+    "icon": "/ui/items/chia_khoa.webp",
+    "daily": 3,
+    "cap": 3
+  },
+  {
+    "id": "xu_dautruong",
+    "name": "Danh Vọng",
+    "type": "currency",
+    "rarity": 3,
+    "short": "DV",
+    "desc": "Điểm đổi hàng ở cửa hàng đấu trường. Thắng thì có, thua thì có ít hơn.",
+    "icon": "/ui/items/xu_dautruong.webp"
+  },
+  {
+    "id": "xu_thap",
+    "name": "Trang Thiên Thư",
+    "type": "currency",
+    "rarity": 3,
+    "short": "TTT",
+    "desc": "Trang sách rơi ra khi leo tháp. Gom đủ đổi hàng ở cửa hàng tháp.",
+    "icon": "/ui/items/xu_thap.webp"
+  },
+  {
+    "id": "xu_bang",
+    "name": "Công Đức Bang",
+    "type": "currency",
+    "rarity": 3,
+    "short": "CĐ",
+    "desc": "Điểm đóng góp cho bang. Bang trưởng ghi sổ, sổ không bao giờ mất.",
+    "icon": "/ui/items/xu_bang.webp"
+  },
+  {
+    "id": "xu_boss",
+    "name": "Vảy Boss",
+    "type": "currency",
+    "rarity": 3,
+    "short": "VBo",
+    "desc": "Vảy rụng khi đánh boss thế giới. Đổi hàng ở cửa hàng boss.",
+    "icon": "/ui/items/xu_boss.webp"
+  },
+  {
+    "id": "xu_thuthanh",
+    "name": "Gạch Cổng",
+    "type": "currency",
+    "rarity": 3,
+    "short": "GC",
+    "desc": "Gạch nhặt được khi giữ cổng. Cổng đổ thì gạch vẫn còn, đem đi đổi hàng.",
+    "icon": "/ui/items/xu_thuthanh.webp"
+  },
+  {
+    "id": "xu_sukien",
+    "name": "Xu Sự Kiện",
+    "type": "currency",
+    "rarity": 3,
+    "short": "SK",
+    "desc": "Tiền tệ sự kiện, đổi tên theo từng dịp. Hết sự kiện thì tự quy đổi thành vàng.",
+    "icon": "/ui/items/xu_sukien.webp"
+  },
+  {
+    "id": "xu_tet",
+    "name": "Xu Lì Xì",
+    "type": "currency",
+    "rarity": 3,
+    "short": "XL",
+    "desc": "Xu dịp Tết, đổi quà ở cửa hàng Tết. Hết Tết thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_tet.webp"
+  },
+  {
+    "id": "xu_dien_anh",
+    "name": "Vé Điện Ảnh",
+    "type": "currency",
+    "rarity": 3,
+    "short": "VĐ",
+    "desc": "Xu dịp 30/4 và 2/9, đổi quà ở cửa hàng Điện Ảnh. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_dien_anh.webp"
+  },
+  {
+    "id": "xu_trung_thu",
+    "name": "Bánh Nướng Mini",
+    "type": "currency",
+    "rarity": 3,
+    "short": "BN",
+    "desc": "Xu dịp Trung Thu, đổi quà ở cửa hàng Trung Thu. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_trung_thu.webp"
+  },
+  {
+    "id": "xu_halloween",
+    "name": "Kẹo Bí Ngô",
+    "type": "currency",
+    "rarity": 3,
+    "short": "KB",
+    "desc": "Xu dịp Halloween, đổi quà ở cửa hàng Halloween. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_halloween.webp"
+  },
+  {
+    "id": "xu_doc_than",
+    "name": "Que Độc Thân",
+    "type": "currency",
+    "rarity": 3,
+    "short": "QĐ",
+    "desc": "Xu Ngày Độc Thân 11/11, đổi quà ở cửa hàng Độc Thân. Hết dịp thì xu dư tự thành vàng, không ai phải ế mãi.",
+    "icon": "/ui/items/xu_doc_than.webp"
+  },
+  {
+    "id": "xu_thu_sau_den",
+    "name": "Phiếu Thứ Sáu Đen",
+    "type": "currency",
+    "rarity": 3,
+    "short": "TS",
+    "desc": "Xu dịp Thứ Sáu Đen, đổi quà ở cửa hàng Thứ Sáu Đen. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_thu_sau_den.webp"
+  },
+  {
+    "id": "xu_phu_nu",
+    "name": "Hoa Mùng Tám",
+    "type": "currency",
+    "rarity": 3,
+    "short": "HM",
+    "desc": "Xu dịp Quốc tế Phụ nữ 8/3, đổi quà ở cửa hàng 8/3. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_phu_nu.webp"
+  },
+  {
+    "id": "xu_thieu_nhi",
+    "name": "Kẹo Thiếu Nhi",
+    "type": "currency",
+    "rarity": 3,
+    "short": "KT",
+    "desc": "Xu dịp Quốc tế Thiếu nhi 1/6, đổi quà ở cửa hàng Thiếu nhi. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_thieu_nhi.webp"
+  },
+  {
+    "id": "xu_doan_ngo",
+    "name": "Bánh Tro",
+    "type": "currency",
+    "rarity": 3,
+    "short": "BT",
+    "desc": "Xu dịp Tết Đoan Ngọ, đổi quà ở cửa hàng Đoan Ngọ. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_doan_ngo.webp"
+  },
+  {
+    "id": "xu_that_tich",
+    "name": "Lông Quạ Ô Thước",
+    "type": "currency",
+    "rarity": 3,
+    "short": "ÔT",
+    "desc": "Xu dịp Thất Tịch, đổi quà ở cửa hàng Thất Tịch. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_that_tich.webp"
+  },
+  {
+    "id": "xu_noel",
+    "name": "Chuông Noel",
+    "type": "currency",
+    "rarity": 3,
+    "short": "CN",
+    "desc": "Xu dịp Noel và Năm Mới, đổi quà ở cửa hàng cuối năm. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_noel.webp"
+  },
+  {
+    "id": "khung_tuyen_dung",
+    "name": "Khung Trưởng Phòng Tuyển Dụng",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "TD",
+    "desc": "Giấy phép đeo khung Trưởng Phòng Tuyển Dụng ở Hồ sơ. Để trong kho là khung còn mở, không bị tiêu."
+  },
+  {
+    "id": "khung_nap_tuan",
+    "name": "Khung Nạp Tuần",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KN",
+    "desc": "Giấy phép đeo Khung Nạp Tuần ở Hồ sơ. Để trong kho là khung còn mở, không bị tiêu."
+  },
+  {
+    "id": "xu_tuan",
+    "name": "Xu Tuần",
+    "type": "currency",
+    "rarity": 3,
+    "short": "XT",
+    "desc": "Xu thưởng từ Tích Quay, đổi ở Đổi Thưởng Tuần. Thứ Hai xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_tuan.webp"
+  },
+  {
+    "id": "tim",
+    "name": "Tim",
+    "type": "currency",
+    "rarity": 2,
+    "short": "TM",
+    "desc": "Bạn bè tặng mỗi ngày, cho mượn tướng cũng được. Đổi ở Tiệm Tình Bạn, tình cảm quy ra hàng hóa.",
+    "icon": "/ui/items/tim.webp"
+  },
+  {
+    "id": "xu_mecung",
+    "name": "Xu Mê Cung",
+    "type": "currency",
+    "rarity": 3,
+    "short": "MC",
+    "desc": "Nhặt được trong Mê Cung. Đổi ở Tiệm Mê Cung, lối ra thì không bán.",
+    "icon": "/ui/items/xu_mecung.webp"
+  },
+  {
+    "id": "huy_bangchien",
+    "name": "Huy Chương Bang Chiến",
+    "type": "currency",
+    "rarity": 3,
+    "short": "BC",
+    "desc": "Thưởng Bang chiến. Đổi ở Tiệm Bang Chiến, khoe ở bang thì miễn phí.",
+    "icon": "/ui/items/huy_bangchien.webp"
+  },
+  {
+    "id": "xu_dudoan",
+    "name": "Xu Dự Đoán",
+    "type": "currency",
+    "rarity": 2,
+    "short": "DD",
+    "desc": "Phát mỗi ngày để đoán Giải Đỉnh Cao. Đoán trúng gấp đôi, đoán trật thì coi như mua vé xem.",
+    "icon": "/ui/items/xu_dudoan.webp"
+  },
+  {
+    "id": "tro_cap",
+    "name": "Trợ Cấp Thôi Việc",
+    "type": "currency",
+    "rarity": 2,
+    "short": "TC",
+    "desc": "Phân rã tướng R và mảnh R thừa ở Phòng Nhân Sự mà ra. Cầm phong bì này đổi hàng ở quầy Nhân Sự, không đổi ra người cũ.",
+    "icon": "/ui/items/tro_cap.webp"
+  },
+  {
+    "id": "tinh_binhkhi",
+    "name": "Tinh Hồn Binh Khí",
+    "type": "material",
+    "rarity": 4,
+    "short": "BK",
+    "desc": "Rèn Binh Khí Bản Mệnh. Có ở Tiệm Mê Cung, Tiệm Bang Chiến. Rèn tới +30 thì vũ khí biết tự đánh.",
+    "icon": "/ui/items/tinh_binhkhi.webp"
+  },
+  {
+    "id": "linh_thuc",
+    "name": "Linh Thực",
+    "type": "material",
+    "rarity": 2,
+    "short": "LT",
+    "desc": "Đồ ăn của Linh Thú, nuôi lên cấp. Ổ Linh Thú tự sinh, thú ăn bao nhiêu cũng kêu đói.",
+    "icon": "/ui/items/linh_thuc.webp"
+  },
+  {
+    "id": "trung_linhthu",
+    "name": "Trứng Linh Thú",
+    "type": "ticket",
+    "rarity": 4,
+    "short": "TR",
+    "desc": "Ấp ra mảnh Linh Thú ngẫu nhiên. Mỗi ngày được ấp miễn phí một quả.",
+    "icon": "/ui/items/trung_linhthu.webp"
+  },
+  {
+    "id": "manh_ho_bao",
+    "name": "Mảnh Hổ Báo",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh riêng của Linh Thú Hổ Báo: đủ thì mở, dư thì lên sao.",
+    "icon": "/ui/items/manh_ho_bao.webp"
+  },
+  {
+    "id": "manh_than_dieu",
+    "name": "Mảnh Thần Điêu",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh riêng của Linh Thú Thần Điêu: đủ thì mở, dư thì lên sao.",
+    "icon": "/ui/items/manh_than_dieu.webp"
+  },
+  {
+    "id": "manh_coc_vang",
+    "name": "Mảnh Cóc Ngậm Xu",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh riêng của Linh Thú Cóc Ngậm Xu: đủ thì mở, dư thì lên sao.",
+    "icon": "/ui/items/manh_coc_vang.webp"
+  },
+  {
+    "id": "manh_hao_thien_khuyen",
+    "name": "Mảnh Hao Thiên Khuyển",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh riêng của Linh Thú Hao Thiên Khuyển: đủ thì mở, dư thì lên sao.",
+    "icon": "/ui/items/manh_hao_thien_khuyen.webp"
+  },
+  {
+    "id": "manh_kim_quy",
+    "name": "Mảnh Kim Quy",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh riêng của Linh Thú Kim Quy: đủ thì mở, dư thì lên sao.",
+    "icon": "/ui/items/manh_kim_quy.webp"
+  },
+  {
+    "id": "khung_que_so",
+    "name": "Khung Quẻ Số",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "QS",
+    "desc": "Giấy phép đeo Khung Quẻ Số ở Hồ sơ. Dành cho người đã xin đủ sáu mươi quẻ mà vẫn đi làm đều."
+  },
+  {
+    "id": "khung_vodich",
+    "name": "Khung Vô Địch Tuần",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "VĐ",
+    "desc": "Giấy phép đeo Khung Vô Địch Tuần ở Hồ sơ. Vô địch một tuần, khoe cả đời.",
+    "icon": "/ui/items/khung_vodich.webp"
+  },
+  {
+    "id": "skin_lu_bo_chu_re",
+    "name": "Trang phục Lữ Bố Chú Rể",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "TP",
+    "desc": "Giấy mặc trang phục Lữ Bố Chú Rể. Mở Phòng Thay Đồ ở màn Tướng để mặc.",
+    "icon": "/ui/skins/lu_bo_chu_re.webp"
+  },
+  {
+    "id": "skin_gia_cat_luong_ong_do",
+    "name": "Trang phục Gia Cát Lượng Ông Đồ",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "TP",
+    "desc": "Giấy mặc trang phục Gia Cát Lượng Ông Đồ. Mở Phòng Thay Đồ ở màn Tướng để mặc.",
+    "icon": "/ui/skins/gia_cat_luong_ong_do.webp"
+  },
+  {
+    "id": "skin_na_tra_ruoc_den",
+    "name": "Trang phục Na Tra Rước Đèn",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "TP",
+    "desc": "Giấy mặc trang phục Na Tra Rước Đèn. Mở Phòng Thay Đồ ở màn Tướng để mặc.",
+    "icon": "/ui/skins/na_tra_ruoc_den.webp"
+  },
+  {
+    "id": "ruong_tanthu",
+    "name": "Rương Tân Thủ",
+    "type": "chest",
+    "rarity": 3,
+    "short": "RT",
+    "desc": "Rương chào mừng. Bên trong có đúng những gì ghi trên nắp, hiếm có rương nào thật thà vậy.",
+    "icon": "/ui/items/ruong_tanthu.webp"
+  },
+  {
+    "id": "ruong_vang_nho",
+    "name": "Rương Vàng Nhỏ",
+    "type": "chest",
+    "rarity": 2,
+    "short": "RV",
+    "desc": "Rương vàng nhỏ từ treo máy. Số vàng bên trong do số phận quyết định.",
+    "icon": "/ui/items/ruong_vang_nho.webp"
+  },
+  {
+    "id": "manh_gia_cat_luong",
+    "name": "Mảnh Gia Cát Lượng",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Gia Cát Lượng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "gia_cat_luong",
+    "icon": "/ui/items/manh_gia_cat_luong.webp"
+  },
+  {
+    "id": "manh_tao_thao",
+    "name": "Mảnh Tào Tháo",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Tào Tháo. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tao_thao",
+    "icon": "/ui/items/manh_tao_thao.webp"
+  },
+  {
+    "id": "manh_lu_bo",
+    "name": "Mảnh Lữ Bố",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lữ Bố. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lu_bo",
+    "icon": "/ui/items/manh_lu_bo.webp"
+  },
+  {
+    "id": "manh_luu_bi",
+    "name": "Mảnh Lưu Bị",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Lưu Bị. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "luu_bi",
+    "icon": "/ui/items/manh_luu_bi.webp"
+  },
+  {
+    "id": "manh_chu_du",
+    "name": "Mảnh Chu Du",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Chu Du. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "chu_du",
+    "icon": "/ui/items/manh_chu_du.webp"
+  },
+  {
+    "id": "manh_duong_tang",
+    "name": "Mảnh Đường Tăng",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Đường Tăng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "duong_tang",
+    "icon": "/ui/items/manh_duong_tang.webp"
+  },
+  {
+    "id": "manh_tru_bat_gioi",
+    "name": "Mảnh Trư Bát Giới",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Trư Bát Giới. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tru_bat_gioi",
+    "icon": "/ui/items/manh_tru_bat_gioi.webp"
+  },
+  {
+    "id": "manh_ton_ngo_khong",
+    "name": "Mảnh Tôn Ngộ Không",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Tôn Ngộ Không. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ton_ngo_khong",
+    "icon": "/ui/items/manh_ton_ngo_khong.webp"
+  },
+  {
+    "id": "manh_vo_tong",
+    "name": "Mảnh Võ Tòng",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Võ Tòng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "vo_tong",
+    "icon": "/ui/items/manh_vo_tong.webp"
+  },
+  {
+    "id": "manh_nguy_quan_tu",
+    "name": "Mảnh Ngụy Quân Tử",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Ngụy Quân Tử. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "nguy_quan_tu",
+    "icon": "/ui/items/manh_nguy_quan_tu.webp"
+  },
+  {
+    "id": "manh_chu_cuoi",
+    "name": "Mảnh Chú Cuội",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Chú Cuội. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "chu_cuoi",
+    "icon": "/ui/items/manh_chu_cuoi.webp"
+  },
+  {
+    "id": "manh_thanh_giong",
+    "name": "Mảnh Thánh Gióng",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Thánh Gióng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thanh_giong",
+    "icon": "/ui/items/manh_thanh_giong.webp"
+  },
+  {
+    "id": "manh_quan_vu",
+    "name": "Mảnh Quan Vũ",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Quan Vũ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "quan_vu",
+    "icon": "/ui/items/manh_quan_vu.webp"
+  },
+  {
+    "id": "manh_tu_ma_y",
+    "name": "Mảnh Tư Mã Ý",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Tư Mã Ý. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tu_ma_y",
+    "icon": "/ui/items/manh_tu_ma_y.webp"
+  },
+  {
+    "id": "manh_truong_phi",
+    "name": "Mảnh Trương Phi",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Trương Phi. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "truong_phi",
+    "icon": "/ui/items/manh_truong_phi.webp"
+  },
+  {
+    "id": "manh_trieu_van",
+    "name": "Mảnh Triệu Vân",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Triệu Vân. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "trieu_van",
+    "icon": "/ui/items/manh_trieu_van.webp"
+  },
+  {
+    "id": "manh_dieu_thuyen",
+    "name": "Mảnh Điêu Thuyền",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Điêu Thuyền. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "dieu_thuyen",
+    "icon": "/ui/items/manh_dieu_thuyen.webp"
+  },
+  {
+    "id": "manh_hoa_da",
+    "name": "Mảnh Hoa Đà",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Hoa Đà. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hoa_da",
+    "icon": "/ui/items/manh_hoa_da.webp"
+  },
+  {
+    "id": "manh_hua_chu",
+    "name": "Mảnh Hứa Chử",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Hứa Chử. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hua_chu",
+    "icon": "/ui/items/manh_hua_chu.webp"
+  },
+  {
+    "id": "manh_hoang_cai",
+    "name": "Mảnh Hoàng Cái",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Hoàng Cái. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hoang_cai",
+    "icon": "/ui/items/manh_hoang_cai.webp"
+  },
+  {
+    "id": "manh_tieu_kieu",
+    "name": "Mảnh Tiểu Kiều",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Tiểu Kiều. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tieu_kieu",
+    "icon": "/ui/items/manh_tieu_kieu.webp"
+  },
+  {
+    "id": "manh_na_tra",
+    "name": "Mảnh Na Tra",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Na Tra. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "na_tra",
+    "icon": "/ui/items/manh_na_tra.webp"
+  },
+  {
+    "id": "manh_nhi_lang_than",
+    "name": "Mảnh Nhị Lang Thần",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Nhị Lang Thần. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "nhi_lang_than",
+    "icon": "/ui/items/manh_nhi_lang_than.webp"
+  },
+  {
+    "id": "manh_bach_cot_tinh",
+    "name": "Mảnh Bạch Cốt Tinh",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Bạch Cốt Tinh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "bach_cot_tinh",
+    "icon": "/ui/items/manh_bach_cot_tinh.webp"
+  },
+  {
+    "id": "manh_khuong_tu_nha",
+    "name": "Mảnh Khương Tử Nha",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Khương Tử Nha. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "khuong_tu_nha",
+    "icon": "/ui/items/manh_khuong_tu_nha.webp"
+  },
+  {
+    "id": "manh_hong_hai_nhi",
+    "name": "Mảnh Hồng Hài Nhi",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Hồng Hài Nhi. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hong_hai_nhi",
+    "icon": "/ui/items/manh_hong_hai_nhi.webp"
+  },
+  {
+    "id": "manh_nguu_ma_vuong",
+    "name": "Mảnh Ngưu Ma Vương",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Ngưu Ma Vương. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "nguu_ma_vuong",
+    "icon": "/ui/items/manh_nguu_ma_vuong.webp"
+  },
+  {
+    "id": "manh_thai_thuong_lao_quan",
+    "name": "Mảnh Thái Thượng Lão Quân",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Thái Thượng Lão Quân. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thai_thuong_lao_quan",
+    "icon": "/ui/items/manh_thai_thuong_lao_quan.webp"
+  },
+  {
+    "id": "manh_sa_tang",
+    "name": "Mảnh Sa Tăng",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Sa Tăng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "sa_tang",
+    "icon": "/ui/items/manh_sa_tang.webp"
+  },
+  {
+    "id": "manh_tho_dia",
+    "name": "Mảnh Thổ Địa",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Thổ Địa. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tho_dia",
+    "icon": "/ui/items/manh_tho_dia.webp"
+  },
+  {
+    "id": "manh_bach_long_ma",
+    "name": "Mảnh Bạch Long Mã",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Bạch Long Mã. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "bach_long_ma",
+    "icon": "/ui/items/manh_bach_long_ma.webp"
+  },
+  {
+    "id": "manh_lo_tri_tham",
+    "name": "Mảnh Lỗ Trí Thâm",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lỗ Trí Thâm. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lo_tri_tham",
+    "icon": "/ui/items/manh_lo_tri_tham.webp"
+  },
+  {
+    "id": "manh_lam_xung",
+    "name": "Mảnh Lâm Xung",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Lâm Xung. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lam_xung",
+    "icon": "/ui/items/manh_lam_xung.webp"
+  },
+  {
+    "id": "manh_ngo_dung",
+    "name": "Mảnh Ngô Dụng",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Ngô Dụng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ngo_dung",
+    "icon": "/ui/items/manh_ngo_dung.webp"
+  },
+  {
+    "id": "manh_yen_thanh",
+    "name": "Mảnh Yến Thanh",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Yến Thanh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "yen_thanh",
+    "icon": "/ui/items/manh_yen_thanh.webp"
+  },
+  {
+    "id": "manh_ly_quy",
+    "name": "Mảnh Lý Quỳ",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Lý Quỳ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ly_quy",
+    "icon": "/ui/items/manh_ly_quy.webp"
+  },
+  {
+    "id": "manh_hoa_vinh",
+    "name": "Mảnh Hoa Vinh",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Hoa Vinh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hoa_vinh",
+    "icon": "/ui/items/manh_hoa_vinh.webp"
+  },
+  {
+    "id": "manh_tong_giang",
+    "name": "Mảnh Tống Giang",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Tống Giang. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tong_giang",
+    "icon": "/ui/items/manh_tong_giang.webp"
+  },
+  {
+    "id": "manh_cong_ton_thang",
+    "name": "Mảnh Công Tôn Thắng",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Công Tôn Thắng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "cong_ton_thang",
+    "icon": "/ui/items/manh_cong_ton_thang.webp"
+  },
+  {
+    "id": "manh_thoi_thien",
+    "name": "Mảnh Thời Thiên",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Thời Thiên. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thoi_thien",
+    "icon": "/ui/items/manh_thoi_thien.webp"
+  },
+  {
+    "id": "manh_ton_nhi_nuong",
+    "name": "Mảnh Tôn Nhị Nương",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Tôn Nhị Nương. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ton_nhi_nuong",
+    "icon": "/ui/items/manh_ton_nhi_nuong.webp"
+  },
+  {
+    "id": "manh_co_dai_tau",
+    "name": "Mảnh Cố Đại Tẩu",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Cố Đại Tẩu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "co_dai_tau",
+    "icon": "/ui/items/manh_co_dai_tau.webp"
+  },
+  {
+    "id": "manh_kiem_khach_huong_noi",
+    "name": "Mảnh Kiếm Khách Hướng Nội",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Kiếm Khách Hướng Nội. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "kiem_khach_huong_noi",
+    "icon": "/ui/items/manh_kiem_khach_huong_noi.webp"
+  },
+  {
+    "id": "manh_lao_dien_nui_sau",
+    "name": "Mảnh Lão Điên Núi Sau",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lão Điên Núi Sau. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lao_dien_nui_sau",
+    "icon": "/ui/items/manh_lao_dien_nui_sau.webp"
+  },
+  {
+    "id": "manh_bang_chu_an_xin",
+    "name": "Mảnh Bang Chủ Ăn Xin",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Bang Chủ Ăn Xin. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "bang_chu_an_xin",
+    "icon": "/ui/items/manh_bang_chu_an_xin.webp"
+  },
+  {
+    "id": "manh_ni_co_nga_mi",
+    "name": "Mảnh Ni Cô Nga Mi",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Ni Cô Nga Mi. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ni_co_nga_mi",
+    "icon": "/ui/items/manh_ni_co_nga_mi.webp"
+  },
+  {
+    "id": "manh_cong_tu_si_tinh",
+    "name": "Mảnh Công Tử Si Tình",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Công Tử Si Tình. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "cong_tu_si_tinh",
+    "icon": "/ui/items/manh_cong_tu_si_tinh.webp"
+  },
+  {
+    "id": "manh_tieu_luu_manh",
+    "name": "Mảnh Tiểu Lưu Manh Miệng Lưỡi",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Tiểu Lưu Manh Miệng Lưỡi. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tieu_luu_manh",
+    "icon": "/ui/items/manh_tieu_luu_manh.webp"
+  },
+  {
+    "id": "manh_hoa_thuong_thieu_lam",
+    "name": "Mảnh Hòa Thượng Thiếu Lâm",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Hòa Thượng Thiếu Lâm. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hoa_thuong_thieu_lam",
+    "icon": "/ui/items/manh_hoa_thuong_thieu_lam.webp"
+  },
+  {
+    "id": "manh_dao_si_vo_dang",
+    "name": "Mảnh Đạo Sĩ Võ Đang",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Đạo Sĩ Võ Đang. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "dao_si_vo_dang",
+    "icon": "/ui/items/manh_dao_si_vo_dang.webp"
+  },
+  {
+    "id": "manh_nu_hiep_lai_nhai",
+    "name": "Mảnh Nữ Hiệp Lải Nhải",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Nữ Hiệp Lải Nhải. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "nu_hiep_lai_nhai",
+    "icon": "/ui/items/manh_nu_hiep_lai_nhai.webp"
+  },
+  {
+    "id": "manh_tieu_su_mat_hang",
+    "name": "Mảnh Tiêu Sư Mất Hàng",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Tiêu Sư Mất Hàng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tieu_su_mat_hang",
+    "icon": "/ui/items/manh_tieu_su_mat_hang.webp"
+  },
+  {
+    "id": "manh_tieu_nhi_rot_ruou",
+    "name": "Mảnh Tiểu Nhị Rót Rượu",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Tiểu Nhị Rót Rượu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tieu_nhi_rot_ruou",
+    "icon": "/ui/items/manh_tieu_nhi_rot_ruou.webp"
+  },
+  {
+    "id": "manh_thich_khach_phong_bat",
+    "name": "Mảnh Thích Khách Phông Bạt",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Thích Khách Phông Bạt. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thich_khach_phong_bat",
+    "icon": "/ui/items/manh_thich_khach_phong_bat.webp"
+  },
+  {
+    "id": "manh_thach_sanh",
+    "name": "Mảnh Thạch Sanh",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Thạch Sanh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thach_sanh",
+    "icon": "/ui/items/manh_thach_sanh.webp"
+  },
+  {
+    "id": "manh_tam",
+    "name": "Mảnh Tấm",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Tấm. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tam",
+    "icon": "/ui/items/manh_tam.webp"
+  },
+  {
+    "id": "manh_son_tinh",
+    "name": "Mảnh Sơn Tinh",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Sơn Tinh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "son_tinh",
+    "icon": "/ui/items/manh_son_tinh.webp"
+  },
+  {
+    "id": "manh_thuy_tinh",
+    "name": "Mảnh Thủy Tinh",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Thủy Tinh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thuy_tinh",
+    "icon": "/ui/items/manh_thuy_tinh.webp"
+  },
+  {
+    "id": "manh_trang_quynh",
+    "name": "Mảnh Trạng Quỳnh",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Trạng Quỳnh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "trang_quynh",
+    "icon": "/ui/items/manh_trang_quynh.webp"
+  },
+  {
+    "id": "manh_mai_an_tiem",
+    "name": "Mảnh Mai An Tiêm",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Mai An Tiêm. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "mai_an_tiem",
+    "icon": "/ui/items/manh_mai_an_tiem.webp"
+  },
+  {
+    "id": "manh_lang_lieu",
+    "name": "Mảnh Lang Liêu",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Lang Liêu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lang_lieu",
+    "icon": "/ui/items/manh_lang_lieu.webp"
+  },
+  {
+    "id": "manh_luc_van_tien",
+    "name": "Mảnh Lục Vân Tiên",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Lục Vân Tiên. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "luc_van_tien",
+    "icon": "/ui/items/manh_luc_van_tien.webp"
+  },
+  {
+    "id": "manh_coc_kien_troi",
+    "name": "Mảnh Cóc Kiện Trời",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Cóc Kiện Trời. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "coc_kien_troi",
+    "icon": "/ui/items/manh_coc_kien_troi.webp"
+  },
+  {
+    "id": "manh_so_dua",
+    "name": "Mảnh Sọ Dừa",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Sọ Dừa. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "so_dua",
+    "icon": "/ui/items/manh_so_dua.webp"
+  },
+  {
+    "id": "manh_truong_lieu",
+    "name": "Mảnh Trương Liêu",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Trương Liêu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "truong_lieu",
+    "icon": "/ui/items/manh_truong_lieu.webp"
+  },
+  {
+    "id": "manh_luc_ton",
+    "name": "Mảnh Lục Tốn",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lục Tốn. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "luc_ton",
+    "icon": "/ui/items/manh_luc_ton.webp"
+  },
+  {
+    "id": "manh_ma_toc",
+    "name": "Mảnh Mã Tốc",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Mã Tốc. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ma_toc",
+    "icon": "/ui/items/manh_ma_toc.webp"
+  },
+  {
+    "id": "manh_dat_ky",
+    "name": "Mảnh Đát Kỷ",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Đát Kỷ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "dat_ky",
+    "icon": "/ui/items/manh_dat_ky.webp"
+  },
+  {
+    "id": "manh_luc_nhi_mi_hau",
+    "name": "Mảnh Lục Nhĩ Mi Hầu",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lục Nhĩ Mi Hầu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "luc_nhi_mi_hau",
+    "icon": "/ui/items/manh_luc_nhi_mi_hau.webp"
+  },
+  {
+    "id": "manh_thiet_phien_cong_chua",
+    "name": "Mảnh Thiết Phiến Công Chúa",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Thiết Phiến Công Chúa. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thiet_phien_cong_chua",
+    "icon": "/ui/items/manh_thiet_phien_cong_chua.webp"
+  },
+  {
+    "id": "manh_tieu_yeu_tuan_nui",
+    "name": "Mảnh Tiểu Yêu Tuần Núi",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Tiểu Yêu Tuần Núi. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "tieu_yeu_tuan_nui",
+    "icon": "/ui/items/manh_tieu_yeu_tuan_nui.webp"
+  },
+  {
+    "id": "manh_lu_tuan_nghia",
+    "name": "Mảnh Lư Tuấn Nghĩa",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Lư Tuấn Nghĩa. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lu_tuan_nghia",
+    "icon": "/ui/items/manh_lu_tuan_nghia.webp"
+  },
+  {
+    "id": "manh_doi_tong",
+    "name": "Mảnh Đới Tông",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Đới Tông. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "doi_tong",
+    "icon": "/ui/items/manh_doi_tong.webp"
+  },
+  {
+    "id": "manh_ho_tam_nuong",
+    "name": "Mảnh Hỗ Tam Nương",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Hỗ Tam Nương. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ho_tam_nuong",
+    "icon": "/ui/items/manh_ho_tam_nuong.webp"
+  },
+  {
+    "id": "manh_an_dao_toan",
+    "name": "Mảnh An Đạo Toàn",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của An Đạo Toàn. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "an_dao_toan",
+    "icon": "/ui/items/manh_an_dao_toan.webp"
+  },
+  {
+    "id": "manh_truong_thanh",
+    "name": "Mảnh Trương Thanh",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Trương Thanh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "truong_thanh",
+    "icon": "/ui/items/manh_truong_thanh.webp"
+  },
+  {
+    "id": "manh_kiem_thanh_ve_huu",
+    "name": "Mảnh Kiếm Thánh Về Hưu",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Kiếm Thánh Về Hưu. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "kiem_thanh_ve_huu",
+    "icon": "/ui/items/manh_kiem_thanh_ve_huu.webp"
+  },
+  {
+    "id": "manh_giao_chu_livestream",
+    "name": "Mảnh Giáo Chủ Ma Giáo Livestream",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Giáo Chủ Ma Giáo Livestream. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "giao_chu_livestream",
+    "icon": "/ui/items/manh_giao_chu_livestream.webp"
+  },
+  {
+    "id": "manh_lang_bam_giang_ho",
+    "name": "Mảnh Lang Băm Giang Hồ",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Lang Băm Giang Hồ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lang_bam_giang_ho",
+    "icon": "/ui/items/manh_lang_bam_giang_ho.webp"
+  },
+  {
+    "id": "manh_mon_do_gac_cong",
+    "name": "Mảnh Môn Đồ Gác Cổng",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Môn Đồ Gác Cổng. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "mon_do_gac_cong",
+    "icon": "/ui/items/manh_mon_do_gac_cong.webp"
+  },
+  {
+    "id": "manh_lac_long_quan",
+    "name": "Mảnh Lạc Long Quân",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Lạc Long Quân. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "lac_long_quan",
+    "icon": "/ui/items/manh_lac_long_quan.webp"
+  },
+  {
+    "id": "manh_au_co",
+    "name": "Mảnh Âu Cơ",
+    "type": "shard",
+    "rarity": 5,
+    "short": "M",
+    "desc": "Mảnh của Âu Cơ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "au_co",
+    "icon": "/ui/items/manh_au_co.webp"
+  },
+  {
+    "id": "manh_anh_khoai",
+    "name": "Mảnh Anh Khoai",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Anh Khoai. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "anh_khoai",
+    "icon": "/ui/items/manh_anh_khoai.webp"
+  },
+  {
+    "id": "manh_ly_thong",
+    "name": "Mảnh Lý Thông",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Lý Thông. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ly_thong",
+    "icon": "/ui/items/manh_ly_thong.webp"
+  },
+  {
+    "id": "manh_thang_bom",
+    "name": "Mảnh Thằng Bờm",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Thằng Bờm. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thang_bom",
+    "icon": "/ui/items/manh_thang_bom.webp"
+  },
+  {
+    "id": "manh_hang_nga",
+    "name": "Mảnh Hằng Nga",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Hằng Nga. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "hang_nga",
+    "icon": "/ui/items/manh_hang_nga.webp"
+  },
+  {
+    "id": "manh_than_cong_bao",
+    "name": "Mảnh Thân Công Báo",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Thân Công Báo. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "than_cong_bao",
+    "icon": "/ui/items/manh_than_cong_bao.webp"
+  },
+  {
+    "id": "manh_thai_bach_kim_tinh",
+    "name": "Mảnh Thái Bạch Kim Tinh",
+    "type": "shard",
+    "rarity": 3,
+    "short": "M",
+    "desc": "Mảnh của Thái Bạch Kim Tinh. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "thai_bach_kim_tinh",
+    "icon": "/ui/items/manh_thai_bach_kim_tinh.webp"
+  },
+  {
+    "id": "manh_ong_tao",
+    "name": "Mảnh Ông Táo",
+    "type": "shard",
+    "rarity": 4,
+    "short": "M",
+    "desc": "Mảnh của Ông Táo. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "ong_tao",
+    "icon": "/ui/items/manh_ong_tao.webp"
+  },
+  {
+    "id": "manh_dai_hiep_doi_no",
+    "name": "Mảnh Đại Hiệp Đòi Nợ",
+    "type": "shard",
+    "rarity": 2,
+    "short": "M",
+    "desc": "Mảnh của Đại Hiệp Đòi Nợ. Gom đủ thì lên sao, gom thiếu thì để dành, không ai lấy mất.",
+    "hero": "dai_hiep_doi_no",
+    "icon": "/ui/items/manh_dai_hiep_doi_no.webp"
+  },
+  {
+    "id": "xu_ong_tao",
+    "name": "Xu Cá Chép",
+    "type": "currency",
+    "rarity": 3,
+    "short": "CC",
+    "desc": "Xu dịp tiễn Ông Táo, đổi quà ở cửa hàng lễ. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_ong_tao.webp"
+  },
+  {
+    "id": "xu_ngay_me",
+    "name": "Cẩm Chướng",
+    "type": "currency",
+    "rarity": 3,
+    "short": "CM",
+    "desc": "Xu dịp Ngày Của Mẹ, đổi quà ở cửa hàng lễ. Hết dịp thì xu dư tự thành vàng, mẹ bảo cứ cầm lấy mà tiêu.",
+    "icon": "/ui/items/xu_ngay_me.webp"
+  },
+  {
+    "id": "xu_mua_he",
+    "name": "Que Kem",
+    "type": "currency",
+    "rarity": 3,
+    "short": "QK",
+    "desc": "Xu Lễ Hội Mùa Hè, đổi quà ở cửa hàng lễ. Kem tan rồi, que vẫn giữ. Hết dịp thì xu dư tự thành vàng.",
+    "icon": "/ui/items/xu_mua_he.webp"
+  },
+  {
+    "id": "qua_tet",
+    "name": "Bao Lì Xì",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Bao lì xì Tết. Mở ra là quà thật, không phải lời chúc.",
+    "icon": "/ui/items/qua_tet.webp"
+  },
+  {
+    "id": "qua_dien_anh",
+    "name": "Hộp Bỏng Ngô",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Hộp bỏng ngô dịp Điện Ảnh. Mở ra có quà, xem phim xong vẫn còn.",
+    "icon": "/ui/items/qua_dien_anh.webp"
+  },
+  {
+    "id": "qua_trung_thu",
+    "name": "Hộp Bánh Trung Thu",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Hộp bánh dịp Trung Thu. Mở ra có quà, bánh thì Cuội ăn rồi.",
+    "icon": "/ui/items/qua_trung_thu.webp"
+  },
+  {
+    "id": "qua_halloween",
+    "name": "Giỏ Bí Ngô",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Giỏ bí ngô Halloween. Mở ra có quà, không có ma, chắc vậy.",
+    "icon": "/ui/items/qua_halloween.webp"
+  },
+  {
+    "id": "qua_doc_than",
+    "name": "Hộp Cơm Một Người",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Hộp cơm dịp Độc Thân. Một người ăn vẫn đủ no, mở ra còn có quà.",
+    "icon": "/ui/items/qua_doc_than.webp"
+  },
+  {
+    "id": "qua_thu_sau_den",
+    "name": "Túi Mua Sắm",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Túi mua sắm Thứ Sáu Đen. Mở ra có quà, không cần săn mã.",
+    "icon": "/ui/items/qua_thu_sau_den.webp"
+  },
+  {
+    "id": "qua_noel",
+    "name": "Hộp Quà Noel",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Hộp quà Noel thật, không phải hàng của Hội. Mở ra có quà.",
+    "icon": "/ui/items/qua_noel.webp"
+  },
+  {
+    "id": "qua_phu_nu",
+    "name": "Bó Hoa Mùng Tám",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Bó hoa dịp 8/3. Mở ra có quà, hoa thì giữ lại.",
+    "icon": "/ui/items/qua_phu_nu.webp"
+  },
+  {
+    "id": "qua_thieu_nhi",
+    "name": "Túi Quà Thiếu Nhi",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Túi quà dịp 1/6. Mở ra có quà, người lớn cũng được nhận.",
+    "icon": "/ui/items/qua_thieu_nhi.webp"
+  },
+  {
+    "id": "qua_doan_ngo",
+    "name": "Giỏ Mận Đoan Ngọ",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Giỏ mận Tết Đoan Ngọ. Mở ra có quà, sâu bọ thì đã diệt.",
+    "icon": "/ui/items/qua_doan_ngo.webp"
+  },
+  {
+    "id": "qua_that_tich",
+    "name": "Hộp Chỉ Đỏ",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Hộp chỉ đỏ dịp Thất Tịch. Mở ra có quà, cầu Ô Thước đã bắc.",
+    "icon": "/ui/items/qua_that_tich.webp"
+  },
+  {
+    "id": "qua_ong_tao",
+    "name": "Cá Chép Giấy",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Cá chép giấy tiễn Ông Táo. Mở ra có quà, cá thì bay lên trời.",
+    "icon": "/ui/items/qua_ong_tao.webp"
+  },
+  {
+    "id": "qua_ngay_me",
+    "name": "Túi Đồ Mẹ Gửi",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Túi đồ mẹ gửi lên, buộc chặt tới mức không mở nổi nút. Gỡ ra có quà, chuối thì ăn trước kẻo chín.",
+    "icon": "/ui/items/qua_ngay_me.webp"
+  },
+  {
+    "id": "qua_mua_he",
+    "name": "Ba Lô Đi Biển",
+    "type": "chest",
+    "rarity": 3,
+    "short": "QL",
+    "desc": "Ba lô đi biển dịp Lễ Hội Mùa Hè. Mở ra có quà, cát thì đổ ra ngoài trước.",
+    "icon": "/ui/items/qua_mua_he.webp"
+  },
+  {
+    "id": "skin_chu_du_phao_hoa",
+    "name": "Trang phục Chu Du Pháo Hoa Giao Thừa",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "TP",
+    "desc": "Giấy mặc trang phục Chu Du Pháo Hoa Giao Thừa. Mở Phòng Thay Đồ ở màn Tướng để mặc.",
+    "icon": "/ui/skins/chu_du_phao_hoa.webp"
+  },
+  {
+    "id": "skin_nhi_lang_than_mua_lan",
+    "name": "Trang phục Nhị Lang Thần Múa Lân",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "TP",
+    "desc": "Giấy mặc trang phục Nhị Lang Thần Múa Lân. Mở Phòng Thay Đồ ở màn Tướng để mặc.",
+    "icon": "/ui/skins/nhi_lang_than_mua_lan.webp"
+  },
+  {
+    "id": "stk_mat_ma",
+    "name": "Sticker Mất Mã Rồi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/mat_ma.webp"
+  },
+  {
+    "id": "stk_tinh_ca",
+    "name": "Sticker Tính Cả Rồi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/tinh_ca.webp"
+  },
+  {
+    "id": "stk_biet_truoc",
+    "name": "Sticker Biết Trước Rồi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/biet_truoc.webp"
+  },
+  {
+    "id": "stk_nghe_ro",
+    "name": "Sticker Nghe Rõ Chưa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/nghe_ro.webp"
+  },
+  {
+    "id": "stk_xin_anh_em",
+    "name": "Sticker Xin Anh Em",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/xin_anh_em.webp"
+  },
+  {
+    "id": "stk_o_roi_sao",
+    "name": "Sticker Ờ Rồi Sao",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/o_roi_sao.webp"
+  },
+  {
+    "id": "stk_cuoi_xiu",
+    "name": "Sticker Cười Xỉu",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/cuoi_xiu.webp"
+  },
+  {
+    "id": "stk_an_chua",
+    "name": "Sticker Ăn Chưa Sếp",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/an_chua.webp"
+  },
+  {
+    "id": "stk_thien_tai",
+    "name": "Sticker Thiện Tai",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/thien_tai.webp"
+  },
+  {
+    "id": "stk_doi_roi",
+    "name": "Sticker Dỗi Rồi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/doi_roi.webp"
+  },
+  {
+    "id": "stk_can_loi",
+    "name": "Sticker Cạn Lời",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/can_loi.webp"
+  },
+  {
+    "id": "stk_boc_khoi",
+    "name": "Sticker Bốc Khói",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/boc_khoi.webp"
+  },
+  {
+    "id": "stk_them_chen",
+    "name": "Sticker Thêm Chén Nữa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/them_chen.webp"
+  },
+  {
+    "id": "stk_duyet",
+    "name": "Sticker Duyệt",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/duyet.webp"
+  },
+  {
+    "id": "stk_toat_mo_hoi",
+    "name": "Sticker Toát Mồ Hôi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/toat_mo_hoi.webp"
+  },
+  {
+    "id": "stk_chien_luon",
+    "name": "Sticker Chiến Luôn",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/chien_luon.webp"
+  },
+  {
+    "id": "stk_de_chi",
+    "name": "Sticker Để Chị Lo",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/de_chi.webp"
+  },
+  {
+    "id": "stk_de_tinh",
+    "name": "Sticker Để Tính Đã",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/de_tinh.webp"
+  },
+  {
+    "id": "stk_dien_co_phep",
+    "name": "Sticker Điên Có Phép",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/dien_co_phep.webp"
+  },
+  {
+    "id": "stk_cho_xin",
+    "name": "Sticker Cho Xin Tí",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/cho_xin.webp"
+  },
+  {
+    "id": "stk_tan_ca_chua",
+    "name": "Sticker Tan Ca Chưa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/tan_ca_chua.webp"
+  },
+  {
+    "id": "stk_tha_tim",
+    "name": "Sticker Thả Tim Đi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/tha_tim.webp"
+  },
+  {
+    "id": "stk_tra_no",
+    "name": "Sticker Trả Nợ Đi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/tra_no.webp"
+  },
+  {
+    "id": "stk_ngai_qua",
+    "name": "Sticker Ngại Quá",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/ngai_qua.webp"
+  },
+  {
+    "id": "stk_khong_doi",
+    "name": "Sticker Không Đổi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/khong_doi.webp"
+  },
+  {
+    "id": "stk_noi_that",
+    "name": "Sticker Nói Thật Mà",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/noi_that.webp"
+  },
+  {
+    "id": "stk_mac_lua",
+    "name": "Sticker Mắc Lừa Rồi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/mac_lua.webp"
+  },
+  {
+    "id": "stk_lon_roi",
+    "name": "Sticker Lớn Rồi Nha",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/lon_roi.webp"
+  },
+  {
+    "id": "stk_tui_than",
+    "name": "Sticker Tủi Thân",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/tui_than.webp"
+  },
+  {
+    "id": "stk_mach_sep",
+    "name": "Sticker Mách Sếp Đấy",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Sticker gửi trong chat, mua một lần dùng mãi.",
+    "icon": "/ui/stickers/mach_sep.webp"
+  },
+  {
+    "id": "chao_dang_hop",
+    "name": "Câu chào Đang Họp",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Đang họp, chuyện gì để tan ca nói.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "chao_moi_tra",
+    "name": "Câu chào Mời Trà",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Vào chơi uống trà. Trà đá thôi, sếp đừng kỳ vọng.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "chao_do_luong",
+    "name": "Câu chào Dò Lương",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Lương tháng này của sếp về chưa? Của tôi thì chưa.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "chao_khoe_doi",
+    "name": "Câu chào Khoe Đội",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Đội nhà tôi đấy, cứ chép tự nhiên, nhớ ghi nguồn.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "chao_ngu_trua",
+    "name": "Câu chào Ngủ Trưa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Đang ngủ trưa. Thách đấu thì đi nhẹ, nói khẽ.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "chao_no_mon",
+    "name": "Câu chào Nợ Môn",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "CH",
+    "desc": "Người ghé hồ sơ của sếp sẽ đọc: Hẹn sếp ở hạng cao hơn, tôi còn nợ hạng này vài hôm.",
+    "icon": "/ui/flags/thu_chao.webp"
+  },
+  {
+    "id": "co_tra_sua",
+    "name": "Cờ Trà Sữa",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Phất lên là cả phòng hỏi có gom đơn không. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/tra_sua.webp"
+  },
+  {
+    "id": "co_ca_kho",
+    "name": "Cờ Cá Khô",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Nghèo nhưng thơm. Mèo cả bang chạy theo. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/ca_kho.webp"
+  },
+  {
+    "id": "co_choi_cun",
+    "name": "Cờ Chổi Cùn",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Quét sạch đối thủ, quét luôn cả sân. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/choi_cun.webp"
+  },
+  {
+    "id": "co_tan_ca",
+    "name": "Cờ Tan Ca",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Đúng giờ là hạ cờ, trận đang đánh kệ trận. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/tan_ca.webp"
+  },
+  {
+    "id": "co_banh_chung",
+    "name": "Cờ Bánh Chưng",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Vuông vức, chắc bụng, thua cũng không đói. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/banh_chung.webp"
+  },
+  {
+    "id": "co_meo_luoi",
+    "name": "Cờ Mèo Lười",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Mèo nằm yên cho gió tự phất. Hiện cạnh tên lúc vào Đấu trường.",
+    "icon": "/ui/flags/meo_luoi.webp"
+  },
+  {
+    "id": "khung_tre_dan",
+    "name": "Khung Tre Đan",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Tre Đan ở Hồ sơ."
+  },
+  {
+    "id": "khung_giay_note",
+    "name": "Khung Giấy Nhớ",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Giấy Nhớ ở Hồ sơ."
+  },
+  {
+    "id": "khung_ca_phe",
+    "name": "Khung Vết Cà Phê",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Vết Cà Phê ở Hồ sơ."
+  },
+  {
+    "id": "khung_chieu_hoa",
+    "name": "Khung Chiếu Hoa",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Chiếu Hoa ở Hồ sơ."
+  },
+  {
+    "id": "khung_day_dien",
+    "name": "Khung Dây Điện",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Dây Điện ở Hồ sơ."
+  },
+  {
+    "id": "khung_tem_phat",
+    "name": "Khung Tem Phạt",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Tem Phạt ở Hồ sơ."
+  },
+  {
+    "id": "ve_cannao",
+    "name": "Vé Cân Não",
+    "type": "ticket",
+    "rarity": 3,
+    "short": "VCN",
+    "desc": "Vé vào một lượt Giải Cân Não. Mỗi ngày một vé, để dành tối đa ba.",
+    "daily": 1,
+    "cap": 3,
+    "feature": "duel",
+    "icon": "/ui/items/ve_cannao.webp"
+  },
+  {
+    "id": "hc_cannao",
+    "name": "Huy Chương Cân Não",
+    "type": "currency",
+    "rarity": 4,
+    "short": "HC",
+    "desc": "Thưởng của Giải Cân Não, đổi khung, cờ hiệu, sticker ở Quầy Huy Chương.",
+    "icon": "/ui/items/hc_cannao.webp"
+  },
+  {
+    "id": "xu_cho",
+    "name": "Xu Chợ",
+    "type": "currency",
+    "rarity": 3,
+    "short": "XC",
+    "desc": "Tiền công gánh hàng ở Chợ Phiên, tiêu ở Quầy Chợ Phiên. Ra khỏi chợ là không ai nhận.",
+    "icon": "/ui/items/xu_cho.webp"
+  },
+  {
+    "id": "gio_qua_que",
+    "name": "Giỏ Quà Quê",
+    "type": "material",
+    "rarity": 3,
+    "short": "GQ",
+    "desc": "Quà mua ở Chợ Phiên. Tặng một tướng ở mục Thân mật thì được 40 điểm, bằng một Hộp Quà Sếp Tặng.",
+    "icon": "/ui/items/gio_qua_que.webp"
+  },
+  {
+    "id": "com_hop",
+    "name": "Cơm Hộp",
+    "type": "material",
+    "rarity": 2,
+    "short": "CH",
+    "desc": "Bếp Ăn ở Khu Tập Thể nấu. Mang theo một trận, cả đội được bù 10% máu tối đa lúc vào trận, đang đầy máu thì thành khiên. Thắng mới tốn hộp, mỗi ngày dùng 3 hộp.",
+    "icon": "/ui/items/com_hop.webp"
+  },
+  {
+    "id": "gio_rau",
+    "name": "Giỏ Rau Nhà Trồng",
+    "type": "material",
+    "rarity": 2,
+    "short": "GR",
+    "desc": "Vườn Rau ở Khu Tập Thể trồng. Tặng một tướng ở mục Thân mật thì được 15 điểm, bằng một Bánh Mì Pa Tê.",
+    "icon": "/ui/items/gio_rau.webp"
+  },
+  {
+    "id": "khung_co_vay",
+    "name": "Khung Cờ Vây",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Cờ Vây ở Hồ sơ."
+  },
+  {
+    "id": "khung_giay_nhap",
+    "name": "Khung Giấy Nháp",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Giấy Nháp ở Hồ sơ."
+  },
+  {
+    "id": "khung_nep_nhan",
+    "name": "Khung Nếp Nhăn",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Nếp Nhăn ở Hồ sơ."
+  },
+  {
+    "id": "khung_dong_ho_cat",
+    "name": "Khung Đồng Hồ Cát",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Giấy phép đeo Khung Đồng Hồ Cát ở Hồ sơ."
+  },
+  {
+    "id": "co_mai_xuan",
+    "name": "Cờ Mai Xuân",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Cờ Mai Xuân cắm cạnh tên lúc vào Đấu trường và Giải Cân Não.",
+    "icon": "/ui/flags/mai_xuan.webp"
+  },
+  {
+    "id": "co_sen_ha",
+    "name": "Cờ Sen Hạ",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Cờ Sen Hạ cắm cạnh tên lúc vào Đấu trường và Giải Cân Não.",
+    "icon": "/ui/flags/sen_ha.webp"
+  },
+  {
+    "id": "co_cuc_thu",
+    "name": "Cờ Cúc Thu",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Cờ Cúc Thu cắm cạnh tên lúc vào Đấu trường và Giải Cân Não.",
+    "icon": "/ui/flags/cuc_thu.webp"
+  },
+  {
+    "id": "co_truc_dong",
+    "name": "Cờ Trúc Đông",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "CỜ",
+    "desc": "Cờ Trúc Đông cắm cạnh tên lúc vào Đấu trường và Giải Cân Não.",
+    "icon": "/ui/flags/truc_dong.webp"
+  },
+  {
+    "id": "stk_de_nghi",
+    "name": "Sticker Để Nghĩ Đã",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Mở sticker Để Nghĩ Đã trong khung chat.",
+    "icon": "/ui/stickers/de_nghi.webp"
+  },
+  {
+    "id": "stk_dau_dau",
+    "name": "Sticker Đau Đầu Quá",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Mở sticker Đau Đầu Quá trong khung chat.",
+    "icon": "/ui/stickers/dau_dau.webp"
+  },
+  {
+    "id": "stk_chin_thang",
+    "name": "Sticker Chín Thắng Nha",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Mở sticker Chín Thắng Nha trong khung chat.",
+    "icon": "/ui/stickers/chin_thang.webp"
+  },
+  {
+    "id": "stk_doi_hang",
+    "name": "Sticker Đổi Hàng Đi",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "ST",
+    "desc": "Mở sticker Đổi Hàng Đi trong khung chat.",
+    "icon": "/ui/stickers/doi_hang.webp"
+  },
+  {
+    "id": "nt_ghe_nhua",
+    "name": "Bộ Ghế Nhựa Đỏ",
+    "type": "cosmetic",
+    "rarity": 1,
+    "short": "NT",
+    "desc": "Ghế quán nhậu, xếp chồng được. Ai ngồi ngả ra sau thì tự chịu.",
+    "icon": "/ui/items/nt_ghe_nhua.webp"
+  },
+  {
+    "id": "nt_chau_quat",
+    "name": "Chậu Quất",
+    "type": "cosmetic",
+    "rarity": 1,
+    "short": "NT",
+    "desc": "Mua sau Tết nên giá mềm. Quả còn ba trái, đừng ai hái.",
+    "icon": "/ui/items/nt_chau_quat.webp"
+  },
+  {
+    "id": "nt_quat_may",
+    "name": "Quạt Đứng Công Nghiệp",
+    "type": "cosmetic",
+    "rarity": 2,
+    "short": "NT",
+    "desc": "Bật số ba là bay luôn báo cáo.",
+    "icon": "/ui/items/nt_quat_may.webp"
+  },
+  {
+    "id": "nt_chum_nuoc",
+    "name": "Chum Nước Mưa",
+    "type": "cosmetic",
+    "rarity": 2,
+    "short": "NT",
+    "desc": "Hứng nước mưa pha trà. Gáo dừa kèm theo, muỗi thì không.",
+    "icon": "/ui/items/nt_chum_nuoc.webp"
+  },
+  {
+    "id": "nt_ban_co",
+    "name": "Bàn Cờ Tướng",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Hai người rảnh sẽ ngồi xuống đánh cờ. Người đứng xem luôn giỏi hơn.",
+    "icon": "/ui/items/nt_ban_co.webp"
+  },
+  {
+    "id": "nt_tra_da",
+    "name": "Quán Trà Đá",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Hai người rảnh sẽ ra đây ngồi ăn vặt. Mọi quyết định lớn của khu đều bàn ở chỗ này.",
+    "icon": "/ui/items/nt_tra_da.webp"
+  },
+  {
+    "id": "nt_xe_dap",
+    "name": "Xe Đạp Cà Tàng",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Chuông không kêu, mọi thứ còn lại đều kêu.",
+    "icon": "/ui/items/nt_xe_dap.webp"
+  },
+  {
+    "id": "nt_loa_phuong",
+    "name": "Loa Phường",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Năm giờ sáng tự bật. Chưa ai tìm ra công tắc.",
+    "icon": "/ui/items/nt_loa_phuong.webp"
+  },
+  {
+    "id": "nt_tu_lanh",
+    "name": "Tủ Lạnh Dùng Chung",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Đồ ăn có dán tên. Tên thì hay bị đổi.",
+    "icon": "/ui/items/nt_tu_lanh.webp"
+  },
+  {
+    "id": "nt_vong",
+    "name": "Võng Dù",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Nằm xuống năm phút, dậy thì đã tan ca.",
+    "icon": "/ui/items/nt_vong.webp"
+  },
+  {
+    "id": "nt_hon_non_bo",
+    "name": "Hòn Non Bộ",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Núi thu nhỏ để ngắm. Có ông câu cá ngồi mãi chưa được con nào.",
+    "icon": "/ui/items/nt_hon_non_bo.webp"
+  },
+  {
+    "id": "nt_may_photo",
+    "name": "Máy Photo Thanh Lý",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Kẹt giấy từ đời chủ trước. Đặt ly nước lên trên thì vừa.",
+    "icon": "/ui/items/nt_may_photo.webp"
+  },
+  {
+    "id": "nt_ban_bi_lac",
+    "name": "Bàn Bi Lắc",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Thua thì rửa bát. Cầu thủ số 9 gãy chân từ mùa trước.",
+    "icon": "/ui/items/nt_ban_bi_lac.webp"
+  },
+  {
+    "id": "nt_ho_ca",
+    "name": "Hồ Cá Chép",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "NT",
+    "desc": "Cá nuôi để ngắm, Trư Bát Giới đã ký cam kết.",
+    "icon": "/ui/items/nt_ho_ca.webp"
+  },
+  {
+    "id": "nt_su_tu_da",
+    "name": "Sư Tử Đá Gác Cổng",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "NT",
+    "desc": "Đổi bằng Huy Chương Cân Não. Mặt dữ nhưng ai cũng xoa đầu.",
+    "icon": "/ui/items/nt_su_tu_da.webp"
+  },
+  {
+    "id": "nt_long_lo_to",
+    "name": "Lồng Quay Lô Tô",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Kín trọn một tờ ở sự kiện Lô Tô là được tặng. Quay cho vui, số vẫn không ra.",
+    "icon": "/ui/items/nt_long_lo_to.webp"
+  },
+  {
+    "id": "nt_lich_bloc",
+    "name": "Lịch Bloc",
+    "type": "cosmetic",
+    "rarity": 1,
+    "short": "NT",
+    "desc": "Ai cũng muốn xé tờ thứ Hai cho nhanh.",
+    "icon": "/ui/items/nt_lich_bloc.webp"
+  },
+  {
+    "id": "nt_dong_ho",
+    "name": "Đồng Hồ Quả Lắc",
+    "type": "cosmetic",
+    "rarity": 2,
+    "short": "NT",
+    "desc": "Chạy nhanh mười phút để không ai đi trễ. Vẫn trễ.",
+    "icon": "/ui/items/nt_dong_ho.webp"
+  },
+  {
+    "id": "nt_bang_khen",
+    "name": "Bằng Khen Đi Làm Đủ",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Khen tập thể vì tháng qua có mặt. Phần có làm thì không ghi.",
+    "icon": "/ui/items/nt_bang_khen.webp"
+  },
+  {
+    "id": "nt_guong_soi",
+    "name": "Gương Soi Toàn Khu",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Soi trước khi ra trận. Điêu Thuyền đứng hơi lâu.",
+    "icon": "/ui/items/nt_guong_soi.webp"
+  },
+  {
+    "id": "nt_den_giay",
+    "name": "Đèn Lồng Giấy",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Treo quanh năm vì không ai chịu bắc thang gỡ xuống.",
+    "icon": "/ui/items/nt_den_giay.webp"
+  },
+  {
+    "id": "nt_tu_binh",
+    "name": "Tứ Bình Bốn Mùa",
+    "type": "cosmetic",
+    "rarity": 5,
+    "short": "NT",
+    "desc": "Bốn bức xuân hạ thu đông. Bức mùa hè treo ngược từ đầu.",
+    "icon": "/ui/items/nt_tu_binh.webp"
+  },
+  {
+    "id": "nt_quat_giay",
+    "name": "Quạt Giấy Đề Thơ",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "NT",
+    "desc": "Đổi bằng Meme Ticket. Thơ tự làm, vần tự hiểu.",
+    "icon": "/ui/items/nt_quat_giay.webp"
+  },
+  {
+    "id": "nt_co_thi_dua",
+    "name": "Cờ Thi Đua",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "NT",
+    "desc": "Đổi bằng Huy Chương Cân Não. Luân lưu mà luân mãi không đi.",
+    "icon": "/ui/items/nt_co_thi_dua.webp"
+  },
+  {
+    "id": "nt_tranh_ngua_sat",
+    "name": "Tranh Thánh Gióng Cưỡi Ngựa Sắt",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Hội Tháng Tư. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_ngua_sat.webp"
+  },
+  {
+    "id": "nt_tranh_trong_hoi",
+    "name": "Tranh Lạc Long Quân Đánh Trống Hội",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Hội Tháng Tư. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_trong_hoi.webp"
+  },
+  {
+    "id": "nt_tranh_len_non",
+    "name": "Tranh Âu Cơ Dẫn Con Lên Non",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Hội Tháng Tư. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_len_non.webp"
+  },
+  {
+    "id": "nt_tranh_ruoc_co",
+    "name": "Tranh Sơn Tinh Rước Cờ",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Hội Tháng Tư. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_ruoc_co.webp"
+  },
+  {
+    "id": "khung_tranh_thang_tu",
+    "name": "Khung Hội Tháng Tư",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Khung chân dung cho người ghép đủ bốn bức bộ Hội Tháng Tư.",
+    "icon": "/ui/items/khung_tranh_thang_tu.webp"
+  },
+  {
+    "id": "nt_tranh_mua_dua",
+    "name": "Tranh Mai An Tiêm Được Mùa Dưa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Mùa Thu Được Mùa. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_mua_dua.webp"
+  },
+  {
+    "id": "nt_tranh_goi_banh",
+    "name": "Tranh Lang Liêu Gói Bánh",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Mùa Thu Được Mùa. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_goi_banh.webp"
+  },
+  {
+    "id": "nt_tranh_gay_dan",
+    "name": "Tranh Thạch Sanh Gảy Đàn",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Mùa Thu Được Mùa. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_gay_dan.webp"
+  },
+  {
+    "id": "nt_tranh_tre_dai",
+    "name": "Tranh Anh Khoai Nối Tre",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Mùa Thu Được Mùa. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_tre_dai.webp"
+  },
+  {
+    "id": "khung_tranh_thang_chin",
+    "name": "Khung Mùa Thu Được Mùa",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Khung chân dung cho người ghép đủ bốn bức bộ Mùa Thu Được Mùa.",
+    "icon": "/ui/items/khung_tranh_thang_chin.webp"
+  },
+  {
+    "id": "nt_tranh_ca_chep",
+    "name": "Tranh Ông Táo Cưỡi Cá Chép",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Bếp Nhà Cuối Chạp. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_ca_chep.webp"
+  },
+  {
+    "id": "nt_tranh_doi_quat",
+    "name": "Tranh Thằng Bờm Đổi Quạt Mo",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Bếp Nhà Cuối Chạp. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_doi_quat.webp"
+  },
+  {
+    "id": "nt_tranh_hung_dua",
+    "name": "Tranh Cô Tấm Hứng Dừa",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Bếp Nhà Cuối Chạp. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_hung_dua.webp"
+  },
+  {
+    "id": "nt_tranh_dau_vat",
+    "name": "Tranh Trư Bát Giới Đấu Vật",
+    "type": "cosmetic",
+    "rarity": 3,
+    "short": "TR",
+    "desc": "Tranh khắc gỗ treo tường, bộ Bếp Nhà Cuối Chạp. Ghép đủ 9 mảnh ở sự kiện Ghép Tranh mới có.",
+    "icon": "/ui/items/nt_tranh_dau_vat.webp"
+  },
+  {
+    "id": "khung_tranh_ong_tao",
+    "name": "Khung Bếp Nhà Cuối Chạp",
+    "type": "cosmetic",
+    "rarity": 4,
+    "short": "KH",
+    "desc": "Khung chân dung cho người ghép đủ bốn bức bộ Bếp Nhà Cuối Chạp.",
+    "icon": "/ui/items/khung_tranh_ong_tao.webp"
+  }
+]

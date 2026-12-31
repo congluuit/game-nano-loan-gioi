@@ -1,0 +1,8 @@
+/* LivingSplash: tướng đứng idle toàn thân, nền trong suốt. Khung ngoài do nơi gọi đặt cỡ, đáy khung là mặt đất. Ảnh DOM
+   đứng yên hiện tới khi canvas vẽ khung đầu, rồi ẩn. */
+:where(.living-splash) { position: relative; }
+.living-splash-fg, .living-splash-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.living-splash-fg { object-fit: contain; object-position: 50% 100%; user-select: none; }
+.living-splash-cv { opacity: 0; }
+.living-splash.is-live .living-splash-cv { opacity: 1; }
+.living-splash.is-live .living-splash-fg { visibility: hidden; }

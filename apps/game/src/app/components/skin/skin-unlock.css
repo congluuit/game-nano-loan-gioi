@@ -1,0 +1,44 @@
+/* Màn mở trang phục mới (SkinUnlock.tsx) trong khuôn màn lễ chung (ceremony.css, khung đo bằng cqw, cqh). */
+.sku { display: flex; flex-direction: column; align-items: center; gap: 1.2cqh; width: 100%; }
+.sku .cer-item { display: flex; flex-direction: column; align-items: center; }
+.sku-art {
+  height: 37cqh;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sk-tint) 70%, var(--color-gold)), 0 6px 0 var(--color-outline);
+  overflow: hidden;
+}
+.sku-art .sku-splash { height: 100%; }
+.sku-name {
+  font-size: clamp(24px, 8cqw, 34px);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color-cream);
+  -webkit-text-stroke: 5px var(--color-outline);
+  paint-order: stroke fill;
+}
+.sku-title { font-size: 13px; font-weight: 800; color: var(--color-gold); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; }
+.sku-quote {
+  max-width: 86cqw;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--color-inkbrown);
+  background: color-mix(in srgb, var(--color-paper) 90%, transparent);
+  border: 2px solid var(--color-outline);
+}
+.sku-acts { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 0.6cqh; }
+.sku-worn {
+  padding: 4px 12px;
+  border: 2px solid var(--color-ngoc);
+  border-radius: 8px;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  color: var(--color-ngoc);
+  background: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  transform: rotate(-4deg);
+}

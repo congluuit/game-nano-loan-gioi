@@ -1,0 +1,722 @@
+{
+  "gia_cat_luong": {
+    "bio": [
+      "Gia Cát Lượng, quân sư Thục Hán, nổi tiếng tính trước mọi chuyện cách ba năm.",
+      "Ngày Thiên Thư gộp server, ông tính đúng hết, trừ cái quảng cáo bật lên giữa chừng.",
+      "Giờ ông ngồi đợi gió đông, ai hỏi thì bảo gió đang tải, đợi thêm ba giây."
+    ],
+    "awakenTitle": "Ngọa Long Hết Đợi"
+  },
+  "tao_thao": {
+    "bio": [
+      "Tào Tháo, thừa tướng đa nghi bậc nhất Tam Quốc, nghi cả cái bóng của mình.",
+      "Gộp server xong ông tỉnh dậy ở Hoa Quả Sơn và nghi cả đàn khỉ là gián điệp.",
+      "Hễ ai nhắc tên là ông có mặt, kể cả khi người ta chỉ đang nói xấu sau lưng."
+    ],
+    "awakenTitle": "Đa Nghi Toàn Phần"
+  },
+  "lu_bo": {
+    "bio": [
+      "Lữ Bố, thiên hạ đệ nhất võ tướng, có bộ hồ sơ xin việc dài hơn cây kích.",
+      "Ba lần đổi chủ, ông gọi đó là phát triển sự nghiệp, tuyệt đối không phải phản.",
+      "Thiên Thư hỏng làm ông hiển thị hơi to, ông khẳng định đó là lỗi của máy."
+    ],
+    "awakenTitle": "Gia Nô Vạn Họ"
+  },
+  "luu_bi": {
+    "bio": [
+      "Lưu Bị, hoàng thúc nhân nghĩa, dựng nghiệp bằng ba lần đến nhà và rất nhiều nước mắt.",
+      "Ông khóc khi thua, khóc khi thắng, khóc cả khi đọc bảng tỷ lệ gacha.",
+      "Thiên Thư hỏng không làm ông sợ, chỉ làm ông khóc thêm một bản cập nhật."
+    ],
+    "awakenTitle": "Khóc Ra Thiên Hạ"
+  },
+  "chu_du": {
+    "bio": [
+      "Chu Du, đô đốc Đông Ngô, đẹp trai, giỏi nhạc, đốt thuyền rất có tâm.",
+      "Cả đời ông chỉ thua một người, và người đó cứ hay được xếp đứng cạnh ông.",
+      "Gộp server xong ông vẫn hỏi trời câu cũ, trời trả lời là đang bảo trì."
+    ],
+    "awakenTitle": "Trời Chỉ Sinh Du"
+  },
+  "duong_tang": {
+    "bio": [
+      "Đường Tăng, cao tăng đi Tây Thiên thỉnh kinh, chưa từng nói ngắn được câu nào.",
+      "Gộp server làm ông lạc sang Lương Sơn, ông giảng đạo cho cả trăm hảo hán tới sáng.",
+      "Bị hạ một lần chưa sao, vì kiểu gì con khỉ cũng quay lại cứu thầy."
+    ],
+    "awakenTitle": "Thầy Nói Chưa Hết"
+  },
+  "tru_bat_gioi": {
+    "bio": [
+      "Trư Bát Giới, Thiên Bồng Nguyên Soái cũ, bị giáng xuống trần và từ đó coi ăn là chính.",
+      "Với ông, treo máy không phải lười, đó là cả một trường phái triết học.",
+      "Thiên Thư hỏng giữa bữa trưa, ông chỉ tiếc chưa kịp ăn tráng miệng."
+    ],
+    "awakenTitle": "Nguyên Soái Treo Máy"
+  },
+  "ton_ngo_khong": {
+    "bio": [
+      "Tôn Ngộ Không, Tề Thiên Đại Thánh, từng phá Thiên Đình, giờ phá kỷ lục tăng ca.",
+      "Hỏa nhãn kim tinh của ông nhìn ra mọi yêu quái, mọi lỗi, và mọi quảng cáo láo.",
+      "Bảy mươi hai phép biến hóa, nhưng không phép nào biến ra được ngày nghỉ."
+    ],
+    "awakenTitle": "Tề Thiên Đại Tăng Ca"
+  },
+  "vo_tong": {
+    "bio": [
+      "Võ Tòng, hảo hán Lương Sơn, uống mười tám bát rượu rồi đánh chết hổ bằng tay không.",
+      "Chưa say thì ông là người hiền, say rồi thì boss nên tự đi về.",
+      "Gộp server xong ông đi tìm hổ khắp nơi, gặp ai to con cũng hỏi thử."
+    ],
+    "awakenTitle": "Bát Thứ Mười Chín"
+  },
+  "nguy_quan_tu": {
+    "bio": [
+      "Ngụy Quân Tử, minh chủ võ lâm, nói đạo đức hay tới mức chính ông cũng tin.",
+      "Ông che chở đồng đội rất tận tình, miễn là có người đang nhìn.",
+      "Kẻ địch nào yếu máu là ông ra tay đầu tiên, nhân danh chính nghĩa."
+    ],
+    "awakenTitle": "Chính Nhân Bốn Mặt"
+  },
+  "chu_cuoi": {
+    "bio": [
+      "Chú Cuội, người Đất Việt nói dối giỏi tới mức bay lên cung trăng ngồi gốc đa.",
+      "Ông là nhân chứng duy nhất khẳng định Thiên Thư chưa bao giờ hỏng.",
+      "Lời ông nói nên chia đôi, rồi chia đôi lần nữa, rồi bỏ đi cho chắc."
+    ],
+    "awakenTitle": "Nói Dối Có Chứng Chỉ"
+  },
+  "thanh_giong": {
+    "bio": [
+      "Thánh Gióng, ba tuổi chưa biết nói, nghe tin có giặc thì mở miệng đòi ra trận.",
+      "Cả làng góp bảy nong cơm ba nong cà, ông ăn xong là lớn nhanh như thổi.",
+      "Vào game ông vẫn phải ngồi ăn đầu trận, ai giục thì ông lớn chậm lại."
+    ],
+    "awakenTitle": "Lớn Tràn Màn Hình"
+  },
+  "quan_vu": {
+    "bio": [
+      "Quan Vũ, nhị đệ vườn đào, từng qua năm ải chém sáu tướng để về với đại ca.",
+      "Gộp server xong ông vẫn đọc Xuân Thu mỗi tối và coi năm ải là chỉ tiêu hằng tháng.",
+      "Mỗi tướng địch ngã xuống, ông vuốt râu một cái và đao lại nặng thêm một chút."
+    ],
+    "awakenTitle": "Qua Năm Trăm Ải"
+  },
+  "tu_ma_y": {
+    "bio": [
+      "Tư Mã Ý, quân sư nước Ngụy, đối thủ truyền kiếp của Gia Cát Lượng, nổi tiếng nhẫn.",
+      "Gộp server xong ông giữ chiến lược cũ: ngồi chờ đối thủ nghỉ hưu trước.",
+      "Ông nằm im chịu đòn rất lâu, rồi trả lại đủ cả vốn lẫn lãi."
+    ],
+    "awakenTitle": "Sống Lâu Nhất Server"
+  },
+  "truong_phi": {
+    "bio": [
+      "Trương Phi, tam đệ vườn đào, hét một tiếng trên cầu Trường Bản làm cả đạo quân lùi.",
+      "Gộp server làm micro trong game hỏng, nhưng ông chưa bao giờ cần tới micro.",
+      "Say rượu thì ông ngủ, mà ngủ rồi thì đánh mấy cũng không thấy đau."
+    ],
+    "awakenTitle": "Loa Phường Trường Bản"
+  },
+  "trieu_van": {
+    "bio": [
+      "Triệu Vân, người Thường Sơn, bảy lần vào ra giữa trăm vạn quân để cứu ấu chúa.",
+      "Gộp server xong ông nhận thêm nghề giao hàng, đơn nào cũng tới tận tay.",
+      "Ông lướt qua ba tên địch rồi về chỗ cũ, tiện tay bế luôn người đang thấp máu."
+    ],
+    "awakenTitle": "Bảy Mươi Lần Vào Ra"
+  },
+  "dieu_thuyen": {
+    "bio": [
+      "Điêu Thuyền, người bày liên hoàn kế khiến Đổng Trác và Lữ Bố từ cha con thành kẻ thù.",
+      "Gộp server xong cô làm tư vấn tâm lý, chuyên chữa cho những nhóm quá đoàn kết.",
+      "Ai đánh cô cũng tự nhiên thấy chán, mất luôn một ít nộ đang tích."
+    ],
+    "awakenTitle": "Liên Hoàn Vạn Kế"
+  },
+  "hoa_da": {
+    "bio": [
+      "Hoa Đà, thần y thời Tam Quốc, nghĩ ra Ngũ Cầm Hí bắt chước năm loài vật để rèn sức.",
+      "Bài học lớn nhất đời ông là đừng nhận khám đầu cho Tào Tháo, nhất là lúc ông ấy nghi.",
+      "Thuốc ông kê thừa liều thì thành khiên, nên cả đội không ai chê đắng."
+    ],
+    "awakenTitle": "Thần Y Không Cần Hẹn"
+  },
+  "hua_chu": {
+    "bio": [
+      "Hứa Chử, cận vệ của Tào Tháo, được gọi là Hổ Si vì đánh như hổ và thật thà như đất.",
+      "Ông từng cởi giáp đấu tay đôi với Mã Siêu, tới giờ vẫn thấy áo là thứ vướng víu.",
+      "Đứng canh càng lâu ông càng dày máu, như bức tường biết tự xây thêm."
+    ],
+    "awakenTitle": "Hổ Si Không Áo"
+  },
+  "hoang_cai": {
+    "bio": [
+      "Hoàng Cái, lão tướng Đông Ngô, tự nhận đòn roi để trá hàng trong trận Xích Bích.",
+      "Gộp server xong ông vẫn giữ thói quen tự làm mình đau trước mỗi buổi họp quan trọng.",
+      "Đòn thường của ông đốt nhẹ, còn đòn sau khổ nhục kế thì nặng gấp mấy lần."
+    ],
+    "awakenTitle": "Khổ Nhục Trọn Đời"
+  },
+  "tieu_kieu": {
+    "bio": [
+      "Tiểu Kiều, người Đông Ngô thổi sáo giỏi, cùng Chu Du chung sở thích bắt lỗi nốt nhạc.",
+      "Gộp server xong cô làm nhạc trưởng cho cả đội, ai đánh lệch nhịp đều bị ghi tên.",
+      "Một khúc sáo của cô làm cả đội hăng máu, nộ dâng lên như điệp khúc."
+    ],
+    "awakenTitle": "Khúc Sáo Toàn Server"
+  },
+  "na_tra": {
+    "bio": [
+      "Na Tra, tiểu anh hùng ba đầu sáu tay, đi bánh xe lửa và từng làm náo động Long Cung.",
+      "Gộp server xong cậu làm cùng lúc ba việc nhưng vẫn chỉ nhận một phần lương.",
+      "Ba đòn liên tiếp, đòn cuối hất văng, ba cái đầu cùng đắc ý."
+    ],
+    "awakenTitle": "Ba Đầu Sáu Việc"
+  },
+  "nhi_lang_than": {
+    "bio": [
+      "Nhị Lang Thần, chiến thần có con mắt thứ ba, biết bảy mươi ba phép biến hóa.",
+      "Ông hay nhắc mình hơn Tôn Ngộ Không đúng một phép, ai không hỏi cũng nhắc.",
+      "Mắt thứ ba nhìn xuyên giáp, còn con chó thì cứ thấy ai yếu là cắn."
+    ],
+    "awakenTitle": "Thiên Nhãn Độ Nét Cao"
+  },
+  "bach_cot_tinh": {
+    "bio": [
+      "Bạch Cốt Tinh, yêu tinh ba lần biến hóa để lừa Đường Tăng trên đường thỉnh kinh.",
+      "Gộp server xong bà lập thêm hai nick phụ, đánh trúng bản nào cũng chưa chắc là thật.",
+      "Hạ một lần chưa xong, bà đứng dậy với ít máu hơn và nhiều hồ sơ giả hơn."
+    ],
+    "awakenTitle": "Ba Mươi Nick Phụ"
+  },
+  "khuong_tu_nha": {
+    "bio": [
+      "Khương Tử Nha, người câu cá bằng lưỡi thẳng, tám mươi tuổi mới được mời ra làm quan.",
+      "Gộp server xong ông giữ Phong Thần Bảng như cuốn sổ ghi nợ của cả trận.",
+      "Ông ngồi im không ai đánh là cả đội tích nộ, đúng kiểu ai muốn thì tự cắn câu."
+    ],
+    "awakenTitle": "Câu Cả Server"
+  },
+  "hong_hai_nhi": {
+    "bio": [
+      "Hồng Hài Nhi, con trai Ngưu Ma Vương, phun được Tam Muội Chân Hỏa từ lúc còn bé.",
+      "Gộp server xong cậu vào đội theo diện con nhà có tiếng, nhưng tự đốt ra thành tích.",
+      "Gặp tướng cấp cao hơn cậu càng hăng, vì trẻ con ghét nhất bị người lớn bắt nạt."
+    ],
+    "awakenTitle": "Con Nhà Hỏa Diệm"
+  },
+  "nguu_ma_vuong": {
+    "bio": [
+      "Ngưu Ma Vương, chúa yêu ở Hỏa Diệm Sơn, từng kết nghĩa anh em với Tôn Ngộ Không.",
+      "Gộp server xong ông làm trưởng phòng hàng trước, việc chính là húc và đứng lì.",
+      "Da trâu dày nên đòn vật lý chỉ làm ông ngứa, còn cả hàng địch thì bay."
+    ],
+    "awakenTitle": "Đại Lực Trưởng Phòng"
+  },
+  "thai_thuong_lao_quan": {
+    "bio": [
+      "Thái Thượng Lão Quân, tiên trưởng luyện đan, từng nhốt Tôn Ngộ Không trong lò bát quái.",
+      "Gộp server xong ông mở phòng nghiên cứu, kim đan bị trộm ghi vào hao hụt.",
+      "Ai vào lò thì ngồi im chịu nướng, còn đồng đội cứ vài giây lại được một viên đan."
+    ],
+    "awakenTitle": "Lò Bát Quái Đời Mới"
+  },
+  "sa_tang": {
+    "bio": [
+      "Sa Tăng, sư đệ út của đoàn thỉnh kinh, gánh hành lý suốt chặng đường Tây Thiên.",
+      "Câu ông nói nhiều nhất là sư phụ bị bắt rồi, nói nhiều tới mức thành câu chào.",
+      "Ông gánh cả cột cho đồng đội, và vẫn là người cuối cùng được nhớ tên."
+    ],
+    "awakenTitle": "Đòn Gánh Vạn Dặm"
+  },
+  "tho_dia": {
+    "bio": [
+      "Thổ Địa, thần giữ đất, chuyên bị Tôn Ngộ Không gõ gậy gọi lên để hỏi đường.",
+      "Gộp server xong ông là người duy nhất thuộc đường trong mọi bản đồ mới.",
+      "Bị đánh là ông chui xuống đất, lên lại thì cả đội đã chạy nhanh hơn."
+    ],
+    "awakenTitle": "Bản Đồ Biết Đi"
+  },
+  "bach_long_ma": {
+    "bio": [
+      "Bạch Long Mã, thái tử Long Vương Tây Hải, bị phạt hóa thành ngựa chở Đường Tăng.",
+      "Gộp server xong cậu vẫn chạy xe đưa đón, nhưng luôn nhắc mình là rồng làm thêm.",
+      "Mục tiêu nào đang bị trói hay choáng, cậu lao tới đâm mạnh gấp rưỡi cho chắc."
+    ],
+    "awakenTitle": "Thái Tử Hết Làm Thuê"
+  },
+  "lo_tri_tham": {
+    "bio": [
+      "Lỗ Trí Thâm, Hoa Hòa Thượng Lương Sơn, từng nhổ bật cả gốc cây liễu bằng tay không.",
+      "Gộp server xong ông đi khắp bản đồ, gặp cây nào lạ cũng thử nhổ cho biết.",
+      "Ăn đòn là ông hồi máu, nên địch càng đánh càng thấy mình đang làm từ thiện."
+    ],
+    "awakenTitle": "Nhổ Cả Rừng Liễu"
+  },
+  "lam_xung": {
+    "bio": [
+      "Lâm Xung, Báo Tử Đầu, từng làm giáo đầu tám mươi vạn cấm quân trước khi bị hãm hại.",
+      "Cả đời ông nhịn sếp cũ, tới đêm tuyết ở miếu Sơn Thần thì thôi không nhịn nữa.",
+      "Mười giây đầu trận ông đánh như đêm tuyết hôm ấy, ai đứng trước thì lo."
+    ],
+    "awakenTitle": "Báo Tử Hết Nhịn"
+  },
+  "ngo_dung": {
+    "bio": [
+      "Ngô Dụng, Trí Đa Tinh, quân sư Lương Sơn, người bày kế cướp sinh thần cương.",
+      "Ông cầm quạt lông và rất ghét bị gọi nhầm là Khổng Minh, chuyện xảy ra mỗi ngày.",
+      "Một cái phẩy quạt là hàng trước địch ra sau, hàng sau ra trước, ai cũng câm lặng."
+    ],
+    "awakenTitle": "Quân Sư Không Mượn Quạt"
+  },
+  "yen_thanh": {
+    "bio": [
+      "Yến Thanh, Lãng Tử Lương Sơn, bắn nỏ giỏi, thổi sáo hay, việc gì cũng biết một chút.",
+      "Gộp server xong anh xin vào đội với bộ hồ sơ ba trang chỉ toàn tài lẻ.",
+      "Né được một đòn là anh tích nộ, né đủ nhiều thì bắn trả luôn người đánh."
+    ],
+    "awakenTitle": "Lãng Tử Vạn Năng"
+  },
+  "ly_quy": {
+    "bio": [
+      "Lý Quỳ, Hắc Toàn Phong Lương Sơn, cầm hai búa xông lên trước khi ai kịp nói kế.",
+      "Gộp server xong anh chưa đọc xong bản kế hoạch nào, vì chưa từng mở ra.",
+      "Máu càng ít anh càng xoay nhanh, dưới nửa máu thì không gì làm anh choáng nổi."
+    ],
+    "awakenTitle": "Cơn Lốc Không Kế Hoạch"
+  },
+  "hoa_vinh": {
+    "bio": [
+      "Hoa Vinh, Tiểu Lý Quảng của Lương Sơn, bắn mũi tên nào trúng mũi tên đó.",
+      "Gộp server xong ông vẫn tập bắn mỗi sáng, nhắm con nhạn thứ ba cho khó.",
+      "Mắt tinh tới mức thấy rõ chỗ hiểm của năm kẻ địch, chỉ không thấy hạn nộp báo cáo."
+    ],
+    "awakenTitle": "Bách Phát Bách Chí Mạng"
+  },
+  "tong_giang": {
+    "bio": [
+      "Tống Giang, đại ca Lương Sơn, được gọi là Cập Thời Vũ vì giúp người đúng lúc như mưa.",
+      "Gộp server xong ông chuyên ký hợp đồng chiêu an, lương như cũ nhưng chữ ký rất đẹp.",
+      "Ai trong đội thấp máu là ông có mặt, như cơn mưa đến đúng lúc đang hạn."
+    ],
+    "awakenTitle": "Chiêu An Trọn Gói"
+  },
+  "cong_ton_thang": {
+    "bio": [
+      "Công Tôn Thắng, Nhập Vân Long, đạo sĩ Lương Sơn biết gọi gió hô mưa.",
+      "Gộp server xong ông làm dự báo thời tiết cho đội, đúng chừng ba phần mười.",
+      "Sét ông gọi rơi đâu thì trời biết, nhưng bùa hộ mệnh thì chắc chắn còn hạn."
+    ],
+    "awakenTitle": "Hô Phong Cả Sân"
+  },
+  "thoi_thien": {
+    "bio": [
+      "Thời Thiên, Cổ Thượng Tảo, người nhanh tay nhất Lương Sơn, nổi tiếng với vụ trộm gà.",
+      "Gộp server xong anh vẫn quen tay, đồ ai để quên trong kho đều được anh giữ hộ.",
+      "Đầu trận không ai thấy anh, tới lúc thấy thì nộ của mình đã vơi một khúc."
+    ],
+    "awakenTitle": "Trộm Gà Cả Chuồng"
+  },
+  "ton_nhi_nuong": {
+    "bio": [
+      "Tôn Nhị Nương, Mẫu Dạ Xoa, chủ quán bánh bao ở dốc Thập Tự nổi tiếng một vùng.",
+      "Gộp server xong bà mở lại quán, thực đơn chỉ một món và một quy tắc: đừng hỏi nhân.",
+      "Bánh để nguội rắn như đá, ném trúng ai là người đó đứng ngẩn một lúc."
+    ],
+    "awakenTitle": "Bánh Bao Không Hỏi"
+  },
+  "co_dai_tau": {
+    "bio": [
+      "Cố Đại Tẩu, Mẫu Đại Trùng, chủ quán rượu Lương Sơn, khỏe hơn khối hảo hán.",
+      "Gộp server xong bà đứng quầy ngay cửa ải, ai đi qua cũng phải gọi một món.",
+      "Đứng bếp cả ngày nên máu dày, khách nào gây chuyện thì bà kéo vào quán nói chuyện."
+    ],
+    "awakenTitle": "Quán Mở Suốt Đêm"
+  },
+  "kiem_khach_huong_noi": {
+    "bio": [
+      "Kiếm Khách Hướng Nội, cao thủ không rõ tên, chưa từng nói quá ba chữ một ngày.",
+      "Gộp server xong anh bị xếp vào đội đông người nhất, tới giờ vẫn đứng ở góc.",
+      "Một nhát kiếm rồi về, nếu không hạ được thì anh tự ái và chém mạnh hơn."
+    ],
+    "awakenTitle": "Một Nhát Rồi Về Nhà"
+  },
+  "lao_dien_nui_sau": {
+    "bio": [
+      "Lão Điên Núi Sau, cao nhân sống một mình sau núi, luyện võ theo lịch không ai hiểu.",
+      "Gộp server xong lão leo lên đỉnh núi chửi đổng cả server, không chừa GM.",
+      "Cứ vài giây lão đổi một kiểu mạnh, tới chính lão cũng không đoán được."
+    ],
+    "awakenTitle": "Điên Có Lịch Trình"
+  },
+  "bang_chu_an_xin": {
+    "bio": [
+      "Bang Chủ Ăn Xin, đầu lĩnh Cái Bang, đi đâu cũng có cả bang đi theo xin hộ.",
+      "Gộp server xong ông lập quỹ xin máu, ai đứng gần cũng phải góp một ít.",
+      "Bang càng đông ông càng lì, vì mỗi đồng đội còn sống là thêm một lớp thủ."
+    ],
+    "awakenTitle": "Xin Cả Thiên Hạ"
+  },
+  "ni_co_nga_mi": {
+    "bio": [
+      "Ni Cô Nga Mi, đệ tử phái Nga Mi, kiếm pháp nhanh mà lòng thì hiền.",
+      "Gộp server xong cô giữ tâm tịnh giữa đủ loại lỗi, lỗi nào gặp cô cũng tự lặng.",
+      "Mỗi nhát Từ Bi Kiếm chém ra là cả đội được hồi máu, đỡ áy náy hơn nhiều."
+    ],
+    "awakenTitle": "Tâm Tịnh Hết Lỗi"
+  },
+  "cong_tu_si_tinh": {
+    "bio": [
+      "Công Tử Si Tình, con nhà gia giáo, đã thề chờ một người mười năm ở đầu ngõ.",
+      "Gộp server xong chàng vẫn chờ, chỉ là giờ chờ ở cổng ải cho tiện nhìn người qua lại.",
+      "Chàng sẵn lòng mất máu để hồi đầy cho đồng đội, si tới mức quên luôn bản thân."
+    ],
+    "awakenTitle": "Chờ Em Một Vạn Năm"
+  },
+  "tieu_luu_manh": {
+    "bio": [
+      "Tiểu Lưu Manh Miệng Lưỡi, lớn lên ở chợ, cãi thắng cả người không định cãi.",
+      "Gộp server xong cậu nhận cãi thuê, cãi tới khi bên kia quên mình định nói gì.",
+      "Đánh trượt cậu là bị cãi tới mất nộ, đánh trúng thì cậu đã cướp xong và chạy."
+    ],
+    "awakenTitle": "Miệng Không Bao Giờ Thua"
+  },
+  "hoa_thuong_thieu_lam": {
+    "bio": [
+      "Hòa Thượng Thiếu Lâm, võ tăng luyện Kim Chung tới mức ai đánh vào cũng chỉ nghe keng.",
+      "La Hán Trận cần mười tám người, nhưng sau gộp server chỉ còn mình ông đi làm.",
+      "Ông che cả đội bằng một lớp khiên, đòn chí mạng đập vào cũng nhẹ đi trông thấy."
+    ],
+    "awakenTitle": "Kim Chung Không Thủng"
+  },
+  "dao_si_vo_dang": {
+    "bio": [
+      "Đạo Sĩ Võ Đang, người luyện Thái Cực, tin rằng lấy nhu thắng cương là một lối sống.",
+      "Gộp server xong ông vẫn tập quyền chậm mỗi sáng, ai giục cũng chỉ mỉm cười.",
+      "Đánh ông là nạp nộ cho cả đội ông, còn đánh mạnh thì nhận lại một phần."
+    ],
+    "awakenTitle": "Thái Cực Hoàn Tiền"
+  },
+  "nu_hiep_lai_nhai": {
+    "bio": [
+      "Nữ Hiệp Lải Nhải, kiếm đã nhanh mà lời còn nhanh hơn, chưa câu nào dưới năm phút.",
+      "Gộp server xong cô gặp Đường Tăng, hai người nói chuyện tới giờ chưa ai dứt.",
+      "Cô mở lời là cả hàng địch câm lặng, và câu kết của cô luôn dài hơn đòn khống chế."
+    ],
+    "awakenTitle": "Chưa Tới Ý Chính"
+  },
+  "tieu_su_mat_hang": {
+    "bio": [
+      "Tiêu Sư Mất Hàng, người áp tiêu chưa giao trọn chuyến nào, nhưng luôn đi đúng giờ.",
+      "Gộp server làm thùng hàng cuối cùng của ông biến mất, giờ thấy ai cầm đồ cũng nghi.",
+      "Ai vừa đánh ông là ông lao tới hỏi hàng, còn gục thì đòi bảo hiểm cho cả đội."
+    ],
+    "awakenTitle": "Tìm Được Hàng Rồi"
+  },
+  "tieu_nhi_rot_ruou": {
+    "bio": [
+      "Tiểu Nhị Rót Rượu, chạy bàn nhanh nhất quán trọ, nghe hết chuyện giang hồ.",
+      "Gộp server xong cậu bị điều ra trận, nhưng vẫn vắt khăn trên vai cho đúng nghề.",
+      "Một chén cậu rót làm đồng đội hăng hẳn lên, còn tiền boa thì ghi sổ tính sau."
+    ],
+    "awakenTitle": "Rót Rượu Cả Thiên Hạ"
+  },
+  "thich_khach_phong_bat": {
+    "bio": [
+      "Thích Khách Phông Bạt, sát thủ chú trọng hình ảnh, chưa ra tay đã kịp tạo dáng.",
+      "Gộp server xong anh dành nửa trận để tìm góc đẹp và ánh sáng đẹp.",
+      "Đòn đầu tiên của anh luôn chí mạng, sau đó thì hết bài để diễn."
+    ],
+    "awakenTitle": "Tạo Dáng Thần Sầu"
+  },
+  "thach_sanh": {
+    "bio": [
+      "Thạch Sanh, tiều phu từng chém chằn tinh, bắn đại bàng, có đàn thần và niêu cơm thần.",
+      "Gộp server xong chàng vẫn hiền như cũ, bị nhận vơ công vài lần mà không giận ai.",
+      "Mỗi lần hạ địch chàng mời cả đội ăn niêu cơm, ăn mãi vẫn không hết."
+    ],
+    "awakenTitle": "Niêu Cơm Vạn Suất"
+  },
+  "tam": {
+    "bio": [
+      "Tấm, cô gái hiền trong truyện cổ, từng hóa chim vàng anh, cây xoan, rồi quả thị.",
+      "Gộp server xong cô đi đâu cũng có người xin đứng cạnh, ai cũng mong được bỏ bị.",
+      "Đồng đội gục một lần, cô gọi chim vàng anh về là họ đứng dậy, hết cả lag."
+    ],
+    "awakenTitle": "Hóa Thân Không Giới Hạn"
+  },
+  "son_tinh": {
+    "bio": [
+      "Sơn Tinh, thần núi Tản Viên, mang lễ vật tới sớm nhất và cưới được Mị Nương.",
+      "Năm nào cũng phải đắp núi chống Thủy Tinh, nên ông coi tăng ca là chuyện thường.",
+      "Đứng càng lâu ông càng cứng, nước dâng bao nhiêu thì núi cao bấy nhiêu."
+    ],
+    "awakenTitle": "Núi Cao Vô Hạn"
+  },
+  "thuy_tinh": {
+    "bio": [
+      "Thủy Tinh, thần nước, đến chậm một bước nên lỡ Mị Nương, từ đó năm nào cũng dâng nước.",
+      "Ông là người duy nhất trong game có lịch trình rõ ràng, báo trước cả năm.",
+      "Mỗi lần tung chiêu xong ông lại hẹn lần sau, và lần sau luôn to hơn."
+    ],
+    "awakenTitle": "Hẹn Mãi Năm Sau"
+  },
+  "trang_quynh": {
+    "bio": [
+      "Trạng Quỳnh, người nhanh trí nổi tiếng trong truyện dân gian, chuyên đố mẹo quan lớn.",
+      "Gộp server xong ông đố cả Hệ Thống, nó đứng hình ba giây rồi xin gợi ý.",
+      "Địch nghe câu đố là đứng gãi đầu, còn đòn của tướng to thì ông né cho chắc."
+    ],
+    "awakenTitle": "Đố Mẹo Không Đáp Án"
+  },
+  "mai_an_tiem": {
+    "bio": [
+      "Mai An Tiêm, người bị đày ra đảo hoang và tự trồng ra giống dưa hấu đầu tiên.",
+      "Gộp server xong ông vẫn khắc tên lên từng quả dưa rồi thả trôi, coi như quảng cáo.",
+      "Đứng một mình trong hàng ông mạnh hẳn, vì sống một mình quen rồi."
+    ],
+    "awakenTitle": "Vua Dưa Đảo Hoang"
+  },
+  "lang_lieu": {
+    "bio": [
+      "Lang Liêu, hoàng tử nghèo nhất nhà, thắng cuộc thi lễ vật bằng bánh chưng bánh giầy.",
+      "Gộp server xong chàng gói bánh mỗi ngày, cả đội ăn Tết quanh năm không cần đợi.",
+      "Bánh của chàng hồi cả đội, hàng trước còn được thêm một lớp khiên cho vuông tròn."
+    ],
+    "awakenTitle": "Vuông Tròn Trọn Vẹn"
+  },
+  "luc_van_tien": {
+    "bio": [
+      "Lục Vân Tiên, chàng thư sinh giữa đường thấy chuyện bất bình chẳng tha.",
+      "Gộp server xong chàng đi đâu cũng gặp chuyện bất bình, nhiều nhất là lỗi game.",
+      "Đồng đội gục là chàng nóng mặt, và cái nóng ấy biến thành sát thương."
+    ],
+    "awakenTitle": "Bất Bình Chẳng Tha Ai"
+  },
+  "coc_kien_troi": {
+    "bio": [
+      "Cóc Kiện Trời, chú cóc nhỏ dám dẫn cả đoàn lên thiên đình kiện trời vì hạn hán.",
+      "Gộp server xong cậu kiện tiếp bộ phận chăm sóc khách hàng, đơn nào cũng được đóng dấu.",
+      "Cóc nghiến răng là trời đổ mưa, địch mất nộ còn phe ta thì mát."
+    ],
+    "awakenTitle": "Cậu Ông Trời Chính Hiệu"
+  },
+  "so_dua": {
+    "bio": [
+      "Sọ Dừa, chàng trai sinh ra trong lớp vỏ dừa, chăn dê giỏi và thổi sáo rất hay.",
+      "Gộp server xong cậu vẫn giữ lớp vỏ, bảo là đồ bảo hộ lao động chính hãng.",
+      "Càng bị đánh đau lớp vỏ càng cứng, vì bên trong còn có thứ đáng giữ."
+    ],
+    "awakenTitle": "Vỏ Cứng Ruột Vàng"
+  },
+  "truong_lieu": {
+    "bio": [
+      "Trương Liêu, mãnh tướng nhà Ngụy, nghe tên thôi trẻ con Giang Đông đã nín khóc.",
+      "Gộp server xong ông được mời làm dịch vụ dỗ trẻ, khách toàn phụ huynh xếp hàng.",
+      "Ông lướt thẳng tới hàng sau, kẻ nào đang ít nộ thì khóc trước."
+    ],
+    "awakenTitle": "Dỗ Cả Server Nín"
+  },
+  "luc_ton": {
+    "bio": [
+      "Lục Tốn, thư sinh Đông Ngô, bị coi thường đúng tới lúc bảy trăm dặm doanh trại bốc cháy.",
+      "Gộp server xong anh vẫn bị xếp vào nhóm thực tập, dù hồ sơ ghi một trận hỏa công lớn.",
+      "Địch cứ thích đứng sát nhau, anh chỉ cần châm một đốm lửa là cả hàng tự lo."
+    ],
+    "awakenTitle": "Thư Sinh Đốt Trại"
+  },
+  "ma_toc": {
+    "bio": [
+      "Mã Tốc thuộc lòng binh thư, chỉ tiếc lần duy nhất áp dụng lại chọn đóng quân trên núi.",
+      "Thiên Thư gộp server, anh mở lớp dạy binh pháp trên mạng, học viên đông hơn quân lính.",
+      "Đứng hàng sau anh bắn chữ rất hăng, lên hàng trước thì sách không có hướng dẫn."
+    ],
+    "awakenTitle": "Binh Thư Bản Mới"
+  },
+  "dat_ky": {
+    "bio": [
+      "Đát Kỷ, hồ ly chín đuôi trong truyện Phong Thần, một ánh mắt làm cả triều quên việc.",
+      "Gộp server xong nàng thành người nổi tiếng, Khương Tử Nha báo cáo kênh của nàng mỗi ngày.",
+      "Ai đã bị nàng mê hoặc thì trúng đòn nào cũng đau hơn, vì mắt vẫn mải nhìn nàng."
+    ],
+    "awakenTitle": "Cửu Vĩ Triệu Lượt Xem"
+  },
+  "luc_nhi_mi_hau": {
+    "bio": [
+      "Lục Nhĩ Mi Hầu, con khỉ sáu tai giống Tôn Ngộ Không tới mức Quan Âm cũng phải nhìn lâu.",
+      "Sau gộp server hắn mở tiệm hàng nhái chính hãng, khách hỏi gì cũng bảo là bản gốc.",
+      "Sáu tai nghe trước nên tuyệt kỹ đầu tiên nhắm vào hắn luôn trượt, rồi bị hắn chép lại."
+    ],
+    "awakenTitle": "Bản Gốc Của Bản Gốc"
+  },
+  "thiet_phien_cong_chua": {
+    "bio": [
+      "Thiết Phiến Công Chúa, vợ Ngưu Ma Vương, giữ cây quạt ba tiêu thổi tắt cả núi lửa.",
+      "Gộp server xong nàng ngồi nhà chờ chồng về ăn cơm, chồng đang treo máy ở server khác.",
+      "Có lão Ngưu cùng đội thì nàng quạt hăng hơn, để lão biết ai mới là trụ cột."
+    ],
+    "awakenTitle": "Quạt Không Cho Mượn"
+  },
+  "tieu_yeu_tuan_nui": {
+    "bio": [
+      "Tiểu Yêu Tuần Núi, yêu quái cấp thấp nhất núi, việc duy nhất là đi tuần và gõ thanh la.",
+      "Thiên Thư gộp server, cậu bị xếp ca tuần cả ba mươi ải, lương vẫn tính một ngọn núi.",
+      "Đầu trận cậu gõ báo động, cả đội giật mình chạy nhanh hơn mấy giây."
+    ],
+    "awakenTitle": "Trưởng Ca Tuần Núi"
+  },
+  "lu_tuan_nghia": {
+    "bio": [
+      "Lư Tuấn Nghĩa, Ngọc Kỳ Lân đất Hà Bắc, bị Ngô Dụng lừa lên Lương Sơn bằng một bài thơ.",
+      "Tới giờ Tống Giang vẫn đòi nhường ghế trại chủ, ông từ chối đúng một trăm lẻ tám lần.",
+      "Có ông trong đội, anh em Lương Sơn tự thấy phải cố, kẻo phó trại chủ nhìn."
+    ],
+    "awakenTitle": "Phó Trại Chủ Vĩnh Viễn"
+  },
+  "doi_tong": {
+    "bio": [
+      "Đới Tông, Thần Hành Thái Bảo, buộc bùa vào chân là đi tám trăm dặm một ngày.",
+      "Gộp server xong ông mở dịch vụ giao hàng, nhanh tới mức hàng tới trước khi khách đặt.",
+      "Đồng đội có ông thì ra tuyệt kỹ sớm hơn, vì chiêu cũng được giao hỏa tốc."
+    ],
+    "awakenTitle": "Thần Hành Giao Ngay"
+  },
+  "ho_tam_nuong": {
+    "bio": [
+      "Hỗ Tam Nương, Nhất Trượng Thanh của Hỗ Gia Trang, một sợi dây trói được tướng nhà nghề.",
+      "Sau gộp server nàng nhận kéo người lạc hàng về, ai trốn ở hàng sau đều bị lôi lên.",
+      "Song đao của nàng chém đòn thứ ba hai lần, ai đếm nhầm thì chịu thêm một nhát."
+    ],
+    "awakenTitle": "Một Trượng Trói Trời"
+  },
+  "an_dao_toan": {
+    "bio": [
+      "An Đạo Toàn, thần y đất Kiến Khang, châm một kim là người bệnh ngồi dậy đòi ăn.",
+      "Lương Sơn chờ mãi mới có thầy thuốc, ông mở phòng khám ngay sau quán của Tôn Nhị Nương.",
+      "Ông xóa cháy, xóa độc cho đồng đội, riêng sổ nợ tiền thuốc thì không xóa."
+    ],
+    "awakenTitle": "Thần Y Không Hẹn"
+  },
+  "truong_thanh": {
+    "bio": [
+      "Trương Thanh, Một Vũ Tiễn của Lương Sơn, ném đá chưa từng trượt một viên.",
+      "Gộp server xong anh được gọi là chuyên gia ném đá, anh tự hào vì gọi đúng nghề.",
+      "Đồng đội cùng nhắm một kẻ thì anh ném hăng hơn, đúng kiểu ném đá hội đồng."
+    ],
+    "awakenTitle": "Đá Bay Không Trượt"
+  },
+  "kiem_thanh_ve_huu": {
+    "bio": [
+      "Kiếm Thánh Về Hưu, cao thủ một thời của giang hồ, đã treo kiếm để trồng rau và pha trà.",
+      "Thiên Thư gộp server làm sổ lương hưu của ông biến mất, ông đành ra trận lần nữa.",
+      "Đầu trận ông ngồi uống cho xong ấm trà, uống xong thì kiếm nhanh hơn người trẻ."
+    ],
+    "awakenTitle": "Về Hưu Lần Thứ Hai"
+  },
+  "giao_chu_livestream": {
+    "bio": [
+      "Giáo Chủ Ma Giáo Livestream, trùm một giáo phái không ai nhớ tên, chỉ nhớ giờ lên sóng.",
+      "Gộp server xong ông đưa cả ma công lên mạng, mỗi chiêu đều mời người xem thả tim.",
+      "Địch bị gắn dấu người xem sẽ nổ khi ông ra chiêu kế, nên ai cũng mong ông tắt live."
+    ],
+    "awakenTitle": "Giáo Chủ Triệu Theo Dõi"
+  },
+  "lang_bam_giang_ho": {
+    "bio": [
+      "Lang Băm Giang Hồ, ba đời bán thuốc gia truyền, chưa đời nào chữa khỏi một ai.",
+      "Gộp server xong ông dựng sạp ở mọi cổng ải, quảng cáo thuốc trị cả lỗi hiển thị.",
+      "Viên thuốc ông cho đồng đội có bảy phần là thuốc, ba phần là kẹo, uống mới biết."
+    ],
+    "awakenTitle": "Thần Y Tự Phong"
+  },
+  "mon_do_gac_cong": {
+    "bio": [
+      "Môn Đồ Gác Cổng, đệ tử gác cổng một môn phái suốt mười năm, chưa được dạy chiêu nào.",
+      "Gộp server làm cổng nhiều thêm, cậu được giao gác cả cổng chính lẫn cổng phụ.",
+      "Đứng hàng trước cậu cứng hơn hẳn, vì mười năm đứng một chỗ là nghề rồi."
+    ],
+    "awakenTitle": "Gác Cổng Hai Mươi Năm"
+  },
+  "lac_long_quan": {
+    "bio": [
+      "Lạc Long Quân, giống rồng dưới biển, cùng Âu Cơ sinh bọc trăm trứng nở trăm người con.",
+      "Từ ngày đưa năm mươi con xuống biển, nhóm chat gia đình của ông chưa lúc nào ngớt tin.",
+      "Đứng chung đội với Âu Cơ thì cả đội khỏe hẳn, như nhà đông con có đủ bố mẹ."
+    ],
+    "awakenTitle": "Rồng Thiêng Biển Lớn"
+  },
+  "au_co": {
+    "bio": [
+      "Âu Cơ, giống tiên trên núi, mẹ của trăm người con nở ra từ một bọc trứng.",
+      "Năm mươi con theo mẹ lên núi, mỗi lần họp phụ huynh bà phải thuê nguyên một quả đồi.",
+      "Có Lạc Long Quân cùng đội thì cả đội đánh hăng, như con cái thấy bố mẹ đứng xem."
+    ],
+    "awakenTitle": "Mẹ Tiên Trăm Con"
+  },
+  "anh_khoai": {
+    "bio": [
+      "Anh Khoai, người làm thuê thật thà, được Bụt chỉ câu khắc nhập để ghép cây tre trăm đốt.",
+      "Gộp server xong anh vẫn đi tìm phú ông, vì lời hứa gả con gái chưa ai giữ.",
+      "Cứ đòn thứ ba anh hô khắc nhập, mục tiêu dính chặt như đốt tre vào nhau."
+    ],
+    "awakenTitle": "Khắc Nhập Khắc Xuất"
+  },
+  "ly_thong": {
+    "bio": [
+      "Lý Thông, anh kết nghĩa của Thạch Sanh, nổi tiếng với nghề nhận công của người khác.",
+      "Thiên Thư gộp server, hắn tự đưa mình vào bảng tướng và ghi luôn tên người giới thiệu.",
+      "Đồng đội hạ được địch là hắn mạnh thêm, vì công nào hắn cũng tính là của mình."
+    ],
+    "awakenTitle": "Nhận Vơ Vạn Công"
+  },
+  "thang_bom": {
+    "bio": [
+      "Thằng Bờm, chàng trai có cái quạt mo, phú ông đem gì ra đổi cũng lắc đầu.",
+      "Gộp server xong phú ông mang cả kim cương ra đổi, Bờm chỉ gật khi thấy nắm xôi.",
+      "Quạt mo của Bờm có lúc lấy luôn hiệu ứng có lợi của địch, đổi mà không cần hỏi."
+    ],
+    "awakenTitle": "Quạt Mo Vô Giá"
+  },
+  "hang_nga": {
+    "bio": [
+      "Hằng Nga, nàng tiên cung trăng, ôm Thỏ Ngọc ngồi cạnh gốc đa của chú Cuội.",
+      "Gộp server xong nàng nhận ca trực đêm cố định, vì ban ngày trăng không ai xem.",
+      "Qua giây thứ ba mươi trăng lên cao, thuốc Thỏ Ngọc giã cũng đậm hơn hẳn."
+    ],
+    "awakenTitle": "Trưởng Ca Cung Trăng"
+  },
+  "than_cong_bao": {
+    "bio": [
+      "Thân Công Báo, đạo sĩ trong truyện Phong Thần, gặp ai cũng mời đạo hữu xin dừng bước.",
+      "Gộp server xong hắn mở hệ thống tuyến dưới, bán Bảng Phong Thần bản cao cấp.",
+      "Mỗi lần mê hoặc được một người, hắn ghi ngay một khoản hoa hồng vào Công."
+    ],
+    "awakenTitle": "Tuyến Trên Kim Cương"
+  },
+  "thai_bach_kim_tinh": {
+    "bio": [
+      "Thái Bạch Kim Tinh, ông lão hiền nhất Thiên Đình, từng mời Ngộ Không làm Bật Mã Ôn.",
+      "Gộp server xong ông lo tuyển dụng, thư mời in sẵn, chỉ chừa trống ô mức lương.",
+      "Mười giây đầu trận lính mới bậc R, SR hăng như người thử việc, qua rồi mới hỏi lương."
+    ],
+    "awakenTitle": "Giám Đốc Nhân Sự Trời"
+  },
+  "ong_tao": {
+    "bio": [
+      "Ông Táo, thần giữ bếp mỗi nhà, ngày hai mươi ba tháng Chạp cưỡi cá chép lên trời.",
+      "Gộp server xong ông phải nộp báo cáo cuối năm cho mọi phòng ban, cá chép thì trễ chuyến.",
+      "Ông đứng vững như kiềng ba chân, ai đánh vào đội là sổ ghi lại, cuối năm tính đủ."
+    ],
+    "awakenTitle": "Táo Quân Nộp Đúng Hạn"
+  },
+  "dai_hiep_doi_no": {
+    "bio": [
+      "Đại Hiệp Đòi Nợ, hiệp khách giang hồ cầm bàn tính, đi thu nợ trước mỗi dịp Tết.",
+      "Gộp server xong con nợ đổi tên hết, may sổ nợ của anh dày hơn danh bạ cả bang.",
+      "Gõ mãi một cửa thì lãi càng to, đổi sang nhà khác là sổ lãi tính lại từ đầu."
+    ],
+    "awakenTitle": "Thu Hồi Toàn Bộ Nợ"
+  }
+}

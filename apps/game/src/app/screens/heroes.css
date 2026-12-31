@@ -1,0 +1,105 @@
+/* Màn Tướng (Heroes.tsx) ux2-heroes: hàng icon đáy, tấm giấy lọc từ đáy. */
+
+/* Không khung, không chip. Đỉnh: số tướng bên trái, icon tròn Kho, Thiên Thư, Binh Thư bên phải
+   ngay dưới hàng tiền; vạch mảnh Cộng Hưởng. Đáy: hàng icon phe, Lọc, Sắp xếp ngay trên thanh tab. */
+/* Đỉnh màn trên nền sương sáng: màn mực mờ phía sau (luật 1) để chữ và số nhỏ đọc được, không bọc khung. */
+.hhead { position: relative; z-index: 1; padding-bottom: 2px; background: linear-gradient(180deg, rgba(11, 17, 16, 0.62), rgba(11, 17, 16, 0.42) 70%, rgba(11, 17, 16, 0)); }
+.htop { display: flex; align-items: flex-end; gap: 6px; margin-top: -6px; }
+.htop-count { margin-right: auto; padding-bottom: 4px; font-size: 11px; font-weight: 500; color: color-mix(in srgb, var(--color-cream) 72%, transparent); }
+.htop-count b { font-weight: 700; color: var(--color-cream); }
+
+/* Nút icon tròn của màn: nhãn hoặc số 10px dưới icon. Số dùng chữ thân không viền, nhãn thư pháp viền mảnh. */
+.hib { flex: none; width: 48px; }
+.hib > .icon-btn-disc { width: 38px; height: 38px; }
+.hib > .icon-btn-label.hib-sub { max-width: 52px; font-size: 10px; -webkit-text-stroke: 2px var(--color-outline); }
+.hib > .icon-btn-label.hib-sub.is-num { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; -webkit-text-stroke: 0; color: var(--color-cream); }
+.hib-dot {
+  position: absolute;
+  right: 3px;
+  top: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 2px solid var(--color-outline);
+  background: var(--color-lose);
+  pointer-events: none;
+}
+.hib-dot.hbar-jade { background: var(--color-ngoc); }
+/* Huy hiệu "Tất cả": ba icon phe chồng nhau trong đĩa mực. */
+.hall { display: flex; align-items: center; }
+.hall > * + * { margin-left: -9px; }
+.hall > *:nth-child(2) { transform: translateY(-5px); }
+
+/* Vạch Cộng Hưởng: chữ 11px hai đầu, thanh bar 4px ở giữa. */
+.hres {
+  display: flex;
+  width: calc(100% - 24px);
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.hres-l { font-family: var(--font-brush); color: var(--color-cream); }
+.hres-r { font-weight: 700; color: var(--color-cream); }
+.hres-bar { flex: 1; height: 4px; min-width: 40px; border-width: 0; }
+.hres-bar { --fill: var(--color-ngoc); background: color-mix(in srgb, var(--color-ink) 80%, transparent); }
+.hres:active { opacity: 0.75; }
+
+/* Hàng lọc đáy: phe cuộn được (mép phải mờ dần), Lọc và Sắp xếp đứng yên. Nền mực mờ để icon tách khỏi lưới cuộn phía sau. */
+.hbar {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px 3px;
+  background: linear-gradient(180deg, rgba(11, 17, 16, 0), rgba(11, 17, 16, 0.6) 30%, rgba(11, 17, 16, 0.75));
+  margin-top: -10px;
+}
+.hbar-fac {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  overflow-x: auto;
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 12px), transparent);
+  mask: linear-gradient(90deg, #000 calc(100% - 12px), transparent);
+}
+/* Nút Về của màn gốc (RootBack): đứng giữa hàng, cách icon phe một chút. */
+.hbar-back { align-self: center; margin-right: 4px; }
+.hbar-sep { flex: none; align-self: stretch; width: 1px; margin: 4px 2px 14px; background: color-mix(in srgb, var(--color-cream) 22%, transparent); }
+
+/* Tấm trượt: nền mực mờ phủ màn, tấm panel trượt lên từ đáy (che cả thanh điều hướng). */
+.hsheet-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(11, 17, 16, 0.55);
+  animation: hsheet-veil-in 0.18s ease-out both;
+}
+.hsheet-veil.is-out { animation: hsheet-veil-out 0.16s ease-in both; }
+.hsheet {
+  width: 100%;
+  padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-radius: 18px 18px 0 0;
+  border-bottom: 0;
+  animation: hsheet-up 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.hsheet-veil.is-out .hsheet { animation: hsheet-down 0.16s ease-in both; }
+.hsheet-label {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-inkmuted);
+}
+.hsheet-title { font-family: var(--font-brush); font-size: 22px; line-height: 1; color: var(--color-ink); }
+@keyframes hsheet-veil-in { from { opacity: 0; } }
+@keyframes hsheet-veil-out { to { opacity: 0; } }
+@keyframes hsheet-up { from { transform: translateY(100%); } }
+@keyframes hsheet-down { to { transform: translateY(100%); } }
+html[data-reduce-motion] .hsheet-veil, html[data-reduce-motion] .hsheet { animation-duration: 0.01s !important; }

@@ -1,0 +1,74 @@
+{
+  "name": "Tinh Anh",
+  "tagline": "Ải cũ bản khó: địch thêm sao, sân thêm luật, mảnh tướng đổi theo tuần.",
+  "chapters": {
+    "1": { "name": "Tam Quốc gộp nhầm lần hai", "quip": "Kỹ thuật hứa sửa lỗi gộp server. Sửa xong thì gộp thêm một lần." },
+    "2": { "name": "Tây Du bản vá của bản vá", "quip": "Patch note giờ dài 162 trang. Ngộ Không vẫn đang tải 99%." },
+    "3": { "name": "Lương Sơn còn 12 vị", "quip": "Từ 36 gộp tiếp còn 12. Ghế trống nhiều hơn người ngồi." },
+    "4": { "name": "Võ lâm livestream xuyên đêm", "quip": "Ba giờ sáng, người xem thật vẫn là 12. Tim thì đã lên 12 triệu." },
+    "5": { "name": "Cuội kể lại, có thêm chi tiết", "quip": "Mỗi lần kể lại, chuyện dài thêm một trang và sai thêm hai chỗ." },
+    "6": { "name": "Miếu Chằn Tinh lên 5G", "quip": "Sóng mạnh hơn nên kiểm duyệt cũng nhanh hơn. Bài bị gỡ trước khi viết." },
+    "7": { "name": "Cảnh Dương Cương có hai hổ", "quip": "Hổ thứ hai là hổ thời vụ, mới ký hợp đồng nên đánh rất nhiệt tình." },
+    "8": { "name": "Bảng Phong Thần mùa nạp đôi", "quip": "Nạp một được tính hai. Thằng Đếm Người đếm thì một thành hai mươi." },
+    "9": { "name": "Xích Bích tua nhanh gấp đôi", "quip": "Trận thứ hai trăm. Lửa vẫn cháy ngược, chỉ là cháy nhanh hơn." },
+    "10": { "name": "Trụ sở Hội, thang máy hỏng", "quip": "Thang máy chỉ đi xuống nên phải leo bộ. Chốt Rút chờ trên tầng thượng." },
+    "11": { "name": "Tất niên họp thêm hiệp hai", "quip": "Biên bản họp dài hơn cả năm làm việc. Ai phát biểu trước thì ôm việc." },
+    "12": { "name": "Nước dâng lần hai, sớm hơn", "quip": "Thủy Tinh rút kinh nghiệm: năm nay dâng sớm một ngày cho chắc." },
+    "13": { "name": "Hỏa Diễm Sơn chờ thợ sửa", "quip": "Thợ hẹn tới sau Tết. Quạt Ba Tiêu vẫn đòi mã bản quyền." },
+    "14": { "name": "Tuyến dưới rủ thêm tuyến dưới", "quip": "Ai từ chối thì được giới thiệu cho người khác từ chối tiếp." },
+    "15": { "name": "Cập nhật xong, cập nhật tiếp", "quip": "Tải tới 99% thì hiện bản vá cho bản cập nhật. Thiên binh ngáp tiếp." }
+  },
+  "modifiers": {
+    "stat": { "name": "Tăng Lực", "nameDown": "Suy Yếu", "desc": "Mọi tướng {side} {sign}{value} {stat}", "quip": "Bản cập nhật chỉ số, không ai được hỏi ý kiến." },
+    "noHeal": { "name": "Cấm Hồi Máu", "desc": "Cả hai phe không hồi được máu, kể cả hút máu", "quip": "Bảo hiểm y tế hết hạn, gia hạn ở chương sau." },
+    "ragePulse": { "name": "Nạp Nộ", "desc": "Mỗi {every} giây, {side} được {value} nộ", "quip": "Có người nạp hộ, nộ về đều như lương." },
+    "slowZone": { "name": "Vùng Chậm", "desc": "Ai đứng trong vùng chậm bị giảm {pct}% tốc", "quip": "Wifi miễn phí, tốc độ cũng miễn phí." },
+    "rowSlow": { "name": "Vùng Quảng Cáo", "desc": "Tướng đứng {row} {side} giảm {pct}% tốc suốt trận", "quip": "Hàng này phải xem hết quảng cáo mới được chạy." },
+    "ultPower": { "name": "Buff Tuyệt Kỹ", "nameDown": "Nerf Tuyệt Kỹ", "desc": "Tuyệt kỹ {side} {sign}{pct}% sức mạnh", "quip": "Bản vá ghi điều chỉnh nhẹ. Nhẹ cho ai thì không ghi." },
+    "thorns": { "name": "Phản Đòn", "desc": "Đánh trúng {side} là bị phản {pct}% sát thương", "quip": "Đánh ai cũng bị tính phí dịch vụ." },
+    "escalate": { "name": "Lạm Phát", "nameDown": "Giảm Phát", "desc": "Mỗi {every} giây, mọi tướng {side} {sign}{value} {stat}, cộng dồn", "quip": "Chỉ số đổi giá theo giờ, như chợ ngày giáp Tết." },
+    "hazard": { "name": "Sân Độc", "desc": "Mỗi {every} giây, mọi tướng {side} mất {pct}% máu", "quip": "Sân không làm ai gục, chỉ làm ai cũng mệt." },
+    "ultLock": { "name": "Bảo Trì", "desc": "Tuyệt kỹ {side} bị khóa tới giây {until}", "quip": "Máy chủ tuyệt kỹ đang bảo trì, xong đúng giờ đã hẹn." }
+  },
+  "stats": { "hp": "máu", "atk": "công", "def": "thủ", "spd": "tốc", "crit": "chí mạng", "dodge": "né", "rageGain": "hồi nộ" },
+  "sides": ["phe ta", "phe địch"],
+  "both": "cả hai phe",
+  "rows": ["hàng trước", "hàng giữa", "hàng sau"],
+  "stars": {
+    "win": "Thắng trận",
+    "noDeaths": "Không tướng nào gục",
+    "time": "Thắng trong {max} giây",
+    "faction": "Ra trận ít nhất {min} tướng {faction}"
+  },
+  "chest": "Rương sao",
+  "shard": "Mảnh rơi tuần này",
+  "noTicket": "Hết Vé Tinh Anh. Mai có vé mới, bản khó vẫn ngồi chờ.",
+  "win": [
+    "Bản khó mà sếp đánh như bản dễ. Kỹ thuật đang xem lại.",
+    "Địch được thêm sao cũng không cứu được địch.",
+    "Luật lạ không làm khó được sếp, chỉ làm khó kế toán.",
+    "Thắng bản khó. Hồ sơ thăng chức đã nộp.",
+    "Địch được buff, mình được thắng. Chia vậy là công bằng.",
+    "Ải cũ, kết quả cũ, chỉ có sao là mới.",
+    "Mảnh tướng về kho. Tướng đó bắt đầu soạn hồ sơ nhận việc.",
+    "Hội bảo bản khó đã cân bằng. Hội nói láo."
+  ],
+  "lose": [
+    "Bản khó đúng là khó. Đọc lại luật rồi xếp lại thử.",
+    "Địch thêm hai sao, mình thêm một bài học.",
+    "Thua không mất vé. Chỉ mất mặt, mà mặt thì hồi được.",
+    "Luật trận lần này chưa hợp đội hình. Đổi người thử xem.",
+    "Tướng xin nghỉ năm phút uống nước rồi đánh lại.",
+    "Thua bản khó không tính vào đánh giá cuối năm.",
+    "Đọc kỹ luật trận, nhiều khi chìa khóa nằm ở đó.",
+    "Địch hôm nay mạnh hơn hôm qua. Mai mình cũng vậy."
+  ],
+  "sweep": [
+    "Càn quét xong. Địch chưa kịp đọc luật đã thua.",
+    "Ba sao rồi thì khỏi đánh lại, thưởng tự về.",
+    "Càn quét xong, mảnh về kho, vé trừ đúng số.",
+    "Không xem trận vẫn thắng. Địch thấy bị xem thường.",
+    "Ải này thuộc lòng rồi, càn quét chỉ là thủ tục.",
+    "Xong. Nhanh hơn cả một quảng cáo năm giây."
+  ]
+}

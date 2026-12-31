@@ -1,0 +1,53 @@
+{
+  "$comment": "Chữ màn tải: mẹo hài xoay vòng (mỗi câu tối đa 72 ký tự, giọng), câu theo giai đoạn tải (khóa là LoadProgress.stage, khóa lạ thì dùng default), chữ giao diện.",
+  "tips": [
+    "Đang tải Lữ Bố. Ảnh hơi nặng, lỗi hiển thị thôi, không phải mập.",
+    "Thực Tập Sinh đang chép bản đồ bằng tay. Nhanh thôi sếp.",
+    "Gia Cát Lượng đang đợi gió Đông. Thanh tải cũng đang đợi.",
+    "Treo máy là một kỹ năng. Ngồi đợi tải cũng là một kỹ năng.",
+    "Chú Cuội nói còn một giây nữa là xong. Tin hay không tùy sếp.",
+    "Ngộ Không lộn một vòng mười vạn tám nghìn dặm. Mạng nhà sếp thì chưa.",
+    "Trương Phi đang hét vào máy chủ cho nó chạy nhanh hơn.",
+    "Tào Tháo dặn: thà tải nhầm còn hơn bỏ sót.",
+    "Đường Tăng đang niệm chú. Lần này người đau đầu là thanh tải.",
+    "Thánh Gióng ba năm không nói. Màn tải này chỉ xin vài giây.",
+    "Trư Bát Giới ăn dở gói dữ liệu. Đợi anh ấy nhai xong.",
+    "Lương Sơn đang điểm danh đủ ba mươi sáu vị. Không ai trốn ca.",
+    "Võ Tòng đang lục thư mục ảnh tìm con hổ. Chưa thấy.",
+    "Quan Vũ vuốt râu bảo đợi. Trương Phi thì muốn bỏ qua màn này.",
+    "Hệ Thống báo tỷ lệ tải thành công cao. Tỷ lệ ra SSR thì không hứa.",
+    "Thực Tập Sinh lỡ tay xóa một nét bút. Đang vẽ lại cho sếp.",
+    "Đang mài mực tàu cho tranh sơn thủy. Mực tàu, không phải mực in.",
+    "Chú Cuội đang trèo cây đa, kéo dữ liệu từ cung trăng xuống.",
+    "Ngộ Không đòi tăng lương mới chịu chạy. Đang đàm phán.",
+    "Gia Cát Lượng bấm đốt ngón tay: còn ba bước nữa. Ông ít khi tính sai.",
+    "Máy chủ vừa xong ca đêm, đang uống ly cà phê đầu ngày.",
+    "Xếp thẻ cũng là xếp trận. Xếp xong là đánh.",
+    "Thanh tải đứng yên thì nhìn nó bằng ánh mắt tin tưởng. Hay có tác dụng.",
+    "Sếp đi rót cốc nước đi. Quay lại là vào trận.",
+    "Mẹo: tướng máu trâu đứng hàng trước, tướng giấy đứng hàng sau.",
+    "Mẹo: rương treo máy đầy thì nhận ngay, để lâu nó buồn.",
+    "Mẹo: phe khắc phe. Đánh đúng phe là đỡ tốn kim cương.",
+    "Mẹo: đọc hết thoại cuối chương được vé meme. Bỏ qua thì không.",
+    "Bát Giới hỏi màn tải có phát cơm không. Không có, anh ạ.",
+    "Đang gọi Na Tra dậy đi làm. Cậu ấy đòi mang theo bánh xe lửa."
+  ],
+  "stages": {
+    "default": "Đang chuẩn bị",
+    "start": "Đang mở cổng thành",
+    "code": "Đang mở cổng thành",
+    "data": "Đang lật sổ sách công ty",
+    "ui": "Đang trải giấy, mài mực",
+    "fonts": "Đang luyện chữ bút lông",
+    "bg": "Đang vẽ núi, vẽ sương",
+    "rigs": "Đang gọi tướng dậy đi làm",
+    "audio": "Đang lên dây đàn",
+    "done": "Xong rồi. Mời sếp vào"
+  },
+  "ui": {
+    "errorTitle": "Tải không được",
+    "errorBody": "Mạng hơi yếu hoặc máy chủ đang ngủ trưa. Thử lại nhé sếp.",
+    "retry": "Thử lại",
+    "tipLabel": "Mẹo"
+  }
+}

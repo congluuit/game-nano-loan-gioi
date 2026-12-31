@@ -1,0 +1,153 @@
+{
+  "$comment": "Chữ Nạp, Pass, VIP. Giữ đủ khóa của MonetizeText; mỗi gói trong products.json phải có chữ cùng id. {n}, {time}, {stage}, {level} là chỗ thay số. Mô tả gói nói đúng thứ gói cho, không ghi số lượng (màn Nạp hiện grants thật); vip.lines là câu chào theo cấp, phần tử i cho VIP i + 1; gate ghi cứng mốc chương và cấp VIP theo vip.json, đổi số thì sửa chữ.",
+  "topup": {
+    "title": "Nạp",
+    "intro": "Không nạp vẫn chơi hết truyện. Nạp để đi nhanh hơn, và để Lữ Bố mừng.",
+    "buy": "Mua",
+    "bought": "Đã mua",
+    "limit": {
+      "day": "Hôm nay còn {n} lượt",
+      "week": "Tuần này còn {n} lượt",
+      "month": "Tháng này còn {n} lượt",
+      "season": "Mùa này còn {n} lượt",
+      "life": "Còn {n} lượt trọn đời"
+    },
+    "firstDouble": "Lần đầu gấp đôi",
+    "fake": "Bản thử: bấm Mua không trừ tiền thật"
+  },
+  "firstTopup": {
+    "title": "Nạp Đầu",
+    "desc": "Không phải quảng cáo láo. Lữ Bố thật. Hơi mập.",
+    "claim": "Nhận Lữ Bố",
+    "tiers": ["Nạp là nhận ngay", "Đăng nhập ngày 2", "Đăng nhập ngày 3"],
+    "value": "Cả ba mốc quy ra khoảng {n} kim cương nếu mua lẻ ở Chợ Đen giá giảm trung bình. Tính thật, không láo."
+  },
+  "monthlyCard": {
+    "title": "Thẻ Tháng",
+    "desc": "Ba mươi ngày lĩnh kim cương mỗi ngày. Treo máy lâu hơn, thêm ô Công Tác.",
+    "daily": "Lĩnh {n} kim cương hôm nay",
+    "left": "Còn {n} ngày lương"
+  },
+  "growthFund": {
+    "title": "Quỹ Trưởng Thành",
+    "desc": "Góp một lần, qua mốc ải nào rút kim cương mốc đó. Quỹ không bao giờ âm.",
+    "at": "Qua ải {stage}"
+  },
+  "pass": {
+    "title": "Pass Mùa",
+    "intro": "Làm nhiệm vụ ngày lấy điểm Hoạt Động, đủ điểm thì pass lên cấp.",
+    "free": "Miễn phí",
+    "premium": "Trả phí",
+    "buy": "Mở nhánh trả phí",
+    "plus": "Pass Plus nhảy ngay {n} cấp",
+    "level": "Cấp {level}",
+    "claimAll": "Nhận hết",
+    "endsIn": "Mùa còn {time}"
+  },
+  "noAds": {
+    "title": "Bỏ Quảng Cáo",
+    "desc": "Treo máy luôn nhận gấp đôi, khỏi xem quảng cáo. Mua một lần dùng mãi."
+  },
+  "vip": {
+    "title": "VIP",
+    "intro": "Điểm VIP cộng theo tiền nạp, không bị tiêu. Lên cấp mở quyền và quà.",
+    "level": "VIP {level}",
+    "next": "Thêm {n} điểm lên VIP {level}",
+    "perks": {
+      "speed2": "Mở tốc độ x2",
+      "speed3": "Mở tốc độ x3",
+      "skip": "Bỏ qua trận",
+      "idleHours": "Treo máy thêm {n} giờ",
+      "quickExtra": "Nhận nhanh thêm {n} lượt"
+    },
+    "lines": [
+      "Chào sếp. Lần đầu thấy sếp ở cửa này.",
+      "Chào sếp. Phòng nhân sự đã nhớ tên sếp.",
+      "Sếp tới, Gia Cát Lượng gấp quạt đứng dậy.",
+      "Chào sếp. Tào Tháo vừa nhắc tên sếp, sếp tới thật.",
+      "Sếp tới rồi. Trận nào chán, sếp cứ bỏ qua.",
+      "Lữ Bố xin chuyển sang làm cho sếp. Lần thứ tư.",
+      "Chào sếp. Lưu Bị khóc, lần này vì cảm động.",
+      "Sếp tới, Chú Cuội thề hôm nay nói thật.",
+      "Chào sếp rất to. Cả Thiên Thư đứng nghiêm.",
+      "Chào sếp to nhất server. Máy chủ xin phép rung nhẹ."
+    ]
+  },
+  "products": {
+    "the_thang": {
+      "name": "Thẻ Tháng",
+      "desc": "Lương trả bằng kim cương, lĩnh từng ngày. Ba mươi ngày công, không phép."
+    },
+    "quy_truong_thanh": {
+      "name": "Quỹ Trưởng Thành",
+      "desc": "Góp một lần, qua mốc ải là rút kim cương. Lãi theo ải, không cầu may."
+    },
+    "pass_mua": {
+      "name": "Pass Mùa",
+      "desc": "Mở nhánh trả phí của mùa này. Hết mùa thì hết, mùa sau mua lại."
+    },
+    "pass_mua_plus": {
+      "name": "Pass Mùa Plus",
+      "desc": "Như Pass Mùa, cộng nhảy cóc mười cấp. Cho sếp bận họp cả tuần."
+    },
+    "bo_quang_cao": {
+      "name": "Bỏ Quảng Cáo",
+      "desc": "Quảng cáo láo nghỉ việc. Treo máy tự nhân đôi, mua một lần dùng mãi."
+    },
+    "goi_ngay": {
+      "name": "Gói Trà Đá",
+      "desc": "Rẻ như cốc trà đá đầu ngõ: kim cương và phù chiêu mộ. Mỗi ngày một lần."
+    },
+    "goi_tuan": {
+      "name": "Gói Giao Ban Tuần",
+      "desc": "Đủ đồ cho một tuần giao ban: kim cương, Phù Thiên Thư, đá đột phá."
+    },
+    "goi_thu_sau_den": {
+      "name": "Gói Thứ Sáu Đen",
+      "desc": "Chỉ bán trong ngày Thứ Sáu Đen: đồ bằng hai Gói Giao Ban Tuần mà giá như một gói, mỗi năm mua được một lần."
+    },
+    "goi_thang": {
+      "name": "Gói Lĩnh Lương Tháng",
+      "desc": "Gói to nhất tháng: kim cương, Phù Thiên Thư, mảnh SSR vạn năng."
+    },
+    "kc_60": {
+      "name": "Túi Kim Cương",
+      "desc": "Túi nhỏ cho ngày thèm quay. Lần mua đầu gấp đôi."
+    },
+    "kc_300": {
+      "name": "Hộp Kim Cương",
+      "desc": "Hộp vừa, hời hơn túi một chút xíu. Thật, có tính rồi."
+    },
+    "kc_980": {
+      "name": "Rương Kim Cương",
+      "desc": "Rương to, mỗi viên rẻ nhất cửa hàng. Lần mua đầu gấp đôi."
+    },
+    "skin_lu_bo_chu_re": {
+      "name": "Lữ Bố Chú Rể",
+      "desc": "Trang phục cho Lữ Bố. Chỉ đổi áo, không đổi lực chiến, đổi được độ đẹp trai."
+    },
+    "skin_gia_cat_luong_ong_do": {
+      "name": "Gia Cát Lượng Ông Đồ",
+      "desc": "Trang phục cho Gia Cát Lượng. Chỉ đổi áo, không đổi lực chiến, câu đối viết miễn phí."
+    },
+    "skin_chu_du_phao_hoa": {
+      "name": "Chu Du Pháo Hoa Giao Thừa",
+      "desc": "Trang phục cho Chu Du. Lửa Xích Bích thành pháo hoa giao thừa, không đổi lực chiến, chỉ đổi độ rực rỡ."
+    }
+  },
+  "gate": {
+    "speed2": "Qua hết chương 1 hoặc lên VIP 1 để mở x2",
+    "speed3": "Qua hết chương 4 hoặc lên VIP 3 để mở x3",
+    "skip": "Thắng trận này một lần hoặc lên VIP 5 để bỏ qua"
+  },
+  "beta": {
+    "$comment": "Beta test: chữ khi Admin bật Beta (đọc qua betaText ở apps/game/src/platform/beta.ts).",
+    "badge": "Bản Beta",
+    "intro": "Bản Beta: mọi gói nạp miễn phí, bấm là nhận.",
+    "buy": "Nhận (Beta)",
+    "firstTopupGo": "Đi nhận (Beta)",
+    "passBuy": "Mở miễn phí (Beta)",
+    "off": "Bản Beta vừa đóng. Mở lại màn Nạp để xem giá thường.",
+    "network": "Không kết nối được máy chủ. Thử lại sau ít giây nhé."
+  }
+}

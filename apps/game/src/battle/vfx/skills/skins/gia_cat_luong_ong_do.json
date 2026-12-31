@@ -1,0 +1,53 @@
+{
+  "$comment": "VFX riêng của trang phục gia_cat_luong_ong_do (mục trang phục). heroes.gia_cat_luong_ong_do: vệt vũ khí khi mặc (thay khóa heroId). skills: khóa <id chiêu gốc>@gia_cat_luong_ong_do thay timeline chiêu gốc khi tướng mặc skin này (đòn thường, tuyệt kỹ, Chiêu Thiên Mệnh hay Siêu Việt); chiêu không có khóa thì chạy timeline gốc tô ultRamp. Hiệu ứng riêng đặt tên x_skin_gia_cat_luong_ong_do_<tên>, mã ở battle/vfx/custom/skins/gia_cat_luong_ong_do.ts. Ba chiêu giữ anim, mốc chạm của chiêu gốc (gcl_basic fan bắn đạn, gcl_ult fan, gcl_tc gia_cat_luong_formation). Đòn thường: đầu đạn gốc tô mực tối nên không thấy ở lớp add, giọt mực của muzzle bay thay.",
+  "heroes": {
+    "gia_cat_luong_ong_do": { "trail": { "color": "#b87050", "core": "#f3e3c3", "alpha": 0.6 } }
+  },
+  "skills": {
+    "gcl_basic@gia_cat_luong_ong_do": {
+      "anim": "gia_cat_luong_feather", "hit": "magic", "hitRamp": "skin_gclod_son", "power": 0.85,
+      "projectile": {
+        "kind": "orb", "color": "#0a0806", "color2": "#0a0806", "size": 0.3, "trail": false,
+        "muzzle": [{ "t": 0, "fx": "x_skin_gia_cat_luong_ong_do_flick", "at": "weapon" }],
+        "impact": [{ "t": 0, "fx": "x_skin_gia_cat_luong_ong_do_splat", "at": "target" }]
+      }
+    },
+    "gcl_ult@gia_cat_luong_ong_do": {
+      "anim": "gia_cat_luong_wind", "hit": "wind", "hitRamp": "skin_gclod_son", "power": 1.1,
+      "trail": { "color": "#b87050", "core": "#f3e3c3", "life": 0.2, "base": 0.2, "width": 1.2, "window": [0.4, 0.2], "alpha": 0.8 },
+      "timelineV2": [
+        { "t": -0.46, "fx": "x_skin_gia_cat_luong_ong_do_phong", "at": "weapon" },
+        { "t": -0.46, "fx": "wisp", "at": "casterCenter", "ramp": "skin_gclod_son", "count": 4, "radius": 85, "size": 115, "dur": 0.7, "inward": true, "velocity": 4.5, "power": 0.95 },
+        { "t": -0.16, "fx": "x_skin_gia_cat_luong_ong_do_gale", "at": "casterCenter", "params": { "sheets": 10 } },
+        { "t": 0, "fx": "x_skin_gia_cat_luong_ong_do_gale_hit", "at": "targetsFeet" },
+        { "t": 0, "fx": "shake", "amount": 0.3 },
+        { "t": 0.4, "fx": "wisp", "at": "casterCenter", "ramp": "skin_gclod_son", "count": 3, "radius": 95, "size": 110, "dur": 0.9, "velocity": -3, "power": 0.8 }
+      ],
+      "timeline": [
+        { "t": -0.42, "fx": "ring", "at": "caster", "color": "#b87050", "from": 0.3, "to": 2, "dur": 0.45 },
+        { "t": 0, "fx": "gust", "at": "casterCenter", "count": 8, "dur": 0.85, "width": 10, "length": 300, "velocity": 1150, "amplitude": 30, "spread": 330, "interval": 0.03, "color": "#e2c4a0", "alpha": 0.8 },
+        { "t": 0, "fx": "burst", "at": "targets", "layer": "normal", "frame": "petal", "count": 10, "color": "#b84a32", "color2": "#962c1e", "speed": [200, 480], "life": [0.8, 1.2], "angle": -90, "spread": 300, "gravity": 400, "drag": 2, "spin": [4, 9], "size": 0.6, "size2": 0.5, "priority": 0 },
+        { "t": 0, "fx": "shake", "amount": 0.3 }
+      ]
+    },
+    "gcl_tc@gia_cat_luong_ong_do": {
+      "anim": "gia_cat_luong_formation", "hit": "wind", "hitRamp": "skin_gclod_son", "power": 1.1,
+      "trail": { "color": "#b87050", "core": "#f3e3c3", "life": 0.2, "alpha": 0.7 },
+      "timelineV2": [
+        { "t": -0.45, "fx": "x_skin_gia_cat_luong_ong_do_brush", "at": "weapon" },
+        { "t": -0.45, "fx": "wisp", "at": "casterCenter", "ramp": "skin_gclod_son", "count": 3, "radius": 75, "size": 100, "dur": 0.5, "inward": true, "velocity": 5, "power": 0.85 },
+        { "t": 0, "fx": "x_skin_gia_cat_luong_ong_do_battran", "at": "targetsFeet", "params": { "dur": 2.5 } },
+        { "t": 0, "fx": "shake", "amount": 0.4 },
+        { "t": 0.25, "fx": "text", "at": "targets", "dy": -165, "text": "Lạc trận rồi!", "color": "#f2e5c6", "size": 38, "dur": 0.9 },
+        { "t": 0.5, "fx": "wisp", "at": "casterCenter", "ramp": "skin_gclod_son", "count": 2, "radius": 65, "size": 100, "dur": 0.9, "velocity": -3, "power": 0.75 }
+      ],
+      "timeline": [
+        { "t": -0.4, "fx": "gust", "at": "casterCenter", "swirl": true, "count": 2, "dur": 0.4, "width": 5, "radius": 60, "color": "#b87050", "alpha": 0.5 },
+        { "t": 0, "fx": "ring", "at": "targetsFeet", "color": "#b87050", "from": 0.4, "to": 2.4, "dur": 0.6 },
+        { "t": 0, "fx": "shake", "amount": 0.25 },
+        { "t": 0.05, "fx": "aura", "at": "allies", "color": "#b87050", "radius": 55, "dur": 1.2, "alpha": 0.35 },
+        { "t": 0.25, "fx": "text", "at": "targets", "dy": -150, "text": "Lạc trận rồi!", "color": "#f2e5c6", "size": 36, "dur": 0.9 }
+      ]
+    }
+  }
+}

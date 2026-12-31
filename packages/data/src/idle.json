@@ -1,0 +1,23 @@
+{
+  "$comment": "Treo máy v2. Mỗi chương: gold, exp là số mỗi phút ở ải đầu và ải cuối chương (nội suy tuyến tính theo ải cao nhất đã qua), breakStones là Đá Đột Phá mỗi phút, capHours là trần. Bảng tính kinh nghiệm theo ngày ở packages/data/test/idle.test.ts (chuẩn là người chơi xem đủ 2 quảng cáo nhân đôi mỗi ngày, nên gold x0,6 và exp x0,5 so với bản; đối chiếu bằng bot pnpm simulate). quick.free: số lượt nhận nhanh miễn phí mỗi ngày, dùng trước các lượt trả kim cương.",
+  "quick": { "hours": 2, "free": 1, "gem": [50, 100, 200] },
+  "ad": { "perDay": 2, "mult": 2 },
+  "equip": { "fromStage": 10, "perMinute": 0.02, "maxPerClaim": 30 },
+  "chapters": [
+    { "chapter": 1, "capHours": 12, "gold": [12, 60], "exp": [5, 38], "breakStones": 0, "tiers": { "1": 100 }, "stonesPerMinute": 0 },
+    { "chapter": 2, "capHours": 12, "gold": [84, 216], "exp": [55, 145], "breakStones": 0.008, "tiers": { "1": 40, "2": 60 }, "stonesPerMinute": 0 },
+    { "chapter": 3, "capHours": 12, "gold": [225, 345], "exp": [150, 230], "breakStones": 0.01, "tiers": { "1": 20, "2": 80 }, "stonesPerMinute": 0.05 },
+    { "chapter": 4, "capHours": 12, "gold": [354, 405], "exp": [235, 270], "breakStones": 0.01, "tiers": { "2": 40, "3": 60 }, "stonesPerMinute": 0.06 },
+    { "chapter": 5, "capHours": 24, "gold": [408, 450], "exp": [273, 300], "breakStones": 0.01, "tiers": { "2": 20, "3": 80 }, "stonesPerMinute": 0.07 },
+    { "chapter": 6, "capHours": 24, "gold": [456, 474], "exp": [303, 315], "breakStones": 0.0105, "tiers": { "3": 40, "4": 60 }, "stonesPerMinute": 0.08 },
+    { "chapter": 7, "capHours": 24, "gold": [477, 495], "exp": [318, 330], "breakStones": 0.011, "tiers": { "3": 20, "4": 80 }, "stonesPerMinute": 0.09 },
+    { "chapter": 8, "capHours": 24, "gold": [498, 540], "exp": [333, 360], "breakStones": 0.011, "tiers": { "4": 40, "5": 60 }, "stonesPerMinute": 0.1 },
+    { "chapter": 9, "capHours": 24, "gold": [543, 594], "exp": [363, 395], "breakStones": 0.0115, "tiers": { "4": 20, "5": 80 }, "stonesPerMinute": 0.11 },
+    { "chapter": 10, "capHours": 24, "gold": [597, 645], "exp": [398, 430], "breakStones": 0.012, "tiers": { "5": 40, "6": 60 }, "stonesPerMinute": 0.13 },
+    { "chapter": 11, "capHours": 24, "gold": [648, 690], "exp": [432, 460], "breakStones": 0.0125, "tiers": { "5": 20, "6": 80 }, "stonesPerMinute": 0.14 },
+    { "chapter": 12, "capHours": 24, "gold": [693, 735], "exp": [462, 490], "breakStones": 0.013, "tiers": { "6": 100 }, "stonesPerMinute": 0.15 },
+    { "chapter": 13, "capHours": 24, "gold": [738, 780], "exp": [492, 520], "breakStones": 0.0135, "tiers": { "6": 100 }, "stonesPerMinute": 0.16 },
+    { "chapter": 14, "capHours": 24, "gold": [783, 825], "exp": [522, 550], "breakStones": 0.014, "tiers": { "6": 40, "7": 60 }, "stonesPerMinute": 0.17 },
+    { "chapter": 15, "capHours": 24, "gold": [828, 870], "exp": [552, 580], "breakStones": 0.0145, "tiers": { "6": 20, "7": 80 }, "stonesPerMinute": 0.18 }
+  ]
+}

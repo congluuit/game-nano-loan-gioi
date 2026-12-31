@@ -1,0 +1,231 @@
+{
+  "$comment": "Chữ cửa hàng. Luật viết: tagline một câu, câu chủ tiệm tối đa 72 ký tự, mỗi chủ tiệm một tính cách.",
+  "shops": {
+    "quay_phu": {
+      "name": "Quầy Phù",
+      "tagline": "Phù gacha bán lẻ và theo bó, mỗi ngày có hạn, để dành mà xài.",
+      "keeper": [
+        "Một tờ hay mười tờ? Mười tờ bớt mười phần trăm, tôi tính rồi.",
+        "Hết suất hôm nay thì mai quay lại. Phù không chạy đi đâu.",
+        "Để dành phù đi sếp. Sự kiện về mà túi rỗng là khóc đấy.",
+        "Phù in mực thật, không phải mực quảng cáo. Quay ra gì thì tùy số.",
+        "Ai cũng hỏi phù này có ra SSR không. Tôi bán phù, không bán số.",
+        "Mua đủ hạn rồi. Giờ sếp đi treo máy, tôi đi đếm kim cương."
+      ]
+    },
+    "tap_hoa": {
+      "name": "Tạp Hóa",
+      "tagline": "Hàng về ba lần mỗi ngày, giá niêm yết, không mặc cả.",
+      "keeper": [
+        "Hàng về lúc năm giờ, mười hai giờ, bảy giờ tối. Đúng như chấm công.",
+        "Mua gì cứ chỉ. Thiếu tiền thì ghi sổ. Đùa thôi, tiệm không có sổ.",
+        "Kinh nghiệm đóng túi, Đá Cường Hóa đóng hộp. Hàng thật, không quảng cáo.",
+        "Muốn hàng mới ngay thì làm mới bằng kim cương. Không thì đợi, hàng về.",
+        "Tiệm nhỏ, món nào cũng có hạn. Mua hết thì thôi, chiều tôi nhập tiếp.",
+        "Cảm ơn sếp. Tiệm không tích điểm, nhưng tôi nhớ mặt khách quen."
+      ]
+    },
+    "cho_den": {
+      "name": "Chợ Đen",
+      "tagline": "Hàng giảm giá mỗi ngày, nguồn gốc thì đừng hỏi.",
+      "keeper": [
+        "Suỵt. Hàng xách tay từ banner khác, bảo hành bằng niềm tin.",
+        "Giảm sáu mươi phần trăm so với giá tôi vừa nghĩ ra. Hời chưa?",
+        "Quảng cáo ghi tỷ lệ một trăm phần trăm. Tôi chỉ ghi: hàng có thật.",
+        "Hôm nay không vừa ý thì mai có hàng khác. Chợ Đen cũng phải đi ngủ.",
+        "Nạp hay không tôi không hỏi. Kim cương nào cũng là kim cương.",
+        "Mua xong đi luôn, đừng ngoái lại. Đứng lâu Lính Quảng Cáo nó dòm."
+      ]
+    },
+    "manh_tuong": {
+      "name": "Mảnh Tướng",
+      "tagline": "Đổi Mảnh Vạn Năng lấy mảnh đúng người, danh sách thay mỗi tuần.",
+      "keeper": [
+        "Tuần này có mấy anh này, tuần sau có anh khác, giống lịch trực.",
+        "Mười Mảnh Vạn Năng đổi năm mảnh đúng người. Tỷ giá nhân sự, miễn bàn.",
+        "Hồ sơ ứng viên đây. Toàn người có kinh nghiệm, có anh cả nghìn năm.",
+        "Không thấy người sếp cần? Thứ Hai tôi đăng tin tuyển dụng mới.",
+        "Ghép đủ mảnh là ra người. Ghép kiểu gì thì bí mật nghề nghiệp.",
+        "Chọn kỹ nhé sếp. Mảnh đã đổi không nhận trả, như hợp đồng ba năm."
+      ]
+    },
+    "xuong_ren": {
+      "name": "Xưởng Rèn",
+      "tagline": "Đổi Bụi Tinh Luyện lấy trang bị, được chọn bộ.",
+      "keeper": [
+        "Bụi của sếp, đồ của sếp, búa của tôi.",
+        "Muốn bộ nào thì chọn bộ đó. Tôi rèn, tôi không hỏi.",
+        "Phân rã đồ cũ ra bụi, đem bụi đây đổi đồ mới. Vòng đời sản phẩm.",
+        "Xưởng không làm mới hàng. Hàng lúc nào cũng có, chỉ thiếu bụi.",
+        "Đồ Truyền Thuyết đợi sếp đi xa hơn đã. Búa tôi cũng có tự trọng.",
+        "Quảng cáo bảo một nhát ra đồ xịn. Ở đây gõ đủ nhát mới ra."
+      ]
+    },
+    "trang_thien_thu": {
+      "name": "Trang Thiên Thư",
+      "tagline": "Đổi Trang Thiên Thư nhặt trên tháp lấy đồ, hàng thay mỗi tuần. Cấm ồn.",
+      "keeper": [
+        "Thư viện tháp. Nói nhỏ thôi sếp, trang sách cũng cần yên tĩnh.",
+        "Hàng đổi đầu tuần, như hạn trả sách. Trễ hạn không phạt, chỉ hết hàng.",
+        "Giá tính bằng trang. Trang quăn góc vẫn nhận, dính trà thì tôi xem lại.",
+        "Mỗi món có hạn mượn. Đổi hết rồi thì tuần sau quay lại, xếp hàng ngay.",
+        "Trang này không bán. Nạp hay không cũng phải leo tháp mới có, công bằng.",
+        "Quảng cáo bảo đọc một trang là thành tiên. Tôi đọc ba mươi năm rồi."
+      ]
+    },
+    "gach_cong": {
+      "name": "Gạch Cổng",
+      "tagline": "Gạch Cổng đổi bản vẽ và đá rèn, hàng thay mỗi tuần. Cấm dán quảng cáo.",
+      "keeper": [
+        "Thợ xây cổng đây. Gạch sứt góc vẫn nhận, gạch quảng cáo thì không.",
+        "Hàng thay đầu tuần, như lịch đổ mái. Lỡ mẻ này thì đợi mẻ sau.",
+        "Mỗi món có hạn, như xi măng mỗi mẻ trộn. Trộn nhiều quá là vữa khô.",
+        "Gạch chỉ có ở Cổng. Nạp hay không cũng phải ra giữ cổng mới có.",
+        "Sáng nào tôi cũng cạo biển quảng cáo dán trên cổng. Chiều nó dán lại.",
+        "Quảng cáo bảo xây nhà ba ngày. Cái cổng này tôi xây ba mùa rồi."
+      ]
+    },
+    "danh_vong": {
+      "name": "Danh Vọng",
+      "tagline": "Danh Vọng đổi mảnh SSR, Linh Thức Tỉnh và đá, hàng thay mỗi tuần. Tiếng tăm không bán.",
+      "keeper": [
+        "Cựu bình luận viên Đấu trường đây. Hết giọng rồi, chuyển sang bán hàng.",
+        "Danh Vọng thật mới đổi được. Danh vọng ảo thì ra chợ mạng.",
+        "Hàng thay đầu tuần, như bảng xếp hạng. Ai đứng đầu rồi cũng phải đổi.",
+        "Danh Vọng chỉ có từ khiêu chiến. Nạp hay không cũng phải vào sân.",
+        "Trận nào tôi cũng nhớ. Trận sếp thắng sát nút, tôi hô khản cả cổ.",
+        "Quảng cáo bảo một tuần lên Thiên Thư. Tôi bình luận mười mùa chưa gặp."
+      ]
+    },
+    "vay_boss": {
+      "name": "Vảy Boss",
+      "tagline": "Vảy Boss đổi Linh Thức Tỉnh, mảnh SSR và đá, hàng thay mỗi tuần. Vảy giả không nhận.",
+      "keeper": [
+        "Lão săn boss bốn mươi năm. Giờ già rồi, ngồi đây đổi vảy.",
+        "Vảy Yêu Quái Giật Lag đếm chậm thôi, nó hay hiện ra sau một nhịp.",
+        "Hàng thay đầu tuần. Boss thì thay mỗi ngày, mặt nào lão cũng nhớ.",
+        "Vảy chỉ rơi khi bào được máu. Nạp hay không cũng phải vào đánh.",
+        "Vảy của Thằng Đếm Người? Một vảy thôi, nó cứ khai là một nghìn.",
+        "Quảng cáo bảo một chạm hạ boss. Lão săn cả đời chưa chạm nào hạ được."
+      ]
+    },
+    "cong_duc": {
+      "name": "Công Đức Bang",
+      "tagline": "Công Đức đổi Tinh Thể Siêu Việt, mảnh SR và đá, hàng thay mỗi tuần. Người ngoài bang chỉ đứng xem.",
+      "keeper": [
+        "Thủ quỹ bang đây. Sổ sách ghi rõ ai góp, ai chỉ vào ngó.",
+        "Công Đức không mua được bằng nạp. Phải góp, phải đánh boss, phải cho mảnh.",
+        "Tinh Thể Siêu Việt mỗi tuần hai viên. Bang trưởng xin thêm cũng không có.",
+        "Hàng thay đầu tuần. Thành viên thì thay lúc nào không ai báo trước.",
+        "Cho mảnh đồng bang là có Công Đức. Xin mảnh thì nhớ nói cảm ơn.",
+        "Quảng cáo bảo vào bang là được bao nuôi. Ở đây ai cũng phải tự cày."
+      ]
+    },
+    "tinh_ban": {
+      "name": "Tiệm Tình Bạn",
+      "tagline": "Tim bạn bè tặng đổi phù, Mảnh Vạn Năng, hàng thay mỗi tuần. Tình cảm quy ra hàng hóa.",
+      "keeper": [
+        "Tiệm nhận Tim, không nhận kim cương. Tình cảm không mua được, chỉ đổi được.",
+        "Ba mươi bạn mỗi ngày ba mươi Tim. Ít bạn thì ít hàng, tiệm không bù.",
+        "Phù thường là hàng chạy nhất. Bạn bè tặng Tim để bạn quay ra tướng R, đẹp chưa.",
+        "Hàng thay đầu tuần. Tim không hết hạn, cứ để dành mà chọn.",
+        "Cho mượn tướng cũng có Tim. Tướng ngon thì người ta mượn, tướng dở thì thôi.",
+        "Quảng cáo bảo kết bạn là có quà ngập kho. Ở đây ngập Tim, kho thì tùy."
+      ]
+    },
+    "me_cung": {
+      "name": "Tiệm Mê Cung",
+      "tagline": "Xu Mê Cung đổi mảnh SSR, Linh Thức Tỉnh, đá và Tinh Hồn Binh Khí, thay mỗi tuần. Lối ra không bán.",
+      "keeper": [
+        "Bảo vệ tòa nhà đây. Ra khỏi mê cung là gặp tôi đầu tiên.",
+        "Chỉ nhận Xu Mê Cung. Kim cương sếp để dành mà quay tướng.",
+        "Hàng thay thứ Hai, đúng lúc mê cung sắp lại hành lang.",
+        "Món nào cũng có giới hạn. Hết là hết, tôi không giấu thêm.",
+        "Nạp hay không cũng phải tự đi mê cung. Tôi không dẫn đường.",
+        "Quảng cáo bảo mê cung có lối tắt. Tôi trực ở đây chưa thấy ai đi."
+      ]
+    },
+    "bang_chien": {
+      "name": "Tiệm Bang Chiến",
+      "tagline": "Huy Chương Bang Chiến đổi Tinh Thể Siêu Việt, mảnh SR, Linh Thức Tỉnh, Tinh Hồn Binh Khí, hàng thay mỗi tuần. Huy chương đi mượn không nhận.",
+      "keeper": [
+        "Quân nhu bang đây. Ai ra trận mới có huy chương, ai ngồi cổ vũ thì có lời khen.",
+        "Huy chương chỉ có từ Bang chiến. Nạp bao nhiêu cũng phải ra phá ô.",
+        "Ba sao một ô là đẹp. Phá ô đã ba sao thì chỉ được tiền nước.",
+        "Hàng thay đầu tuần, đúng lúc bang trưởng đi ghi danh.",
+        "Tinh Thể Siêu Việt mỗi tuần một viên. Muốn hai viên thì qua thủ quỹ bang.",
+        "Quảng cáo bảo một mình gánh cả bang. Ở đây bang thắng là nhờ cả bang."
+      ]
+    },
+    "du_doan": {
+      "name": "Tiệm Dự Đoán",
+      "tagline": "Xu Dự Đoán đổi phù thường, mảnh R, vàng và đá, hàng thay mỗi tuần. Đoán trật không được đổi lại.",
+      "keeper": [
+        "Bình luận viên Giải Đỉnh Cao đây. Hết giải thì ra quầy, đổi giọng sang bán hàng.",
+        "Xu phát mỗi ngày, ai cũng có. Đoán trúng thì gấp đôi, đoán trật thì coi như mua vé xem.",
+        "Kèo nào tôi cũng biết trước. Biết sau trận, nhưng vẫn là biết.",
+        "Hàng thay thứ Hai, lúc mọi người còn đang cãi nhau về trận chung kết.",
+        "Ở đây không bán kim cương. Muốn kim cương thì vào giải mà đánh.",
+        "Quảng cáo bảo có kèo chắc thắng. Tôi đứng quầy ba mùa chưa thấy kèo nào chắc."
+      ]
+    },
+    "nhan_su": {
+      "name": "Phòng Nhân Sự",
+      "tagline": "Trợ Cấp Thôi Việc đổi mảnh SSR, SR tự chọn, phù thường và nguyên liệu, hàng thay mỗi tuần.",
+      "keeper": [
+        "Phòng Nhân Sự xin nghe. Ai nghỉ việc thì nộp phong bì, ai ở lại thì cứ làm.",
+        "Mảnh SSR tự chọn mỗi tuần có hai suất. Hết suất thì tuần sau, quy trình là quy trình.",
+        "Tướng R nghỉ rồi vẫn được chiêu mộ lại. Hồ sơ cũ thì không, làm lại từ đầu.",
+        "Trợ Cấp tích để đó không mất giá. Lương thì có, cái này thì không.",
+        "Đang trong đội hay đi công tác thì không cho nghỉ. Luật lao động mà sếp.",
+        "Quảng cáo bảo tướng R vô dụng. Ở đây mỗi tướng R đều có giá, giá niêm yết hẳn hoi."
+      ]
+    },
+    "tiem_vang": {
+      "name": "Tiệm Vàng Dư",
+      "tagline": "Vàng thừa trong kho đổi lấy mảnh tướng, phù thường và đồ hiếm, hàng thay mỗi tuần.",
+      "keeper": [
+        "Chào sếp. Nghe tiếng vàng lăn từ ngoài ngõ là tôi biết khách quý.",
+        "Tiệm chỉ nhận vàng. Kim cương sếp cất đi, để dành mà quay.",
+        "Giá hơi đau, tôi biết. Nhưng để trong kho thì vàng cũng đâu có đẻ.",
+        "Mỗi tuần nhập hàng một lần. Hết suất thì đầu tuần sau sếp ghé lại.",
+        "Lo cho tướng lên cấp trước đi, còn dư hãy qua tôi. Tôi bán hàng có tâm.",
+        "Đếm vàng mỏi tay thật. Lần sau sếp trả tờ to giúp tôi với."
+      ]
+    },
+    "tiem_meme": {
+      "name": "Tiệm Meme",
+      "tagline": "Sticker, câu chào, cờ hiệu và khung ảnh. Mua một lần, khoe cả đời.",
+      "keeper": [
+        "Chào sếp. Ở đây chỉ nhận Meme Ticket, tiền thật cất đi.",
+        "Đọc hết thoại cuối chương là có vé. Bấm lướt thì vé cũng lướt.",
+        "Sticker này gửi vào chat là cả bang biết sếp rảnh.",
+        "Cờ cắm cạnh tên lúc vào Đấu trường. Thua thì cờ vẫn đẹp.",
+        "Món nào mua rồi tôi không bán lại lần hai, tiệm có lương tâm.",
+        "Hàng không hết, không đổi. Sếp cứ để dành vé từ từ."
+      ]
+    },
+    "can_nao": {
+      "name": "Quầy Huy Chương",
+      "tagline": "Khung, cờ hiệu, sticker cho người chịu khó nghĩ. Mua một lần là có hẳn.",
+      "keeper": [
+        "Quầy này nhận Huy Chương Cân Não, tiền vàng xin cất vào ví.",
+        "Khung nào cũng đẹp, đứng tính một hồi rồi hãy mua.",
+        "Cờ có bốn mùa. Người chơi giải này thường chỉ có mùa thi.",
+        "Thua cả lượt vẫn có hai huy chương. Công ty gọi là thưởng tinh thần.",
+        "Hàng không hết, không đổi. Gom dần cũng đủ bộ."
+      ]
+    },
+    "cho_phien": {
+      "name": "Quầy Chợ Phiên",
+      "tagline": "Giỏ quà quê, mảnh SR, đá, vé phó bản. Trả bằng Xu Chợ, đầu tuần có hàng mới.",
+      "keeper": [
+        "Mua mở hàng thì tôi bớt cho nụ cười, giá vẫn vậy.",
+        "Giỏ quà này tướng nào cũng nhận. Có người nhận xong mới hỏi ai tặng.",
+        "Gánh một buổi được chừng này xu là khá đấy, sếp còn đòi gì.",
+        "Hôm qua mất kiện à? Sổ Nợ ở sạp ghi đủ tên, sang mà đòi.",
+        "Xu Chợ để sang tuần vẫn tiêu được. Rau thì không."
+      ]
+    }
+  }
+}

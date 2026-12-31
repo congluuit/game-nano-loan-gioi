@@ -1,0 +1,155 @@
+{
+ "id": "truong_thanh",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    45.67,
+    16.42
+   ],
+   "pos": [
+    -51.9,
+    -139.86
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    45.4,
+    16.15
+   ],
+   "pos": [
+    49.99,
+    -136.82
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    106.99,
+    183.95
+   ],
+   "pos": [
+    9.98,
+    -150.69
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    54.77,
+    29.33
+   ],
+   "pos": [
+    -83.14,
+    -143.58
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    35.89,
+    1.57
+   ],
+   "pos": [
+    -18.89,
+    64.47
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    104.67,
+    143.29
+   ],
+   "pos": [
+    -3.43,
+    -166.02
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    29.88,
+    28.52
+   ],
+   "pos": [
+    63.7,
+    -135.0
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    23.19,
+    2.76
+   ],
+   "pos": [
+    19.27,
+    60.39
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    7.12,
+    72.11
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "frontFore"
+ ]
+}

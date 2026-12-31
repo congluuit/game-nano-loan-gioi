@@ -1,0 +1,7 @@
+{
+  "tamquoc": { "id": "tamquoc", "name": "Tam Quốc", "color": "#ff6a3d", "beats": "giangho" },
+  "giangho": { "id": "giangho", "name": "Giang Hồ", "color": "#7fb2ff", "beats": "luongson" },
+  "luongson": { "id": "luongson", "name": "Lương Sơn", "color": "#5fd38a", "beats": "thanma" },
+  "thanma": { "id": "thanma", "name": "Thần Ma", "color": "#ffcc33", "beats": "datviet" },
+  "datviet": { "id": "datviet", "name": "Đất Việt", "color": "#ff4fd8", "beats": "tamquoc" }
+}

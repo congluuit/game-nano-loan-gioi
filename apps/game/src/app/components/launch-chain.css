@@ -1,0 +1,88 @@
+/* Thẻ Nhập Môn, tiền tố lc-. Nằm trên giấy dó của thân EventCard: chữ mực nâu, bước đang làm nổi bằng viền
+   vàng đồng, bước đã nhận dấu ngọc, bước sau mờ. Tranh UR: splash có sẵn cắt phần trên, viền màu phe (--lc-fc). */
+
+.lc { display: flex; flex-direction: column; gap: 6px; }
+.lc-head { display: flex; align-items: stretch; gap: 8px; }
+.lc-ur {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--lc-fc, var(--color-muted)) 35%, var(--color-paper-2));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--lc-fc, var(--color-muted)) 70%, transparent);
+}
+.lc-head-art { width: 74px; height: 92px; }
+.lc-ur-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.lc-ur-face { position: absolute; left: 50%; top: 50%; width: 88%; transform: translate(-50%, -50%); }
+.lc-head-txt { display: flex; flex-direction: column; justify-content: center; min-width: 0; gap: 2px; }
+.lc-title { font-size: 19px; line-height: 1; color: var(--color-son-deep); }
+.lc-ur-name { font-size: 12.5px; font-weight: 800; color: var(--color-inkbrown); }
+.lc-count { font-size: 11px; font-weight: 700; line-height: 1.25; color: var(--color-inkmuted); }
+.lc-count b { color: var(--color-inkbrown); }
+
+.lc-steps { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lc-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 4px 6px 4px 4px;
+  border: 2px solid rgba(86, 104, 98, 0.35);
+  border-radius: 9px;
+  background: rgba(255, 255, 250, 0.35);
+}
+.lc-step.is-current { border-color: var(--color-gold-deep); background: rgba(216, 187, 114, 0.22); }
+.lc-step.is-ready { background: rgba(216, 187, 114, 0.38); }
+.lc-step.is-done { opacity: 0.62; }
+.lc-step.is-later { opacity: 0.5; }
+.lc-no {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-outline);
+  border-radius: 50%;
+  background: var(--color-paper-2);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-inkbrown);
+}
+.lc-step.is-current .lc-no { background: var(--color-gold); }
+.lc-step.is-done .lc-no { background: var(--color-ngoc); }
+.lc-main { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; }
+.lc-label { font-size: 12.5px; font-weight: 800; line-height: 1.2; color: var(--color-inkbrown); }
+.lc-bar {
+  position: relative;
+  display: block;
+  height: 13px;
+  overflow: hidden;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: rgba(14, 20, 19, 0.55);
+}
+.lc-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #efdca6, var(--color-gold) 55%, var(--color-gold-deep));
+  transform-origin: left center;
+  transition: transform 0.4s ease-out;
+}
+.lc-bar-n {
+  position: absolute;
+  inset: 0;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 9px;
+  text-align: center;
+  color: var(--color-cream);
+  text-shadow: 0 1px 1px rgba(11, 17, 16, 0.9);
+}
+.lc-reward { display: flex; flex-wrap: wrap; gap: 3px 7px; }
+.lc-reward-cell { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; color: var(--color-inkbrown); }
+.lc-act { display: flex; flex: none; justify-content: flex-end; min-width: 52px; }
+.lc-stamp { padding: 0 2px; font-size: 13px; color: var(--color-ngoc-deep); transform: rotate(-4deg); }
+.lc-all { margin: 2px 0 0; font-size: 15px; text-align: center; color: var(--color-ngoc-deep); }

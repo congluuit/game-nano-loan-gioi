@@ -1,0 +1,23 @@
+{
+ "$comment": "Hổ Báo. Số comp theo components.png của sheet_v1.png. Chạy: python tools/pet/build_pet.py ho_bao. region của chân là khung tâm mảnh (tỉ lệ trong khung hình mẫu); chân gần là chân vẽ đè lên thân. Chân sau xa đặt tay theo tọa độ rig (placeRig) giữa chân sau gần và chân trước gần: so khớp mẫu đặt nó lọt hẳn sau thân, nhìn chỉ thấy 3 chân.",
+ "sheet": "sheet_v1.png",
+ "kind": "quad",
+ "atlasHeight": 380,
+ "color": 0.8,
+ "ref": [4],
+ "parts": {
+  "body": { "comp": [5], "parent": "root", "pivot": [0.5, 0.6] },
+  "head": { "comp": [1], "pivot": "cut:bottom", "spring": { "stiff": 180, "damp": 12, "inertia": 1, "limit": 8 } },
+  "head_cast": { "comp": [2], "variantOf": "head" },
+  "head_blink": { "comp": [3], "variantOf": "head" },
+  "leg_front_near": { "comp": [6], "pivot": "cut:top", "fit": { "method": "template", "region": [0.40, 0.55, 0.54, 0.92] } },
+  "leg_front_far": { "comp": [7], "pivot": "cut:top", "fit": { "method": "template", "region": [0.68, 0.55, 0.82, 0.92] } },
+  "leg_back_near": { "comp": [8], "pivot": "cut:top", "fit": { "method": "template", "region": [0.13, 0.55, 0.27, 0.92] } },
+  "leg_back_far": { "comp": [9], "pivot": "cut:top", "placeRig": [-46, -100, 4, 0.86] },
+  "tail": { "comp": [10], "pivot": "cut:right", "attach": { "at": [0.06, 0.42], "rot": 0, "scale": 0.5 },
+            "rope": { "segments": 8, "angle": -95, "curl": -9 } }
+ },
+ "points": {
+  "cast": { "part": "head_cast", "at": [0.6, 0.72] }
+ }
+}

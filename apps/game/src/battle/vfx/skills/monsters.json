@@ -1,0 +1,1008 @@
+{
+  "heroes": {},
+  "skills": {
+    "q_lag_ult": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_yeu_quai_giat_lag_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.15,
+          "fx": "afterimage",
+          "count": 3,
+          "interval": 0.06,
+          "alpha": 0.4,
+          "color": "#2b3350",
+          "layer": "normal",
+          "dur": 0.3
+        },
+        {
+          "t": 0,
+          "fx": "x_yeu_quai_giat_lag_spinner",
+          "at": "target",
+          "params": {
+            "turns": 2
+          }
+        },
+        {
+          "t": 0.05,
+          "fx": "x_yeu_quai_giat_lag_splash",
+          "at": "target",
+          "params": {
+            "size": 0.7
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.3
+        }
+      ]
+    },
+    "q_lag_ult2": {
+      "hit": "cut",
+      "power": 1.3,
+      "timeline": [
+        {
+          "t": -0.3,
+          "fx": "x_yeu_quai_giat_lag_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.2,
+          "fx": "afterimage",
+          "count": 4,
+          "interval": 0.05,
+          "alpha": 0.4,
+          "color": "#2b3350",
+          "layer": "normal",
+          "dur": 0.3
+        },
+        {
+          "t": 0,
+          "fx": "x_yeu_quai_giat_lag_glitch",
+          "at": "target"
+        },
+        {
+          "t": 0.14,
+          "fx": "x_yeu_quai_giat_lag_glitch",
+          "at": "target",
+          "params": {
+            "count": 5
+          }
+        },
+        {
+          "t": 0.02,
+          "fx": "x_yeu_quai_giat_lag_splash",
+          "at": "target",
+          "params": {
+            "size": 0.9
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.35
+        }
+      ]
+    },
+    "q_dem_ult": {
+      "hit": "blunt",
+      "power": 1.1,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_thang_dem_nguoi_gather",
+          "at": "caster",
+          "params": {
+            "ring": "#46557e"
+          }
+        },
+        {
+          "t": 0,
+          "fx": "x_thang_dem_nguoi_tally",
+          "at": "target"
+        },
+        {
+          "t": 0.05,
+          "fx": "x_thang_dem_nguoi_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.2
+        }
+      ]
+    },
+    "q_dem_ult2": {
+      "hit": "blunt",
+      "power": 1.1,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_thang_dem_nguoi_gather",
+          "at": "caster",
+          "params": {
+            "ring": "#46557e"
+          }
+        },
+        {
+          "t": -0.1,
+          "fx": "x_thang_dem_nguoi_report",
+          "at": "target",
+          "params": {
+            "count": 3
+          }
+        },
+        {
+          "t": 0.15,
+          "fx": "x_thang_dem_nguoi_tally",
+          "at": "target",
+          "params": {
+            "count": 4
+          }
+        },
+        {
+          "t": 0.3,
+          "fx": "x_thang_dem_nguoi_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0.25,
+          "fx": "shake",
+          "amount": 0.25
+        }
+      ]
+    },
+    "q_dbt_ult": {
+      "hit": "cut",
+      "power": 1.4,
+      "timeline": [
+        {
+          "t": -0.3,
+          "fx": "x_dai_bang_tinh_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.05,
+          "fx": "burst",
+          "at": "caster",
+          "layer": "normal",
+          "frame": "feather",
+          "count": 8,
+          "color": "#4a3428",
+          "speed": [
+            120,
+            320
+          ],
+          "life": [
+            0.6,
+            1.0
+          ],
+          "angle": -90,
+          "spread": 200,
+          "gravity": 260,
+          "drag": 2,
+          "spin": [
+            3,
+            8
+          ],
+          "size": 0.7,
+          "size2": 0.6,
+          "priority": 0
+        },
+        {
+          "t": 0,
+          "fx": "x_dai_bang_tinh_claw",
+          "at": "target",
+          "params": {
+            "size": 1.2
+          }
+        },
+        {
+          "t": 0,
+          "fx": "burst",
+          "at": "target",
+          "layer": "normal",
+          "frame": "feather",
+          "count": 5,
+          "color": "#4a3428",
+          "speed": [
+            120,
+            320
+          ],
+          "life": [
+            0.6,
+            1.0
+          ],
+          "angle": -90,
+          "spread": 200,
+          "gravity": 260,
+          "drag": 2,
+          "spin": [
+            3,
+            8
+          ],
+          "size": 0.7,
+          "size2": 0.6,
+          "priority": 0
+        },
+        {
+          "t": 0.05,
+          "fx": "x_dai_bang_tinh_splash",
+          "at": "target",
+          "params": {
+            "size": 0.8
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.4
+        }
+      ]
+    },
+    "q_dbt_ult2": {
+      "hit": "wind",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.3,
+          "fx": "x_dai_bang_tinh_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.1,
+          "fx": "burst",
+          "at": "caster",
+          "layer": "normal",
+          "frame": "feather",
+          "count": 10,
+          "color": "#4a3428",
+          "speed": [
+            120,
+            320
+          ],
+          "life": [
+            0.6,
+            1.0
+          ],
+          "angle": -90,
+          "spread": 200,
+          "gravity": 260,
+          "drag": 2,
+          "spin": [
+            3,
+            8
+          ],
+          "size": 0.7,
+          "size2": 0.6,
+          "priority": 0
+        },
+        {
+          "t": 0,
+          "fx": "x_dai_bang_tinh_storm",
+          "at": "targetFeet"
+        },
+        {
+          "t": 0.08,
+          "fx": "burst",
+          "at": "target",
+          "dy": -170,
+          "layer": "normal",
+          "frame": "rock",
+          "count": 3,
+          "color": "#d9c8a2",
+          "speed": [
+            150,
+            300
+          ],
+          "life": [
+            0.5,
+            0.8
+          ],
+          "angle": 90,
+          "spread": 40,
+          "gravity": 1200,
+          "spin": [
+            4,
+            9
+          ],
+          "size": 0.45,
+          "size2": 0.45,
+          "floor": true,
+          "priority": 0
+        },
+        {
+          "t": 0.1,
+          "fx": "x_dai_bang_tinh_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.3
+        }
+      ]
+    },
+    "q_chan_ult": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_chan_tinh_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.08,
+          "fx": "x_chan_tinh_roar",
+          "at": "caster",
+          "params": {
+            "count": 4
+          }
+        },
+        {
+          "t": 0,
+          "fx": "burst",
+          "at": "targetFeet",
+          "layer": "normal",
+          "frame": "dust",
+          "count": 4,
+          "color": "#4a3428",
+          "alpha": 0.5,
+          "speed": [
+            60,
+            180
+          ],
+          "life": [
+            0.5,
+            0.9
+          ],
+          "angle": 0,
+          "spread": 360,
+          "flat": 0.3,
+          "gravity": -20,
+          "drag": 2.5,
+          "size": 0.6,
+          "size2": 1.6,
+          "fadeIn": 0.1,
+          "priority": 0
+        },
+        {
+          "t": 0.05,
+          "fx": "x_chan_tinh_splash",
+          "at": "target",
+          "params": {
+            "size": 0.6
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.45
+        }
+      ]
+    },
+    "q_chan_ult2": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_chan_tinh_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.08,
+          "fx": "x_chan_tinh_roar",
+          "at": "caster",
+          "params": {
+            "count": 5,
+            "reach": 2.8
+          }
+        },
+        {
+          "t": 0.05,
+          "fx": "burst",
+          "at": "target",
+          "dy": -170,
+          "layer": "normal",
+          "frame": "rock",
+          "count": 3,
+          "color": "#9a8264",
+          "speed": [
+            150,
+            300
+          ],
+          "life": [
+            0.5,
+            0.8
+          ],
+          "angle": 90,
+          "spread": 40,
+          "gravity": 1200,
+          "spin": [
+            4,
+            9
+          ],
+          "size": 0.45,
+          "size2": 0.45,
+          "floor": true,
+          "priority": 0
+        },
+        {
+          "t": 0.1,
+          "fx": "burst",
+          "at": "targetFeet",
+          "layer": "normal",
+          "frame": "dust",
+          "count": 4,
+          "color": "#4a3428",
+          "alpha": 0.5,
+          "speed": [
+            60,
+            180
+          ],
+          "life": [
+            0.5,
+            0.9
+          ],
+          "angle": 0,
+          "spread": 360,
+          "flat": 0.3,
+          "gravity": -20,
+          "drag": 2.5,
+          "size": 0.6,
+          "size2": 1.6,
+          "fadeIn": 0.1,
+          "priority": 0
+        },
+        {
+          "t": 0.1,
+          "fx": "x_chan_tinh_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.5
+        }
+      ]
+    },
+    "q_ho_ult": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_ho_canh_duong_cuong_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.08,
+          "fx": "x_ho_canh_duong_cuong_roar",
+          "at": "caster",
+          "params": {
+            "count": 4
+          }
+        },
+        {
+          "t": 0,
+          "fx": "burst",
+          "at": "target",
+          "layer": "normal",
+          "frame": "leaf",
+          "count": 4,
+          "color": "#9a8264",
+          "speed": [
+            120,
+            260
+          ],
+          "life": [
+            0.6,
+            1.0
+          ],
+          "angle": -90,
+          "spread": 180,
+          "gravity": 200,
+          "drag": 2,
+          "spin": [
+            3,
+            8
+          ],
+          "size": 0.6,
+          "size2": 0.5,
+          "priority": 0
+        },
+        {
+          "t": 0.05,
+          "fx": "x_ho_canh_duong_cuong_splash",
+          "at": "target",
+          "params": {
+            "size": 0.6
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.4
+        }
+      ]
+    },
+    "q_ho_ult2": {
+      "hit": "cut",
+      "power": 1.4,
+      "timeline": [
+        {
+          "t": -0.28,
+          "fx": "x_ho_canh_duong_cuong_gather",
+          "at": "caster"
+        },
+        {
+          "t": -0.15,
+          "fx": "afterimage",
+          "count": 3,
+          "interval": 0.05,
+          "alpha": 0.4,
+          "color": "#4a3428",
+          "layer": "normal",
+          "dur": 0.3
+        },
+        {
+          "t": 0,
+          "fx": "x_ho_canh_duong_cuong_claw",
+          "at": "target",
+          "params": {
+            "size": 1.3,
+            "angle": -120
+          }
+        },
+        {
+          "t": 0.04,
+          "fx": "x_ho_canh_duong_cuong_splash",
+          "at": "target",
+          "params": {
+            "size": 0.7,
+            "tint": "#a8402f"
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.4
+        }
+      ]
+    },
+    "q_xkn_ult": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_xe_keo_nguoc_gather",
+          "at": "caster"
+        },
+        {
+          "t": 0,
+          "fx": "x_xe_keo_nguoc_tow",
+          "at": "target"
+        },
+        {
+          "t": 0.05,
+          "fx": "burst",
+          "at": "targetFeet",
+          "layer": "normal",
+          "frame": "dust",
+          "count": 5,
+          "color": "#4a3428",
+          "alpha": 0.5,
+          "speed": [
+            60,
+            180
+          ],
+          "life": [
+            0.5,
+            0.9
+          ],
+          "angle": 0,
+          "spread": 360,
+          "flat": 0.3,
+          "gravity": -20,
+          "drag": 2.5,
+          "size": 0.6,
+          "size2": 1.6,
+          "fadeIn": 0.1,
+          "priority": 0
+        },
+        {
+          "t": 0.08,
+          "fx": "x_xe_keo_nguoc_splash",
+          "at": "target",
+          "params": {
+            "size": 0.6
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.35
+        }
+      ]
+    },
+    "q_xkn_ult2": {
+      "hit": "blunt",
+      "power": 1.2,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_xe_keo_nguoc_gather",
+          "at": "caster"
+        },
+        {
+          "t": 0,
+          "fx": "x_xe_keo_nguoc_tow",
+          "at": "target"
+        },
+        {
+          "t": 0.05,
+          "fx": "burst",
+          "at": "targetFeet",
+          "layer": "normal",
+          "frame": "dust",
+          "count": 5,
+          "color": "#4a3428",
+          "alpha": 0.5,
+          "speed": [
+            60,
+            180
+          ],
+          "life": [
+            0.5,
+            0.9
+          ],
+          "angle": 0,
+          "spread": 360,
+          "flat": 0.3,
+          "gravity": -20,
+          "drag": 2.5,
+          "size": 0.6,
+          "size2": 1.6,
+          "fadeIn": 0.1,
+          "priority": 0
+        },
+        {
+          "t": 0.08,
+          "fx": "x_xe_keo_nguoc_splash",
+          "at": "target",
+          "params": {
+            "size": 0.6
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.4
+        }
+      ]
+    },
+    "q_chot_ult": {
+      "hit": "wind",
+      "power": 1.1,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_chot_rut_gather",
+          "at": "caster",
+          "params": {
+            "ring": "#46557e"
+          }
+        },
+        {
+          "t": 0,
+          "fx": "x_chot_rut_pin",
+          "at": "target"
+        },
+        {
+          "t": 0.05,
+          "fx": "x_chot_rut_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.25
+        }
+      ]
+    },
+    "q_chot_ult2": {
+      "hit": "wind",
+      "power": 1.1,
+      "timeline": [
+        {
+          "t": -0.35,
+          "fx": "x_chot_rut_gather",
+          "at": "caster",
+          "params": {
+            "ring": "#46557e"
+          }
+        },
+        {
+          "t": 0,
+          "fx": "x_chot_rut_pin",
+          "at": "target"
+        },
+        {
+          "t": 0.2,
+          "fx": "x_chot_rut_pin",
+          "at": "target",
+          "params": {
+            "tint": "#a8402f"
+          }
+        },
+        {
+          "t": 0.08,
+          "fx": "x_chot_rut_splash",
+          "at": "target",
+          "params": {
+            "size": 0.5
+          }
+        },
+        {
+          "t": 0,
+          "fx": "shake",
+          "amount": 0.3
+        }
+      ]
+    },
+    "q_tbtc_basic": {
+      "anim": "thien_binh_tang_ca_yawn", "hit": "pierce", "hitRamp": "silver", "power": 0.9,
+      "trail": { "color": "#9aa6b0", "core": "#e8ecf0", "life": 0.14, "base": 0.4, "width": 0.9, "window": [0.12, 0.14] },
+      "timeline": [
+        { "t": 0, "fx": "x_thien_binh_tang_ca_poke", "at": "target" },
+        { "t": 0.35, "fx": "x_thien_binh_tang_ca_yawn", "at": "casterCenter", "params": { "size": 160, "dur": 1.0 } },
+        { "t": 0.4, "fx": "text", "at": "caster", "dy": -175, "text": "Oáp", "color": "#d6dde2", "size": 28, "dur": 0.8 }
+      ]
+    },
+    "q_tbtc_ult": {
+      "anim": "thien_binh_tang_ca_overtime", "hit": "blunt", "hitRamp": "silver", "power": 1.0,
+      "timeline": [
+        { "t": -0.4, "fx": "x_thien_binh_tang_ca_yawn", "at": "casterCenter", "params": { "size": 110, "dur": 0.6 } },
+        { "t": 0, "fx": "x_thien_binh_tang_ca_overtime", "at": "caster", "params": { "size": 230 } },
+        { "t": 0.02, "fx": "dome", "at": "caster", "radius": 120, "dur": 1.3, "alpha": 0.5, "color": "#a9b4bc" },
+        { "t": 0, "fx": "shake", "amount": 0.35 },
+        { "t": 0, "fx": "hitstop", "ms": 60 },
+        { "t": 0.12, "fx": "text", "at": "caster", "dy": -200, "text": "Ở lại trực thay!", "color": "#d6dde2", "size": 30, "dur": 0.9 }
+      ]
+    },
+    "passive_thien_binh_tang_ca": {
+      "hit": "magic", "power": 0.6,
+      "timeline": [
+        { "t": 0, "fx": "x_thien_binh_tang_ca_contagious", "at": "target" },
+        { "t": 0.05, "fx": "text", "at": "target", "dy": -120, "text": "Ngáp lây", "color": "#d6dde2", "size": 24, "dur": 0.7 }
+      ]
+    },
+    "q_ttcc_basic": {
+      "anim": "thien_tuong_cham_cong_scan", "hit": "magic", "hitRamp": "mq_cap", "power": 0.8,
+      "projectile": { "kind": "bolt", "color": "#7fb6bc", "color2": "#d8eeee", "size": 0.8 },
+      "timeline": [
+        { "t": 0, "fx": "x_thien_tuong_cham_cong_finger", "at": "target", "params": { "size": 96 } }
+      ]
+    },
+    "q_ttcc_ult": {
+      "anim": "thien_tuong_cham_cong_stamp", "hit": "blunt", "hitRamp": "mq_cap", "power": 1.1,
+      "timeline": [
+        { "t": -0.42, "fx": "x_thien_tuong_cham_cong_late", "at": "target", "params": { "size": 160 } },
+        { "t": 0, "fx": "shake", "amount": 0.4 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.05, "fx": "text", "at": "target", "dy": -150, "text": "Đi muộn!", "color": "#e2b494", "size": 32, "dur": 0.85 }
+      ]
+    },
+    "passive_thien_tuong_cham_cong": {
+      "hit": "magic", "power": 0.6,
+      "timeline": [
+        { "t": 0, "fx": "x_thien_tuong_cham_cong_finger", "at": "target", "params": { "size": 64, "fail": 1 } },
+        { "t": 0.08, "fx": "text", "at": "target", "dy": -120, "text": "Mời thử lại", "color": "#e2b494", "size": 24, "dur": 0.75 }
+      ]
+    },
+    "q_tbcn_basic": {
+      "anim": "thong_bao_cap_nhat_pop", "hit": "pierce", "hitRamp": "mq_cap", "power": 0.8,
+      "trail": { "alpha": 0 },
+      "timeline": [
+        { "t": 0, "fx": "x_thong_bao_cap_nhat_pop", "at": "target", "params": { "size": 120 } }
+      ]
+    },
+    "q_tbcn_ult": {
+      "anim": "thong_bao_cap_nhat_nag", "hit": "blunt", "hitRamp": "mq_son", "power": 1.0,
+      "trail": { "alpha": 0 },
+      "timeline": [
+        { "t": -0.52, "fx": "x_thong_bao_cap_nhat_nag", "at": "target", "params": { "size": 140 } },
+        { "t": -0.5, "fx": "text", "at": "target", "dy": -190, "text": "Để sau?", "color": "#bfe2e2", "size": 26, "dur": 0.45 },
+        { "t": 0, "fx": "shake", "amount": 0.4 },
+        { "t": 0, "fx": "hitstop", "ms": 60 },
+        { "t": 0.08, "fx": "text", "at": "target", "dy": -160, "text": "Nhắc lại sau 5 phút", "color": "#e2b494", "size": 26, "dur": 0.9 }
+      ]
+    },
+    "q_nien_basic": {
+      "anim": "nien_thu_pounce", "hit": "cut", "hitRamp": "mq_nien", "power": 1.0,
+      "trail": { "alpha": 0 },
+      "timeline": [
+        { "t": 0, "fx": "x_nien_thu_claws", "at": "target", "params": { "size": 140 } },
+        { "t": 0, "fx": "shake", "amount": 0.2 }
+      ]
+    },
+    "q_nien_ult": {
+      "anim": "nien_thu_roar", "hit": "wind", "hitRamp": "mq_nien", "power": 0.85,
+      "timeline": [
+        { "t": -0.3, "fx": "x_nien_thu_roar", "at": "casterCenter", "params": { "lead": 0.3, "size": 240, "waves": 5 } },
+        { "t": 0, "fx": "x_nien_thu_roarhit", "at": "target" },
+        { "t": 0, "fx": "shake", "amount": 0.55 },
+        { "t": 0, "fx": "hitstop", "ms": 80 },
+        { "t": 0.05, "fx": "text", "at": "caster", "dy": -230, "text": "GÀOOO!", "color": "#c9b8e2", "size": 36, "dur": 0.85 }
+      ]
+    },
+    "q_nien_ult2": {
+      "anim": "nien_thu_curl", "hit": "magic", "hitRamp": "mq_nien", "power": 0.8,
+      "timeline": [
+        { "t": 0, "fx": "x_nien_thu_curl", "at": "caster", "params": { "dur": 1.6 } },
+        { "t": 0.1, "fx": "text", "at": "caster", "dy": -150, "text": "Khò khò", "color": "#c9b8e2", "size": 28, "dur": 1.0 }
+      ]
+    },
+    "q_nien_ult3": {
+      "anim": "nien_thu_bite", "hit": "cut", "hitRamp": "mq_nien", "power": 0.9,
+      "timeline": [
+        { "t": -0.36, "fx": "x_nien_thu_bite", "at": "target", "params": { "size": 190 } },
+        { "t": 0, "fx": "shake", "amount": 0.5 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.05, "fx": "text", "at": "caster", "dy": -190, "text": "Nhắm mắt cắn!", "color": "#c9b8e2", "size": 30, "dur": 0.8 }
+      ]
+    },
+    "phase_nien_thu_1": {
+      "timeline": [
+        { "t": 0, "fx": "x_nien_thu_drums", "at": "caster", "params": { "size": 104 } },
+        { "t": 0.4, "fx": "text", "at": "caster", "dy": -260, "text": "Tùng tùng tùng!", "color": "#e2b494", "size": 32, "dur": 1.0 }
+      ]
+    },
+    "phase_nien_thu_2": {
+      "timeline": [
+        { "t": 0, "fx": "x_nien_thu_couplets", "at": "caster", "params": { "size": 170 } },
+        { "t": 0.3, "fx": "text", "at": "caster", "dy": -260, "text": "Đỏ! Đỏ khắp nơi!", "color": "#e2b494", "size": 32, "dur": 1.0 }
+      ]
+    },
+    "q_ogtn_basic": {
+      "anim": "ong_gia_tuyet_nhai_bell", "hit": "blunt", "hitRamp": "mq_noel", "power": 0.6,
+      "trail": { "color": "#c8785a", "core": "#f2e2d2", "life": 0.14, "base": 0.4, "width": 0.9, "window": [0.12, 0.14] },
+      "timeline": [
+        { "t": 0, "fx": "x_ong_gia_tuyet_nhai_bellhit", "at": "target" },
+        { "t": 0.08, "fx": "x_ong_gia_tuyet_nhai_bell", "at": "weapon", "params": { "lead": 0.5 } },
+        { "t": 0.12, "fx": "text", "at": "caster", "dy": -190, "text": "Leng keng giả", "color": "#ecc8a8", "size": 26, "dur": 0.75 }
+      ]
+    },
+    "q_ogtn_ult": {
+      "anim": "ong_gia_tuyet_nhai_hook", "hit": "blunt", "hitRamp": "mq_noel", "power": 1.1,
+      "trail": { "color": "#c8785a", "core": "#f2e2d2", "life": 0.2, "base": 0.4, "width": 1.0, "window": [0.2, 0.2] },
+      "timeline": [
+        { "t": -0.45, "fx": "x_ong_gia_tuyet_nhai_sack", "at": "caster", "params": { "dur": 0.7, "size": 110 } },
+        { "t": -0.3, "fx": "x_ong_gia_tuyet_nhai_tow", "at": "target", "params": { "lead": 0.3 } },
+        { "t": 0, "fx": "shake", "amount": 0.45 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.1, "fx": "text", "at": "caster", "dy": -210, "text": "Lên xe, về Bắc Cực!", "color": "#ecc8a8", "size": 28, "dur": 0.9 }
+      ]
+    },
+    "q_ogtn_ult2": {
+      "anim": "ong_gia_tuyet_nhai_coupon", "hit": "ice", "power": 0.8,
+      "timeline": [
+        { "t": -0.5, "fx": "x_ong_gia_tuyet_nhai_sack", "at": "caster", "params": { "dur": 0.75, "size": 120 } },
+        { "t": -0.4, "fx": "x_ong_gia_tuyet_nhai_coupons", "at": "caster", "params": { "lead": 0.4, "count": 3 } },
+        { "t": 0, "fx": "x_ong_gia_tuyet_nhai_couponhit", "at": "target" },
+        { "t": 0, "fx": "shake", "amount": 0.35 },
+        { "t": 0.05, "fx": "text", "at": "targets", "dy": -170, "text": "Hết hạn!", "color": "#ecc8a8", "size": 32, "dur": 0.85 }
+      ]
+    },
+    "q_ogtn_ult3": {
+      "anim": "ong_gia_tuyet_nhai_hook", "hit": "blunt", "hitRamp": "mq_noel", "power": 1.1,
+      "trail": { "color": "#b85a40", "core": "#f2e2d2", "life": 0.2, "base": 0.4, "width": 1.0, "window": [0.2, 0.2] },
+      "timeline": [
+        { "t": -0.45, "fx": "x_ong_gia_tuyet_nhai_sack", "at": "caster", "params": { "dur": 0.7, "size": 120 } },
+        { "t": -0.3, "fx": "x_ong_gia_tuyet_nhai_tow", "at": "target", "params": { "lead": 0.3, "ramp": "mq_son" } },
+        { "t": 0, "fx": "shake", "amount": 0.5 },
+        { "t": 0, "fx": "hitstop", "ms": 80 },
+        { "t": 0.1, "fx": "text", "at": "caster", "dy": -210, "text": "Kéo hai cho đỡ xăng!", "color": "#ecc8a8", "size": 28, "dur": 0.9 }
+      ]
+    },
+    "passive_ong_gia_tuyet_nhai": {
+      "hit": "magic", "power": 0.5,
+      "timeline": [
+        { "t": 0, "fx": "x_ong_gia_tuyet_nhai_empty", "at": "caster" },
+        { "t": 0.3, "fx": "x_ong_gia_tuyet_nhai_sigh", "at": "target" },
+        { "t": 0.15, "fx": "text", "at": "caster", "dy": -210, "text": "Túi rỗng!", "color": "#ecc8a8", "size": 28, "dur": 0.85 }
+      ]
+    },
+    "q_bcn2_basic": {
+      "anim": "ban_cap_nhat_2_patch", "hit": "magic", "hitRamp": "mq_cap", "power": 0.8,
+      "projectile": { "kind": "orb", "color": "#6fb0b8", "color2": "#dff0ee", "size": 0.75 },
+      "timeline": [
+        { "t": 0, "fx": "x_ban_cap_nhat_2_patchhit", "at": "target", "params": { "size": 104 } }
+      ]
+    },
+    "q_bcn2_ult": {
+      "anim": "ban_cap_nhat_2_notes", "hit": "magic", "hitRamp": "mq_cap", "power": 0.7,
+      "trail": { "color": "#6fb0b8", "core": "#e6f4f2", "life": 0.24, "base": 0.4, "width": 1.1, "window": [0.2, 0.2] },
+      "timeline": [
+        { "t": -0.5, "fx": "x_ban_cap_nhat_2_halo", "at": "casterCenter", "params": { "dur": 1.2, "size": 160 } },
+        { "t": -0.05, "fx": "x_ban_cap_nhat_2_notehit", "at": "target", "params": { "size": 145 } },
+        { "t": 0.15, "fx": "shake", "amount": 0.5 },
+        { "t": 0.15, "fx": "hitstop", "ms": 70 },
+        { "t": 0.2, "fx": "text", "at": "caster", "dy": -240, "text": "Đã sửa lỗi cũ, thêm lỗi mới", "color": "#bfe2e2", "size": 26, "dur": 1.0 }
+      ]
+    },
+    "q_bcn2_ult2": {
+      "anim": "ban_cap_nhat_2_notes", "hit": "blunt", "hitRamp": "mq_cap", "power": 0.8,
+      "trail": { "color": "#6fb0b8", "core": "#e6f4f2", "life": 0.24, "base": 0.4, "width": 1.1, "window": [0.2, 0.2] },
+      "timeline": [
+        { "t": -0.5, "fx": "x_ban_cap_nhat_2_halo", "at": "casterCenter", "params": { "dur": 1.1, "size": 160 } },
+        { "t": -0.12, "fx": "x_ban_cap_nhat_2_nerf", "at": "target", "params": { "size": 150 } },
+        { "t": 0.1, "fx": "shake", "amount": 0.5 },
+        { "t": 0.1, "fx": "hitstop", "ms": 70 },
+        { "t": 0.15, "fx": "text", "at": "caster", "dy": -240, "text": "Giảm sức mạnh", "color": "#bfe2e2", "size": 30, "dur": 0.9 }
+      ]
+    },
+    "q_bcn2_ult3": {
+      "anim": "ban_cap_nhat_2_rollback", "hit": "magic", "hitRamp": "mq_cap", "power": 0.6,
+      "trail": { "alpha": 0 },
+      "timeline": [
+        { "t": -0.45, "fx": "x_ban_cap_nhat_2_halo", "at": "casterCenter", "params": { "dur": 1.0, "size": 160, "rev": 1 } },
+        { "t": 0, "fx": "x_ban_cap_nhat_2_rollback", "at": "target", "params": { "size": 200 } },
+        { "t": 0, "fx": "shake", "amount": 0.45 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.08, "fx": "text", "at": "caster", "dy": -240, "text": "Lùi bản!", "color": "#bfe2e2", "size": 34, "dur": 0.9 }
+      ]
+    },
+    "phase_ban_cap_nhat_2_0": {
+      "timeline": [
+        { "t": 0.1, "fx": "x_ban_cap_nhat_2_loading", "at": "caster", "params": { "dur": 5.6, "width": 330 } },
+        { "t": 0.9, "fx": "text", "at": "caster", "dy": -260, "text": "Đang tải 99%", "color": "#bfe2e2", "size": 32, "dur": 1.2 }
+      ]
+    },
+    "phase_ban_cap_nhat_2_1": {
+      "timeline": [
+        { "t": 0.05, "fx": "x_ban_cap_nhat_2_dialog", "at": "caster", "params": { "size": 260 } },
+        { "t": 0.95, "fx": "shake", "amount": 0.4 },
+        { "t": 1.0, "fx": "text", "at": "caster", "dy": -260, "text": "Bản vá 2.1", "color": "#bfe2e2", "size": 32, "dur": 1.0 }
+      ]
+    },
+    "phase_ban_cap_nhat_2_2": {
+      "timeline": [
+        { "t": 0.05, "fx": "x_ban_cap_nhat_2_event", "at": "caster", "params": { "width": 300 } },
+        { "t": 0.66, "fx": "shake", "amount": 0.45 },
+        { "t": 0.7, "fx": "text", "at": "caster", "dy": -260, "text": "Sự kiện giới hạn", "color": "#e2b494", "size": 32, "dur": 1.0 }
+      ]
+    },
+    "phase_ban_cap_nhat_2_3": {
+      "timeline": [
+        { "t": 0.05, "fx": "x_ban_cap_nhat_2_undo", "at": "caster", "params": { "size": 560, "width": 300 } },
+        { "t": 0.4, "fx": "text", "at": "caster", "dy": -260, "text": "Hoàn tác", "color": "#bfe2e2", "size": 34, "dur": 1.0 }
+      ]
+    }
+  }
+}

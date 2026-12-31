@@ -1,0 +1,55 @@
+{
+  "$comment": "Mã Trận, Chép Đội, Đội qua ải nhiều nhất. Lỗi của mã nằm ở core teamCode.ts.",
+  "tools": {
+    "title": "Mã Trận",
+    "hint": "Mã giữ tướng, chỗ đứng và Linh Thú. Gửi cho đồng nghiệp, họ dán là ra đúng đội.",
+    "copy": "Chép mã",
+    "paste": "Dán mã",
+    "share": "Chia sẻ"
+  },
+  "copied": "Đã chép mã {code}",
+  "copy_failed": "Máy không cho chép. Giữ vào dòng mã để chép tay nhé.",
+  "empty": "Đội trống, xếp ít nhất một tướng đã.",
+  "look": {
+    "title": "Đội của {name}",
+    "code": "Mã Trận",
+    "copy": "Chép mã",
+    "use": "Chép Đội",
+    "close": "Đóng",
+    "on_stage": "Xem đội trên sân",
+    "no_formation": "Chưa vào trận pháp nào",
+    "pet": "Linh Thú {name}"
+  },
+  "paste": {
+    "title": "Dán Mã Trận",
+    "label": "Dán mã hoặc cả câu có mã vào đây",
+    "from_clipboard": "Dán",
+    "clipboard_denied": "Máy không cho đọc bộ nhớ chép. Giữ vào ô rồi chọn Dán nhé.",
+    "target": "Xếp vào {name}, thay đội đang có.",
+    "missing": "Thiếu {names}.",
+    "away": "{names} đang đi công tác.",
+    "banned": "{names} không hợp luật tầng này.",
+    "over": "Sân này chỉ nhận {n} tướng, {names} ngồi ngoài.",
+    "rest": "Xếp {n} tướng còn lại, chỗ trống tự bù nhé.",
+    "none": "Không xếp được tướng nào trong mã này.",
+    "pet": "Đổi sang Linh Thú {name}",
+    "pet_note": "Linh Thú dùng chung cho mọi đội.",
+    "pet_missing": "Chưa có Linh Thú {name}, giữ con đang mang.",
+    "ok": "Xếp đội này",
+    "cancel": "Thôi",
+    "done": "Đã xếp {n} tướng theo mã.",
+    "done_missing": "Đã xếp {n} tướng. Còn thiếu {names}."
+  },
+  "card": {
+    "title": "Đội Hình",
+    "subtitle": "{name}, lực chiến {power}",
+    "footer": "Mã Trận {code}",
+    "text": "Đội của tôi trong NANO Loạn Giới. Mã Trận: {code}"
+  },
+  "beaten": "Chép đội thắng mình",
+  "stage": {
+    "title": "Đội qua ải này nhiều nhất",
+    "count": "{n} người",
+    "see": "Xem"
+  }
+}

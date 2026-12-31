@@ -1,0 +1,50 @@
+/* Tutorial v2 (TutorialGuide.tsx): nút Bỏ qua cạnh bong bóng nhắc của Spotlight, nên đi theo chỗ làm sáng và không che
+   nút của màn. Đá mực viền mực, chữ ngà, nhỏ hơn bong bóng để không tranh chỗ. */
+.guide-skip {
+  flex-shrink: 0;
+  padding: 0.25rem 0.7rem;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-cream);
+  background: var(--color-ink);
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.guide-skip:active { transform: translateY(1px); box-shadow: none; }
+
+/* Chip nhắc của tutorial gốc khi người chơi rời màn của bước (TutorialHost TaskChip): nằm trên hàng đáy của màn
+   (nút Về, tab), giấy dó viền mực như bong bóng nhắc; chỉ chip nhận chạm, phần còn lại của màn bấm bình thường. */
+.tut-task {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 10px;
+  border: 2.5px solid var(--color-outline);
+  border-radius: 12px;
+  color: var(--color-inkbrown);
+  background-color: var(--color-paper);
+  background-image: var(--tex-paper);
+  background-size: 256px 256px;
+  background-blend-mode: multiply;
+  box-shadow: 0 3px 0 var(--color-outline), 0 6px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+.tut-task-k { flex: none; font-size: 11px; font-weight: 800; color: var(--color-son); }
+.tut-task-t { min-width: 0; flex: 1; font-size: 13px; font-weight: 800; line-height: 1.2; }
+.tut-task-go {
+  flex: none;
+  padding: 0.25rem 0.7rem;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-cream);
+  background: var(--color-ngoc-deep, var(--color-ngoc));
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.tut-task-go:active { transform: translateY(1px); box-shadow: none; }

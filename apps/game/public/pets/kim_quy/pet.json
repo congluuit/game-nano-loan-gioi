@@ -1,0 +1,298 @@
+{
+ "id": "kim_quy",
+ "version": 1,
+ "kind": "turtle",
+ "image": "pet.webp",
+ "size": [
+  1024,
+  1264
+ ],
+ "height": 380.0,
+ "width": 617.4,
+ "frames": {
+  "shell": [
+   0,
+   512,
+   468,
+   292
+  ],
+  "belly": [
+   0,
+   1103,
+   410,
+   161
+  ],
+  "head": [
+   472,
+   512,
+   298,
+   291
+  ],
+  "head_cast": [
+   417,
+   0,
+   293,
+   293
+  ],
+  "head_blink": [
+   0,
+   808,
+   291,
+   291
+  ],
+  "leg_front_near": [
+   295,
+   808,
+   169,
+   189
+  ],
+  "leg_front_far": [
+   468,
+   808,
+   164,
+   170
+  ],
+  "leg_back_near": [
+   636,
+   808,
+   159,
+   169
+  ],
+  "leg_back_far": [
+   799,
+   808,
+   149,
+   167
+  ],
+  "tail": [
+   536,
+   1103,
+   136,
+   107
+  ],
+  "neck": [
+   0,
+   0,
+   413,
+   508
+  ],
+  "shell_front": [
+   414,
+   1103,
+   118,
+   160
+  ]
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "s": 1
+  },
+  {
+   "name": "shell",
+   "parent": "root",
+   "x": -82.42,
+   "y": -164.2,
+   "rot": -0.0029,
+   "s": 0.9468
+  },
+  {
+   "name": "head",
+   "parent": "shell",
+   "x": 144.84,
+   "y": -4.64,
+   "rot": -0.0201,
+   "s": 1.0165,
+   "spring": {
+    "stiff": 150,
+    "damp": 11,
+    "inertia": 1,
+    "limit": 9
+   }
+  },
+  {
+   "name": "belly",
+   "parent": "shell",
+   "x": 55.3,
+   "y": 42.48,
+   "rot": -0.0669,
+   "s": 1.0561
+  },
+  {
+   "name": "leg_front_near",
+   "parent": "shell",
+   "x": 217.2,
+   "y": 30.99,
+   "rot": -0.1018,
+   "s": 0.8977
+  },
+  {
+   "name": "leg_back_near",
+   "parent": "shell",
+   "x": 31.37,
+   "y": 49.49,
+   "rot": -0.1018,
+   "s": 0.8977
+  },
+  {
+   "name": "neck",
+   "parent": "shell",
+   "x": 84.96,
+   "y": -10.11,
+   "rot": 0.0029,
+   "s": 0.2218,
+   "drive": {
+    "headRot": 25
+   }
+  },
+  {
+   "name": "leg_front_far",
+   "parent": "shell",
+   "x": 188.42,
+   "y": 48.58,
+   "rot": -0.1018,
+   "s": 0.8977
+  },
+  {
+   "name": "leg_back_far",
+   "parent": "shell",
+   "x": -116.76,
+   "y": 41.15,
+   "rot": 0.0029,
+   "s": 0.8977
+  },
+  {
+   "name": "tail",
+   "parent": "shell",
+   "x": -196.64,
+   "y": -5.84,
+   "rot": 0.0,
+   "s": 1.0
+  }
+ ],
+ "slots": [
+  {
+   "name": "tail",
+   "bone": "tail",
+   "frame": "tail",
+   "px": 22.87,
+   "py": 54.44,
+   "z": 5,
+   "rope": {
+    "segments": 4,
+    "angle": 172,
+    "curl": 7,
+    "stiff": 90,
+    "damp": 8,
+    "inertia": 1,
+    "limit": 35,
+    "length": 113.13
+   }
+  },
+  {
+   "name": "belly",
+   "bone": "belly",
+   "frame": "belly",
+   "px": 205.24,
+   "py": 64.46,
+   "z": 9
+  },
+  {
+   "name": "leg_back_far",
+   "bone": "leg_back_far",
+   "frame": "leg_back_far",
+   "px": 95.27,
+   "py": 23.41,
+   "z": 10
+  },
+  {
+   "name": "leg_front_far",
+   "bone": "leg_front_far",
+   "frame": "leg_front_far",
+   "px": 80.57,
+   "py": 27.22,
+   "z": 12
+  },
+  {
+   "name": "leg_back_near",
+   "bone": "leg_back_near",
+   "frame": "leg_back_near",
+   "px": 94.18,
+   "py": 25.59,
+   "z": 16
+  },
+  {
+   "name": "leg_front_near",
+   "bone": "leg_front_near",
+   "frame": "leg_front_near",
+   "px": 99.63,
+   "py": 29.58,
+   "z": 17
+  },
+  {
+   "name": "shell",
+   "bone": "shell",
+   "frame": "shell",
+   "px": 234.1,
+   "py": 233.44,
+   "z": 22
+  },
+  {
+   "name": "neck",
+   "bone": "neck",
+   "frame": "neck",
+   "px": 16.51,
+   "py": 254.24,
+   "z": 30
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "frame": "head",
+   "px": 27.4,
+   "py": 193.27,
+   "z": 40,
+   "variants": {
+    "cast": {
+     "frame": "head_cast",
+     "x": -25.37,
+     "y": -196.27,
+     "rot": 0.0132,
+     "s": 1.0118
+    },
+    "blink": {
+     "frame": "head_blink",
+     "x": -26.26,
+     "y": -196.33,
+     "rot": 0.008,
+     "s": 1.0135
+    }
+   }
+  },
+  {
+   "name": "shell_front",
+   "bone": "shell",
+   "frame": "shell_front",
+   "px": -22.87,
+   "py": 160.49,
+   "z": 45
+  }
+ ],
+ "points": {
+  "cast": {
+   "bone": "head",
+   "x": 194.81,
+   "y": -30.31
+  },
+  "center": {
+   "bone": "shell",
+   "x": -0.1,
+   "y": -87.44
+  }
+ },
+ "free": []
+}

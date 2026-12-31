@@ -1,0 +1,16 @@
+{
+  "$comment": "Chữ của Ải Vô Tận theo mùa. climb là câu ở bảng kết quả tầng thường, milestone ở tầng mốc.",
+  "name": "Ải Vô Tận",
+  "intro": "Hết ải thì công ty mở thêm ải. Bốn tuần một mùa, ai cũng leo lại từ tầng 1.",
+  "climb": [
+    "Tầng này xong rồi. Tầng sau y hệt, chỉ đau hơn.",
+    "Không ai biết tầng cuối ở đâu, kể cả người thiết kế.",
+    "Leo tiếp đi, rương treo máy đang nhìn bạn.",
+    "Địch hỏi bạn có định về không. Bạn hỏi lại câu đó."
+  ],
+  "milestone": [
+    "Mười tầng tròn. Rương treo máy vừa nặng thêm một chút.",
+    "Boss tầng mốc xin nghỉ phép. Đơn được duyệt ngay.",
+    "Tên bạn nhích lên trong bảng mùa rồi đó."
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "$comment": "Chữ của ba khuôn sự kiện. loto là 40 câu rao, câu thứ i ứng với số i + 1, mỗi câu có tên tướng và hai vế chung vần (test soát).",
+  "loto": [
+    {
+      "hero": "chu_cuoi",
+      "a": "Chú Cuội ngồi gốc đa",
+      "b": "Hứa chiều nay về nhà"
+    },
+    {
+      "hero": "thanh_giong",
+      "a": "Thánh Gióng ăn hết cơm",
+      "b": "Nhổ tre đánh như rơm"
+    },
+    {
+      "hero": "thach_sanh",
+      "a": "Thạch Sanh gảy tiếng đàn",
+      "b": "Cả phòng ngừng than vãn"
+    },
+    {
+      "hero": "tam",
+      "a": "Cô Tấm rơi chiếc giày",
+      "b": "Vua cầm đi suốt ngày"
+    },
+    {
+      "hero": "son_tinh",
+      "a": "Sơn Tinh đến từ sáng",
+      "b": "Sính lễ gom cả tháng"
+    },
+    {
+      "hero": "thuy_tinh",
+      "a": "Thủy Tinh đến trễ giờ",
+      "b": "Ôm nước ngồi bơ vơ"
+    },
+    {
+      "hero": "trang_quynh",
+      "a": "Trạng Quỳnh ký hợp đồng",
+      "b": "Dòng chữ nhỏ ai trông"
+    },
+    {
+      "hero": "mai_an_tiem",
+      "a": "Mai An Tiêm bán dưa",
+      "b": "Khách xếp hàng tới trưa"
+    },
+    {
+      "hero": "lang_lieu",
+      "a": "Lang Liêu gói bánh chưng",
+      "b": "Sếp ăn rồi vỗ lưng"
+    },
+    {
+      "hero": "luc_van_tien",
+      "a": "Lục Vân Tiên ra tay",
+      "b": "Cướp xin nghỉ ba ngày"
+    },
+    {
+      "hero": "coc_kien_troi",
+      "a": "Cóc Kiện Trời nghiến răng",
+      "b": "Phòng pháp chế lăng xăng"
+    },
+    {
+      "hero": "so_dua",
+      "a": "Sọ Dừa lăn tới bàn",
+      "b": "Nộp bài trước thời hạn"
+    },
+    {
+      "hero": "lac_long_quan",
+      "a": "Lạc Long Quân chia con",
+      "b": "Năm mươi đứa vẫn còn"
+    },
+    {
+      "hero": "au_co",
+      "a": "Mẹ Âu Cơ lên non",
+      "b": "Dắt theo nửa đàn con"
+    },
+    {
+      "hero": "anh_khoai",
+      "a": "Anh Khoai chặt tre già",
+      "b": "Khắc nhập ngay hiên nhà"
+    },
+    {
+      "hero": "ly_thong",
+      "a": "Lý Thông cướp công lao",
+      "b": "Cuối năm đòi điểm sao"
+    },
+    {
+      "hero": "thang_bom",
+      "a": "Thằng Bờm có quạt mo",
+      "b": "Đổi xôi ăn thật no"
+    },
+    {
+      "hero": "ong_tao",
+      "a": "Ông Táo lên chầu trời",
+      "b": "Báo cáo có vài lời"
+    },
+    {
+      "hero": "nguy_quan_tu",
+      "a": "Ngụy Quân Tử bắt tay",
+      "b": "Quay lưng kể xấu ngay"
+    },
+    {
+      "hero": "vo_tong",
+      "a": "Võ Tòng say lên đồi",
+      "b": "Hổ thấy hổ chạy rồi"
+    },
+    {
+      "hero": "lo_tri_tham",
+      "a": "Lỗ Trí Thâm nhổ cây",
+      "b": "Bảo vệ hỏi ai đây"
+    },
+    {
+      "hero": "lam_xung",
+      "a": "Lâm Xung gác kho hàng",
+      "b": "Đêm tuyết vẫn sẵn sàng"
+    },
+    {
+      "hero": "ngo_dung",
+      "a": "Ngô Dụng bày mưu hay",
+      "b": "Sáng nghĩ chiều đổi ngay"
+    },
+    {
+      "hero": "yen_thanh",
+      "a": "Yến Thanh hát một bài",
+      "b": "Cả phòng vỗ tay dài"
+    },
+    {
+      "hero": "ly_quy",
+      "a": "Lý Quỳ vác hai rìu",
+      "b": "Vào họp gió hiu hiu"
+    },
+    {
+      "hero": "hoa_vinh",
+      "a": "Hoa Vinh giương cung tên",
+      "b": "Bắn trúng nút thang lên"
+    },
+    {
+      "hero": "tong_giang",
+      "a": "Tống Giang đãi cả làng",
+      "b": "Cuối tháng nợ xếp hàng"
+    },
+    {
+      "hero": "thoi_thien",
+      "a": "Thời Thiên trộm gà quay",
+      "b": "Gà gáy lộ ra ngay"
+    },
+    {
+      "hero": "gia_cat_luong",
+      "a": "Gia Cát Lượng mượn gió",
+      "b": "Quạt lông còn nằm đó"
+    },
+    {
+      "hero": "tao_thao",
+      "a": "Tào Tháo đuổi sau lưng",
+      "b": "Chạy tới cổng chưa dừng"
+    },
+    {
+      "hero": "lu_bo",
+      "a": "Lữ Bố cưỡi Xích Thố",
+      "b": "Vượt đèn đỏ ngoài phố"
+    },
+    {
+      "hero": "luu_bi",
+      "a": "Lưu Bị khóc một hồi",
+      "b": "Mượn được cả chỗ ngồi"
+    },
+    {
+      "hero": "chu_du",
+      "a": "Chu Du tức nghẹn lời",
+      "b": "Ngửa mặt hỏi ông trời"
+    },
+    {
+      "hero": "quan_vu",
+      "a": "Quan Vũ vuốt râu dài",
+      "b": "Canh cổng chẳng sót ai"
+    },
+    {
+      "hero": "truong_phi",
+      "a": "Trương Phi quát một câu",
+      "b": "Cầu gãy, xe kẹt lâu"
+    },
+    {
+      "hero": "trieu_van",
+      "a": "Triệu Vân bế em bé",
+      "b": "Vượt vòng vây rất khẽ"
+    },
+    {
+      "hero": "dieu_thuyen",
+      "a": "Điêu Thuyền liếc một cái",
+      "b": "Hai sếp giành ghế mãi"
+    },
+    {
+      "hero": "duong_tang",
+      "a": "Đường Tăng niệm chú kim",
+      "b": "Đồ đệ đứng im lìm"
+    },
+    {
+      "hero": "tru_bat_gioi",
+      "a": "Trư Bát Giới ôm nồi",
+      "b": "Chưa mời đã tới ngồi"
+    },
+    {
+      "hero": "ton_ngo_khong",
+      "a": "Tôn Ngộ Không nhổ lông",
+      "b": "Biến ra cả nhân công"
+    }
+  ],
+  "cells": {
+    "start": "Chuồng xuất phát",
+    "blank": "Đường trống",
+    "gift": "Nhặt được quà rơi",
+    "chest": "Mở rương ven đường",
+    "back": "Gặp sếp giữa đường, quay đầu lùi 3 ô",
+    "fwd": "Đồng nghiệp giữ cửa thang máy, tiến 2 ô",
+    "again": "Đá ngựa đồng đội về chuồng, được thêm một lượt"
+  },
+  "sets": {
+    "thang_tu": "Hội Tháng Tư",
+    "thang_chin": "Mùa Thu Được Mùa",
+    "ong_tao": "Bếp Nhà Cuối Chạp"
+  },
+  "pictures": {
+    "nt_tranh_ngua_sat": "Thánh Gióng Cưỡi Ngựa Sắt",
+    "nt_tranh_trong_hoi": "Lạc Long Quân Đánh Trống Hội",
+    "nt_tranh_len_non": "Âu Cơ Dẫn Con Lên Non",
+    "nt_tranh_ruoc_co": "Sơn Tinh Rước Cờ",
+    "nt_tranh_mua_dua": "Mai An Tiêm Được Mùa Dưa",
+    "nt_tranh_goi_banh": "Lang Liêu Gói Bánh",
+    "nt_tranh_gay_dan": "Thạch Sanh Gảy Đàn",
+    "nt_tranh_tre_dai": "Anh Khoai Nối Tre",
+    "nt_tranh_ca_chep": "Ông Táo Cưỡi Cá Chép",
+    "nt_tranh_doi_quat": "Thằng Bờm Đổi Quạt Mo",
+    "nt_tranh_hung_dua": "Cô Tấm Hứng Dừa",
+    "nt_tranh_dau_vat": "Trư Bát Giới Đấu Vật"
+  },
+  "ui": {
+    "open": {
+      "loto": "Vào hội lô tô",
+      "ca_ngua": "Ra sân ngựa",
+      "ghep_tranh": "Mở bàn ghép"
+    },
+    "turns": {
+      "loto": "Lượt kêu",
+      "ca_ngua": "Xúc xắc",
+      "ghep_tranh": "Túi mảnh"
+    },
+    "none": "Sự kiện này đã đóng cửa. Hẹn sếp lần sau.",
+    "back": "Về Sự kiện",
+    "earn": "Hôm nay đã kiếm {n}/{max}",
+    "earnFull": "Hôm nay kiếm đủ rồi, mai có tiếp",
+    "how": "Kiếm lượt: {list}. Tối đa {n} lượt mỗi ngày.",
+    "buy": "Mua 1 lượt",
+    "buyLeft": "Còn mua được {n} lần hôm nay",
+    "buyOut": "Hôm nay mua hết lượt rồi",
+    "goTasks": "Đi làm nhiệm vụ",
+    "rewards": "Phần thưởng",
+    "close": "Đóng",
+    "loto": {
+      "call": "Kêu số",
+      "sheet": "Tờ {n}/{max}",
+      "number": "Con số {n}",
+      "hit": "Có trong tờ",
+      "miss": "Tờ này không có số {n}",
+      "start": "Bấm Kêu số để nghe câu rao đầu tiên",
+      "line": "Được một hàng",
+      "full": "Kín tờ rồi",
+      "sure": "Lượt kế chắc chắn trúng",
+      "dry": "{n} lượt nữa không ra hàng thì chắc chắn trúng",
+      "done": "Sếp đã kín hết mọi tờ. Nhà cái xin nghỉ sớm.",
+      "perLine": "Mỗi hàng ngang, dọc, chéo",
+      "sheetN": "Kín tờ {n}",
+      "history": "Số đã kêu"
+    },
+    "horse": {
+      "roll": "Đổ xúc xắc",
+      "lap": "Vòng {n}/{max}",
+      "freeLap": "Vòng {n}, chạy lấy hạng",
+      "cell": "Ô {n}",
+      "start": "Ngựa đang ở chuồng, đổ xúc xắc để ra sân",
+      "rolled": "Đổ được {n}",
+      "lapDone": "Về đích vòng {n}",
+      "lapN": "Về đích vòng {n}",
+      "giftCell": "Ô quà",
+      "chestCell": "Ô rương",
+      "board": "Bảng đua ngựa",
+      "score": "{lap} vòng {cell} ô",
+      "noReward": "Đủ {n} vòng có thưởng rồi. Chạy tiếp để giữ hạng."
+    },
+    "pieces": {
+      "open": "Mở túi",
+      "got": "Được mảnh {n} của {name}",
+      "gotNew": "Mảnh mới",
+      "gotDup": "Mảnh thừa",
+      "done": "Ghép xong {name}",
+      "allDone": "Đủ bốn bức. Phòng khách hết chỗ treo.",
+      "count": "{n}/{max} mảnh",
+      "spare": "Mảnh thừa: {n}",
+      "swap": "Đổi {n} mảnh thừa",
+      "ask": "Xin mảnh này",
+      "asked": "Đang xin mảnh {n} của {name}",
+      "askedGot": "Mảnh sếp xin đã có người tặng",
+      "take": "Nhận mảnh",
+      "askDone": "Hôm nay xin rồi, mai xin tiếp",
+      "friends": "Bạn bè và bang đang xin",
+      "give": "Tặng",
+      "giveLeft": "Hôm nay còn tặng được {n} mảnh",
+      "noAsk": "Chưa ai xin mảnh nào. Lát nữa quay lại xem.",
+      "noSpare": "Chưa dư mảnh",
+      "offline": "Xin và tặng mảnh cần mạng. Mở túi và đổi mảnh vẫn chơi được.",
+      "loading": "Đang hỏi thăm bạn bè",
+      "error": "Chưa tải được danh sách. Thử lại nhé.",
+      "retry": "Tải lại",
+      "missing": "Mảnh {n} còn thiếu",
+      "have": "Đang có {n} mảnh này",
+      "perPicture": "Mỗi bức ghép xong",
+      "all": "Đủ cả bốn bức",
+      "pick": "Bấm vào ô trống để đổi hoặc xin mảnh",
+      "friend": "Bạn bè",
+      "wants": "{from} cần mảnh {n}, {name}",
+      "guild": "Cùng bang"
+    }
+  }
+}

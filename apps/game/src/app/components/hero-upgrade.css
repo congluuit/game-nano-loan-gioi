@@ -1,0 +1,121 @@
+/* Khu tiến trình màn Tướng chi tiết: viên giá, thanh mảnh, thanh giữ của nút Lên cấp, biển trạng thái,
+   chip "+x" ở bảng chỉ số. Bố cục khu cấp (số cấp, đường cấp, ô hành động, nút chính có giá) ở level-hud.css.
+   Tông Sơn Thủy: đá mực, ngọc, kim nhũ, son; chỉ dùng token, không phát sáng.
+   Hoạt ảnh chỉ đổi transform, opacity; tắt khi giảm chuyển động. Không đè lớp kit. */
+
+/* Giá */
+.hu-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 999px;
+  padding: 0 7px 0 1px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.hu-cost.is-short { border-color: var(--color-son-deep); background: color-mix(in srgb, var(--color-son) 22%, var(--color-ink)); color: var(--color-lose); }
+.hu-cost .hu-have { font-size: 10.5px; color: var(--color-muted); }
+.hu-cost.is-short .hu-have { color: var(--color-lose); opacity: 0.85; }
+.hu-cost.is-sum { border-color: var(--color-gold-deep); }
+
+/* Thanh mảnh dưới nút Lên sao khi đụng trần. */
+.hu-shard { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; max-width: 260px; }
+.hu-shard-bar {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-ink);
+  overflow: hidden;
+}
+.hu-shard-bar > span { position: absolute; inset: 0; transform-origin: left center; }
+.hu-shard-own { background: linear-gradient(180deg, color-mix(in srgb, var(--color-gold) 70%, var(--color-cream)) 0%, var(--color-gold) 50%, var(--color-gold-deep) 100%); }
+.hu-shard-uni { background: repeating-linear-gradient(135deg, var(--color-man) 0 4px, color-mix(in srgb, var(--color-man) 55%, var(--color-ink)) 4px 8px); }
+.hu-shard-num { font-size: 12px; font-weight: 800; white-space: nowrap; color: var(--color-cream); }
+.hu-shard-num.is-short { color: var(--color-lose); }
+
+/* Nút Lên cấp: thanh giữ đầy dần trong HOLD_DELAY (0,4 giây), sau đó sáng kim nhũ khi đang lên liên tục. */
+.hu-levelup { position: relative; overflow: hidden; }
+.hu-levelup .hu-hold { background: var(--color-cream); }
+.hu-levelup.is-holding .hu-hold { transform: scaleX(1); transition: transform 0.4s linear; }
+.hu-levelup.is-running .hu-hold { background: var(--color-gold); animation: hu-run 0.17s linear infinite alternate; }
+.hu-levelup.is-running { transform: translateY(1px); }
+.hu-hold {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-ngoc);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+@keyframes hu-run { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* Biển trạng thái thay nút chính (tối đa, khóa). */
+.hu-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 2px dashed color-mix(in srgb, var(--color-gold) 55%, var(--color-outline));
+  border-radius: 14px;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--color-gold) 10%, var(--color-ink));
+  color: var(--color-cream);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Bảng chỉ số */
+.hu-up {
+  display: inline-block;
+  border: 1.5px solid var(--color-ngoc-deep);
+  border-radius: 999px;
+  padding: 0 6px;
+  background: color-mix(in srgb, var(--color-ngoc) 24%, var(--color-paper));
+  color: var(--color-ngoc-deep);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.hu-up.is-max {
+  border-color: var(--color-gold-deep);
+  background: color-mix(in srgb, var(--color-gold) 32%, var(--color-paper));
+  color: color-mix(in srgb, var(--color-gold-deep) 80%, var(--color-outline));
+}
+.hu-up.is-break {
+  border-color: var(--color-son-deep);
+  background: color-mix(in srgb, var(--color-son) 16%, var(--color-paper));
+  color: var(--color-son-deep);
+}
+.hu-pop { display: inline-block; animation: hu-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes hu-pop {
+  0% { transform: scale(0.7); opacity: 0.4; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hu-pop, .hu-levelup.is-running .hu-hold { animation: none; }
+  .hu-levelup.is-holding .hu-hold { transition: none; }
+}
+
+/* Sao sắp sáng trong hộp thoại Lên sao (StarRow next): mờ và nhịp nhẹ. */
+.hu-star-soon { opacity: 0.55; animation: hu-soon 1.1s ease-in-out infinite alternate; }
+@keyframes hu-soon { from { opacity: 0.35; transform: scale(0.9); } to { opacity: 0.8; transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .hu-star-soon { animation: none; } }
+
+/* Hạt mùa trên thẻ tướng (mountAmbient, lớp .amb-host): bo theo khung tranh. */
+.hd-frame > .hd-amb { inset: 7px; border-radius: 13px; }
+

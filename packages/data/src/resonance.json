@@ -1,0 +1,11 @@
+{
+  "$comment": "Cộng Hưởng Thiên Thư. pillars tướng cấp cao nhất là Năm Trụ; tướng từ minStar sao đặt vào ô nhận cấp bằng cấp thấp nhất của Năm Trụ. slots: số ô mở theo chương (chương đang đánh, tính từ ải đã qua cộng 1). Mốc 8 ô ở chương 12 tới được từ mùa 2 (chiến dịch 15 chương, chương 11 tới 15 mở theo ngày ở release.json): qua ải boss chương 11 (ải 330) là đang đánh chương 12, có 8 ô.",
+  "feature": "resonance",
+  "pillars": 5,
+  "minStar": 5,
+  "slots": [
+    { "chapter": 4, "count": 3 },
+    { "chapter": 8, "count": 5 },
+    { "chapter": 12, "count": 8 }
+  ]
+}

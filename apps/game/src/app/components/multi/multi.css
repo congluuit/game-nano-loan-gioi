@@ -1,0 +1,101 @@
+/* Lượt ba đội, tiền tố mt-. */
+.mt-end { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; background: linear-gradient(180deg, rgb(11 17 16 / 0.86), rgb(11 17 16 / 0.95)); color: var(--color-cream); }
+.mt-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: calc(env(safe-area-inset-top) + 20px) 14px 12px; }
+/* Màn chờ ít nội dung nên đứng giữa, bảng kết quả dài thì xếp từ trên. */
+.mt-end:not([data-decided]) .mt-scroll { display: grid; grid-template-columns: minmax(0, 1fr); align-content: safe center; }
+.mt-title { margin: 0; font-size: 38px; line-height: 1.1; text-align: center; }
+.mt-title.is-win { color: var(--color-gold); }
+.mt-title.is-lose { color: #e07a62; }
+.mt-line { margin: 4px 0 10px; font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center; }
+.mt-line.is-bad { color: #f0a08c; }
+
+.mt-board { overflow: hidden; border: 3px solid var(--color-outline); border-radius: 14px; background: var(--color-panel); }
+.mt-head { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px 10px; background: var(--color-panel-3); }
+.mt-name { font-size: 14px; font-weight: 800; }
+.mt-name.is-foe { text-align: right; }
+.mt-score { display: flex; align-items: baseline; gap: 6px; font-size: 34px; line-height: 1; color: var(--color-paper-3); }
+.mt-score i { font-size: 22px; font-style: normal; }
+.mt-score .is-up { color: var(--color-gold); }
+.mt-rounds { margin: 0; padding: 0; list-style: none; }
+.mt-round { display: grid; grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr); align-items: center; gap: 4px; padding: 7px 8px; border-top: 1.5px solid var(--color-outline); }
+.mt-round.is-next { background: color-mix(in srgb, var(--color-ngoc) 20%, var(--color-panel)); }
+.mt-round.is-skipped { opacity: 0.6; }
+.mt-side { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.mt-side.is-foe { align-items: flex-end; }
+.mt-side.is-out .mt-faces { filter: grayscale(0.9) brightness(0.65); }
+.mt-faces { display: flex; }
+.mt-face { width: 32px; flex: none; border: 2px solid var(--color-outline); border-radius: 8px; }
+.mt-faces .mt-face + .mt-face { margin-left: -8px; }
+.mt-power { font-size: 11px; font-weight: 800; color: var(--color-paper-3); }
+.mt-mark { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.mt-mark small { font-size: 10.5px; font-weight: 700; color: var(--color-muted); }
+.mt-mark b { font-size: 12.5px; }
+.mt-mark .is-win { color: var(--color-gold); }
+.mt-mark .is-lose { color: #e07a62; }
+
+.mt-gain { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 10px 0 0; font-size: 15px; font-weight: 800; text-align: center; }
+.mt-left { margin: 12px 0 0; font-size: 13px; font-weight: 700; line-height: 1.4; text-align: center; }
+.mt-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.mt-more button { min-height: 44px; }
+.mt-actions { display: flex; flex: none; gap: 10px; padding: 8px 14px 12px; }
+
+.mt-podium { margin-top: 14px; text-align: center; }
+.mt-podium h3 { margin: 0 0 6px; font-size: 13px; font-weight: 800; }
+.mt-podium ol { display: grid; grid-template-columns: repeat(3, minmax(0, 96px)); align-items: end; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.mt-podium li { display: flex; min-width: 0; flex-direction: column; align-items: center; }
+.mt-podium-face { width: 52px; }
+.mt-podium .is-1 .mt-podium-face { width: 66px; }
+.mt-podium-name { max-width: 100%; margin: 2px 0; font-size: 12px; font-weight: 800; }
+.mt-podium-step { display: flex; width: 100%; flex-direction: column; align-items: center; border: 2px solid var(--color-outline); border-bottom: 0; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #56655f, #35443f); font-size: 11.5px; font-weight: 800; }
+.mt-podium-step b { font-size: 22px; line-height: 1.1; }
+.mt-podium .is-1 .mt-podium-step { height: 78px; color: var(--color-ink); background: linear-gradient(180deg, var(--color-gold), #a98d4b); }
+.mt-podium .is-2 .mt-podium-step { height: 60px; }
+.mt-podium .is-3 .mt-podium-step { height: 48px; }
+.mt-podium p { margin: 0; border-top: 3px solid var(--color-outline); padding-top: 3px; font-size: 11px; font-weight: 700; color: var(--color-muted); }
+/* Có ảnh thì bục là một hình liền ba bậc, ô từng bậc chỉ còn giữ chỗ cho số. */
+.mt-end.has-art { background: linear-gradient(180deg, rgb(11 17 16 / 0.62), rgb(11 17 16 / 0.86)), var(--mt-art) center / cover; }
+.mt-podium.has-art ol { gap: 4px; background: var(--mt-art) center bottom / 296px 78px no-repeat; }
+.mt-podium.has-art .mt-podium-step { border-color: transparent; background: none; }
+/* Bục mọc lên theo thứ tự ba, nhì, nhất để mắt dừng ở người đứng đầu. */
+@media (prefers-reduced-motion: no-preference) {
+  .mt-end:not(.is-still) .mt-podium li { animation: mt-rise 0.35s ease-out both; }
+  .mt-end:not(.is-still) .mt-podium .is-2 { animation-delay: 0.25s; }
+  .mt-end:not(.is-still) .mt-podium .is-1 { animation-delay: 0.5s; }
+}
+@keyframes mt-rise { from { opacity: 0; transform: translateY(24px); } }
+
+.mt-resume { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border: 2px solid var(--color-son); border-radius: 12px; background: var(--color-panel); color: var(--color-cream); }
+.mt-resume-score { flex: none; font-size: 28px; line-height: 1; color: var(--color-gold); }
+.mt-resume b, .mt-resume small { display: block; font-size: 13px; line-height: 1.35; }
+.mt-resume small { font-size: 12px; font-weight: 700; color: var(--color-paper-3); }
+.mt-resume button, .mt-teams-head button { flex: none; min-height: 44px; }
+
+.mt-rule { margin: 8px 0 0; padding: 7px 10px; border-radius: 10px; background: rgb(14 20 19 / 0.72); font-size: 12px; font-weight: 700; line-height: 1.45; color: var(--color-cream); }
+.mt-teams { display: grid; gap: 10px; color: var(--color-cream); }
+.mt-teams section + section { padding-top: 8px; border-top: 1.5px dashed rgb(180 194 184 / 0.35); }
+.mt-teams-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.mt-teams ol { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.mt-teams p { margin: 4px 0 0; font-size: 11.5px; font-weight: 700; color: var(--color-paper-3); }
+.mt-team { display: flex; align-items: center; gap: 8px; }
+.mt-team-n { width: 54px; flex: none; font-size: 12px; font-weight: 800; line-height: 1.25; }
+.mt-team-n small { display: block; font-size: 11px; color: var(--color-ngoc); }
+.mt-team-faces { display: flex; gap: 4px; }
+.mt-team-faces .mt-face { width: 38px; }
+/* Tướng tự điền viền đứt, phân biệt với người đã xếp tay. */
+.mt-team-faces .mt-face.is-filled { border-style: dashed; border-color: var(--color-muted); }
+
+/* Hai đội sau của đối thủ trong thẻ Đấu trường và hộp xem ô. */
+.mt-extra { display: grid; gap: 4px; margin-top: 5px; }
+.mt-extra-row { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--color-paper-3); }
+.mt-extra-row > span:first-child { width: 40px; flex: none; }
+.mt-extra-row .mt-face { width: 30px; }
+
+/* Tab ba đội ở màn Xếp trận. Hàng tab ăn vào sân để thanh nút đáy không tràn khung 640. */
+.fm-stage.is-multi { min-height: 244px; }
+.mt-tabs { display: grid; flex: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px 10px 6px; background: var(--color-panel); }
+.mt-tab { display: flex; min-height: 44px; flex-direction: column; align-items: center; justify-content: center; border: 2px solid var(--color-outline); border-radius: 10px; background: var(--color-panel-2); color: var(--color-paper-3); font-size: 13px; font-weight: 800; line-height: 1.2; cursor: pointer; }
+.mt-tab small { font-size: 11px; font-weight: 700; }
+.mt-tab[aria-selected='true'] { border-color: var(--color-gold); background: var(--color-panel-3); color: var(--color-cream); }
+.mt-tab:focus-visible { outline: 3px solid var(--color-ngoc); outline-offset: 1px; }
+.mt-codes { display: grid; gap: 6px; }
+.mt-codes .tc-faces { justify-content: center; }

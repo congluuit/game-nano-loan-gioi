@@ -1,0 +1,157 @@
+{
+ "id": "mon_do_gac_cong",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    50.04,
+    16.32
+   ],
+   "pos": [
+    -44.64,
+    -142.53
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    41.45,
+    16.41
+   ],
+   "pos": [
+    44.94,
+    -145.2
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    86.45,
+    179.48
+   ],
+   "pos": [
+    10.52,
+    -152.01
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    46.4,
+    15.79
+   ],
+   "pos": [
+    -77.56,
+    -149.9
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    35.85,
+    2.21
+   ],
+   "pos": [
+    -17.16,
+    62.54
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    84.36,
+    152.27
+   ],
+   "pos": [
+    -10.92,
+    -156.83
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    22.82,
+    17.24
+   ],
+   "pos": [
+    47.23,
+    -140.73
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    6.07,
+    20.96
+   ],
+   "pos": [
+    21.86,
+    62.18
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    56.34,
+    274.33
+   ],
+   "pos": [
+    44.2,
+    10.68
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontArm",
+  "torso",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

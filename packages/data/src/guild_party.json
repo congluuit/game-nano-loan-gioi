@@ -1,0 +1,23 @@
+{
+  "$comment": "Liên Hoan Bang. schedule theo giờ địa phương của game; giây tính ở server. tiers: điểm cả bang cần có, thưởng cộng dồn cho người có mặt. fund.perHead: Kim Cương quỹ lì xì góp cho mỗi người có mặt.",
+  "schedule": { "weekday": 0, "hour": 20, "minute": 30, "minutes": 15, "lobbyMinutes": 15, "lastStartMinutes": 9 },
+  "minPlayers": 5,
+  "questions": 10,
+  "mix": { "hero": 3, "shadow": 3, "skill": 2, "idiom": 2 },
+  "seconds": { "gather": 8, "question": 20, "reveal": 5, "feast": 10, "lixi": 10 },
+  "point": 10,
+  "tiers": [
+    { "id": "com_nha", "points": 120, "reward": [{ "item": "kimcuong", "qty": 20 }, { "item": "xu_bang", "qty": 30 }] },
+    { "id": "co_dam", "points": 250, "reward": [{ "item": "kimcuong", "qty": 15 }, { "item": "xu_bang", "qty": 20 }] },
+    { "id": "yen_tiec", "points": 400, "reward": [{ "item": "kimcuong", "qty": 15 }, { "item": "xu_bang", "qty": 20 }] }
+  ],
+  "fast": [
+    [{ "item": "kimcuong", "qty": 20 }],
+    [{ "item": "kimcuong", "qty": 15 }],
+    [{ "item": "kimcuong", "qty": 10 }]
+  ],
+  "fund": { "item": "kimcuong", "perHead": 20, "min": 5 },
+  "absent": [{ "item": "kimcuong", "qty": 10 }, { "item": "xu_bang", "qty": 20 }],
+  "mailDays": 14,
+  "virtual": { "right": 0.6, "max": 12 }
+}

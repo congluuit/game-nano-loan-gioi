@@ -1,0 +1,102 @@
+{
+ "frames": {
+  "bach_cot_tinh_mask0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 199,
+    "h": 180
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 199,
+    "h": 180
+   }
+  },
+  "bach_cot_tinh_mask1": {
+   "frame": {
+    "x": 203,
+    "y": 0,
+    "w": 148,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 148,
+    "h": 180
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 148,
+    "h": 180
+   }
+  },
+  "bach_cot_tinh_mask2": {
+   "frame": {
+    "x": 355,
+    "y": 0,
+    "w": 128,
+    "h": 180
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 180
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 180
+   }
+  },
+  "bach_cot_tinh_skull": {
+   "frame": {
+    "x": 487,
+    "y": 0,
+    "w": 161,
+    "h": 160
+   },
+   "sourceSize": {
+    "w": 161,
+    "h": 160
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 161,
+    "h": 160
+   }
+  },
+  "bach_cot_tinh_claw": {
+   "frame": {
+    "x": 652,
+    "y": 0,
+    "w": 284,
+    "h": 300
+   },
+   "sourceSize": {
+    "w": 284,
+    "h": 300
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 284,
+    "h": 300
+   }
+  }
+ },
+ "meta": {
+  "image": "bach_cot_tinh_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 300
+  },
+  "scale": 1
+ }
+}

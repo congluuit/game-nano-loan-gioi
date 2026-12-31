@@ -1,0 +1,99 @@
+/* Tab Ra Đề. Tiền tố ug-; ô và thẻ tướng dùng lại .fcell.pz-card. Mỗi đề là một tờ giấy đề thi trên bàn mực. */
+.ug-screen { isolation: isolate; background: linear-gradient(180deg, #22302d, var(--color-ink) 46%); color: var(--color-cream); }
+.ug-bg { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; }
+.ug-home { display: flex; flex-direction: column; gap: 8px; padding: 4px 12px 14px; }
+.ug-home .seg { flex: none; }
+.ug-home > .ug-hint { align-self: center; padding: 4px 10px; border-radius: 8px; background: rgb(20 28 26 / 0.86); }
+.ug-home .seg button { min-height: 44px; flex: 1; }
+.ug-hint { margin: 0; padding: 0 12px; color: var(--color-paper-2); font-size: 13px; font-weight: 700; line-height: 1.35; text-align: center; }
+.ug-warn { margin: 0; color: var(--color-gold); font-size: 14px; font-weight: 700; line-height: 1.4; text-align: center; }
+.ug-link { min-height: 44px; padding: 0 8px; color: var(--color-cream); font-size: 13px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ug-link:active { opacity: 0.7; }
+.ug-link:focus-visible, .ug-card-main:focus-visible, .ug-steps button:focus-visible, .ug-scale button:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.ug-link.is-mid { align-self: center; }
+
+.ug-list { display: flex; flex-direction: column; gap: 9px; }
+.ug-card { display: flex; align-items: stretch; }
+.ug-card-main { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; text-align: left; }
+button.ug-card-main { cursor: pointer; }
+button.ug-card-main:active { background: rgb(86 104 98 / 0.14); }
+.ug-card-text { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.ug-card-text b { font-size: 18px; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+.ug-by { overflow: hidden; color: var(--color-inkmuted); font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.ug-link.is-card { flex: none; color: var(--color-son-deep); }
+.ug-mini { display: grid; flex: none; grid-template-columns: repeat(3, 28px); grid-auto-rows: 28px; gap: 2px; padding: 3px; border: 2px solid var(--color-outline); border-radius: 8px; background: #33443f; }
+.ug-mini > span { border-radius: 5px; background: rgb(238 243 236 / 0.09); }
+.ug-scores { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12px; font-weight: 800; }
+.ug-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.ug-marks em { display: inline-flex; align-items: center; gap: 3px; padding: 0 7px; border: 1.5px solid currentColor; border-radius: 5px; color: var(--color-inkmuted); font-size: 12px; font-style: normal; font-weight: 800; }
+.ug-marks .is-pick, .ug-marks .is-hidden { color: var(--color-son-deep); }
+.ug-marks .is-solved { color: var(--color-ngoc-deep); }
+
+.ug-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: auto; padding: 28px 16px; text-align: center; }
+.ug-empty p { max-width: 290px; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; }
+
+.ug-body { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 6px; overflow-y: auto; padding: 0 12px 4px; }
+.ug-body .ug-hint { padding: 0; }
+.ug-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; font-size: 13px; font-weight: 800; }
+.ug-meta p { margin: 0; }
+.ug-meta .ug-scores { color: var(--color-paper-2); }
+.ug-acts { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.ug-done { color: var(--color-ngoc); }
+
+.ug-board { display: grid; grid-template-columns: 40px repeat(3, 1fr); gap: 5px; }
+.ug-row { align-self: center; font-size: 13px; text-align: center; }
+.ug-board .fcell { min-width: 0; min-height: 50px; align-items: center; gap: 1px; padding: 2px; }
+.ug-board .ug-face { width: 32px; }
+.ug-board.is-view .fcell { min-height: 48px; }
+.ug-board .is-void { border-color: rgb(201 214 207 / 0.2); background: none; }
+.ug-board.is-foe .is-filled { border-color: var(--color-son-deep); }
+.ug-front { display: flex; align-items: center; gap: 8px; color: var(--color-paper-2); font-size: 12px; font-weight: 800; }
+.ug-front::before, .ug-front::after { flex: 1; height: 2px; background: var(--color-son); content: ''; }
+
+.ug-bar { flex: none; padding: 0 12px 4px; }
+.ug-barhead { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 8px; }
+.ug-barhead p { margin: 0; font-size: 13px; font-weight: 800; }
+.ug-basket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+.ug-steps { display: grid; flex: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 2px 12px 6px; list-style: none; }
+.ug-steps button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: 4px; padding: 0 3px; border-bottom: 3px solid var(--color-line); color: var(--color-paper-2); font-size: 12px; font-weight: 800; line-height: 1.1; cursor: pointer; }
+.ug-steps button b { font-size: 16px; }
+.ug-steps button.is-done { border-color: var(--color-ngoc-deep); }
+.ug-steps button[aria-current] { border-color: var(--color-gold); color: var(--color-cream); }
+.ug-steps button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.ug-build { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 7px; padding: 6px 12px 0; }
+.ug-find { display: flex; flex: none; gap: 6px; }
+.ug-find input, .ug-find select, .ug-field select { height: 44px; padding: 0 10px; border: 2px solid var(--color-outline); border-radius: 10px; background: var(--color-paper); color: var(--color-inkbrown); font-size: 16px; font-weight: 700; }
+.ug-find input { min-width: 0; flex: 1; }
+.ug-find input::placeholder { color: var(--color-inkmuted); opacity: 1; }
+.ug-find :focus-visible, .ug-field select:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 1px; }
+.ug-picker { display: grid; min-height: 0; flex: 1; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); align-content: start; gap: 8px 6px; overflow-y: auto; padding: 6px 2px 10px; }
+.ug-picker .pz-card, .ug-basket .pz-card { cursor: pointer; }
+.ug-empty-line { grid-column: 1 / -1; font-size: 14px; font-weight: 700; text-align: center; }
+.ug-chosen { display: flex; min-height: 44px; flex: none; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 800; }
+.ug-chosen p { margin: 0; }
+.ug-slots { display: grid; flex: none; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.ug-slots > * { display: grid; height: 44px; place-items: center; }
+.ug-slots > button { cursor: pointer; }
+.ug-slots > span { border: 2px dashed rgb(201 214 207 / 0.35); border-radius: 8px; }
+.ug-slots > button:focus-visible { outline: 3px solid var(--color-gold); }
+
+.ug-preview { display: flex; align-items: center; gap: 14px; margin: 8px 0 6px; padding: 14px; }
+.ug-preview b { min-width: 0; font-size: 24px; font-weight: 400; line-height: 1.2; text-wrap: balance; }
+.ug-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 800; }
+
+.ug-scale { margin: 0 0 10px; padding: 0; border: 0; }
+.ug-scale legend { display: flex; width: 100%; justify-content: space-between; margin-bottom: 4px; font-weight: 800; }
+.ug-scale > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ug-scale button { height: 44px; border: 2px solid var(--color-outline); border-radius: 9px; background: rgb(255 255 255 / 0.5); font-size: 17px; font-weight: 900; cursor: pointer; }
+.ug-scale button.is-on { background: var(--color-ngoc); }
+.ug-sheet-note { margin: 0; font-size: 13px; font-weight: 700; }
+.ug-reasons label { display: flex; min-height: 44px; align-items: center; gap: 10px; font-weight: 700; cursor: pointer; }
+.ug-reasons input { width: 20px; height: 20px; accent-color: var(--color-son); }
+
+@media (max-height: 700px) {
+  .ug-board .fcell { min-height: 50px; }
+  .ug-board.is-view .fcell { min-height: 46px; }
+  .ug-board .ug-face { width: 28px; }
+}

@@ -1,0 +1,157 @@
+{
+ "id": "kiem_thanh_ve_huu",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    42.47,
+    15.83
+   ],
+   "pos": [
+    -49.43,
+    -133.73
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    52.61,
+    16.01
+   ],
+   "pos": [
+    47.95,
+    -133.54
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    106.28,
+    176.86
+   ],
+   "pos": [
+    7.58,
+    -145.48
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    35.81,
+    18.22
+   ],
+   "pos": [
+    -89.17,
+    -145.05
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    31.16,
+    0.57
+   ],
+   "pos": [
+    -10.32,
+    59.39
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    81.89,
+    166.25
+   ],
+   "pos": [
+    1.66,
+    -149.41
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    24.36,
+    24.36
+   ],
+   "pos": [
+    55.17,
+    -126.44
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    10.76,
+    16.43
+   ],
+   "pos": [
+    9.63,
+    42.49
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    30.5,
+    312.97
+   ],
+   "pos": [
+    67.32,
+    29.72
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "frontArm",
+  "torso",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

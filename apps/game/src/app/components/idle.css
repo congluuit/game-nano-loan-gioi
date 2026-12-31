@@ -1,0 +1,113 @@
+/* Rương treo máy v2: khung đội đang làm việc (canvas Pixi của IdleCrew đè DOM rương lên),
+   hàng thưởng, hai nút phụ Nhận nhanh và Quảng cáo, hộp thoại quảng cáo giả. Tông Sơn Thủy: sân đá mực lam, viền trong kim nhũ mảnh. */
+
+/* Khung đội làm việc */
+.idle-stage {
+  position: relative;
+  height: 118px;
+  overflow: hidden;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--color-panel-2) 0%, var(--color-night) 100%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-gold) 30%, transparent), 0 3px 0 var(--color-outline);
+}
+.idle-stage canvas { display: block; }
+/* Rương vẽ bằng ChestFx (chest-fx.css: rung, bật, nắp, xu); khung này chỉ đặt chỗ. */
+.idle-chest {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  width: 92px;
+  pointer-events: none;
+}
+/* Bóng đặt trên chính lớp đang rung (đã nâng thành lớp riêng) để trình duyệt không vẽ lại bóng mỗi khung. */
+.idle-chest .chest-fx { filter: drop-shadow(0 4px 0 color-mix(in srgb, var(--color-ink) 60%, transparent)); }
+
+.idle-stage-gold {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+/* Hàng thưởng */
+.idle-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.idle-equip {
+  padding: 2px 10px;
+  font-size: 12px;
+  color: var(--color-cream);
+}
+
+/* Nút phụ (hai dòng: tên và giá hoặc lượt) */
+.idle-sub-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 52px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  line-height: 1.15;
+}
+.idle-sub-title { font-size: 14px; font-weight: 800; }
+.idle-sub-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+/* Hộp thoại */
+/* Portal ra body: phủ cả cửa sổ, Modal bên trong căn giữa như trong khung app. */
+.idle-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+/* Quảng cáo giả: tờ áp phích giấy sương có sọc son nhạt và quầng kim nhũ, viền trong nháy son và kim nhũ. */
+.idle-ad {
+  position: relative;
+  padding: 18px 14px 12px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  text-align: center;
+  color: var(--color-inkbrown);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-son) 10%, transparent) 0 14px, transparent 14px 28px),
+    radial-gradient(80% 90% at 50% 0%, color-mix(in srgb, var(--color-gold) 35%, transparent), transparent 70%),
+    var(--color-paper);
+  animation: idle-ad-pulse 1.4s ease-in-out infinite;
+}
+.idle-ad-tag {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  padding: 0 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-gold);
+  color: var(--color-inkbrown);
+  font-size: 11px;
+  font-weight: 800;
+}
+.idle-ad-fine {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-inkmuted);
+}
+@keyframes idle-ad-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-son) 40%, transparent), 0 4px 0 var(--color-outline); }
+  50% { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-gold) 80%, transparent), 0 4px 0 var(--color-outline); }
+}

@@ -1,0 +1,7 @@
+{
+  "codes": [
+    { "id": "code_nanoxeptran", "hash": "d424846d", "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "phu_thienthu", "qty": 1 }] },
+    { "id": "code_chaomung2026", "hash": "51322735", "until": "2027-01-01T05:00:00+07:00", "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "phu_thuong", "qty": 3 }, { "item": "vang", "qty": 50000 }] },
+    { "id": "code_hethanroi", "hash": "4cf7447d", "until": "2026-10-01T05:00:00+07:00", "reward": [{ "item": "kimcuong", "qty": 1 }] }
+  ]
+}

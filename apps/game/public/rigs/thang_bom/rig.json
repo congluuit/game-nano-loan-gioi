@@ -1,0 +1,157 @@
+{
+ "id": "thang_bom",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    63.68,
+    14.4
+   ],
+   "pos": [
+    -42.11,
+    -127.36
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    46.15,
+    13.98
+   ],
+   "pos": [
+    46.83,
+    -124.88
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    118.87,
+    172.2
+   ],
+   "pos": [
+    17.71,
+    -141.41
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    56.89,
+    18.78
+   ],
+   "pos": [
+    -87.44,
+    -137.23
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    35.64,
+    10.22
+   ],
+   "pos": [
+    -23.57,
+    62.62
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    83.09,
+    161.33
+   ],
+   "pos": [
+    -14.95,
+    -157.26
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    1.74,
+    10.42
+   ],
+   "pos": [
+    52.98,
+    -127.65
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    16.2,
+    39.92
+   ],
+   "pos": [
+    15.62,
+    49.18
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    60.6,
+    199.94
+   ],
+   "pos": [
+    66.97,
+    -15.89
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "torso",
+  "frontArm",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ]
+}

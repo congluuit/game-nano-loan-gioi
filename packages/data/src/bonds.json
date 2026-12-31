@@ -1,0 +1,255 @@
+[
+  {
+    "id": "thay_tro_tay_du",
+    "name": "Thầy Trò Tây Du",
+    "sub": "đi thỉnh kinh, kinh là patch note",
+    "heroes": ["duong_tang", "ton_ngo_khong", "tru_bat_gioi"],
+    "bonus": [{ "stat": "atk", "value": 0.12 }]
+  },
+  {
+    "id": "troi_sinh_du_luong",
+    "name": "Trời Sinh Du Sao Còn Sinh Lượng",
+    "sub": "ghét nhau nhưng đứng chung thì mạnh",
+    "heroes": ["chu_du", "gia_cat_luong"],
+    "bonus": [{ "stat": "crit", "value": 0.1 }]
+  },
+  {
+    "id": "hoi_noi_doi",
+    "name": "Hội Nói Dối",
+    "sub": "ba người, ba phiên bản sự thật",
+    "heroes": ["chu_cuoi", "tao_thao", "nguy_quan_tu"],
+    "bonus": [{ "stat": "dodge", "value": 0.1 }]
+  },
+  {
+    "id": "hoi_khoc",
+    "name": "Hội Khóc",
+    "sub": "khóc to thì nộ đầy nhanh",
+    "heroes": ["luu_bi", "duong_tang"],
+    "bonus": [{ "stat": "rageGain", "value": 0.15 }]
+  },
+  {
+    "id": "ket_nghia_nham_vuon",
+    "name": "Kết Nghĩa Nhầm Vườn",
+    "sub": "tìm hai em ở vườn đào, gặp ông heo và ông say",
+    "heroes": ["luu_bi", "tru_bat_gioi", "vo_tong"],
+    "bonus": [{ "stat": "hp", "value": 0.15 }]
+  },
+  {
+    "id": "an_khoe_lon_nhanh",
+    "name": "Ăn Khỏe Lớn Nhanh",
+    "sub": "một người ăn bảy nồi cơm, một người ăn không ngừng",
+    "heroes": ["thanh_giong", "tru_bat_gioi"],
+    "bonus": [{ "stat": "hp", "value": 0.1 }]
+  },
+  {
+    "id": "dao_vien_ket_nghia",
+    "name": "Đào Viên Kết Nghĩa",
+    "sub": "ba người một hợp đồng, không ai đọc điều khoản",
+    "heroes": ["luu_bi", "quan_vu", "truong_phi"],
+    "bonus": [{ "stat": "atk", "value": 0.12 }]
+  },
+  {
+    "id": "ngu_ho_thieu_hai",
+    "name": "Ngũ Hổ Thiếu Hai",
+    "sub": "năm hổ có mặt ba, hai người xin nghỉ phép",
+    "heroes": ["quan_vu", "truong_phi", "trieu_van"],
+    "bonus": [{ "stat": "crit", "value": 0.08 }]
+  },
+  {
+    "id": "phuong_nghi_dinh",
+    "name": "Phượng Nghi Đình",
+    "sub": "một buổi hẹn, hai ông, ba họ",
+    "heroes": ["lu_bo", "dieu_thuyen"],
+    "bonus": [{ "stat": "atk", "value": 0.1 }]
+  },
+  {
+    "id": "ve_si_rieng",
+    "name": "Vệ Sĩ Riêng",
+    "sub": "sếp đi đâu, vệ sĩ cởi trần theo đó",
+    "heroes": ["tao_thao", "hua_chu"],
+    "bonus": [{ "stat": "def", "value": 0.12 }]
+  },
+  {
+    "id": "khu_nhuc_dong_ngo",
+    "name": "Đánh Thật Diễn Thật",
+    "sub": "một người đánh, một người chịu, cả hai cùng diễn",
+    "heroes": ["chu_du", "hoang_cai"],
+    "bonus": [{ "stat": "crit", "value": 0.08 }]
+  },
+  {
+    "id": "vo_chong_dong_ngo",
+    "name": "Vợ Chồng Đông Ngô",
+    "sub": "chồng đốt thuyền, vợ thổi sáo cho có nhạc nền",
+    "heroes": ["chu_du", "tieu_kieu"],
+    "bonus": [{ "stat": "rageGain", "value": 0.1 }]
+  },
+  {
+    "id": "phong_than_bang",
+    "name": "Danh Sách Phong Thần",
+    "sub": "bảng thăng chức nội bộ, có tên là có lương",
+    "heroes": ["khuong_tu_nha", "na_tra", "nhi_lang_than"],
+    "bonus": [{ "stat": "atk", "value": 0.1 }]
+  },
+  {
+    "id": "ky_phung_dich_thu",
+    "name": "Kỳ Phùng Địch Thủ",
+    "sub": "đánh nhau ba trăm hiệp, hòa vì hết giờ",
+    "heroes": ["ton_ngo_khong", "nhi_lang_than"],
+    "bonus": [{ "stat": "crit", "value": 0.1 }]
+  },
+  {
+    "id": "bo_con_nha_trau",
+    "name": "Bố Con Nhà Trâu",
+    "sub": "bố húc, con đốt, mẹ giữ quạt",
+    "heroes": ["nguu_ma_vuong", "hong_hai_nhi"],
+    "bonus": [{ "stat": "hp", "value": 0.12 }]
+  },
+  {
+    "id": "doan_thinh_kinh_hau_can",
+    "name": "Hậu Cần Thỉnh Kinh",
+    "sub": "người gánh đồ, ngựa chở thầy, thầy niệm chú",
+    "heroes": ["duong_tang", "sa_tang", "bach_long_ma"],
+    "bonus": [{ "stat": "def", "value": 0.12 }]
+  },
+  {
+    "id": "huynh_de_da_tru_lam",
+    "name": "Huynh Đệ Rừng Dã Trư",
+    "sub": "một người bị gài, một người nhổ cây tới cứu",
+    "heroes": ["lam_xung", "lo_tri_tham"],
+    "bonus": [{ "stat": "hp", "value": 0.1 }]
+  },
+  {
+    "id": "ban_lanh_dao_luong_son",
+    "name": "Ban Lãnh Đạo Lương Sơn",
+    "sub": "một người chiêu an, một người bày kế, một người xem thời tiết",
+    "heroes": ["tong_giang", "ngo_dung", "cong_ton_thang"],
+    "bonus": [{ "stat": "rageGain", "value": 0.12 }]
+  },
+  {
+    "id": "quan_thap_tu_pha",
+    "name": "Quán Thập Tự Pha",
+    "sub": "suýt thành nhân bánh bao, may tỉnh rượu kịp",
+    "heroes": ["vo_tong", "ton_nhi_nuong"],
+    "bonus": [{ "stat": "dodge", "value": 0.08 }]
+  },
+  {
+    "id": "hoi_nhanh_tay",
+    "name": "Hội Nhanh Tay",
+    "sub": "một người múa, một người móc túi, khán giả mất ví",
+    "heroes": ["yen_thanh", "thoi_thien"],
+    "bonus": [{ "stat": "spd", "value": 0.1 }]
+  },
+  {
+    "id": "rong_tien",
+    "name": "Rồng Tiên",
+    "sub": "năm mươi xuống biển, năm mươi lên núi, Tết vẫn về đủ",
+    "heroes": ["lac_long_quan", "au_co"],
+    "bonus": [{ "stat": "def", "value": 0.1 }]
+  },
+  {
+    "id": "hoa_diem_son",
+    "name": "Hỏa Diễm Sơn",
+    "sub": "cả nhà giữ một ngọn núi lửa, mượn quạt phải hỏi mẹ",
+    "heroes": ["thiet_phien_cong_chua", "nguu_ma_vuong", "hong_hai_nhi"],
+    "bonus": [{ "stat": "atk", "value": 0.12 }]
+  },
+  {
+    "id": "tieu_dao_tan",
+    "name": "Tiêu Dao Tân",
+    "sub": "tám trăm người, mười vạn quân, một nỗi ám ảnh",
+    "heroes": ["truong_lieu", "tao_thao", "hua_chu"],
+    "bonus": [{ "stat": "crit", "value": 0.1 }]
+  },
+  {
+    "id": "xich_bich_hau_truyen",
+    "name": "Xích Bích Hậu Truyện",
+    "sub": "đốt một lần là truyền thống, đốt hai lần là thương hiệu",
+    "heroes": ["luc_ton", "chu_du", "hoang_cai"],
+    "bonus": [{ "stat": "rageGain", "value": 0.12 }]
+  },
+  {
+    "id": "cung_trang",
+    "name": "Cung Trăng",
+    "sub": "chị Hằng một nhà, chú Cuội một nhà, chung một mặt trăng",
+    "heroes": ["hang_nga", "chu_cuoi"],
+    "bonus": [],
+    "healTaken": 0.1
+  },
+  {
+    "id": "dong_mon_khac_tuyen",
+    "name": "Đồng Môn Khác Tuyến",
+    "sub": "cùng một thầy, mỗi người một tuyến trên",
+    "heroes": ["than_cong_bao", "khuong_tu_nha", "dat_ky"],
+    "bonus": [{ "stat": "dodge", "value": 0.08 }]
+  },
+  {
+    "id": "thu_moi_bat_ma_on",
+    "name": "Thư Mời Bật Mã Ôn",
+    "sub": "nhận việc trước, đọc hợp đồng sau",
+    "heroes": ["thai_bach_kim_tinh", "ton_ngo_khong", "bach_long_ma"],
+    "bonus": [{ "stat": "spd", "value": 0.08 }]
+  },
+  {
+    "id": "an_tet",
+    "name": "Ăn Tết",
+    "sub": "Táo lên trời, bánh lên mâm, có người ăn trước khi cúng",
+    "heroes": ["ong_tao", "lang_lieu", "tru_bat_gioi"],
+    "bonus": [{ "stat": "hp", "value": 0.12 }]
+  },
+  {
+    "id": "thu_hoi_cong_no",
+    "name": "Thu Hồi Công Nợ",
+    "sub": "một người đòi, một người nói, một người nhận công",
+    "heroes": ["dai_hiep_doi_no", "tieu_luu_manh", "ly_thong"],
+    "bonus": [{ "stat": "crit", "value": 0.06 }]
+  },
+  {
+    "id": "ken_re",
+    "name": "Kén Rể",
+    "sub": "ai tới trước thì cưới, ai tới sau thì dâng nước đánh",
+    "heroes": ["son_tinh", "thuy_tinh"],
+    "bonus": [{ "stat": "def", "value": 0.1 }]
+  },
+  {
+    "id": "nieu_com_dan_than",
+    "name": "Niêu Cơm Đàn Thần",
+    "sub": "một người gảy đàn, một người nấu cơm, cả đội no",
+    "heroes": ["thach_sanh", "tam"],
+    "bonus": [{ "stat": "hp", "value": 0.08 }]
+  },
+  {
+    "id": "dac_san_dat_viet",
+    "name": "Đặc Sản Đất Việt",
+    "sub": "bánh chưng, dưa hấu, thêm cái sọ dừa cho đủ mâm",
+    "heroes": ["lang_lieu", "mai_an_tiem", "so_dua"],
+    "bonus": [{ "stat": "hp", "value": 0.08 }]
+  },
+  {
+    "id": "hai_phai_mot_luong",
+    "name": "Hai Phái Một Lương",
+    "sub": "chùa với quán cãi nhau cả năm, cuối tháng nhận chung một bảng lương",
+    "heroes": ["hoa_thuong_thieu_lam", "dao_si_vo_dang"],
+    "bonus": [{ "stat": "def", "value": 0.1 }]
+  },
+  {
+    "id": "hoi_noi_nhieu_niem_nhieu",
+    "name": "Hội Nói Nhiều Niệm Nhiều",
+    "sub": "một người nói không nghỉ, một người niệm không ngừng, địch xin hàng vì ồn",
+    "heroes": ["nu_hiep_lai_nhai", "ni_co_nga_mi"],
+    "bonus": [{ "stat": "rageGain", "value": 0.1 }]
+  },
+  {
+    "id": "quan_tro_giang_ho",
+    "name": "Quán Trọ Giang Hồ",
+    "sub": "rượu rót nhanh, hàng ship nhanh, ăn quỵt chạy còn nhanh hơn",
+    "heroes": ["tieu_nhi_rot_ruou", "tieu_su_mat_hang", "tieu_luu_manh"],
+    "bonus": [{ "stat": "spd", "value": 0.08 }]
+  },
+  {
+    "id": "cai_toi_troi",
+    "name": "Cãi Tới Trời",
+    "sub": "một ông lý sự, một con cóc đi kiện, trời cũng phải né",
+    "heroes": ["trang_quynh", "coc_kien_troi"],
+    "bonus": [{ "stat": "dodge", "value": 0.06 }]
+  }
+]

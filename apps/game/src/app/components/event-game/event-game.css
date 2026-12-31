@@ -1,0 +1,167 @@
+/* Ba trò chơi sự kiện. Nền tranh tối dịu, tờ lô tô, bàn ngựa, tranh ghép là giấy dó sáng ở giữa. Tiền tố eg-. */
+.eg-screen { isolation: isolate; background: var(--color-ink); }
+.eg-body { display: flex; flex-direction: column; gap: 8px; color: var(--color-cream); }
+.eg-body > * { flex: none; }
+.eg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 60% at 50% 100%, #3a4a3f, transparent 70%), linear-gradient(180deg, #16201f, #2b3b37 55%, #1a2422);
+  background-position: center;
+  background-size: cover;
+}
+.eg-bg.is-loto { background-color: #2a1f1a; }
+.eg-none { display: grid; flex: 1; place-content: center; justify-items: center; gap: 14px; padding: 60px 20px; color: var(--color-cream); text-align: center; font-weight: 700; }
+
+.eg-turns { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 4px 4px 10px; border-radius: 10px; background: rgb(14 20 19 / 0.82); }
+.eg-turns-text { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; }
+.eg-turns-text small { display: block; font-size: 12px; font-weight: 600; color: var(--color-paper-3); }
+.eg-buy {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-panel-3);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.eg-buy span { display: inline-flex; align-items: center; gap: 3px; }
+.eg-buy .is-short { color: #f0a08f; }
+.eg-buy:active { transform: translateY(1px); }
+.eg-buy:disabled { cursor: not-allowed; opacity: 0.65; }
+.eg-buy:focus-visible, .eg-piece:focus-visible, .eg-thumb:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+/* Núm 30 px, vùng bấm nới ra 46 px. */
+.eg-info { position: relative; }
+.eg-info::after { content: ''; position: absolute; inset: -8px; }
+.eg-toast { display: inline-flex; align-items: center; gap: 8px; }
+
+.eg-prizes { position: relative; padding: 14px 12px 12px; border: 3px solid var(--color-outline); border-radius: 12px; color: var(--color-inkbrown); }
+.eg-prizes h2 { margin: 0 0 6px; font-size: 20px; }
+.eg-prizes ul { max-height: 46vh; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.eg-prizes li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; border-bottom: 1px solid rgb(28 40 38 / 0.2); font-size: 13px; font-weight: 700; }
+.eg-prizes li.is-done { color: var(--color-inkmuted); text-decoration: line-through; }
+.eg-prizes p { margin: 8px 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+
+/* Lô Tô */
+.eg-verse { display: flex; align-items: center; gap: 10px; min-height: 78px; padding: 8px 10px; border-radius: 10px; background: rgb(14 20 19 / 0.82); }
+.eg-verse-face { flex: none; }
+.eg-verse p { flex: 1; min-width: 0; margin: 0; animation: eg-say 0.3s ease-out; }
+.eg-verse p span { display: block; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.eg-verse p small { font-size: 12px; font-weight: 600; color: var(--color-paper-3); }
+.eg-verse p.is-idle { font-size: 14px; font-weight: 700; text-align: center; }
+.eg-ball {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  border: 3px solid var(--color-outline);
+  border-radius: 50%;
+  background: #c7a77a;
+  color: var(--color-inkbrown);
+  font-size: 26px;
+  animation: eg-drop 0.35s ease-out;
+}
+.eg-ball.is-hit { background: #e8dcc4; color: var(--color-son-deep); }
+.eg-sheet { width: 100%; max-width: 400px; margin: 0 auto; padding: 8px; border: 3px solid var(--color-outline); border-radius: 10px; background: #e6dcc5; color: var(--color-inkbrown); }
+.eg-sheet header { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 34px; margin-bottom: 6px; }
+.eg-sheet header b { flex: none; font-size: 20px; font-weight: 400; }
+.eg-sheet header span { text-wrap: balance; font-size: 12px; font-weight: 700; line-height: 1.25; text-align: right; }
+.eg-sheet header .is-sure { color: var(--color-son-deep); font-weight: 800; }
+.eg-sheet ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.eg-sheet li { position: relative; display: grid; aspect-ratio: 1 / 0.86; place-items: center; border: 2px solid rgb(28 40 38 / 0.55); border-radius: 5px; background: #f3ecdb; font-size: 24px; font-weight: 800; }
+.eg-sheet li:nth-child(even) { background: #c9d3c4; }
+.eg-sheet li.is-line { background: #dcb8a6; }
+.eg-sheet li i { position: absolute; inset: 8%; border: 4px solid rgb(158 52 36 / 0.78); border-radius: 50%; transform: rotate(-12deg); }
+.eg-sheet li.is-new i { animation: eg-stamp 0.28s ease-in; }
+
+/* Cá Ngựa */
+.eg-horse {
+  position: relative;
+  display: grid;
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  grid-template: repeat(11, 1fr) / repeat(11, 1fr);
+  gap: 1px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px;
+  background: #b9c4ae center / 100% 100%;
+  color: var(--color-inkbrown);
+}
+.eg-cell { display: grid; place-items: center; border: 1.5px solid rgb(11 17 16 / 0.7); border-radius: 5px; background: #ece5d3; }
+.eg-cell svg { width: 72%; }
+.eg-cell.is-gift { background: #d9b69b; }
+.eg-cell.is-chest { background: #cdb171; }
+.eg-cell.is-back { background: #b9aaa6; }
+.eg-cell.is-fwd { background: #a9c3b5; }
+.eg-cell.is-again { background: #b3bccb; }
+.eg-cell.is-start { background: #8aa391; }
+.eg-token {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: calc(100% / 11);
+  height: calc(100% / 11);
+  transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+  transition: transform 0.14s ease-out;
+  pointer-events: none;
+}
+.eg-token.is-still { transition: none; }
+.eg-token svg, .eg-token img { position: absolute; bottom: 4%; left: -12%; width: 124%; max-width: none; }
+.eg-mid { display: flex; min-width: 0; grid-area: 2 / 2 / 11 / 11; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 6px 14px; background: radial-gradient(closest-side, rgb(240 234 214 / 0.88) 62%, transparent); text-align: center; }
+.eg-mid > b { font-size: 21px; font-weight: 400; }
+.eg-mid p { display: grid; max-width: 200px; min-height: 38px; align-items: center; margin: 0; font-size: 14px; font-weight: 800; line-height: 1.35; }
+.eg-mid small { font-size: 12px; font-weight: 700; }
+.eg-next { display: inline-flex; align-items: center; gap: 6px; }
+.eg-dice { display: grid; width: 66px; height: 66px; padding: 9px; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; border: 3px solid var(--color-outline); border-radius: 13px; background: #f6f1e4; }
+.eg-dice i { width: 11px; height: 11px; border-radius: 50%; }
+.eg-dice i.is-on { background: var(--color-son-deep); }
+.eg-dice.is-roll { animation: eg-roll 0.42s ease-out; }
+
+/* Ghép Tranh */
+.eg-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.eg-thumb { position: relative; height: 58px; padding: 0; overflow: hidden; border: 2px solid var(--color-outline); border-radius: 8px; background: #46544f; cursor: pointer; }
+.eg-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; filter: saturate(0.6); }
+.eg-thumb span { position: absolute; right: 0; bottom: 0; left: 0; background: rgb(14 20 19 / 0.78); color: var(--color-cream); font-size: 12px; font-weight: 800; line-height: 18px; }
+.eg-thumb.is-on { border-color: var(--color-gold); }
+.eg-thumb.is-done span { background: var(--color-ngoc-deep); }
+.eg-picture { width: min(100%, 332px, 44vh); margin: 0 auto; padding: 6px 8px 8px; border: 3px solid var(--color-outline); border-radius: 8px; background: #7a5f45; }
+.eg-picture h2 { margin: 0 0 4px; overflow: hidden; color: var(--color-cream); font-size: 17px; font-weight: 400; line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.eg-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.eg-picture.is-done .eg-pieces { gap: 0; }
+.eg-piece { position: relative; display: grid; aspect-ratio: 1; padding: 0; place-items: center; border: 2px dashed rgb(28 40 38 / 0.5); border-radius: 4px; background: #d9cfb8; color: #5d5342; font-size: 22px; font-weight: 800; cursor: pointer; }
+.eg-piece.is-have { border: 1.5px solid var(--color-outline); background-position: var(--px) var(--py); background-size: 300% var(--ph); filter: saturate(0.7) sepia(0.18); }
+.eg-picture.is-done .eg-piece b { display: none; }
+.eg-picture.is-done .eg-piece { border: 0; border-radius: 0; }
+.eg-piece.is-sel { outline: 3px solid var(--color-gold); outline-offset: -3px; }
+.eg-piece.is-new { animation: eg-stamp 0.3s ease-out; }
+.eg-piece b { position: absolute; right: 3px; bottom: 3px; padding: 0 5px; border-radius: 5px; background: var(--color-ink); color: var(--color-cream); font-size: 12px; line-height: 18px; }
+.eg-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 48px; padding: 4px 8px; border-radius: 10px; background: rgb(14 20 19 / 0.82); }
+.eg-pick p { display: flex; flex: 1 0 100%; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; font-size: 13px; font-weight: 700; }
+.eg-pick .gb { flex: 1 1 0; min-width: 0; }
+.eg-pick small { font-size: 12px; color: var(--color-paper-3); }
+.eg-line { margin: 0; font-weight: 700; text-align: center; }
+.eg-social { padding: 8px 10px; border-radius: 10px; background: rgb(14 20 19 / 0.82); font-size: 13px; font-weight: 700; }
+.eg-social p { margin: 2px 0; }
+.eg-social h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; margin: 0; font-size: 14px; font-weight: 800; }
+.eg-social small { font-size: 12px; font-weight: 600; color: var(--color-paper-3); }
+.eg-ask { display: flex; align-items: center; gap: 8px; min-height: 48px; }
+.eg-ask > span { flex: 1; min-width: 0; }
+.eg-ask > :first-child:not(span), .eg-ask > button { flex: none; }
+.eg-ask > span b, .eg-ask > span small { display: block; }
+
+@keyframes eg-say { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes eg-drop { from { transform: translateY(-26px) rotate(-90deg); } }
+@keyframes eg-stamp { from { opacity: 0; transform: scale(1.7); } }
+@keyframes eg-roll { from { transform: rotate(-300deg) scale(0.7); } 60% { transform: rotate(20deg) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .eg-verse p, .eg-ball, .eg-sheet li.is-new i, .eg-dice.is-roll, .eg-piece.is-new { animation: none; }
+  .eg-token { transition: none; }
+}

@@ -1,0 +1,213 @@
+/* Đua Top và Boss Sự Kiện trong thẻ sự kiện. Tiền tố evx-. Khối nằm trên tờ giấy dó của thân thẻ
+   (event-card.css evc-body) nên chữ mực tối, viền mực, nền giấy nhạt hơn một bậc. Không glow, không màu chói. Rộng tối thiểu 300 px
+   Máy 360 px trừ lề màn và lề thẻ: tên dài cắt bằng ellipsis, số co theo num, nút Ấn Chiến không dàn hết hàng. */
+
+.evx {
+  margin-top: 8px;
+  padding: 7px 7px 8px;
+  border: 2px solid rgba(28, 40, 38, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.28);
+  color: var(--color-inkbrown);
+}
+.evx-head { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.evx-title { flex: 1; min-width: 0; font-size: 17px; line-height: 1.1; color: var(--color-inkbrown); }
+.evx-refresh { flex: none; }
+.evx-sub { margin: 8px 0 3px; font-size: 14px; color: var(--color-inkbrown); }
+.evx-unit { margin-left: 3px; font-size: 11px; font-weight: 700; color: var(--color-inkmuted); }
+.evx-off {
+  margin-top: 6px;
+  padding: 8px 6px;
+  border: 1.5px dashed rgba(28, 40, 38, 0.45);
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-inkmuted);
+}
+.evx-off.is-wait { border-style: dotted; }
+
+.evx-reward { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; }
+.evx-reward-cell { display: inline-flex; align-items: center; gap: 2px; font-size: 12.5px; font-weight: 800; }
+
+/* Đua Top */
+.evx-me {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  padding: 5px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(216, 187, 114, 0.5), rgba(216, 187, 114, 0.28));
+}
+.evx-me-rank { font-size: 16px; color: var(--color-son-deep); white-space: nowrap; }
+.evx-me-pts { font-size: 16px; font-weight: 800; white-space: nowrap; }
+
+.evx-list { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 0; padding: 0; list-style: none; }
+.evx-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 2px 7px 2px 3px;
+  border-radius: 7px;
+  background: rgba(28, 40, 38, 0.06);
+}
+.evx-row:nth-child(even) { background: rgba(28, 40, 38, 0.11); }
+.evx-row.is-me { background: rgba(216, 187, 114, 0.45); box-shadow: inset 0 0 0 1.5px var(--color-gold-deep); }
+.evx-rank {
+  flex: none;
+  width: 24px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--color-inkmuted);
+}
+.evx-row.is-top .evx-rank {
+  height: 22px;
+  border: 2px solid var(--color-outline);
+  border-radius: 50%;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--color-cream);
+  background: var(--color-panel-3);
+}
+.evx-row.is-r1 .evx-rank { background: var(--color-son); }
+.evx-row.is-r2 .evx-rank { background: var(--color-ngoc-deep); }
+.evx-row.is-r3 .evx-rank { background: var(--color-gold-deep); }
+.evx-ava { flex: none; border-color: var(--color-outline); }
+.evx-ava-none { aspect-ratio: 1; border: 2px solid var(--color-outline); border-radius: 6px; background: var(--color-paper-3); }
+.evx-name { flex: 1; min-width: 0; overflow: hidden; font-size: 13px; font-weight: 800; white-space: nowrap; text-overflow: ellipsis; }
+.evx-score { flex: none; font-size: 13.5px; font-weight: 800; }
+
+.evx-prizes { margin-top: 2px; }
+.evx-prize {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 3px 6px;
+  border-top: 1px solid rgba(28, 40, 38, 0.18);
+}
+.evx-prize.is-me { border-radius: 7px; background: rgba(216, 187, 114, 0.4); }
+.evx-prize-rank {
+  flex: none;
+  min-width: 46px;
+  padding: 1px 5px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--color-paper);
+}
+
+/* Boss Sự Kiện */
+.evx-left { flex: none; font-size: 13px; color: var(--color-son-deep); white-space: nowrap; }
+.evx-boss-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 4px;
+  padding: 8px 4px 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 9px;
+  background:
+    radial-gradient(80% 90% at 50% 100%, rgba(132, 37, 26, 0.42) 0%, rgba(132, 37, 26, 0) 70%),
+    linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+}
+.evx-boss-team { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 4px; }
+.evx-boss-face { border-color: var(--color-outline); }
+.evx-boss-face.is-lead { order: 0; }
+.evx-boss-name { font-size: 13px; font-weight: 800; color: var(--color-cream); }
+
+.evx-hp { margin-top: 6px; }
+.evx-hp-track {
+  position: relative;
+  display: block;
+  height: 13px;
+  overflow: hidden;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: rgba(28, 40, 38, 0.3);
+}
+.evx-hp-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #c95a44, var(--color-son-deep));
+  transform-origin: left center;
+  transition: transform 0.5s ease;
+}
+.evx-hp-track.is-off .evx-hp-fill { background: repeating-linear-gradient(135deg, rgba(86, 104, 98, 0.55) 0 6px, rgba(86, 104, 98, 0.3) 6px 12px); }
+.evx-hp-line { display: flex; justify-content: space-between; gap: 6px; margin-top: 3px; font-size: 12.5px; font-weight: 800; }
+.evx-hp-line.is-off { justify-content: center; font-weight: 700; color: var(--color-inkmuted); }
+.evx-hp-n { flex: none; color: var(--color-inkmuted); }
+
+.evx-fight { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.evx-fight-info { display: flex; flex: 1; flex-direction: column; gap: 1px; min-width: 0; }
+.evx-last { font-size: 13px; font-weight: 700; }
+.evx-last b { font-weight: 800; color: var(--color-son-deep); }
+.evx-last.is-err { color: var(--color-son-deep); }
+.evx-rate { font-size: 11.5px; font-weight: 700; color: var(--color-inkmuted); }
+.evx-fight .gb { flex: none; max-width: 58%; }
+
+.evx-miles { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
+.evx-mile {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 3px 5px;
+  border: 1.5px solid rgba(28, 40, 38, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.evx-mile.is-ready { border-color: var(--color-gold-deep); background: rgba(216, 187, 114, 0.32); }
+.evx-mile.is-claimed { opacity: 0.6; }
+.evx-mile-pct { flex: none; width: 62px; font-size: 13.5px; color: var(--color-inkbrown); }
+.evx-mile .evx-reward { flex: 1; }
+.evx-mile-act { flex: none; display: flex; justify-content: flex-end; min-width: 54px; }
+.evx-done { padding: 0 4px; font-size: 13px; color: var(--color-ngoc-deep); transform: rotate(-4deg); }
+.evx-wait {
+  padding: 2px 5px;
+  border: 1.5px dashed rgba(28, 40, 38, 0.5);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-inkmuted);
+  white-space: nowrap;
+}
+.evx-nw { white-space: nowrap; }
+
+/* Hộ tống theo tên lễ và bong bóng câu boss lễ (mở trận, thắng, thua). */
+.evx-boss-escort { max-width: 100%; padding: 0 6px; font-size: 11px; font-weight: 700; line-height: 1.25; text-align: center; color: rgba(255, 244, 236, 0.75); }
+.evx-boss-line {
+  position: relative;
+  max-width: calc(100% - 12px);
+  margin-top: 4px;
+  padding: 4px 9px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+.evx-boss-line::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-top: 1.5px solid var(--color-outline);
+  border-left: 1.5px solid var(--color-outline);
+  background: var(--color-paper);
+  transform: translateX(-50%) rotate(45deg);
+}

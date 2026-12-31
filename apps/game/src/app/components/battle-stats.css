@@ -1,0 +1,322 @@
+/* Bảng chỉ số trận (BattleStats.tsx), tông Sơn Thủy: dải đội đá mực ám ngọc (phe ta) hoặc son (phe địch), chữ Thắng, Bại bút
+   lông to; hàng tướng là tấm đá mực mỏng, thanh dùng lớp bar của kit (son gây ra, kim nhũ nhận, ngọc hồi). Chỉ token, không màu cứng.
+   Phần tử lặp (hàng tướng) tối đa một lớp box-shadow. */
+.bst {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  /* Nền mực đặc để khung kết quả phía sau không lộ qua; trên hơi ám ngọc, dưới ám son theo hai dải đội. */
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-ngoc-deep) 22%, transparent) 0%, transparent 40%, transparent 60%, color-mix(in srgb, var(--color-son-deep) 20%, transparent) 100%),
+    var(--color-night);
+}
+.bst-scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 12px 6px; }
+.bst-body { max-width: 384px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+.bst-team { --band: var(--color-ngoc); }
+.bst-team.is-foe { --band: var(--color-son); }
+
+/* Dải đội: viên thuốc đá mực, đầu trái tròn ôm chân dung, đuôi phải vuông vức hơn để chữ kết cục đứng. */
+.bst-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  margin-left: 8px;
+  padding: 6px 12px 6px 68px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px 16px 16px 999px;
+  background-color: var(--color-panel);
+  background-image:
+    linear-gradient(100deg, color-mix(in srgb, var(--band) 34%, transparent) 0%, transparent 58%, color-mix(in srgb, var(--band) 16%, transparent) 100%),
+    var(--tex-stone);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--band) 38%, transparent), 0 3px 0 var(--color-outline);
+}
+.bst-avatar {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  transform: translateY(-50%);
+  padding: 3px;
+  border: 2px solid var(--color-outline);
+  border-radius: 50%;
+  background: var(--color-paper);
+  box-shadow: 0 0 0 2px var(--band);
+}
+.bst-avatar-face { width: 100%; border-width: 2px; border-radius: 50%; }
+.bst-avatar-lv { position: absolute; left: 2px; bottom: -4px; font-size: 15px; line-height: 1; color: var(--color-cream); }
+.bst-band-text { min-width: 0; flex: 1; }
+.bst-name {
+  font-family: var(--font-brush);
+  font-size: 17px;
+  line-height: 1.15;
+  color: var(--color-cream);
+  overflow-wrap: anywhere;
+}
+.bst-power { display: flex; margin-top: 1px; line-height: 1; }
+.bst-verdict {
+  flex: none;
+  font-size: 40px;
+  line-height: 1.05;
+  transform: rotate(-4deg);
+  text-shadow: 0 0.09em 0 var(--color-outline);
+}
+.bst-team.is-win .bst-verdict { color: var(--color-gold); }
+.bst-team.is-lose .bst-verdict { color: var(--color-lose); }
+.bst-team.is-even .bst-verdict { color: var(--color-cream); font-size: 30px; }
+
+/* Hàng nhãn cột: ô vuông màu thay icon, khớp màu thanh. */
+.bst-cols {
+  display: grid;
+  grid-template-columns: 40px repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px 8px 3px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+.bst-cols > span { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.bst-dot { width: 8px; height: 8px; border: 1px solid var(--color-outline); border-radius: 2px; }
+.bst-dot.is-dealt { background: var(--color-son); }
+.bst-dot.is-taken { background: var(--color-gold); }
+.bst-dot.is-healed { background: var(--color-ngoc); }
+
+.bst-rows { display: flex; flex-direction: column; gap: 3px; }
+.bst-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid var(--color-outline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-panel) 86%, transparent);
+}
+.bst-row.is-mvp {
+  background: color-mix(in srgb, var(--color-gold) 13%, var(--color-panel));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 55%, transparent);
+}
+.bst-row.is-dead { opacity: 0.55; }
+.bst-row.is-dead .bst-face-img { filter: grayscale(1); }
+
+.bst-face { position: relative; width: 40px; }
+.bst-face-img { width: 40px; border-width: 2px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--rc); }
+.bst-face-lv { position: absolute; left: 3px; bottom: 0; font-size: 10px; line-height: 1; color: var(--color-cream); }
+.bst-count {
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  padding: 0 4px;
+  border: 1px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-panel-3);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--color-cream);
+}
+.bst-mvp {
+  position: absolute;
+  right: -7px;
+  bottom: -5px;
+  padding: 0 3px;
+  border: 2px solid var(--color-outline);
+  border-radius: 5px;
+  background: var(--color-son);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--color-cream);
+  transform: rotate(-8deg);
+}
+
+.bst-main { min-width: 0; }
+.bst-row-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+.bst-tag {
+  padding: 0 4px;
+  border: 1px solid var(--color-outline);
+  border-radius: 5px;
+  background: var(--color-son-deep);
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--color-cream);
+}
+.bst-tag.is-dead { background: var(--color-panel-3); color: var(--color-muted); }
+.bst-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bst-cell { min-width: 0; }
+.bst-num { display: block; font-size: 11.5px; font-weight: 800; line-height: 1.15; text-align: center; color: var(--color-cream); }
+.bst-bar { margin-top: 1px; }
+.bst-empty { padding: 8px; text-align: center; font-size: 12px; color: var(--color-muted); }
+
+.bst-foot { width: 100%; max-width: 384px; margin: 0 auto; padding: 6px 12px 12px; }
+.bst-hint { margin-bottom: 8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--color-muted); }
+
+/* Bảng tóm tắt trong khung kết quả (BattleResult): dòng đầu có nút Chi tiết, dưới là một hàng chân dung tối đa 5 ô. */
+.bst-sum { cursor: pointer; }
+.bst-sum-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.bst-sum-title { font-family: var(--font-brush); font-size: 14px; line-height: 1.2; color: var(--color-inkbrown); }
+.bst-sum-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bst-sum-cell { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.bst-sum-face { width: 100%; border-width: 2px; border-radius: 10px; }
+.bst-sum-cell.is-dead .bst-sum-face { filter: grayscale(1); opacity: 0.7; }
+.bst-sum-num { text-align: center; font-size: 11px; font-weight: 800; line-height: 1.2; color: var(--color-inkbrown); white-space: nowrap; }
+.bst-sum-num.is-heal { color: var(--color-ngoc-deep); }
+.bst-sum .bst-mvp { top: -6px; right: -6px; bottom: auto; }
+
+/* Ba tab Sát thương, Hỗ trợ, Khống chế: nằm trên phần cuộn, giữa màn. */
+.bst-tabs { display: flex; justify-content: center; padding: 10px 12px 0; }
+.bst { --shield: color-mix(in srgb, var(--color-cyan) 40%, var(--color-man)); }
+.bst-dot { flex: none; }
+.bst-dot.is-cc { background: var(--color-man); }
+.bst-dot.is-shield { background: var(--shield); }
+.bst-dot.is-buff { background: var(--color-gold); }
+.bst .bar-cc { --fill: linear-gradient(180deg, color-mix(in srgb, var(--color-man) 60%, var(--color-cream)), var(--color-man) 55%, color-mix(in srgb, var(--color-man) 60%, var(--color-outline))); }
+.bst .bar-shield { --fill: linear-gradient(180deg, color-mix(in srgb, var(--shield) 60%, var(--color-cream)), var(--shield) 55%, color-mix(in srgb, var(--shield) 60%, var(--color-outline))); }
+
+/* Tên cột là nút xếp hạng; cột đang xếp chữ kim nhũ, gạch chân. */
+.bst-colhead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.bst-colhead.is-on { color: var(--color-gold); border-bottom-color: var(--color-gold); }
+
+/* Dòng Xếp theo: mỗi mục là nút icon và chữ; mục đang xếp viền kim nhũ. */
+.bst-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 6px;
+  border: 1px solid var(--color-outline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-panel) 80%, transparent);
+}
+.bst-legend-title { margin-right: 2px; font-size: 10.5px; font-weight: 800; color: var(--color-muted); }
+.bst-sortchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px 1px 3px;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-panel-3);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--color-cream);
+  white-space: nowrap;
+}
+.bst-sortchip.is-on { border-color: var(--color-gold); box-shadow: inset 0 0 0 1px var(--color-gold); color: var(--color-gold); }
+
+.bst-row { cursor: pointer; }
+.bst-num.is-zero { color: var(--color-muted); }
+.bst-cell.is-best .bst-num { color: var(--color-gold); }
+
+.bst-chips { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.bst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 6px 0 2px;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-panel-3);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 17px;
+  color: var(--color-cream);
+  white-space: nowrap;
+}
+.bst-chip.is-on { border-color: var(--color-gold); }
+.bst-chip.is-best { color: var(--color-gold); }
+.bst-body > .bst-hint { margin: 0; font-size: 11px; }
+
+/* Bảng chi tiết một tướng: tờ đá mực giữa màn, ba phần có tiêu đề, mỗi dòng icon, tên, số canh phải. */
+.bst-detail-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--color-night) 72%, transparent);
+}
+.bst-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  max-height: 100%;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 14px;
+  background-color: var(--color-panel);
+  background-image: var(--tex-stone);
+  box-shadow: 0 4px 0 var(--color-outline);
+}
+.bst-detail-head { display: flex; align-items: center; gap: 10px; }
+.bst-detail-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-family: var(--font-brush);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+.bst-detail-body { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.bst-detail-title {
+  margin-bottom: 3px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-cream) 18%, transparent);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-gold);
+}
+.bst-detail-line {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--color-cream);
+}
+.bst-detail-ic { display: flex; align-items: center; justify-content: center; }
+.bst-detail-label { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.bst-detail-value { max-width: 190px; text-align: right; font-weight: 800; overflow-wrap: anywhere; }
+.bst-detail-none { font-size: 11.5px; color: var(--color-muted); }
+
+/* Một hình của sheet icon trạng thái (StatusGlyph.tsx); is-pair là hình chỉ số kèm mũi tên góc dưới phải. */
+.st-glyph { display: inline-block; flex: none; background-repeat: no-repeat; vertical-align: middle; }
+.st-glyph.is-pair { position: relative; }
+.st-glyph.is-pair > .st-glyph:first-child { position: absolute; left: 0; top: 0; }
+.st-glyph-arrow { position: absolute; right: -1px; bottom: -1px; }

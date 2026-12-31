@@ -1,0 +1,59 @@
+/* Hiệu ứng lên tầng ở Tháp (TowerFx.tsx). Chạy trong khuôn Ceremony (ceremony.css lo nền,
+   chữ, mây, nhịp); file này chỉ còn rương mốc và trang sách. Rương vẽ vàng bóng nên hạ về kim nhũ trầm bằng filter
+   (bớt bão hòa, ngả ngà, tối nhẹ), không quầng sáng. Mốc: rương hiện cùng khối nội dung (1,07 giây), rung ở 1,5, bật mở 1,75,
+   trang sách bay ra 1,8. Chỉ animate transform và opacity. Cỡ theo cqw của lớp phủ .cer. */
+
+.tfx-chest {
+  position: relative;
+  width: 44cqw;
+  height: 44cqw;
+  animation: tfx-chest-shake 0.3s linear 1.45s;
+}
+.tfx-chest > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.tfx-chest-closed,
+.tfx-chest-open {
+  filter: saturate(0.5) sepia(0.22) brightness(0.86) contrast(1.04) drop-shadow(0 1.2cqw 0 rgba(11, 17, 16, 0.6));
+}
+.tfx-chest-closed { animation: tfx-hide 0.01s linear 1.75s forwards; }
+.tfx-chest-open { opacity: 0; transform: scale(0.92); animation: tfx-chest-open 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.25) 1.75s forwards; }
+
+/* Trang sách: bay lên từ miệng rương, xoay, mờ dần. Ảnh đã là giấy ngà, hạ bão hòa nhẹ cho hợp nền. */
+.tfx-chest > .tfx-page {
+  inset: auto;
+  left: 50%;
+  top: 30%;
+  width: 10cqw;
+  height: 10cqw;
+  margin: -5cqw 0 0 -5cqw;
+  opacity: 0;
+  filter: saturate(0.7);
+  animation: tfx-page 1.2s cubic-bezier(0.15, 0.6, 0.35, 1) calc(1.8s + var(--t) * 0.25s) forwards;
+}
+
+.cer-reduced .tfx-chest { animation: none; }
+.cer-reduced .tfx-chest-closed { display: none; }
+.cer-reduced .tfx-chest-open { opacity: 1; transform: none; animation: none; }
+.cer-reduced .tfx-page { display: none; }
+
+@keyframes tfx-hide { to { opacity: 0; } }
+@keyframes tfx-chest-shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+@keyframes tfx-chest-open { to { opacity: 1; transform: scale(1); } }
+@keyframes tfx-page {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0) scale(0.4); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 30cqw), calc(var(--y) * -34cqw)) rotate(var(--r)) scale(1); }
+}

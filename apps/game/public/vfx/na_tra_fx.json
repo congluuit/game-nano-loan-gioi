@@ -1,0 +1,66 @@
+{
+ "frames": {
+  "na_tra_ring": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 242,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 242,
+    "h": 240
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 242,
+    "h": 240
+   }
+  },
+  "na_tra_wheel": {
+   "frame": {
+    "x": 246,
+    "y": 0,
+    "w": 291,
+    "h": 280
+   },
+   "sourceSize": {
+    "w": 291,
+    "h": 280
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 291,
+    "h": 280
+   }
+  },
+  "na_tra_lotus": {
+   "frame": {
+    "x": 541,
+    "y": 0,
+    "w": 275,
+    "h": 220
+   },
+   "sourceSize": {
+    "w": 275,
+    "h": 220
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 275,
+    "h": 220
+   }
+  }
+ },
+ "meta": {
+  "image": "na_tra_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 280
+  },
+  "scale": 1
+ }
+}

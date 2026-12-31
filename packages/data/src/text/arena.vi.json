@@ -1,0 +1,81 @@
+{
+  "$comment": "Chữ Đấu trường (bậc thang). Luật viết Tên bot và câu đối thủ nói ở text/bot_names.vi.json. Khóa ranks đúng id hạng của arena.json (cũng là id dải hạng bậc thang). tiers và tips là chữ bản điểm, giữ; màn bậc thang đọc ladderTips, jump, pushed, held; core đọc seasonMail, dailyMail, seatMigrateMail. Chỗ giữ {rank} là số hạng, {points} là điểm cũ (seatMigrateMail).",
+  "name": "Đấu trường",
+  "tagline": "Một nghìn ghế, ghế nào cũng có người ngồi. Thắng người trên là ngồi chỗ họ.",
+  "noTicket": "Hết Vé Đấu Trường hôm nay. Mai có vé mới, đối thủ vẫn ngồi chờ.",
+  "ranks": {
+    "dong": "Đồng",
+    "bac": "Bạc",
+    "vang": "Vàng",
+    "bachkim": "Bạch Kim",
+    "kimcuong": "Kim Cương",
+    "thienthu": "Thiên Thư"
+  },
+  "tiers": [
+    "Dễ Xơi",
+    "Vừa Miếng",
+    "Khó Nhằn"
+  ],
+  "tips": [
+    "Đội phòng thủ luôn tự đánh. Hết chín mươi giây là bên thủ thắng.",
+    "Trận ngắn, nên đội đánh mạnh lời hơn đội chỉ biết lì đòn.",
+    "Đối thủ Khó Nhằn cho nhiều điểm nhất, thua lại mất ít nhất.",
+    "Đối thủ Dễ Xơi để giữ chuỗi thắng, đừng mong lên hạng nhanh.",
+    "Thắng hay thua xong, bộ đối thủ tự đổi. Làm mới thì có lượt miễn phí.",
+    "Hết mùa, điểm về mốc theo hạng. Thưởng mùa gửi vào thư."
+  ],
+  "ladderTips": [
+    "Thắng người hạng trên thì đổi ghế. Thua thì ghế vẫn của sếp, chỉ mất vé.",
+    "Ô xa nhất là nhảy cóc: khó nhất, leo nhiều nhất, thưởng thêm Danh Vọng.",
+    "Đội phòng thủ giữ ghế cả đêm. Ai thắng nó thì sếp tụt xuống chỗ họ.",
+    "Hết chín mươi giây mà chưa hạ hết đội thủ thì bên thủ thắng.",
+    "Đúng 21:00 chốt sổ, thưởng theo ghế đang ngồi. Leo trước giờ ấy đi.",
+    "Leo qua kỷ lục cũ là có kim cương kỷ lục, mỗi ghế chỉ trả một lần."
+  ],
+  "jump": {
+    "label": "Nhảy cóc",
+    "hint": "Ghế xa nhất trong tầm, thắng được thưởng thêm"
+  },
+  "dailyMail": {
+    "title": "Lương ghế Đấu trường",
+    "body": "Chốt sổ 21:00, sếp đang ngồi ghế hạng {rank}. Lương ghế gửi kèm thư này. Mai ngồi cao hơn thì lương dày hơn."
+  },
+  "seatMigrateMail": {
+    "title": "Đấu trường đổi luật, chốt sớm",
+    "body": "Đấu trường đổi sang bậc thang: thắng người hạng trên là đổi ghế. Mùa đang chạy chốt sớm ở hạng {rank} với {points} điểm, thưởng gửi kèm."
+  },
+  "pushed": [
+    "Có người leo qua đầu, sếp tụt xuống hạng {rank}.",
+    "Đội phòng thủ ngủ gật, ghế trôi xuống hạng {rank}.",
+    "Mất ghế rồi. Giờ sếp ngồi hạng {rank}, đòi lại thôi."
+  ],
+  "held": [
+    "Đội phòng thủ giữ ghế, kẻ đến đánh về tay không.",
+    "Có người đến đòi ghế, đội thủ tiễn về.",
+    "Ghế vẫn ấm, đội phòng thủ làm việc chăm hơn chủ."
+  ],
+  "seasonMail": {
+    "title": "Thưởng mùa Đấu trường",
+    "body": "Mùa đã khép. Thưởng theo dải hạng cuối mùa gửi kèm thư này. Ghế vẫn giữ nguyên, mùa mới cứ thế leo tiếp."
+  },
+  "win": [
+    "Thắng. Đối thủ xin nghỉ một lát, đi rót cốc nước.",
+    "Thắng gọn. Bên kia bảo tại mạng, mạng thì bảo không phải.",
+    "Thắng. Đối thủ đang chép lại đội hình của sếp.",
+    "Thắng. Bên kia đòi xem lại, xem mấy lần cũng vậy.",
+    "Thắng. Điểm lên, vé vơi, đội vẫn còn hăng."
+  ],
+  "lose": [
+    "Thua. Điểm mất ít thôi, vé thì mất hẳn.",
+    "Hết giờ. Bên thủ chỉ cần đứng đó, mà họ đứng giỏi thật.",
+    "Hết chín mươi giây, đội thủ vẫn đứng. Luật là luật.",
+    "Thua. Thêm người đánh mạnh, hay chọn ô Dễ Xơi cho ấm tay.",
+    "Thua ván này. Bên kia treo máy suốt trận, đội họ tự lo được."
+  ],
+  "rankUp": [
+    "Lên hạng. Danh hiệu mới, dáng đi cũng mới.",
+    "Lên hạng. Bảng xếp hạng phải dời tên sếp lên một dòng.",
+    "Lên hạng. Đối thủ mới sẽ khó nhằn hơn, đã báo trước.",
+    "Lên hạng. Huy hiệu mới, nặng hơn cái cũ một chút."
+  ]
+}

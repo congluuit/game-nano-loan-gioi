@@ -1,0 +1,12 @@
+{
+  "$comment": "Admin và live-ops.",
+  "mailBatch": 50,
+  "mailStepMs": 20000,
+  "mailMaxTargets": 10000,
+  "giftcodeMaxCount": 1000,
+  "giftcodeRandomLen": 8,
+  "auditKeep": 10000,
+  "banCacheSec": 30,
+  "liveCacheSec": 30,
+  "playerSearchLimit": 20
+}

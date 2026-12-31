@@ -1,0 +1,78 @@
+/* Ở màn Tướng chi tiết: Hợp Kích (ComboList), Thăng UR (AscendPanel), bảng Truyền Công (TransferSheet). Tông Sơn Thủy. */
+
+/* Hợp Kích */
+.hk-head { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; padding: 0 2px; border-top: 1px dashed color-mix(in srgb, var(--color-inkmuted) 50%, transparent); padding-top: 8px; }
+.hk-card { padding: 8px 10px; }
+.hk-card.is-on { border-color: var(--color-ngoc-deep) !important; box-shadow: inset 0 0 0 2px var(--color-ngoc); }
+.hk-pair { position: relative; width: 70px; height: 54px; flex-shrink: 0; }
+.hk-pair:active { transform: translateY(1px); }
+.hk-face { position: absolute; width: 46px; }
+.hk-self { left: 0; top: 0; z-index: 1; }
+.hk-other { right: 0; bottom: 0; z-index: 2; box-shadow: 0 0 0 2px var(--color-paper-2, #efe6d2); border-radius: 10px; }
+.hk-other.is-dim { opacity: 0.45; filter: grayscale(1); }
+.hk-rule {
+  margin-top: 6px; padding: 4px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--hk, var(--color-son)) 10%, transparent);
+  border-left: 3px solid color-mix(in srgb, var(--hk, var(--color-son)) 55%, var(--color-inkbrown));
+  font-size: 11px; font-weight: 700; line-height: 1.35; color: var(--color-inkmuted);
+}
+
+/* Thăng UR */
+.au-title { font-size: 24px; line-height: 1.15; color: color-mix(in srgb, var(--color-ur) 60%, var(--color-inkbrown)); }
+.au-line { font-size: 12px; font-style: italic; line-height: 1.35; color: var(--color-inkmuted); }
+.au-badge {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  font-family: var(--font-brush, inherit); font-size: 20px; line-height: 1; padding: 4px 8px; border-radius: 10px;
+  border: 2px solid var(--color-outline); background: var(--color-paper-3, #e6dcc6);
+}
+.au-badge .au-from { color: var(--color-ssr); }
+.au-badge .au-to { color: var(--color-ur); }
+.au-badge .au-arrow { width: 14px; height: 2px; background: var(--color-inkmuted); position: relative; }
+.au-badge .au-arrow::after { content: ''; position: absolute; right: -1px; top: -3px; border: 4px solid transparent; border-left-color: var(--color-inkmuted); border-right: 0; }
+.au-badge.is-done { border-color: var(--color-ur); }
+.au-req { display: flex; align-items: center; gap: 8px; padding: 5px 8px; font-size: 13px; font-weight: 700; }
+.au-req + .au-req { border-top: 1px dashed color-mix(in srgb, var(--color-inkmuted) 40%, transparent); }
+.au-req .au-mark { width: 14px; height: 14px; flex-shrink: 0; border-radius: 50%; border: 2px solid var(--color-inkmuted); }
+.au-req.is-ok .au-mark { border-color: var(--color-ngoc-deep); background: var(--color-ngoc); }
+.au-req .au-val { margin-left: auto; font-variant-numeric: tabular-nums; }
+.au-req.is-ok .au-val { color: var(--color-win); }
+.au-req.is-short .au-val { color: var(--color-lose); }
+
+/* Bảng Truyền Công (bottom sheet, cùng kiểu tấm lọc ở màn Tướng) */
+.ts-veil {
+  position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-end;
+  background: rgba(11, 17, 16, 0.55); animation: ts-veil-in 0.18s ease-out both;
+}
+.ts-veil.is-out { animation: ts-veil-out 0.16s ease-in both; }
+.ts-sheet {
+  width: 100%; max-height: 88%; display: flex; flex-direction: column;
+  padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  border-radius: 18px 18px 0 0; border-bottom: 0;
+  animation: ts-up 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.ts-veil.is-out .ts-sheet { animation: ts-down 0.16s ease-in both; }
+.ts-label { margin: 8px 0 4px; font-size: 12px; font-weight: 800; color: var(--color-muted); }
+.ts-pick { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+.ts-pick::-webkit-scrollbar { display: none; }
+.ts-pick-item { width: 58px; flex-shrink: 0; text-align: center; border-radius: 10px; padding: 3px 2px; border: 2px solid transparent; }
+.ts-pick-item.is-on { border-color: var(--color-gold); background: color-mix(in srgb, var(--color-gold) 18%, transparent); }
+.ts-pick-item .ts-pick-lv { font-size: 10px; font-weight: 800; color: var(--color-muted); }
+.ts-sides { display: grid; grid-template-columns: 1fr 22px 1fr; gap: 4px; align-items: stretch; }
+.ts-side { border-radius: 12px; padding: 6px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); min-width: 0; }
+.ts-swap { align-self: center; justify-self: center; width: 18px; height: 18px; position: relative; }
+.ts-swap::before, .ts-swap::after { content: ''; position: absolute; left: 1px; right: 1px; height: 2px; background: var(--color-gold); }
+.ts-swap::before { top: 5px; } .ts-swap::after { bottom: 5px; }
+.ts-lv { display: flex; align-items: baseline; gap: 4px; font-weight: 800; font-size: 13px; }
+.ts-lv .ts-lv-to { font-size: 18px; color: var(--color-gold); }
+.ts-lv .ts-lv-to.is-cap { color: var(--color-son); }
+.ts-eq { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 4px; }
+.ts-eq-cell { aspect-ratio: 1; border-radius: 7px; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(255, 255, 255, 0.15); display: grid; place-items: center; overflow: hidden; }
+.ts-eq-cell > * { width: 100%; height: 100%; }
+.ts-block { padding: 6px 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; background: color-mix(in srgb, var(--color-son) 22%, transparent); border: 1px solid color-mix(in srgb, var(--color-son) 60%, transparent); }
+.ts-check { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 6px 2px; }
+.ts-check input { width: 18px; height: 18px; accent-color: var(--color-ngoc); }
+@keyframes ts-veil-in { from { opacity: 0; } }
+@keyframes ts-veil-out { to { opacity: 0; } }
+@keyframes ts-up { from { transform: translateY(100%); } }
+@keyframes ts-down { to { transform: translateY(100%); } }
+html[data-reduce-motion] .ts-veil, html[data-reduce-motion] .ts-sheet { animation-duration: 0.01s !important; }

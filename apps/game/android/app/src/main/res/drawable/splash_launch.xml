@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền khởi động Android 11 trở xuống: giấy sương, icon app ở giữa (giống màn khởi động của Android 12). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/nxt_paper" />
+    <item android:drawable="@mipmap/ic_launcher" android:gravity="center" android:width="112dp" android:height="112dp" />
+</layer-list>

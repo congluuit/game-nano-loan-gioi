@@ -1,0 +1,40 @@
+{
+  "$comment": "Săn Boss bản offline. Quy ước ở bosses.ts. Bảy boss xoay theo thứ trong tuần game (rotation[0] là thứ Hai vì epoch là thứ Hai), mỗi boss một nền chương hợp truyện. Máu boss chốt ở lượt đầu mỗi ngày, giữ qua các lượt trong ngày. Công thức (bossMaxHpAt(lực chiến, ải gốc)): lực chiến pha = lực chiến^(1 - stageWeight) x refPower(ải gốc)^stageWeight, máu = max(minHp, hpPerPower x hpRef x (lực chiến pha / hpRef)^hpExp). refPower là lực chiến (như bossPower) của đội mẫu đúng đường cong ở ải c x 30, nội suy theo log; bossMaxHp(lực chiến) cũ là trường hợp stageWeight 0. Số dò bằng sim (pnpm --filter @nxt/data boss, boss:tune; quy ước đội mẫu ở scripts/boss-lib.ts, lý do stageWeight ở đầu scripts/boss-tune.ts). Đội mẫu đúng đường cong (vừa qua trọn chương c, ải gốc c x 30, chương 4 tới 10) lượt đầu bào trung bình 26% máu tối đa (từng boss, từng chương 22 đến 30%), hai vé cộng dồn khoảng 52% (luôn qua mốc 30%, phần lớn số ngày chạm mốc 50%), không gục, đủ 5 tướng sống trọn 60 giây ở mọi boss. thêm refPower ải 330 tới 450 (chương 11 tới 15 của mùa 2) theo mẫu CHAPTER_REFS mới, chưa dò lại bonus boss cho các chương này. Mốc ngày 7, 14, 30 lượt đầu 26, 28, 25%; ngày 3 ở ải 105 vừa mở 17%. Đội yếu hơn một chương ở cùng ải gốc khoảng 30% hai lượt (qua mốc 10, 20%), mạnh hơn một chương khoảng 86% (qua mốc 70%, gục khoảng 14% số ngày), mạnh hơn hai chương gục mọi ngày. stageWeight 3: sát thương hai đội ở cùng ải chỉ chênh theo công (khoảng 1,3 lần mỗi chương), nên máu phải giảm khi đội vượt mức của ải; 1 (thuần theo ải) chỉ cho đội mạnh hơn một chương 65%, 4,5 cho 94% nhưng lực chiến lệch 10% đã đổi phần trăm bào gần 30%. hpExp 0.5: sát thương tăng chậm hơn lực chiến (lực chiến tính cả máu, thủ), máu tuyến tính thì phần trăm bào tụt từ khoảng 37% ở ngày 3 xuống 18% ở ngày 30. hpPerPower 23.5 cho trung bình 26%. Bonus từng boss: công +100% (Đại Bàng Tinh +30% vì mổ hàng sau rất đau: +100% thì đội yếu hơn một chương ở chương 4 ngã hết ngay đầu trận) để đội yếu đôi khi mất một hai người mà đội đúng đường cong vẫn đủ người; công +200% trở lên là vách đứng, cả đội ngã cùng lúc ở vài boss vài chương. Thủ cân lượt đầu từng boss về 26% (Xe Kéo Ngược có nội tại và pha cộng thủ nên giảm 36%, Yêu Quái Giật Lag né nhiều nên giảm 30%; Hổ Cảnh Dương Cương, Đại Bàng Tinh thủ gốc thấp nên tăng 30%, 26%). levelAdd 0, starAdd 1 giữ nguyên (cấp boss tăng 10 chỉ bớt 1 đến 3 điểm phần trăm). Thưởng: mỗi lượt 10 Vảy cộng 1 Vảy mỗi phần trăm và 10 phút vàng treo máy; mốc 10, 20, 30, 50, 70, 100% cho Vảy, vàng, kim cương từ mốc 30% (20, 30, 40, 50), Linh Thức Tỉnh chỉ ở mốc 100%. Người chơi đúng đường cong thu khoảng 140 đến 170 Vảy, 43.000 đến 68.000 vàng, 29 đến 50 kim cương mỗi ngày (970 đến 1.180 Vảy mỗi tuần, pnpm --filter @nxt/data boss --income); kim cương nhỏ so với 500 đến 700 mỗi ngày",
+  "feature": "world_boss",
+  "ticket": "ve_boss",
+  "currency": "xu_boss",
+  "epoch": "2026-01-05",
+  "maxTime": 60,
+  "hpPerPower": 23.5,
+  "hpExp": 0.5,
+  "hpRef": 100000,
+  "stageWeight": 3,
+  "minHp": 50000,
+  "powerTop": 5,
+  "levelAdd": 0,
+  "starAdd": 1,
+  "refPower": [[30,22844], [60,31037], [90,42387], [120,59101], [150,82159], [180,102622], [210,127744], [240,156162], [270,195485], [300,237966], [330,277745], [360,316821], [390,374978], [420,438982], [450,533041]],
+  "rotation": ["yeu_quai_giat_lag", "thang_dem_nguoi", "dai_bang_tinh", "chan_tinh", "ho_canh_duong_cuong", "xe_keo_nguoc", "chot_rut"],
+  "bosses": [
+    { "id": "yeu_quai_giat_lag", "bg": "bg/ch02.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": -0.3 }] },
+    { "id": "thang_dem_nguoi", "bg": "bg/ch04.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": 0.2 }] },
+    { "id": "dai_bang_tinh", "bg": "bg/ch05.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "def", "value": 0.26 }] },
+    { "id": "chan_tinh", "bg": "bg/ch06.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": -0.11 }] },
+    { "id": "ho_canh_duong_cuong", "bg": "bg/ch07.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": 0.3 }] },
+    { "id": "xe_keo_nguoc", "bg": "bg/ch09.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": -0.36 }] },
+    { "id": "chot_rut", "bg": "bg/ch10.webp", "level": 0, "bonus": [{ "stat": "atk", "value": 1 }, { "stat": "def", "value": 0.01 }] }
+  ],
+  "fight": {
+    "reward": [{ "item": "xu_boss", "qty": 10 }],
+    "perPct": [{ "item": "xu_boss", "qty": 1 }],
+    "goldMinutes": 10
+  },
+  "milestones": [
+    { "pct": 0.1, "reward": [{ "item": "xu_boss", "qty": 15 }], "goldMinutes": 10 },
+    { "pct": 0.2, "reward": [{ "item": "xu_boss", "qty": 20 }], "goldMinutes": 10 },
+    { "pct": 0.3, "reward": [{ "item": "xu_boss", "qty": 25 }, { "item": "kimcuong", "qty": 20 }], "goldMinutes": 15 },
+    { "pct": 0.5, "reward": [{ "item": "xu_boss", "qty": 35 }, { "item": "kimcuong", "qty": 30 }], "goldMinutes": 20 },
+    { "pct": 0.7, "reward": [{ "item": "xu_boss", "qty": 45 }, { "item": "kimcuong", "qty": 40 }], "goldMinutes": 25 },
+    { "pct": 1, "reward": [{ "item": "xu_boss", "qty": 60 }, { "item": "kimcuong", "qty": 50 }, { "item": "linh_thucthinh", "qty": 1 }], "goldMinutes": 30 }
+  ]
+}

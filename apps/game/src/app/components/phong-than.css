@@ -1,0 +1,375 @@
+/* Bảng Phong Thần (PhongThan.tsx). Tông Sơn Thủy: nền mực loang, tranh tướng mép cọ đứng bục đá, số hạng
+   chữ cọ ngọc viền mực, băng mực vắt chéo. Số đo bục theo ảnh boards/podium.webp (900x329): khối trái x 15 đến 290, mặt trên
+   ở y 85 đến 120; khối giữa 290 đến 610, y 5 đến 50; khối phải 610 đến 880, y 150 đến 190. Đơn vị cqw là bề ngang sân khấu. */
+.pt-root {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.pt-ink {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 46% at 50% 30%, rgb(29 97 80 / 0.34), transparent 72%),
+    radial-gradient(120% 50% at 50% 100%, rgb(132 37 26 / 0.22), transparent 70%),
+    rgb(11 17 16 / 0.93);
+  animation: pt-ink 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes pt-ink {
+  from { clip-path: circle(0% at 50% 34%); opacity: 0.4; }
+  to { clip-path: circle(150% at 50% 34%); opacity: 1; }
+}
+
+.pt-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  padding: calc(env(safe-area-inset-top, 0px) + 40px) 0 calc(env(safe-area-inset-bottom, 0px) + 14px);
+  pointer-events: none;
+}
+.pt-sheet > * { pointer-events: auto; }
+
+.pt-x {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  right: 10px;
+  z-index: 6;
+  padding: 4px 12px 5px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--color-cream);
+  background: rgb(27 38 37 / 0.9);
+}
+
+/* Sân khấu: ba tướng trên bục */
+.pt-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+  max-height: 520px;
+  container-type: size;
+  pointer-events: none;
+}
+/* Phông chung sau cả ba tướng (art stage.webp): phủ từ mép trên màn tới giữa bục, mờ dần xuống dưới và hai mép để chìm
+   vào nền mực, trôi phóng rất chậm (chỉ transform, 28 giây một chiều). Một phông cho cả sân khấu nên tướng không bị tấm nền
+   của ghế bên cạnh che. */
+.pt-backdrop {
+  position: absolute;
+  top: calc(-40px - env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 14cqw;
+  width: 100%;
+  height: calc(100% - 14cqw + 40px + env(safe-area-inset-top, 0px));
+  z-index: 0;
+  object-fit: cover;
+  object-position: 50% 24%;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  user-select: none;
+  animation: pt-backdrop-in 0.5s ease-out both, pt-backdrop-drift 28s ease-in-out 0.5s infinite alternate;
+}
+@keyframes pt-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pt-backdrop-drift {
+  from { transform: scale(1.03) translate(-0.6%, 0); }
+  to { transform: scale(1.07) translate(0.6%, -0.8%); }
+}
+.pt-podium {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 36.6cqw;
+  z-index: 0;
+  filter: brightness(0.82) saturate(0.85);
+  user-select: none;
+}
+.pt-seat {
+  position: absolute;
+  pointer-events: auto;
+  animation: pt-seat-in 0.42s cubic-bezier(0.2, 0.8, 0.25, 1.05) both;
+  animation-delay: var(--d, 0ms);
+}
+.pt-seat[data-team] { cursor: pointer; }
+.pt-seat.is-1 { left: 25cqw; width: 50cqw; top: 1cqh; bottom: 31cqw; z-index: 3; }
+.pt-seat.is-2 { left: -4cqw; width: 42cqw; top: 13cqh; bottom: 23cqw; z-index: 2; }
+.pt-seat.is-3 { left: 62cqw; width: 42cqw; top: 21cqh; bottom: 15.5cqw; z-index: 1; }
+.pt-seat.is-2 { --from: translate(-14cqw, 4cqh); }
+.pt-seat.is-3 { --from: translate(14cqw, 4cqh); }
+.pt-seat.is-1 { --from: translateY(8cqh) scale(1.08); }
+@keyframes pt-seat-in {
+  from { opacity: 0; transform: var(--from); }
+  to { opacity: 1; transform: none; }
+}
+
+.pt-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: rgb(14 20 19 / 0.6);
+  -webkit-mask: url('/ui/ux2/phongthan/mask.webp') center / 100% 100% no-repeat;
+  mask: url('/ui/ux2/phongthan/mask.webp') center / 100% 100% no-repeat;
+}
+.pt-living { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s ease-out; }
+/* Đứng idle: tranh trong khung phóng 6% rồi trôi, lắc rất nhẹ theo nhịp riêng từng hạng (cộng với thở, gió của LivingArt),
+   khung mép cọ đứng yên nên trông như nhân vật nhún thở chứ không phải cả tấm thẻ trôi. */
+.pt-art .pt-living, .pt-art .pt-portrait { animation: pt-idle var(--idle, 4.6s) ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.pt-seat.is-1 { --idle: 4.2s; }
+.pt-seat.is-2 { --idle: 5s; }
+.pt-seat.is-3 { --idle: 4.6s; }
+@keyframes pt-idle {
+  0% { transform: scale(1.06) translate(-0.8%, 0.6%) rotate(-0.35deg); }
+  100% { transform: scale(1.075) translate(0.8%, -1%) rotate(0.35deg); }
+}
+.pt-art.is-loaded .pt-living { opacity: 1; }
+/* Tướng đứng idle toàn thân (LivingSplash, nền trong suốt, đứng trước phông chung): ô tranh nới lên trên và hai bên so với
+   ô ghế, đáy nhấc 1,6cqw để gót đứng giữa mặt trên khối bục (không phải mép trước). Không mặt nạ CSS, không nền tối, không
+   lớp trôi lắc CSS (chuyển động nằm trong shader). Bóng đổ elip dưới gót nằm trên mặt bục. */
+.pt-art.is-idle {
+  inset: -12% -10% 1.6cqw;
+  overflow: visible;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+/* Theo hạng: ô hẹp hơn 2/3 chiều cao nên ảnh idle khống chế theo bề ngang, ba tướng cùng vừa màn 390 px (to hơn thì hạng 1
+   che hai bên). Ghế 2 lệch phải để tóc Tấm không ra ngoài màn; ghế 3 dịch tâm về khoảng 79cqw để vũ khí dựng bên phải còn
+   trong màn và mặt không bị tay tướng hạng 1 che. */
+.pt-seat.is-1 .pt-art.is-idle { top: -14%; left: -10%; right: -10%; bottom: -0.6cqw; }
+.pt-seat.is-2 .pt-art.is-idle { top: -14%; left: -5%; right: -15%; }
+.pt-seat.is-3 .pt-art.is-idle { top: -14%; left: -22%; right: -2%; }
+.pt-art.is-idle::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -2.2cqw;
+  height: 4.4cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(8 12 11 / 0.62), rgb(8 12 11 / 0.3) 60%, transparent);
+  pointer-events: none;
+}
+.pt-art.is-idle .pt-living { animation: none; }
+.pt-portrait { position: absolute; left: 8%; right: 8%; top: 12%; }
+/* Chân tranh chìm dần vào mực để chỗ đứng bục không bị cắt ngang. */
+.pt-art-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgb(11 17 16 / 0.55) 100%);
+  pointer-events: none;
+}
+.pt-art.is-empty { display: grid; place-items: center; background: rgb(27 38 37 / 0.75); }
+.pt-art.is-empty span { font-size: 13px; font-weight: 800; color: var(--color-muted); }
+
+/* Huy hiệu hạng: cùng bộ art với thẻ tướng (hero-card.css .hcard-rank, ảnh ux2/phongthan/rank_<n>.webp cỡ lớn), hạng 1
+   rồng kim nhũ, hạng 2 hổ bạc, hạng 3 phượng đồng. Số chữ cọ ngà viền mực ở tâm đĩa (--cx, --cy in ra từ ranks.py). Đặt
+   cạnh đầu mỗi tướng phía ngoài, không đè mặt. Đóng dấu một lần sau khi tướng vào,
+   rồi treo lắc nhẹ. */
+.pt-rank {
+  position: absolute;
+  z-index: 5;
+  aspect-ratio: 224 / 313;
+  pointer-events: none;
+  --cx: 48.8%;
+  --cy: 50.2%;
+  animation: pt-stamp 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: calc(var(--d, 0ms) + 260ms);
+}
+/* Cạnh đầu mỗi tướng phía ngoài (đầu tướng ở giữa ghế nên không đè mặt), như số hạng cạnh tướng của ảnh mẫu 34. Hạng 1
+   nằm sát mép trên, bên phải cán giáo, nhô lên trên sân khấu (cạnh nút Đóng) để không đè đầu tướng hạng 3 đứng thấp hơn. */
+.pt-rank.is-1 { left: 66cqw; top: -6cqh; width: 14cqw; aspect-ratio: 224 / 308; --cx: 51.4%; --cy: 45.3%; z-index: 6; }
+.pt-rank.is-2 { left: 0; top: 9cqh; width: 13cqw; }
+.pt-rank.is-3 { left: 86cqw; top: 24cqh; width: 13cqw; aspect-ratio: 224 / 284; --cx: 47.6%; --cy: 49.6%; }
+.pt-rank-in {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 8%;
+  filter: drop-shadow(0 0 0.7px var(--color-outline)) drop-shadow(0 0 0.7px var(--color-outline)) drop-shadow(0 3px 4px rgb(11 17 16 / 0.7));
+  animation: pt-rank-sway 3.6s ease-in-out infinite;
+}
+.pt-rank.is-2 .pt-rank-in { animation-delay: -1.2s; }
+.pt-rank.is-3 .pt-rank-in { animation-delay: -2.4s; }
+.pt-rank-in > img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+.pt-rank-in > b {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  transform: translate(-50%, -52%);
+  font-family: var(--font-brush);
+  font-size: 9cqw;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.17em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--color-outline);
+}
+.pt-rank.is-1 .pt-rank-in > b { font-size: 11cqw; color: var(--color-paper); }
+@keyframes pt-stamp {
+  0% { opacity: 0; transform: scale(1.9) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes pt-rank-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* Băng mực vắt chéo */
+.pt-band {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  height: 104px;
+  margin: -34px -6% 0;
+  transform: rotate(-4.5deg);
+  animation: pt-band-in 0.36s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  animation-delay: 520ms;
+}
+@keyframes pt-band-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.pt-band img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+}
+.pt-band-text {
+  position: absolute;
+  inset: 12px 15% 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.pt-title {
+  margin: 0;
+  font-family: var(--font-brush-xl);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-paper);
+  -webkit-text-stroke: 0.06em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 var(--color-outline);
+}
+.pt-title em { font-style: normal; color: var(--color-gold); }
+.pt-line {
+  margin: 4px 0 0;
+  max-width: 300px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: rgb(238 241 234 / 0.82);
+}
+
+/* Ba ô chân dung người chơi */
+.pt-players {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 12px 0;
+  animation: pt-up 0.3s ease-out both;
+  animation-delay: 680ms;
+}
+@keyframes pt-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.pt-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  color: var(--color-cream);
+  background: none;
+}
+.pt-player:disabled { cursor: default; opacity: 1; }
+.pt-face {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  margin-top: 8px;
+  border: 3px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-panel);
+  box-shadow: 0 0 0 2px var(--color-line);
+}
+.pt-player.is-1 .pt-face { width: 62px; height: 62px; margin-top: 0; box-shadow: 0 0 0 2px var(--color-gold-deep); }
+.pt-pip {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-outline);
+  background: var(--color-ngoc);
+}
+.pt-name { display: block; max-width: 100%; overflow: hidden; font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+.pt-power { font-size: 12px; }
+.pt-power-empty { font-size: 10.5px; font-weight: 700; color: var(--color-muted); text-align: center; line-height: 1.2; }
+.pt-note { margin: 6px 16px 0; font-size: 10.5px; font-weight: 700; color: var(--color-muted); text-align: center; }
+
+.pt-actions {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px 0;
+}
+.pt-btn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pt-btn.gb-ngoc { flex: 1.6; }
+
+/* Đóng: tan nhanh. */
+.pt-root.is-closing { animation: pt-out 0.2s ease-in both; }
+@keyframes pt-out { to { opacity: 0; } }
+
+/* Giảm chuyển động: hiện thẳng. */
+.pt-root.is-still .pt-ink,
+.pt-root.is-still .pt-backdrop,
+.pt-root.is-still .pt-seat,
+.pt-root.is-still .pt-rank,
+.pt-root.is-still .pt-rank-in,
+.pt-root.is-still .pt-band,
+.pt-root.is-still .pt-players,
+.pt-root.is-still .pt-living,
+.pt-root.is-still .pt-portrait { animation: none; }
+.pt-root.is-still .pt-living { transform: scale(1.06); }
+
+/* Chờ dữ liệu: giữ tranh và băng ẩn, chạy hoạt cảnh khi có dữ liệu. */
+.pt-root:not(.is-ready) .pt-seat,
+.pt-root:not(.is-ready) .pt-rank,
+.pt-root:not(.is-ready) .pt-band,
+.pt-root:not(.is-ready) .pt-players { animation-play-state: paused; }

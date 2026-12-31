@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: dò thủng mảnh</title>
+    <link rel="stylesheet" href="./seam-lab.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="bar">
+        <button id="run">Soát tất cả</button>
+        <button id="stop" disabled>Dừng</button>
+        <label>Tướng <input id="hero" size="34" placeholder="bỏ trống là mọi rig, id cách nhau dấu phẩy" /></label>
+        <label>Nhóm động tác <select id="group">
+          <option value="all">Tất cả (lõi và riêng)</option>
+          <option value="core">Bộ lõi dùng chung</option>
+          <option value="own">Riêng của tướng</option>
+        </select></label>
+        <button id="copy" disabled>Chép kết quả</button>
+        <span id="status" class="muted"></span>
+      </header>
+      <div class="progress"><div id="bar"></div></div>
+      <section id="summary" class="muted">Bấm Soát tất cả để bắt đầu. Bấm một dòng kết quả để mở Xưởng động tác ở tab mới.</section>
+      <div class="filters">
+        <label class="chk"><input type="checkbox" data-kind="lo_thung" checked /> Lỗ thủng</label>
+        <label class="chk"><input type="checkbox" data-kind="roi_manh" checked /> Rời mảnh</label>
+        <label class="chk"><input type="checkbox" data-kind="lech_khop" checked /> Lệch khớp</label>
+      </div>
+      <main>
+        <table id="table">
+          <thead>
+            <tr><th>Mức</th><th>Tướng</th><th>Động tác</th><th>Thời điểm</th><th>Loại</th><th>Số đo</th><th>Chi tiết</th><th>Số khung</th><th>Khung</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </main>
+      <p class="hint">Lỗ thủng: vùng trong suốt bị mảnh bao kín, lớn hơn 40 điểm ảnh và gấp 3 lần lỗ lớn nhất lúc đứng nghỉ. Rời mảnh: số
+        mảng liền khối trên 30 điểm ảnh nhiều hơn lúc đứng nghỉ. Lệch khớp: gốc xương con trôi khỏi chỗ gắn trên xương cha quá 2% chiều
+        cao rig, hoặc một mảnh lật riêng làm tâm ảnh lệch. Con rối vẽ cao 160 điểm ảnh, mỗi dòng là khung nặng nhất của một cặp động
+        tác và loại lỗi.</p>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

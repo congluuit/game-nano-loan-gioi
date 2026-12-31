@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dev-dist/
+.wrangler/
+*.local
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Video tham khảo, không đưa vào repo
+*.mp4
+
+# File trung gian của pipeline rig (labels.npy rất nặng), sinh lại được bằng tools/rig
+art/work/

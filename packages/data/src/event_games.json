@@ -1,0 +1,20 @@
+{
+  "$comment": "Phần chung của ba khuôn sự kiện: luật số của tờ lô tô, bàn cờ cá ngựa 40 ô, bộ tranh ghép. Thưởng và lượt của từng sự kiện nằm ở EventDef.game (holidays.json, admin).",
+  "loto": { "numbers": 40, "size": 5, "dryCalls": 12 },
+  "horse": {
+    "back": 3,
+    "fwd": 2,
+    "cells": [
+      "start", "blank", "blank", "gift", "blank", "fwd", "blank", "gift", "blank", "back",
+      "gift", "blank", "chest", "blank", "gift", "blank", "again", "gift", "blank", "blank",
+      "blank", "gift", "back", "blank", "gift", "blank", "chest", "blank", "gift", "blank",
+      "fwd", "blank", "again", "gift", "blank", "back", "blank", "gift", "chest", "blank"
+    ]
+  },
+  "pieces": { "perPicture": 9, "swap": 3, "givePerDay": 2, "giveThanks": [{ "item": "vang", "qty": 1000 }], "ownedPicture": [{ "item": "kimcuong", "qty": 20 }], "ownedFrame": [{ "item": "kimcuong", "qty": 30 }] },
+  "sets": {
+    "thang_tu": { "frame": "khung_tranh_thang_tu", "pictures": ["nt_tranh_ngua_sat", "nt_tranh_trong_hoi", "nt_tranh_len_non", "nt_tranh_ruoc_co"] },
+    "thang_chin": { "frame": "khung_tranh_thang_chin", "pictures": ["nt_tranh_mua_dua", "nt_tranh_goi_banh", "nt_tranh_gay_dan", "nt_tranh_tre_dai"] },
+    "ong_tao": { "frame": "khung_tranh_ong_tao", "pictures": ["nt_tranh_ca_chep", "nt_tranh_doi_quat", "nt_tranh_hung_dua", "nt_tranh_dau_vat"] }
+  }
+}

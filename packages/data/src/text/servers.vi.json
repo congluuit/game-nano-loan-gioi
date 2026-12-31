@@ -1,0 +1,97 @@
+{
+  "$comment": "Chữ màn Chọn máy chủ và dòng máy chủ ở màn chào (story, luồng). Đọc qua t('servers.<khóa>') của apps/game/src/i18n, không cần export. crowd theo ServerCrowd, errors theo ServerErrorCode của @nxt/core net-servers.ts (thêm maintenance, soon, network, unknown cho chỗ game tự báo). Chỗ thay: {name} tên máy chủ, {time} chuỗi đếm ngược ghép từ soon.days, soon.hours, soon.minutes, soon.seconds, {n} số. Giọng: gọi người chơi là sếp, mỗi câu tối đa 72 ký tự, không gạch dài, không emoji, không chữ ba chấm.",
+  "title": "Chọn máy chủ",
+  "subtitle": "Mỗi máy chủ là một thế giới riêng. Tướng và bang không đi theo.",
+  "recommended": {
+    "label": "Máy chủ gợi ý",
+    "hint": "Mới nhất còn chỗ. Bấm một lần là vào.",
+    "none": "Máy chủ nào cũng kín chỗ. Sếp chọn trong danh sách bên dưới."
+  },
+  "mine": {
+    "label": "Nhân vật của tôi",
+    "empty": "Sếp chưa có nhân vật nào. Chọn một máy chủ để nhận việc.",
+    "stage": "Ải {stage}",
+    "stageNone": "Chưa qua ải nào",
+    "power": "Lực chiến {n}",
+    "lastSeen": {
+      "now": "Vừa chơi",
+      "minutes": "{n} phút trước",
+      "hours": "{n} giờ trước",
+      "days": "{n} ngày trước"
+    }
+  },
+  "all": {
+    "label": "Tất cả máy chủ",
+    "empty": "Chưa có máy chủ nào mở. Thực Tập Sinh đang đi tìm ổ cắm."
+  },
+  "crowd": {
+    "free": "Thông thoáng",
+    "busy": "Đông",
+    "full": "Đầy",
+    "maintenance": "Bảo trì",
+    "soon": "Sắp mở"
+  },
+  "soon": {
+    "countdown": "Mở sau {time}",
+    "days": "{d} ngày {h} giờ",
+    "hours": "{h} giờ {m} phút",
+    "minutes": "{m} phút {s} giây",
+    "seconds": "{s} giây",
+    "opening": "Đang mở cửa"
+  },
+  "tags": {
+    "new": "Mới",
+    "recommended": "Gợi ý",
+    "alpha": "Alpha Test",
+    "beta": "Beta"
+  },
+  "alphaNote": "Máy chủ thử, quà khởi đầu rộng tay. Mở máy chủ chính thức là xóa sạch.",
+  "actions": {
+    "enter": "Vào",
+    "create": "Tạo nhân vật",
+    "change": "Đổi máy chủ",
+    "changeShort": "Đổi",
+    "back": "Quay lại",
+    "retry": "Thử lại"
+  },
+  "titleScreen": {
+    "current": "Máy chủ: {name}",
+    "none": "Chưa chọn máy chủ",
+    "entering": "Đang vào máy chủ"
+  },
+  "create": {
+    "confirm": "Tạo nhân vật mới ở {name}?",
+    "creating": "Đang lập hồ sơ GM tập sự",
+    "fullHint": "Máy chủ đầy chỉ đón người cũ quay lại."
+  },
+  "errors": {
+    "server_full": "Máy chủ {name} đầy rồi. Nhân vật mới mời sếp sang máy chủ khác.",
+    "maintenance": "Máy chủ {name} đang bảo trì. Thợ đang vặn ốc, sếp quay lại sau nhé.",
+    "soon": "Máy chủ {name} chưa mở. Cửa còn khóa, chìa đang trên đường tới.",
+    "server_closed": "Máy chủ {name} không nhận nhân vật mới nữa. Sếp chọn máy chủ khác nhé.",
+    "server_unknown": "Không tìm thấy máy chủ này. Có khi bị gộp đi đâu rồi.",
+    "role_exists": "Sếp đã có nhân vật ở {name}. Mỗi máy chủ một người thôi ạ.",
+    "role_invalid": "Nhân vật này không thuộc tài khoản của sếp. Chọn lại giúp em.",
+    "role_blocked": "Máy chủ {name} tạm khóa cửa. Sếp thử lại sau ít phút.",
+    "name_taken": "Tên này có người dùng trong máy chủ rồi. Sếp đặt tên khác nhé.",
+    "unauthorized": "Phiên đăng nhập hết hạn. Sếp đăng nhập lại giúp em.",
+    "bad_request": "Yêu cầu bị gửi sai mẫu. Lỗi bên em, sếp thử lại nhé.",
+    "network": "Không nối được máy chủ. Sếp kiểm tra mạng rồi thử lại.",
+    "unknown": "Có lỗi lạ. Em ghi lại rồi, sếp thử lại sau ít phút."
+  },
+  "skipTutorial": {
+    "title": "Đã quen đường thì vào thẳng",
+    "body": [
+      "Sếp đã xong hướng dẫn ở máy chủ khác rồi.",
+      "Nhân vật này vào thẳng việc. Quà người mới em gửi bù đủ vào túi."
+    ],
+    "ok": "Vào thẳng"
+  },
+  "loading": [
+    "Đang đếm người ở từng máy chủ. Có người trốn sau gốc đào.",
+    "Thực Tập Sinh đang dò danh sách. Lần này em hứa không bấm gộp.",
+    "Đang hỏi máy chủ còn chỗ không. Máy chủ đang suy nghĩ.",
+    "Trương Phi đang gọi điểm danh. Hơi to, máy chủ hơi giật mình.",
+    "Đang lau bảng tên máy chủ cho sáng. Bụi nhiều quá."
+  ]
+}

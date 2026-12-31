@@ -1,0 +1,370 @@
+/* Màn kết quả trận (BattleResult.tsx, UX 1 ưu tiên 8).
+   Thắng: nền son trầm có mây, tên MVP mờ phía sau, tranh tướng gánh team rơi xuống kèm khói mực, đội chạy ngang, chữ dập,
+   nhãn dải mực xiên; thua: nền mực lạnh, đội ngồi bệt. Phần thân (khung chế độ, thưởng, nút) hiện sau màn mở (is-ready).
+   Chuyển động chỉ đổi transform và opacity; is-fast tua phần mở khi người chơi chạm, is-still bỏ hết. */
+
+@keyframes br-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes br-drop {
+  0% { transform: translate(-50%, -38%); opacity: 0; }
+  60% { transform: translate(-50%, 3%); opacity: 1; }
+  100% { transform: translate(-50%, 0); opacity: 1; }
+}
+@keyframes br-smoke {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  35% { opacity: 0.85; }
+  100% { transform: scale(1) rotate(var(--rot, 12deg)); opacity: 0.7; }
+}
+@keyframes br-run-in {
+  from { transform: translateX(-110vw); }
+  to { transform: translateX(0); }
+}
+@keyframes br-hop {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-5px) rotate(4deg); }
+}
+@keyframes br-sit {
+  0% { transform: translateY(-14px) rotate(0deg); opacity: 0; }
+  70% { transform: translateY(3px) rotate(var(--tilt, 8deg)); opacity: 1; }
+  100% { transform: translateY(2px) rotate(var(--tilt, 8deg)); opacity: 1; }
+}
+@keyframes br-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes br-cell {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Khung phủ kín (thay Modal; giữ lớp modal-veil để RankUpFx của Đấu trường tìm được nền). */
+.br-veil.modal-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-tap-highlight-color: transparent;
+  animation: br-fade 0.18s ease-out both;
+}
+.br-veil.is-win {
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 90'%3E%3Cg fill='none' stroke='%23e8b8a4' stroke-width='3' stroke-linecap='round' opacity='0.5'%3E%3Cpath d='M14 70 Q8 50 30 48 Q32 28 56 34 Q66 14 92 26 Q112 10 128 30 Q152 24 156 46 Q180 46 182 66'/%3E%3Cpath d='M44 52 q8 -10 18 -2 q-6 8 -14 2'/%3E%3Cpath d='M100 40 q10 -10 20 0 q-8 8 -16 2'/%3E%3C/g%3E%3C/svg%3E") 8% 9% / 180px auto no-repeat,
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 90'%3E%3Cg fill='none' stroke='%23e8b8a4' stroke-width='3' stroke-linecap='round' opacity='0.4'%3E%3Cpath d='M14 70 Q8 50 30 48 Q32 28 56 34 Q66 14 92 26 Q112 10 128 30 Q152 24 156 46 Q180 46 182 66'/%3E%3Cpath d='M100 40 q10 -10 20 0 q-8 8 -16 2'/%3E%3C/g%3E%3C/svg%3E") 104% 46% / 150px auto no-repeat,
+    radial-gradient(70% 22% at 25% 14%, rgba(240, 200, 180, 0.1) 0%, rgba(240, 200, 180, 0) 70%),
+    radial-gradient(60% 18% at 85% 52%, rgba(240, 200, 180, 0.08) 0%, rgba(240, 200, 180, 0) 70%),
+    radial-gradient(90% 30% at 50% 100%, rgba(14, 20, 19, 0.35) 0%, rgba(14, 20, 19, 0) 70%),
+    linear-gradient(180deg, #7a2b20 0%, #632219 50%, #431713 100%);
+}
+.br-veil.is-lose {
+  background:
+    repeating-linear-gradient(104deg, rgba(180, 194, 184, 0.035) 0 2px, rgba(0, 0, 0, 0) 2px 26px),
+    radial-gradient(80% 30% at 50% 10%, rgba(93, 124, 116, 0.22) 0%, rgba(93, 124, 116, 0) 70%),
+    linear-gradient(180deg, #1f2c2d 0%, #151e1f 55%, #0e1413 100%);
+}
+.br-veil.is-timeup {
+  background:
+    radial-gradient(80% 30% at 50% 10%, rgba(180, 194, 184, 0.16) 0%, rgba(180, 194, 184, 0) 70%),
+    linear-gradient(180deg, #33433f 0%, #222d2b 55%, #141c1b 100%);
+}
+.br-veil:not(.is-ready) { cursor: pointer; }
+
+.br-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 16px calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Phần mở */
+.br-hero {
+  position: relative;
+  flex: none;
+  height: 340px;
+  margin: 0 -16px;
+  overflow: hidden;
+}
+.br-hero.is-short { height: 150px; }
+.br-veil.is-lose .br-col, .br-veil.is-timeup .br-col { justify-content: center; }
+.br-veil.is-lose .br-body, .br-veil.is-timeup .br-body { flex: none; }
+.br-ghost {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 6px;
+  font-family: var(--font-brush-xl);
+  font-size: 74px;
+  line-height: 0.95;
+  text-align: center;
+  text-wrap: balance;
+  color: rgba(14, 20, 19, 0.3);
+  animation: br-fade 0.3s ease-out 0.12s both;
+}
+.br-mvp {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 76%;
+  max-width: 300px;
+  height: 300px;
+  transform: translate(-50%, 0);
+  /* Tranh tan vào nền ở đáy và hai mép, không thành khung chữ nhật. */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: br-drop 0.34s cubic-bezier(0.2, 1, 0.4, 1) 0.3s both;
+}
+.br-mvp > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.br-mvp-face { position: absolute; left: 50%; top: 30px; width: 180px; transform: translateX(-50%); border-width: 3px; }
+/* Khói mực ngà cuộn hai bên tranh. */
+.br-smoke {
+  position: absolute;
+  width: 150px;
+  height: 92px;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(236, 230, 214, 0.95) 0%, rgba(236, 230, 214, 0.75) 45%, rgba(236, 230, 214, 0) 100%);
+  animation: br-smoke 0.6s ease-out 0.36s both;
+  pointer-events: none;
+}
+.br-smoke.l { left: -34px; top: 150px; --rot: -10deg; }
+.br-smoke.r { right: -36px; top: 120px; --rot: 14deg; }
+.br-smoke.l2 { left: 6%; top: 218px; width: 110px; height: 60px; animation-delay: 0.44s; --rot: 6deg; }
+.br-smoke.r2 { right: 4%; top: 204px; width: 120px; height: 64px; animation-delay: 0.5s; --rot: -8deg; }
+
+/* Đội chạy ngang (thắng) hoặc ngồi bệt (thua). */
+.br-run {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.br-runner {
+  --i: 0;
+  display: block;
+  animation: br-run-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i) * 45ms) both;
+}
+.br-runner-face {
+  width: 46px;
+  border-width: 2px;
+  animation: br-hop 0.18s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -70ms);
+}
+.br-veil.is-ready .br-runner-face { animation: none; }
+.br-run.is-sit { bottom: 14px; gap: 6px; }
+.br-run.is-sit .br-runner { animation: br-sit 0.32s ease-out calc(120ms + var(--i) * 40ms) both; }
+.br-run.is-sit .br-runner:nth-child(odd) { --tilt: -10deg; }
+.br-run.is-sit .br-runner:nth-child(3n) { --tilt: 14deg; }
+.br-run.is-sit .br-runner-face { width: 40px; filter: grayscale(0.55) brightness(0.8); animation: none; }
+
+.br-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 196px;
+  width: max-content;
+  margin: 0 auto;
+  font-size: 58px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.br-hero.is-short .br-title { top: 6px; font-size: 54px; }
+.br-labels { position: absolute; left: 0; right: 0; top: 250px; height: 34px; }
+.br-label-main { position: absolute; left: 4%; top: 0; font-size: 19px; }
+.br-label-name { position: absolute; right: 5%; top: 4px; font-size: 15px; }
+
+/* Thân: hiện sau màn mở */
+.br-body {
+  flex: 1 0 auto;
+  opacity: 0;
+  pointer-events: none;
+}
+.br-veil.is-ready .br-body { pointer-events: auto; animation: br-rise 0.28s ease-out both; }
+.br-heading { text-align: center; font-size: 14px; font-weight: 800; color: var(--color-cream); }
+.br-meta { text-align: center; font-size: 12px; font-weight: 700; color: rgba(238, 243, 236, 0.66); }
+.br-quote {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(238, 243, 236, 0.86);
+}
+/* Thua: câu tự giễu là điểm nhấn, to và bút lông. */
+.br-quote.is-lose { font-family: var(--font-brush); font-style: normal; font-size: 17px; line-height: 1.3; color: var(--color-cream); }
+.br-unlocked {
+  margin-top: 8px;
+  padding: 6px 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ngoc) 22%, rgba(14, 20, 19, 0.5));
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--color-cream);
+}
+.br-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding: 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: rgba(14, 20, 19, 0.5);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.br-reward-k { font-size: 13px; font-weight: 800; color: rgba(238, 243, 236, 0.66); }
+.br-reward-cell {
+  --i: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+}
+.br-veil.is-ready .br-reward-cell { animation: br-cell 0.16s ease-out calc(220ms + var(--i) * 50ms) both; }
+
+.br-actions { margin-top: 14px; }
+.br-main { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.br-main.is-second { margin-top: 8px; }
+/* Hàng thắng: Ấn Chiến (Tiếp tục, Đánh tiếp) mang icon kiếm và nhãn vé nên rộng hơn nút Về nhà, chữ khỏi co nhỏ. */
+.br-main:has(> .gb-an:first-child) { grid-auto-flow: row; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.br-btn { width: 100%; }
+/* Nút phụ: hàng icon tròn nhỏ có nhãn. */
+.br-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 14px;
+}
+.br-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cream);
+  cursor: pointer;
+}
+.br-tool-ic {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(60, 82, 77, 0.9) 0%, rgba(20, 28, 27, 0.95) 100%);
+  box-shadow: 0 3px 0 var(--color-outline), inset 0 1px 0 rgba(238, 243, 236, 0.18);
+  transition: transform 80ms, box-shadow 80ms;
+}
+.br-tool:active .br-tool-ic { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-outline); }
+.br-tool-k { font-size: 10.5px; font-weight: 800; color: rgba(238, 243, 236, 0.75); white-space: nowrap; }
+
+.br-skip {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(238, 243, 236, 0.5);
+  pointer-events: none;
+  animation: br-fade 0.3s ease-out 0.5s both;
+}
+
+/* Chạm để tua: phần mở nhảy tới khung cuối. */
+.br-veil.is-fast .br-hero, .br-veil.is-fast .br-hero * { animation-delay: 0ms !important; animation-duration: 1ms !important; }
+.br-veil.is-still, .br-veil.is-still * { animation: none !important; }
+.br-veil.is-still .br-body, .br-veil.is-still .br-reward-cell { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .br-veil, .br-veil * { animation: none !important; }
+  .br-veil .br-body, .br-veil .br-reward-cell { opacity: 1; }
+}
+
+/* MVP (khi chưa có tranh) và dải chỉ số phe ta dùng chân dung trong khung bậc (HeroPortraitFrame). */
+.hf.br-mvp-face { width: 200px; border: 0; }
+.hf.bst-sum-face { width: 100%; border: 0; border-radius: 0; }
+.bst-sum-cell.is-dead .hf.bst-sum-face { filter: none; opacity: 1; }
+.bst-sum-cell.is-dead .hf.bst-sum-face .hf-pic { filter: grayscale(1); opacity: 0.7; }
+.bst-sum-cell.is-dead .hf.bst-sum-face .hf-back, .bst-sum-cell.is-dead .hf.bst-sum-face .hf-front { display: none; }
+
+/* Dòng thành tích dưới hàng chân dung của bảng gọn (Liên trảm cao nhất, Tướng gục), chỉ hiện khi có.
+   Nhãn xám nhỏ, số thư pháp: liên trảm son, tướng gục mực. */
+.bst-sum-feats {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(42, 52, 49, 0.25);
+}
+.bst-feat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-inkmuted);
+}
+.bst-feat-n {
+  font-family: var(--font-brush-xl);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ink);
+}
+.bst-feat-n.is-streak { color: var(--color-son); }
+
+/* Người xem trung lập (xem lại trận người khác, Giải Đỉnh Cao)
+   Nền mực xám xanh như Hết Giờ, không son thắng không mực thua. Tiêu đề hai dòng: tên bên thắng (tên dài thì chữ nhỏ lại theo độ
+   dài, BattleResult đặt cỡ) và chữ "thắng" to, đặt cao hơn để không chạm nhãn Gánh team. */
+.br-veil.is-neutral {
+  background:
+    radial-gradient(70% 26% at 50% 12%, rgba(200, 186, 150, 0.14) 0%, rgba(200, 186, 150, 0) 70%),
+    radial-gradient(90% 30% at 50% 100%, rgba(14, 20, 19, 0.35) 0%, rgba(14, 20, 19, 0) 70%),
+    linear-gradient(180deg, #34423f 0%, #253230 55%, #151d1c 100%);
+}
+.br-title.is-neutral {
+  top: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  max-width: calc(100% - 32px);
+  line-height: 1;
+  text-align: center;
+}
+.br-title-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.br-title-verb { display: block; font-size: 54px; line-height: 1; }
+
+/* Gợi ý khi thua ải chiến dịch (AdviceBox): không khung giấy, dải mực mờ; dòng lực chiến rồi từng gợi ý có nút nhỏ. */
+.br-advice { display: flex; flex-direction: column; gap: 5px; margin-top: 12px; padding: 8px 8px 8px 10px; border-radius: 12px; background: rgba(11, 17, 16, 0.55); }
+.br-advice-power { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12px; font-weight: 700; color: var(--color-cream); }
+.br-advice-power b { font-size: 15px; }
+.br-advice-tip { display: flex; align-items: center; gap: 8px; }
+.br-advice-text { min-width: 0; flex: 1; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--color-cream); }
+.br-advice-tip > button { flex: none; min-width: 56px; }

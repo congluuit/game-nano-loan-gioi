@@ -1,0 +1,606 @@
+{
+  "$comment": "Phó bản tài nguyên. Quy ước ở dungeons.ts. Độ khó (bonus) dò bằng scripts/dungeon-tune.ts, thưởng (reward, drops, equips) sinh bằng dungeon-tune.ts --rewards theo giờ treo máy ở ải mở bậc; bảng tài nguyên theo ngày ở test/dungeons.test.ts, thử nhanh pnpm --filter @nxt/data dungeon.",
+  "maxTime": 90,
+  "dungeons": [
+    {
+      "id": "kho_bac",
+      "feature": "dungeon_gold",
+      "ticket": "ve_vang",
+      "bg": "bg/dg_kho_bac.webp",
+      "monsters": [
+        "linh_quang_cao_bien",
+        "linh_quang_cao_bien",
+        "linh_quang_cao_bien",
+        "linh_quang_cao_chot",
+        "linh_quang_cao_loa"
+      ],
+      "teamSize": 5,
+      "tiers": [
+        {
+          "stage": 15,
+          "bonus": -0.15,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 6600
+            }
+          ]
+        },
+        {
+          "stage": 30,
+          "bonus": 0.4,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 10800
+            }
+          ]
+        },
+        {
+          "stage": 45,
+          "bonus": 0.45,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 26400
+            }
+          ]
+        },
+        {
+          "stage": 60,
+          "bonus": 0.41,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 39000
+            }
+          ]
+        },
+        {
+          "stage": 80,
+          "bonus": 0.26,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 54600
+            }
+          ]
+        },
+        {
+          "stage": 100,
+          "bonus": 0.97,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 66000
+            }
+          ]
+        },
+        {
+          "stage": 130,
+          "bonus": 0.83,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 78000
+            }
+          ]
+        },
+        {
+          "stage": 160,
+          "bonus": 0.59,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 84000
+            }
+          ]
+        },
+        {
+          "stage": 190,
+          "bonus": 0.82,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 90000
+            }
+          ]
+        },
+        {
+          "stage": 220,
+          "bonus": 1.12,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 96000
+            }
+          ]
+        },
+        {
+          "stage": 260,
+          "bonus": 1.03,
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 102000
+            }
+          ]
+        },
+        {
+          "stage": 300,
+          "bonus": 0.36,
+          "boss": {
+            "heroId": "linh_quang_cao_bien",
+            "name": "Bảo Vệ Két Sắt"
+          },
+          "reward": [
+            {
+              "item": "vang",
+              "qty": 114000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lo_luyen",
+      "feature": "dungeon_exp",
+      "ticket": "ve_kinhnghiem",
+      "bg": "bg/dg_lo_luyen.webp",
+      "monsters": [
+        "linh_quang_cao_loa",
+        "linh_quang_cao_loa",
+        "linh_quang_cao_loa",
+        "linh_quang_cao_bien",
+        "bot_dem_tim"
+      ],
+      "teamSize": 5,
+      "tiers": [
+        {
+          "stage": 30,
+          "bonus": 0.14,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 7000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "stage": 45,
+          "bonus": 0.53,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 17500
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "stage": 60,
+          "bonus": 0.55,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 26000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "stage": 80,
+          "bonus": 0.37,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 36500
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "stage": 100,
+          "bonus": 1.15,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 44500
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 4
+            }
+          ]
+        },
+        {
+          "stage": 130,
+          "bonus": 1.01,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 50000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "stage": 160,
+          "bonus": 0.74,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 55000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "stage": 190,
+          "bonus": 0.98,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 60000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "stage": 220,
+          "bonus": 1.32,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 65000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 5
+            }
+          ]
+        },
+        {
+          "stage": 250,
+          "bonus": 1.43,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 70000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 6
+            }
+          ]
+        },
+        {
+          "stage": 275,
+          "bonus": 1.24,
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 75000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 6
+            }
+          ]
+        },
+        {
+          "stage": 300,
+          "bonus": 0.65,
+          "boss": {
+            "heroId": "linh_quang_cao_loa",
+            "name": "Tổng Đài Loa Phường"
+          },
+          "reward": [
+            {
+              "item": "kinhnghiem",
+              "qty": 80000
+            },
+            {
+              "item": "da_dotpha",
+              "qty": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lo_ren",
+      "feature": "dungeon_forge",
+      "ticket": "ve_ren",
+      "bg": "bg/dg_lo_ren.webp",
+      "monsters": [
+        "linh_quang_cao_chot",
+        "linh_quang_cao_chot",
+        "linh_quang_cao_chot",
+        "linh_quang_cao_bien",
+        "bot_dem_tim"
+      ],
+      "teamSize": 5,
+      "tiers": [
+        {
+          "stage": 45,
+          "bonus": 0.07,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 10
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t2",
+              "qty": 1,
+              "chance": 0.4
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 2
+          }
+        },
+        {
+          "stage": 60,
+          "bonus": 0.39,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 11
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t2",
+              "qty": 1,
+              "chance": 0.55
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 2
+          }
+        },
+        {
+          "stage": 80,
+          "bonus": 0.25,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 15
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t2",
+              "qty": 1,
+              "chance": 0.7
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 2
+          }
+        },
+        {
+          "stage": 100,
+          "bonus": 0.97,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 18
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t3",
+              "qty": 1,
+              "chance": 0.4
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 3
+          }
+        },
+        {
+          "stage": 130,
+          "bonus": 0.82,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 21
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t3",
+              "qty": 1,
+              "chance": 0.55
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 3
+          }
+        },
+        {
+          "stage": 160,
+          "bonus": 0.58,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 24
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t4",
+              "qty": 1,
+              "chance": 0.4
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 4
+          }
+        },
+        {
+          "stage": 190,
+          "bonus": 0.81,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 27
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t4",
+              "qty": 1,
+              "chance": 0.55
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 4
+          }
+        },
+        {
+          "stage": 220,
+          "bonus": 1.12,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 30
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t5",
+              "qty": 1,
+              "chance": 0.4
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 5
+          }
+        },
+        {
+          "stage": 250,
+          "bonus": 1.22,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 33
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t5",
+              "qty": 1,
+              "chance": 0.55
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 5
+          }
+        },
+        {
+          "stage": 270,
+          "bonus": 1.06,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 35
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t5",
+              "qty": 1,
+              "chance": 0.7
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 5
+          }
+        },
+        {
+          "stage": 285,
+          "bonus": 0.96,
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 39
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t6",
+              "qty": 1,
+              "chance": 0.4
+            }
+          ],
+          "equips": {
+            "count": 1,
+            "tier": 6
+          }
+        },
+        {
+          "stage": 300,
+          "bonus": 0.49,
+          "boss": {
+            "heroId": "linh_quang_cao_chot",
+            "name": "Trưởng Ca Chốt Đơn"
+          },
+          "reward": [
+            {
+              "item": "da_cuonghoa",
+              "qty": 41
+            }
+          ],
+          "drops": [
+            {
+              "item": "ban_ve_t6",
+              "qty": 1,
+              "chance": 0.55
+            }
+          ],
+          "equips": {
+            "count": 2,
+            "tier": 6
+          }
+        }
+      ]
+    }
+  ]
+}

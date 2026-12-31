@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ruong_tanthu",
+    "rolls": 1,
+    "fixed": [
+      { "item": "vang", "qty": 1000 },
+      { "item": "kimcuong", "qty": 100 },
+      { "item": "phu_thienthu", "qty": 1 }
+    ]
+  },
+  {
+    "id": "ruong_vang_nho",
+    "rolls": 1,
+    "pool": [
+      { "item": "vang", "qty": [200, 400], "weight": 70 },
+      { "item": "vang", "qty": [500, 800], "weight": 25 },
+      { "item": "kimcuong", "qty": 10, "weight": 5 }
+    ]
+  },
+  { "id": "qua_tet", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 20 }, { "item": "vang", "qty": 11250 }] },
+  { "id": "qua_dien_anh", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 20 }, { "item": "vang", "qty": 3750 }] },
+  { "id": "qua_trung_thu", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 10 }, { "item": "vang", "qty": 7500 }] },
+  { "id": "qua_halloween", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 10 }, { "item": "da_cuonghoa", "qty": 6 }, { "item": "vang", "qty": 1500 }] },
+  { "id": "qua_doc_than", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 14 }, { "item": "da_dotpha", "qty": 1 }, { "item": "vang", "qty": 2000 }] },
+  { "id": "qua_thu_sau_den", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 60 }, { "item": "phu_thuong", "qty": 1 }, { "item": "da_dotpha", "qty": 10 }] },
+  { "id": "qua_noel", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 20 }, { "item": "vang", "qty": 15000 }] },
+  { "id": "qua_phu_nu", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 20 }, { "item": "vang", "qty": 3750 }] },
+  { "id": "qua_thieu_nhi", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 10 }, { "item": "da_cuonghoa", "qty": 6 }, { "item": "vang", "qty": 1500 }] },
+  { "id": "qua_doan_ngo", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 14 }, { "item": "da_dotpha", "qty": 1 }, { "item": "vang", "qty": 2000 }] },
+  { "id": "qua_that_tich", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 20 }, { "item": "vang", "qty": 3750 }] },
+  { "id": "qua_ong_tao", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 14 }, { "item": "da_dotpha", "qty": 1 }, { "item": "vang", "qty": 2000 }] },
+  { "id": "qua_ngay_me", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 10 }, { "item": "da_cuonghoa", "qty": 6 }, { "item": "vang", "qty": 1500 }] },
+  { "id": "qua_mua_he", "noBoost": true, "rolls": 1, "fixed": [{ "item": "kimcuong", "qty": 14 }, { "item": "da_dotpha", "qty": 1 }, { "item": "vang", "qty": 2000 }] }
+]

@@ -1,0 +1,328 @@
+/* Khuôn màn lễ chung (Ceremony.tsx ưu tiên 5). Tông Sơn Thủy: nền tranh vách đá
+   sương có vệt mực lam và đen chéo, cột giấy ngà mờ, chữ thư pháp ngà viền mực, mây ngà. Không cột sáng vàng, không quầng chói.
+   Nhịp khớp CEREMONY_MS: tối 0 đến 0,2 giây, nền 0,2, cột 0,3, chữ dập 0,4 (StampText, chạm 0,58), chữ thu lên và mây 0,76, chớp ngà 0,82,
+   nội dung 1,0 đến 1,4 (mỗi .cer-item cách 70 ms), gợi ý 1,5. Chỉ animate transform và opacity. Cỡ theo cqw, cqh của lớp phủ. */
+
+.cer {
+  --cer-c: var(--color-gold);
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  container-type: size;
+  contain: layout style paint;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--color-inkbrown);
+}
+.cer-screen {
+  position: fixed;
+  inset: 0 auto 0 50%;
+  width: min(100vw, 480px);
+  transform: translateX(-50%);
+  z-index: 90;
+}
+.cer.is-out { animation: cer-out 0.26s ease-in forwards; }
+.cer > * { position: absolute; pointer-events: none; }
+
+/* Tối màn trước, rồi nền lễ hiện lên trên. */
+.cer-dark {
+  inset: 0;
+  background: var(--color-ink);
+  opacity: 0;
+  animation: cer-fade 0.2s ease-out forwards;
+}
+.cer-bg {
+  inset: -2%;
+  background-color: var(--color-panel-2);
+  background-size: cover;
+  /* Màn dọc hẹp hơn ảnh 2:3: lệch sang trái để còn thấy tượng hiền giả ở mép trái. */
+  background-position: 30% 50%;
+  opacity: 0;
+  transform: scale(1.06);
+  animation: cer-bg-in 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) 0.2s forwards;
+  will-change: transform, opacity;
+}
+/* Mép tối và đáy hơi trầm cho chữ nổi; giữa sáng để cột giấy và nội dung đọc được. */
+.cer-ink {
+  inset: 0;
+  background:
+    radial-gradient(75% 60% at 50% 42%, transparent 55%, rgba(14, 20, 19, 0.45) 100%),
+    linear-gradient(180deg, rgba(14, 20, 19, 0.18) 0%, transparent 18%, transparent 78%, rgba(14, 20, 19, 0.4) 100%);
+  opacity: 0;
+  animation: cer-fade 0.4s ease-out 0.25s forwards;
+}
+
+/* Cột giấy ngà mờ dọc giữa: mọc từ giữa ra hai đầu, mép mềm, không phát sáng. */
+.cer-column {
+  left: 33%;
+  right: 33%;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(238, 241, 234, 0.5) 22%, rgba(244, 245, 238, 0.62) 50%, rgba(238, 241, 234, 0.5) 78%, transparent 100%);
+  opacity: 0;
+  transform: scaleY(0);
+  animation: cer-column 0.36s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s forwards;
+  will-change: transform, opacity;
+}
+
+/* Chớp ngà một nhịp khi chữ đã thu lên (nhẹ, không chói). */
+.cer-flash {
+  inset: 0;
+  background: radial-gradient(45% 30% at 50% 32%, rgba(246, 245, 236, 0.75) 0%, rgba(246, 245, 236, 0) 100%);
+  opacity: 0;
+  animation: cer-flash 0.34s ease-out 0.82s forwards;
+}
+
+/* Tiêu đề: chữ dập là StampText (InkSweep.tsx, lớp .ink-stamp, trễ 400 ms). Khung đặt ở vị trí cuối (13% trên), lúc đầu đẩy xuống giữa màn và cỡ đủ; thu lên bằng transform. */
+.cer-title-wrap {
+  left: 0;
+  right: 0;
+  top: 9cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 50%;
+  transform: translateY(28cqh) scale(1);
+  animation: cer-rise 0.34s cubic-bezier(0.3, 0.7, 0.2, 1) 0.76s forwards;
+  will-change: transform;
+}
+.cer-kicker {
+  font-family: var(--font-brush);
+  font-size: 6cqw;
+  line-height: 1.25;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  opacity: 0;
+  animation: cer-fade 0.25s ease-out 0.9s forwards;
+}
+.cer-title {
+  font-size: 19cqw;
+  line-height: 1.2;
+  max-width: 96cqw;
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke-width: 0.11em;
+  text-shadow: 0 0.06em 0 var(--color-outline), 0 0 0.35em rgba(238, 241, 234, 0.45);
+  will-change: transform, opacity;
+}
+
+/* Mây ngà cuộn ra hai bên từ chân chữ. */
+.cer-clouds {
+  left: 0;
+  right: 0;
+  top: 26cqh;
+  height: 18cqw;
+}
+.cer-cloud {
+  position: absolute;
+  top: 0;
+  width: 60cqw;
+  height: 19cqw;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.cer-cloud-l { right: 44%; transform: translateX(40%) scale(0.6); animation: cer-cloud-l 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.76s forwards, cer-drift-l 6s ease-in-out 1.4s infinite alternate; }
+.cer-cloud-r { left: 44%; transform: translateX(-40%) scale(-0.6, 0.6); animation: cer-cloud-r 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.76s forwards, cer-drift-r 6s ease-in-out 1.4s infinite alternate; }
+.cer-cloud-body { fill: #eef1ea; stroke: #4a5f59; stroke-width: 1.6; stroke-linejoin: round; }
+.cer-cloud-curl { fill: none; stroke: #6f827b; stroke-width: 1.8; stroke-linecap: round; }
+.cer-cloud-tail { fill: none; stroke: #eef1ea; stroke-width: 3; stroke-linecap: round; opacity: 0.8; }
+
+/* Khối nội dung: hiện từ dưới mây. Mỗi .cer-item cách nhau 70 ms theo --i. */
+.cer-content {
+  left: 7cqw;
+  right: 7cqw;
+  top: 31cqh;
+  bottom: 7cqh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6cqh;
+}
+.cer-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9cqh;
+  opacity: 0;
+  transform: translateY(4cqh);
+  animation: cer-item 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) calc(1s + var(--i, 0) * 70ms) forwards;
+  will-change: transform, opacity;
+}
+
+.cer-hint {
+  left: 0;
+  right: 0;
+  bottom: 2.2cqh;
+  text-align: center;
+  font-weight: 800;
+  font-size: 3.4cqw;
+  color: var(--color-cream);
+  text-shadow: 0 1px 2px var(--color-outline), 0 0 6px rgba(14, 20, 19, 0.7);
+  opacity: 0;
+  animation: cer-fade 0.3s ease-out 1.5s forwards, cer-hint 1.6s ease-in-out 1.8s infinite;
+}
+
+/* Mảnh nội dung */
+
+/* Nhãn trên vệt cọ mực ngang, hai đầu xơ. */
+.cer-label {
+  position: relative;
+  padding: 0.3em 2.4em;
+  font-family: var(--font-brush);
+  font-size: 3.9cqw;
+  line-height: 1.2;
+  color: var(--color-cream);
+}
+.cer-label::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(27, 38, 37, 0.92), rgba(14, 20, 19, 0.92));
+  clip-path: polygon(0 38%, 5% 12%, 14% 22%, 22% 4%, 78% 6%, 88% 0, 95% 20%, 100% 46%, 97% 72%, 90% 100%, 70% 92%, 30% 96%, 12% 86%, 4% 100%, 1% 70%);
+}
+.cer-label span { position: relative; }
+
+.cer-bignum {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-family: var(--font-brush-xl);
+  line-height: 1.1;
+}
+.cer-bignum-from, .cer-bignum-to {
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.12em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--color-outline);
+}
+.cer-bignum-from { font-size: 8cqw; opacity: 0.85; }
+.cer-bignum-to { font-size: 12cqw; color: color-mix(in srgb, var(--cer-c) 55%, var(--color-cream)); }
+.cer-arrow { width: 9cqw; height: 4.5cqw; flex: none; }
+.cer-arrow path { fill: none; stroke: var(--color-outline); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Bảng chỉ số trên tờ giấy sương mờ: tên, số cũ, "+x" chữ thư pháp ngọc nổi, số mới. */
+.cer-stats {
+  width: 100%;
+  padding: 0.8cqh 3cqw;
+  border-radius: 10px;
+  background: rgba(238, 241, 234, 0.82);
+  box-shadow: 0 0 0 2px rgba(11, 17, 16, 0.55), 0 3px 0 rgba(11, 17, 16, 0.35);
+  font-size: 3.5cqw;
+}
+.cer-stat {
+  display: grid;
+  grid-template-columns: 20% 22% 1fr 22%;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0.35cqh 0;
+}
+.cer-stat + .cer-stat { border-top: 1px solid rgba(86, 104, 98, 0.25); }
+.cer-stat-name { font-weight: 800; color: var(--color-inkmuted); }
+.cer-stat-from { text-align: right; font-weight: 800; color: var(--color-inkmuted); }
+.cer-stat-to { font-weight: 900; color: var(--color-inkbrown); }
+.cer-stat-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1.35em;
+}
+/* Phần cộng: chữ thư pháp khô nổi (Protest Revolution, khác chữ số thường của bảng), ngọc viền mực, nghiêng nhẹ,
+   dập từ to về lần lượt theo dòng. Không vạch, không ô nền. */
+.cer-stat-bar b {
+  display: inline-block;
+  font-family: var(--font-brush-xl);
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #7fd8b8;
+  -webkit-text-stroke: 0.075em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 var(--color-outline);
+  opacity: 0;
+  transform: rotate(-4deg) scale(1.6);
+  animation: cer-plus 0.22s cubic-bezier(0.5, 0, 0.6, 1) calc(1.15s + var(--j, 0) * 70ms) forwards;
+  will-change: transform, opacity;
+}
+
+.cer-swap { display: flex; flex-direction: column; align-items: center; gap: 0.8cqh; }
+.cer-swap-row { display: flex; align-items: center; gap: 3cqw; }
+.cer-swap-from { opacity: 0.8; filter: saturate(0.6); }
+.cer-swap-cap {
+  font-weight: 800;
+  font-size: 3.6cqw;
+  text-align: center;
+  color: var(--color-inkbrown);
+  text-shadow: 0 0 4px rgba(238, 241, 234, 0.95), 0 0 2px rgba(238, 241, 234, 0.95);
+}
+
+/* Giảm chuyển động: không dập, không mây, không chớp; mọi phần chỉ mờ vào */
+.cer-reduced .cer-bg { transform: none; animation: cer-fade 0.25s linear 0.05s forwards; }
+.cer-reduced .cer-dark,
+.cer-reduced .cer-ink { animation: cer-fade 0.2s linear forwards; }
+.cer-reduced .cer-column { transform: none; animation: cer-fade 0.25s linear 0.05s forwards; }
+.cer-reduced .cer-title-wrap { transform: scale(0.62); animation: none; }
+.cer-reduced .cer-title,
+.cer-reduced .cer-kicker { opacity: 0; transform: none; animation: cer-fade 0.25s linear 0.1s forwards; }
+.cer-reduced .cer-item { transform: none; animation: cer-fade 0.25s linear 0.15s forwards; }
+.cer-reduced .cer-stat-bar b { opacity: 1; transform: rotate(-4deg); animation: none; }
+.cer-reduced .cer-hint { animation: cer-fade 0.25s linear 0.3s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .cer-cloud, .cer-flash { display: none; }
+}
+
+@keyframes cer-fade { to { opacity: 1; } }
+@keyframes cer-out { to { opacity: 0; } }
+@keyframes cer-bg-in { to { opacity: 1; transform: scale(1); } }
+@keyframes cer-column {
+  0% { opacity: 0; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes cer-flash {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cer-rise { to { transform: translateY(0) scale(0.62); } }
+@keyframes cer-cloud-l { to { opacity: 0.95; transform: translateX(0) scale(1); } }
+@keyframes cer-cloud-r { to { opacity: 0.95; transform: translateX(0) scale(-1, 1); } }
+@keyframes cer-drift-l {
+  from { opacity: 0.95; transform: translateX(0) scale(1); }
+  to { opacity: 0.95; transform: translateX(-2.5cqw) scale(1); }
+}
+@keyframes cer-drift-r {
+  from { opacity: 0.95; transform: translateX(0) scale(-1, 1); }
+  to { opacity: 0.95; transform: translateX(2.5cqw) scale(-1, 1); }
+}
+@keyframes cer-item { to { opacity: 1; transform: translateY(0); } }
+@keyframes cer-plus {
+  0% { opacity: 0; transform: rotate(-4deg) scale(1.6); }
+  70% { opacity: 1; transform: rotate(-4deg) scale(0.95); }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+@keyframes cer-hint {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* HeroCeremony */
+.hcer { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; }
+.hcer-stars {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 0.8cqh 3cqw;
+  border-radius: 999px;
+  background: rgba(27, 38, 37, 0.72);
+  box-shadow: 0 0 0 2px rgba(11, 17, 16, 0.6);
+}
+.hcer-stars .cer-arrow path { stroke: var(--color-cream); }
+/* Hàng sao dài: chồng hai hàng, mũi tên quay xuống, khung bo vừa nội dung (không tràn ngang). */
+.hcer-stars.is-stack { flex-direction: column; gap: 0.6cqh; max-width: 92cqw; padding: 1cqh 4cqw; border-radius: 16px; }
+.hcer-stars.is-stack .cer-arrow { width: 6cqw; height: 3cqw; margin: 1.5cqw 0; transform: rotate(90deg); }
+.hcer-skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 5cqw; }

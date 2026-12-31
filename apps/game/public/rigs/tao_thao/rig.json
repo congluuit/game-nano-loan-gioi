@@ -1,0 +1,162 @@
+{
+ "id": "tao_thao",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    51.23,
+    14.72
+   ],
+   "pos": [
+    -54.54,
+    -127.85
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    35.27,
+    14.28
+   ],
+   "pos": [
+    46.25,
+    -128.83
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    140.69,
+    177.53
+   ],
+   "pos": [
+    16.63,
+    -143.66
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    57.86,
+    18.93
+   ],
+   "pos": [
+    -88.75,
+    -136.55
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    39.43,
+    10.08
+   ],
+   "pos": [
+    -19.51,
+    59.48
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    113.11,
+    179.91
+   ],
+   "pos": [
+    16.54,
+    -136.43
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    26.57,
+    23.46
+   ],
+   "pos": [
+    45.13,
+    -133.09
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    7.05,
+    20.44
+   ],
+   "pos": [
+    18.68,
+    73.38
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    25.12,
+    218.29
+   ],
+   "pos": [
+    53.03,
+    14.38
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "backArm",
+  "backFore",
+  "frontArm",
+  "torso",
+  "head",
+  "weapon",
+  "frontFore"
+ ],
+ "faces": {
+  "hit": "head_hit",
+  "shout": "head_shout",
+  "blink": "head_blink"
+ }
+}

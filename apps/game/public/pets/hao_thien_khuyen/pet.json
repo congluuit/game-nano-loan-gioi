@@ -1,0 +1,259 @@
+{
+ "id": "hao_thien_khuyen",
+ "version": 1,
+ "kind": "dog",
+ "image": "pet.webp",
+ "size": [
+  1024,
+  332
+ ],
+ "height": 380.0,
+ "width": 344.6,
+ "frames": {
+  "cloud": [
+   596,
+   200,
+   286,
+   121
+  ],
+  "body": [
+   731,
+   0,
+   223,
+   150
+  ],
+  "head": [
+   0,
+   0,
+   240,
+   196
+  ],
+  "head_cast": [
+   244,
+   0,
+   239,
+   196
+  ],
+  "head_blink": [
+   487,
+   0,
+   240,
+   196
+  ],
+  "leg_front_near": [
+   201,
+   200,
+   93,
+   128
+  ],
+  "leg_front_far": [
+   298,
+   200,
+   89,
+   128
+  ],
+  "leg_back_near": [
+   391,
+   200,
+   99,
+   128
+  ],
+  "leg_back_far": [
+   494,
+   200,
+   98,
+   127
+  ],
+  "tail": [
+   0,
+   200,
+   197,
+   130
+  ]
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "s": 1
+  },
+  {
+   "name": "body",
+   "parent": "root",
+   "x": 7.8,
+   "y": -133.28,
+   "rot": 0.0,
+   "s": 1.0
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": 53.48,
+   "y": -69.52,
+   "rot": -0.0065,
+   "s": 1.0219,
+   "spring": {
+    "stiff": 170,
+    "damp": 11,
+    "inertia": 1,
+    "limit": 9
+   }
+  },
+  {
+   "name": "cloud",
+   "parent": "root",
+   "x": -10.63,
+   "y": -48.21,
+   "rot": 0.0,
+   "s": 1.1
+  },
+  {
+   "name": "leg_front_near",
+   "parent": "body",
+   "x": 30.2,
+   "y": -25.72,
+   "rot": 0.0,
+   "s": 0.85
+  },
+  {
+   "name": "leg_back_near",
+   "parent": "body",
+   "x": -93.8,
+   "y": -25.72,
+   "rot": 0.0,
+   "s": 0.85
+  },
+  {
+   "name": "leg_front_far",
+   "parent": "body",
+   "x": 68.2,
+   "y": -29.72,
+   "rot": 0.0,
+   "s": 0.82
+  },
+  {
+   "name": "leg_back_far",
+   "parent": "body",
+   "x": -59.8,
+   "y": -29.72,
+   "rot": 0.0,
+   "s": 0.82
+  },
+  {
+   "name": "tail",
+   "parent": "body",
+   "x": -100.18,
+   "y": -45.09,
+   "rot": 0.0,
+   "s": 0.9
+  }
+ ],
+ "slots": [
+  {
+   "name": "cloud",
+   "bone": "cloud",
+   "frame": "cloud",
+   "px": 143.21,
+   "py": 72.74,
+   "z": 1
+  },
+  {
+   "name": "tail",
+   "bone": "tail",
+   "frame": "tail",
+   "px": 16.78,
+   "py": 54.59,
+   "z": 5,
+   "rope": {
+    "segments": 5,
+    "angle": -150,
+    "curl": 9,
+    "stiff": 110,
+    "damp": 9,
+    "inertia": 1,
+    "limit": 16,
+    "length": 180.22
+   }
+  },
+  {
+   "name": "leg_back_far",
+   "bone": "leg_back_far",
+   "frame": "leg_back_far",
+   "px": 51.04,
+   "py": 18.43,
+   "z": 10
+  },
+  {
+   "name": "leg_front_far",
+   "bone": "leg_front_far",
+   "frame": "leg_front_far",
+   "px": 41.47,
+   "py": 15.01,
+   "z": 12
+  },
+  {
+   "name": "leg_back_near",
+   "bone": "leg_back_near",
+   "frame": "leg_back_near",
+   "px": 51.4,
+   "py": 17.13,
+   "z": 16
+  },
+  {
+   "name": "leg_front_near",
+   "bone": "leg_front_near",
+   "frame": "leg_front_near",
+   "px": 54.24,
+   "py": 15.72,
+   "z": 17
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "frame": "body",
+   "px": 111.31,
+   "py": 90.18,
+   "z": 20
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "frame": "head",
+   "px": 124.07,
+   "py": 176.29,
+   "z": 40,
+   "variants": {
+    "cast": {
+     "frame": "head_cast",
+     "x": -122.4,
+     "y": -177.31,
+     "rot": 0.012,
+     "s": 1.003
+    },
+    "blink": {
+     "frame": "head_blink",
+     "x": -122.13,
+     "y": -177.79,
+     "rot": 0.0087,
+     "s": 1.0048
+    }
+   }
+  }
+ ],
+ "points": {
+  "cast": {
+   "bone": "head",
+   "x": 48.57,
+   "y": -41.57
+  },
+  "center": {
+   "bone": "body",
+   "x": 0.19,
+   "y": -15.18
+  }
+ },
+ "free": []
+}

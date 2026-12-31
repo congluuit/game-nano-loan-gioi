@@ -1,0 +1,20 @@
+{
+  "starter": {
+    "items": { "vang": 500, "kimcuong": 0, "kinhnghiem": 1500 },
+    "heroes": ["tru_bat_gioi", "vo_tong"]
+  },
+  "stage": {
+    "replayGoldRate": 0.2,
+    "firstClearGem": 20,
+    "bossFirstClearGem": 100,
+    "bossFirstClearTicket": 1
+  },
+  "daily": {
+    "resetHour": 5,
+    "utcOffsetHours": 7
+  },
+  "story": {
+    "chapterEndTickets": 1,
+    "tutorialIdleGiftHours": 2
+  }
+}

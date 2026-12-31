@@ -1,0 +1,9 @@
+{
+  "$comment": "Điều khoản và tuổi. version tăng khi điều khoản đổi: người chơi phải chấp nhận lại. minAge: dưới tuổi này accept_legal từ chối. parentAge: dưới tuổi này màn Điều khoản bắt xác nhận cha mẹ đồng ý. oldestAge: năm sinh cũ hơn thì coi là khai bừa.",
+  "version": 1,
+  "minAge": 12,
+  "parentAge": 16,
+  "oldestAge": 100,
+  "updatedAt": "2026-11-04",
+  "draft": true
+}

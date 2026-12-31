@@ -1,0 +1,15 @@
+{
+  "$comment": "Càn quét theo cấp VIP. vip là cấp VIP thấp nhất mở từng loại càn quét: dungeon (Phó bản), elite (Tinh Anh), maze (Quét Nhanh Mê Cung), boss (Săn Boss theo kỷ lục), gate (Giữ Cổng theo kỷ lục), guild_boss (Boss Bang theo kỷ lục), event_boss (Boss Sự Kiện, server tự chạy sim từng lượt), arena (Đánh nhanh Đấu trường, server chạy sim, không xem hoạt ảnh). 0 là ai cũng dùng được. Càn quét chỉ dùng được khi đã có kỷ lục hoặc đã thắng loại đó, vẫn trừ vé hay lượt như đánh thường. dailyVip là cấp VIP mở bảng Việc hôm nay (một chạm: nhận treo máy, càn quét mọi vé còn lại, tặng Tim, đóng góp bang). dailyContribute là mức đóng góp bang bảng đó dùng (id trong guild.json contribute; vang là mức trả Đồng Xu Vàng, không tốn kim cương). Test ở packages/data/test/sweep.test.ts.",
+  "vip": {
+    "dungeon": 2,
+    "elite": 2,
+    "maze": 2,
+    "boss": 2,
+    "gate": 2,
+    "guild_boss": 2,
+    "event_boss": 2,
+    "arena": 2
+  },
+  "dailyVip": 4,
+  "dailyContribute": "vang"
+}

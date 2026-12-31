@@ -1,0 +1,379 @@
+/* Kiểu riêng cho ItemIcon, CurrencyBar, RewardPopup.
+   Viền mực, bo góc chunky, môi đổ khối dưới đáy. Tông Sơn Thủy: nền ô là đá mực hoặc màu trầm theo kiểu
+   (bảng màu kiểu ở item-icon.css, nạp sau), viền trong theo bậc hiếm; popup thưởng từng là cuộn lụa giấy sương hai trục ngọc
+   (lớp silk của kit) cho tới UX 1; từ UX 1 popup là mảng giấy mực quét (InkSweep), xem phần Popup nhận thưởng. */
+
+:root {
+  /* Màu bậc hiếm 1 đến 5, khai một chỗ ở đây (ItemIcon, RewardPopup, dev-lab đều nạp file này), lấy từ token:
+     sương xám, lá, lam chàm, mận, kim nhũ. */
+  --rar-1: var(--color-muted);
+  --rar-2: var(--color-win);
+  --rar-3: var(--color-giangho);
+  --rar-4: var(--color-man);
+  --rar-5: var(--color-gold);
+}
+
+@keyframes reward-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Số trên thanh tiền tệ nhảy nhẹ khi vừa đổi. */
+@keyframes currency-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.32) translateY(-2px); color: var(--color-cream); }
+  100% { transform: scale(1); }
+}
+@keyframes currency-chip-flash {
+  0% { box-shadow: 0 3px 0 var(--color-outline), 0 0 0 0 rgba(216, 187, 114, 0.9); }
+  100% { box-shadow: 0 3px 0 var(--color-outline), 0 0 0 10px rgba(216, 187, 114, 0); }
+}
+
+/* Icon vật phẩm */
+/* Ô vuông: nền màu theo kiểu (--bg1, --bg2), viền mực, viền trong theo bậc hiếm (--rar).
+   Có ảnh thì ảnh đè lên nền; chưa có hoặc lỗi thì chữ viết tắt kiểu sticker. */
+.item-icon {
+  --rar: var(--rar-1);
+  --bg1: var(--color-panel-3);
+  --bg2: var(--color-night);
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid var(--color-outline);
+  border-radius: 22%;
+  background:
+    radial-gradient(80% 70% at 50% 18%, rgba(238, 243, 236, 0.16) 0%, rgba(238, 243, 236, 0) 60%),
+    linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--rar) 80%, transparent),
+    0 3px 0 var(--color-outline);
+  color: var(--color-cream);
+  font-weight: 800;
+  font-family: var(--font-display, inherit);
+  user-select: none;
+}
+.item-icon.item-sm { border-width: 2px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rar) 80%, transparent), 0 2px 0 var(--color-outline); }
+/* Bậc 5 có quầng kim nhũ nhỏ để nhận ra ngay trong lưới thưởng. */
+.item-icon.item-rarity-5 {
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--rar) 90%, transparent),
+    0 3px 0 var(--color-outline),
+    0 0 7px 1px rgba(216, 187, 114, 0.45);
+}
+.item-rarity-1 { --rar: var(--rar-1); }
+.item-rarity-2 { --rar: var(--rar-2); }
+.item-rarity-3 { --rar: var(--rar-3); }
+.item-rarity-4 { --rar: var(--rar-4); }
+.item-rarity-5 { --rar: var(--rar-5); }
+
+.item-icon > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.item-icon > img.is-loaded { opacity: 1; }
+/* Chữ viết tắt: cỡ theo cạnh ô (container query), viền mực kiểu sticker, bóng cứng. */
+.item-icon { container-type: inline-size; }
+.item-short {
+  position: relative;
+  line-height: 1;
+  font-size: 36cqw;
+  letter-spacing: -0.01em;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 rgba(11, 17, 16, 0.55);
+  transform: translateY(-4%);
+}
+.item-short.len-3 { font-size: 30cqw; letter-spacing: -0.03em; }
+/* Số lượng góc dưới phải, nền mực, viền trên trái bo. */
+.item-qty {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 1;
+  padding: 1px 6px 0;
+  border-radius: 8px 0 0 0;
+  border-top: 2px solid var(--color-outline);
+  border-left: 2px solid var(--color-outline);
+  background: rgba(14, 20, 19, 0.92);
+  color: var(--color-cream);
+  font-size: 24cqw;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Thanh tiền tệ (tên cũ; CurrencyBar gắn thêm cur-*, lớp của styles.css thắng) */
+.currency-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.currency-chip {
+  --tone: var(--color-gold);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 108px;
+  height: 30px;
+  padding: 0 3px 0 2px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-panel-2) 0%, var(--color-panel) 100%);
+  box-shadow: inset 0 0 0 1px rgba(201, 214, 207, 0.18), 0 3px 0 var(--color-outline);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--color-cream);
+  cursor: default;
+}
+.currency-chip.is-bump { animation: currency-chip-flash 0.5s ease-out; }
+.currency-chip.tone-kimcuong { --tone: #a5dccb; }
+.currency-chip > .item-icon { margin-left: -3px; }
+.currency-chip .currency-num {
+  flex: 1;
+  display: inline-block;
+  text-align: right;
+  padding-right: 8px;
+  color: var(--tone);
+  transform-origin: 60% 50%;
+  white-space: nowrap;
+}
+.currency-chip .currency-num.is-bump { animation: currency-bump 0.42s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.currency-chip.has-plus .currency-num { padding-right: 4px; }
+.currency-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: -1px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--ngoc-hi) 0%, var(--color-ngoc) 55%, #3c9a7e 100%);
+  box-shadow: 0 2px 0 var(--color-outline);
+  color: #0c231d;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 80ms, box-shadow 80ms;
+}
+.currency-plus:active { transform: translateY(2px); box-shadow: 0 0 0 var(--color-outline); }
+
+/* Popup nhận thưởng (mực quét) */
+@keyframes rw-cell-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  45% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes rw-corner-in {
+  from { transform: translate(-14px, 8px); opacity: 0; }
+  to { transform: translate(0, 0); opacity: 1; }
+}
+/* Trăng thở: quầng ngà rất mờ phồng xẹp chậm. */
+@keyframes rw-breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.35; }
+  50% { transform: scale(1.08); opacity: 0.6; }
+}
+@keyframes rw-leaf-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.85; }
+  100% { transform: translate(var(--dx, 60px), 150px) rotate(320deg); opacity: 0; }
+}
+
+/* Màn phía sau tắt xuống nền mực xanh đen gần như kín (thấy lờ mờ màn cũ). */
+.rw-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  background:
+    radial-gradient(120% 60% at 50% 100%, rgba(60, 82, 77, 0.35) 0%, rgba(12, 18, 17, 0) 60%),
+    rgba(12, 18, 17, 0.94);
+  animation: reward-fade 0.1s linear both;
+  transition: opacity 0.2s ease-in;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.rw-veil.is-closing { opacity: 0; transition-delay: 0.06s; }
+.rw-stage {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding-top: 132px;
+}
+/* Dải giấy phủ ngang màn, tràn hai mép (lưỡi mực bên phải nằm trong màn như ảnh mẫu). */
+/* Viết .ink-sweep.rw-band: reward.css nạp trước ink-sweep.css (qua ItemIcon) nên .rw-band đơn lẻ thua display và padding
+   của .ink-sweep, vùng cuộn không co (12 món tràn khung) và chữ dính mép rách trên. */
+.ink-sweep.rw-band {
+  position: relative;
+  z-index: 1;
+  width: calc(100% + 8px);
+  margin-left: -4px;
+  padding: 44px 11% 40px 7%;
+  max-height: min(66vh, 560px);
+  display: flex;
+  flex-direction: column;
+}
+.rw-band > .ink-sweep-body { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+
+/* Cảnh vẽ góc trên trái: nằm ngoài dải giấy (dải có mặt nạ), ngồi trên mép giấy, mép rách che chân mây. */
+.rw-corner {
+  position: absolute;
+  left: -4px;
+  top: -30px;
+  z-index: 0;
+  width: 58%;
+  max-width: 240px;
+  aspect-ratio: 520 / 380;
+  pointer-events: none;
+  animation: rw-corner-in 0.22s ease-out 0.17s both;
+}
+.rw-corner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left bottom; }
+.rw-moon-halo {
+  position: absolute;
+  left: 26.5%;
+  top: -13.5%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(238, 235, 220, 0.55) 0%, rgba(238, 235, 220, 0.15) 45%, rgba(238, 235, 220, 0) 70%);
+  animation: rw-breathe 3.2s ease-in-out infinite;
+}
+.rw-leaf {
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 80% 0 80% 0;
+  background: var(--color-son-deep);
+  border: 1px solid rgba(14, 20, 19, 0.6);
+  opacity: 0;
+  animation: rw-leaf-fall 5.5s linear infinite;
+}
+.rw-leaf.l1 { left: 40%; top: 50%; animation-delay: 0.9s; }
+.rw-leaf.l2 { left: 14%; top: 34%; --dx: 90px; animation-delay: 2.8s; animation-duration: 6.4s; background: var(--color-gold-deep); }
+.rw-leaf.l3 { left: 56%; top: 52%; --dx: 40px; animation-delay: 4.4s; }
+
+/* Tiêu đề thư pháp mực viền ngà, hai dòng lệch nhau, đè lên mép trên giấy và cảnh góc. */
+.rw-title {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.15em;
+  margin: -40px 0 2px 18%;
+  font-family: var(--font-brush-xl);
+  font-size: 44px;
+  line-height: 1.05;
+  color: var(--color-inkbrown);
+  -webkit-text-stroke: 0.12em var(--color-paper);
+  paint-order: stroke fill;
+  text-shadow: 0 0.06em 0 rgba(14, 20, 19, 0.45);
+  white-space: nowrap;
+}
+.rw-title.is-two .rw-t1 { transform-origin: 40% 60%; margin-bottom: 0.32em; }
+.rw-sub {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-inkbrown);
+}
+.rw-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: 8px;
+  padding: 6px 2px 8px;
+}
+.rw-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 6px;
+  justify-items: center;
+}
+.rw-grid.cols-1 { grid-template-columns: minmax(0, 1fr); }
+.rw-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rw-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rw-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  text-align: center;
+  cursor: default;
+  animation: rw-cell-pop 0.13s ease-out both;
+}
+.rw-grid.cols-1 .rw-cell { gap: 7px; }
+.rw-name {
+  /* Tên dài xuống dòng đủ chữ, không cắt. */
+  display: block;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-inkbrown);
+}
+.rw-grid.cols-1 .rw-name { font-size: 15px; }
+.rw-cell.rarity-4 .rw-name { color: color-mix(in srgb, var(--color-man) 55%, var(--color-inkbrown)); }
+.rw-cell.rarity-5 .rw-name { color: var(--color-gold-deep); }
+.rw-qty {
+  margin-top: -3px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-gold-deep);
+}
+.rw-grid.cols-1 .rw-qty { font-size: 18px; }
+.rw-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-inkmuted);
+}
+.rw-scroll.is-scrollable {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 22px), transparent 100%);
+}
+.rw-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: rgba(238, 243, 236, 0.62);
+  animation: reward-fade 0.3s ease-out 0.45s both;
+  pointer-events: none;
+}
+/* Lúc đóng, ô vừa nhấc đi (bản bay nằm ở lớp rw-fly-layer) nên ô gốc mờ nhanh, giấy rút sau. */
+.rw-veil.is-closing:not(.is-still) .rw-cell { animation: none; opacity: 0; transition: opacity 0.08s linear; }
+.rw-fly-layer { position: fixed; inset: 0; z-index: 9500; pointer-events: none; overflow: hidden; }
+.rw-fly-mote { position: absolute; left: 0; top: 0; border-radius: 22%; object-fit: contain; will-change: transform, opacity; }
+span.rw-fly-mote { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f0dc9a 0%, var(--color-gold) 55%, var(--color-gold-deep) 100%); border: 2px solid var(--color-outline); }
+.rw-veil.is-still .rw-cell, .rw-veil.is-still .rw-corner, .rw-veil.is-still .rw-moon-halo, .rw-veil.is-still .rw-hint { animation: none; }
+.rw-veil.is-still .rw-leaf { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-leaf { display: none; }
+  .rw-cell, .rw-veil, .rw-corner, .rw-moon-halo, .rw-hint, .currency-num.is-bump, .currency-chip.is-bump { animation: none; }
+}

@@ -1,0 +1,22 @@
+{
+  "$comment": "Mua trong ứng dụng native. products: id gói products.json -> mã sản phẩm trên Google Play (android), App Store (ios) và loại sản phẩm tạo trên cửa hàng (kind). Quy ước mã: nxt_<tên tiếng Anh ngắn>, hai cửa hàng cùng mã. consumable: mua lặp được (Thẻ Tháng cộng ngày, gói kim cương, gói kỳ có giới hạn do server kiểm); non_consumable: mua một lần trọn đời (Bỏ Quảng Cáo, Quỹ Trưởng Thành), iOS bắt có nút Khôi phục. Pass Mùa là consumable vì mỗi mùa mua lại. Không dùng subscription: Thẻ Tháng là gói 30 ngày mua lại, server cộng dồn hạn. statusPollMs, statusPollMax: game hỏi /v1/iap/status sau khi SDK báo mua xong.",
+  "products": {
+    "the_thang": { "android": "nxt_monthly_card", "ios": "nxt_monthly_card", "kind": "consumable" },
+    "quy_truong_thanh": { "android": "nxt_growth_fund", "ios": "nxt_growth_fund", "kind": "non_consumable" },
+    "pass_mua": { "android": "nxt_season_pass", "ios": "nxt_season_pass", "kind": "consumable" },
+    "pass_mua_plus": { "android": "nxt_season_pass_plus", "ios": "nxt_season_pass_plus", "kind": "consumable" },
+    "bo_quang_cao": { "android": "nxt_no_ads", "ios": "nxt_no_ads", "kind": "non_consumable" },
+    "goi_ngay": { "android": "nxt_daily_pack", "ios": "nxt_daily_pack", "kind": "consumable" },
+    "goi_tuan": { "android": "nxt_weekly_pack", "ios": "nxt_weekly_pack", "kind": "consumable" },
+    "goi_thang": { "android": "nxt_monthly_pack", "ios": "nxt_monthly_pack", "kind": "consumable" },
+    "goi_thu_sau_den": { "android": "nxt_black_friday_pack", "ios": "nxt_black_friday_pack", "kind": "consumable" },
+    "kc_60": { "android": "nxt_gems_60", "ios": "nxt_gems_60", "kind": "consumable" },
+    "kc_300": { "android": "nxt_gems_300", "ios": "nxt_gems_300", "kind": "consumable" },
+    "kc_980": { "android": "nxt_gems_980", "ios": "nxt_gems_980", "kind": "consumable" },
+    "skin_lu_bo_chu_re": { "android": "nxt_skin_lu_bo_groom", "ios": "nxt_skin_lu_bo_groom", "kind": "non_consumable" },
+    "skin_gia_cat_luong_ong_do": { "android": "nxt_skin_zhuge_scholar", "ios": "nxt_skin_zhuge_scholar", "kind": "non_consumable" },
+    "skin_chu_du_phao_hoa": { "android": "nxt_skin_zhou_yu_fireworks", "ios": "nxt_skin_zhou_yu_fireworks", "kind": "non_consumable" }
+  },
+  "statusPollMs": 2000,
+  "statusPollMax": 15
+}

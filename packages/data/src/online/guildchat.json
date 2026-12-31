@@ -1,0 +1,13 @@
+{
+  "$comment": "Chat bang. banned: so theo nguyên từ sau khi bỏ dấu và hạ chữ thường, cụm nhiều từ khớp cả khi cách bằng dấu câu. Không thêm từ mà bản bỏ dấu trùng câu sạch hay gặp (cặc thành các, đéo thành đeo, buồi thành buổi, con lồn thành con lợn, chó đẻ thành cho dễ, bố mày thành bộ máy).",
+  "keep": 200,
+  "maxLen": 200,
+  "perMinute": 20,
+  "ticketSeconds": 60,
+  "banned": [
+    "địt mẹ", "địt má", "địt cụ", "địt bố", "địt con mẹ", "đụ má", "đụ mẹ", "đụ mợ", "đéo mẹ", "đếch",
+    "djt", "dmm", "dcm", "dkm", "dmcs", "đm", "vcl", "vkl", "vcc", "vl", "clgt", "cmn", "cmm", "cc", "cl",
+    "cái cặc", "con cak", "loz", "óc chó", "occho", "thằng chó", "đĩ điếm", "điếm thúi", "mẹ mày",
+    "fuck", "fucking", "shit", "bitch", "motherfucker", "wtf"
+  ]
+}

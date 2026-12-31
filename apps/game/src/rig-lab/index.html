@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: chỉnh rig</title>
+    <link rel="stylesheet" href="./rig-lab.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="bar">
+        <label>Tướng <select id="hero"></select></label>
+        <button id="reload" title="Đọc lại dữ liệu sau khi chạy editor_export.py">Nạp lại</button>
+        <span class="sep"></span>
+        <label>Hiện <select id="mode">
+          <option value="over">Mảnh đè hình mẫu</option>
+          <option value="diff">Hiệu số với hình mẫu</option>
+          <option value="parts">Chỉ mảnh</option>
+          <option value="ref">Chỉ hình mẫu</option>
+        </select></label>
+        <label>Hình mẫu <input id="refAlpha" type="range" min="0" max="100" value="45" /></label>
+        <label>Nền <select id="bg">
+          <option value="#1d2226">Tối</option>
+          <option value="#3a4a3f">Lục tối</option>
+          <option value="#f3efe6">Sáng</option>
+        </select></label>
+        <label>Thu phóng <select id="zoom">
+          <option value="fit">Vừa khung</option>
+          <option value="1">100%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select></label>
+        <label class="chk"><input id="showArms" type="checkbox" checked /> Tay</label>
+        <label class="chk"><input id="showPins" type="checkbox" checked /> Ghim</label>
+        <label class="chk"><input id="showOutline" type="checkbox" checked /> Viền mảnh chọn</label>
+      </header>
+      <main>
+        <div id="stage"><canvas id="cv"></canvas></div>
+        <aside>
+          <section>
+            <h2>Mảnh đang chọn</h2>
+            <div id="sel" class="muted">Bấm vào một mảnh trên hình.</div>
+            <div id="selCtl" class="grid" hidden>
+              <label>X <input id="fx" type="number" step="1" /></label>
+              <label>Y <input id="fy" type="number" step="1" /></label>
+              <label>Góc <input id="fa" type="number" step="0.5" /></label>
+              <label>Cỡ <input id="fs" type="number" step="0.005" /></label>
+              <button id="resetPart">Về vị trí dò</button>
+            </div>
+            <p class="hint">Kéo để dời. Phím mũi tên dời 1 px (Shift 10 px), Q, E xoay 0,5 độ (Shift 5 độ), Z, X co giãn 0,5% (Shift 5%).
+              Tay đặt bằng IK nên không kéo nguyên khối: dùng ghim vai, khuỷu, bàn tay, rồi chạy lại fit_reference.py để thấy tay mới.</p>
+          </section>
+          <section>
+            <h2>Ghim khớp</h2>
+            <div id="pins"></div>
+          </section>
+          <section>
+            <h2>Thứ tự vẽ (dưới lên trên)</h2>
+            <ol id="draw"></ol>
+            <button id="drawAuto">Về thứ tự tự động</button>
+          </section>
+          <section>
+            <h2>Bản vá rig-map.json</h2>
+            <pre id="patch"></pre>
+            <div class="row">
+              <button id="copy">Chép</button>
+              <button id="download">Tải về</button>
+              <button id="clear">Bỏ mọi sửa</button>
+            </div>
+            <pre id="cmds" class="cmds"></pre>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

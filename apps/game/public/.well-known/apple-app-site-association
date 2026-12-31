@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.vn.nanoxeptran.game"],
+        "components": [
+          { "/": "/open", "comment": "Mở app ở màn Nhà" },
+          { "/": "/open/*", "comment": "Mở màn theo đường dẫn, xem parseDeepLink trong app-native.ts" }
+        ]
+      }
+    ]
+  }
+}

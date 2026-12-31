@@ -1,0 +1,13 @@
+{
+  "$comment": "Phòng Nhân Sự: công dụng cho tướng R. Phân rã mảnh riêng của tướng bậc trong rarities (mảnh thừa) hay cho cả tướng nghỉ việc (bỏ khỏi sở hữu) ra currency, perShard mỗi mảnh; cho nghỉ việc tính cả mảnh đã tiêu để mở tướng (progression.unlockShards) và lên sao (progression.starShards), hoàn 100% vàng, kinh nghiệm, Đá Đột Phá đã tiêu cho cấp, Linh Thức Tỉnh và vàng thức tỉnh. Tiền tiêu ở cửa hàng shop (shops.json). Bot người không nạp 49 ngày (packages/core/test/bot/tuong-r.test.ts) có khoảng 300 đến 450 mảnh R thừa mỗi tuần (tuần đầu 700 đến 850 vì quà tân thủ), nên thu nhập Trợ Cấp đều tay khoảng 400 mỗi tuần. collection: thưởng một lần cho mỗi tướng của rarities lần đầu đủ sao tối đa (lệnh claim_r_collection, ghi ở codex.rFull, cho nghỉ việc rồi chiêu mộ lại không nhận lại); lên đủ 5 sao một tướng R tốn 110 mảnh, thưởng 1 Phù Chiêu Mộ Thường (Phòng Nhân Sự bán 60) cộng 60 Trợ Cấp, nhỉnh hơn phân rã thẳng 110 mảnh, để giữ tướng lên đủ sao trước rồi mới tính chuyện cho nghỉ.",
+  "currency": "tro_cap",
+  "rarities": ["R"],
+  "perShard": 1,
+  "shop": "nhan_su",
+  "collection": {
+    "reward": [
+      { "item": "phu_thuong", "qty": 1 },
+      { "item": "tro_cap", "qty": 60 }
+    ]
+  }
+}

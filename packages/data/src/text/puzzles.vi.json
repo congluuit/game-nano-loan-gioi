@@ -1,0 +1,53 @@
+{
+  "$comment": "Chữ Thử Thách Trận Pháp. Luật viết Khóa puzzles là id câu trong puzzles.json, đủ 30 câu p01 đến p30. title tối đa 28 ký tự; hint một câu, tối đa 110 ký tự, viết theo lesson của câu nhưng chỉ hướng nghĩ, không nói tướng nào đứng ô nào. win, lose tối đa 60 ký tự. Đổi lesson hay thêm câu thì sửa chữ theo. Test ở test/tower-text.test.ts.",
+  "name": "Thử Thách Trận Pháp",
+  "tagline": "Mỗi ngày một đề, không chí mạng, không né. Thắng thua chỉ do chỗ đứng.",
+  "win": [
+    "Giải được. Quân sư gật gù, quạt phe phẩy.",
+    "Đúng người, đúng chỗ. Không ai phải nhờ may.",
+    "Đề hôm nay xong. Sếp xếp trận như xếp lịch họp.",
+    "Thắng gọn. Không chí mạng, không né, chỉ có não.",
+    "Lời giải được duyệt. Phòng chiến lược xin chép lại.",
+    "Xong đề. Mai một đề mới, cùng giờ, cùng bàn cờ."
+  ],
+  "lose": [
+    "Chưa ra. Đổi chỗ đứng thử xem.",
+    "Thua rồi. Không phải xui, đề này không có xui.",
+    "Chưa đúng. Đọc lại luật đề, đáp án nằm trong đó.",
+    "Thua nhưng không mất gì. Xếp lại, đánh lại, miễn phí.",
+    "Gần rồi. Có khi chỉ lệch một ô.",
+    "Chưa qua. Thử nghĩ xem địch sẽ đánh ai trước."
+  ],
+  "puzzles": {
+    "p01": { "title": "Người Gác Cửa Sau", "hint": "Sát thủ địch sẽ nhảy thẳng vào người đánh xa đứng sâu nhất. Ai sẽ đứng chờ sẵn ở đó?" },
+    "p02": { "title": "Xếp Hàng Có Thứ Tự", "hint": "Trong cột Tam Tài, người trước đỡ đòn cho người ngay sau. Ai cần che nhất, ai đủ dày để che?" },
+    "p03": { "title": "Không Ai Đỡ Thì Ai Đỡ", "hint": "Không có đỡ đòn thì phải có người làm bia. Hai người đánh xa cũng người dày người mỏng." },
+    "p04": { "title": "Chọn Cột Mà Chạy", "hint": "Cận chiến lao vào địch gần nhất trong cột mình đứng. Xem cột nào có pháp sư đứng lộ." },
+    "p05": { "title": "Chuyền Nộ Qua Góc Chéo", "hint": "Hai góc chéo bật Lưỡng Nghi, một người tung tuyệt kỹ là người kia thêm nộ. Ai đáng nhận nộ nhất?" },
+    "p06": { "title": "Bắt Bác Sĩ Trước", "hint": "Địch có người hồi máu. Cứ đánh người khỏe mà quên người chữa thì đánh tới Tết." },
+    "p07": { "title": "Sếp Địch Biết Hồi Máu", "hint": "Người hồi máu của địch không trốn sau mà đứng hàng trước. Cột nào dẫn thẳng tới ông ấy?" },
+    "p08": { "title": "Một Người Trông Hai Đầu", "hint": "Hai sát thủ địch sẽ nhảy vào hàng sau. Một cận chiến đứng giữa hai người đánh xa thì trông được cả hai." },
+    "p09": { "title": "Bác Sĩ Cần Vệ Sĩ", "hint": "Người hồi máu là mục tiêu duy nhất của sát thủ địch. Đưa bác sĩ đi đâu, và ai đứng ngay sau lưng?" },
+    "p10": { "title": "Đặt Gương Đúng Chỗ", "hint": "Có người biết phản đòn và làm choáng kẻ đánh mình. Hãy để kẻ đánh mạnh nhất của địch tự đánh vào gương." },
+    "p11": { "title": "Hàng Trước Không Cần Sát Thủ", "hint": "Trường Xà bắt ba người một hàng. Sát thủ đứng đâu cũng nhảy được, đừng để nó chiếm chỗ hàng trước." },
+    "p12": { "title": "Cấm Thuốc Thì Thôi Cầm Thuốc", "hint": "Không được hồi máu thì đừng phí thêm người chịu đòn. Một người hút đòn, còn lại lấy tốc ở phía sau." },
+    "p13": { "title": "Góc Nào Cho Đúng Cặp", "hint": "Lưỡng Nghi có hai cặp góc. Chọn cặp để người ra nộ nhanh chuyền cho tuyệt kỹ đáng chờ nhất." },
+    "p14": { "title": "Đừng Đứng Giữa Bùn", "hint": "Vùng chậm phủ giữa sân bên ta. Cận chiến chạy ra khỏi vùng ngay, còn người đứng yên một chỗ thì sao?" },
+    "p15": { "title": "Hai Người Một Mục Tiêu", "hint": "Dồn hai người đánh mạnh vào cùng một cột để cùng tới người hồi máu. Cột bên kia toàn người dày." },
+    "p16": { "title": "Chọn Mặt Gửi Nộ", "hint": "Chuyền nộ cho người phản đòn thì gương bật sớm. Ai chém liên tục thì ra nộ nhanh nhất, không phải sát thủ." },
+    "p17": { "title": "Một Nhát Hai Pháp Sư", "hint": "Có tuyệt kỹ chém dọc cả cột. Cột nào bên địch có hai pháp sư xếp hàng chờ sẵn?" },
+    "p18": { "title": "Vòng Vây Chỗ Hạ Cánh", "hint": "Sát thủ địch chỉ có một chỗ để nhảy vào. Đứng sẵn quanh chỗ đó thì hạ cánh là hạ màn." },
+    "p19": { "title": "Cột Dọc Che Lưng", "hint": "Trong cột Tam Tài người trước đỡ cho người sau. Đỡ đòn biết chia sát thương thì càng hợp đứng đầu cột." },
+    "p20": { "title": "Dựng Cột Đúng Hướng", "hint": "Tam Tài bắt ba người một cột. Dựng cột đối diện người hồi máu của địch để chiến binh lao dọc tới đó." },
+    "p21": { "title": "Ba Sát Thủ Đến Chơi", "hint": "Địch có ba sát thủ, ta không có đỡ đòn. Một cột Tam Tài có người phản đòn ở giữa thì không ai bị bỏ rơi." },
+    "p22": { "title": "Ra Khỏi Vùng Chậm", "hint": "Người hồi máu đứng trong vùng chậm thì hồi như rùa. Ra khỏi vùng rồi thì cần người chặn sát thủ cùng cột." },
+    "p23": { "title": "Bác Sĩ Ra Tiền Tuyến", "hint": "Đánh xa không bắt buộc đứng sau. Có một hàng vừa ngoài vùng chậm, vừa sát người cần hồi máu." },
+    "p24": { "title": "Hai Trận Pháp Một Lúc", "hint": "Một người có thể vừa giữ góc Lưỡng Nghi vừa nằm trong hàng Trường Xà. Đừng bỏ phí trận pháp nào." },
+    "p25": { "title": "Đối Thủ Cùng Mẫu Mã", "hint": "Địch có bản sao tướng của mình. Cho hai người đối đầu cùng cột, góc Lưỡng Nghi để người khác lo." },
+    "p26": { "title": "Rắn Nằm Hàng Giữa", "hint": "Trường Xà không nhất thiết ở hàng trước. Đặt ở hàng giữa thì hàng sau còn chỗ cho người giữ hậu." },
+    "p27": { "title": "Đỡ Đòn Không Sợ Chậm", "hint": "Đỡ đòn chậm một chút chẳng sao, người đánh xa chậm mới mất việc. Ai nên đứng trong vùng chậm?" },
+    "p28": { "title": "Không Thuốc, Ráng Mà Đỡ", "hint": "Không ai hồi máu nên phần sát thương nào đỡ được cũng tính. Tam Tài che pháp sư, thêm người giữ hậu." },
+    "p29": { "title": "Người Thứ Tư Đứng Đâu", "hint": "Tam Tài cần một cột, người thứ tư đi đâu? Chọn cột có người hồi máu của địch mà chém dọc." },
+    "p30": { "title": "Chém Bác Sĩ, Choáng Vệ Sĩ", "hint": "Nhắm người hồi máu đứng hàng trước của địch, rồi tìm người làm choáng chặn chiến binh mạnh nhất của chúng." }
+  }
+}

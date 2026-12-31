@@ -1,0 +1,602 @@
+/* Màn Tháp Thiên Thư. Lớp riêng dùng tiền tố tw-. --tc là màu tháp đang xem (kim nhũ tháp chính,
+   token phe bản trầm cho Tháp Phe).
+   Tông Sơn Thủy. (việc 6): nửa trên là cảnh con rối đứng sẵn (tw-scene), danh sách
+   tầng thu thành dải ngang (tw-chip), khung tầng đang chọn và ô thưởng trên giấy sương. */
+
+/* Nền: tranh lòng tháp tông Sơn Thủy (public/ui/tower/bg_tower.webp) dưới lớp mực cho chữ đọc được;
+   thiếu ảnh thì còn gradient mực. */
+.tw-screen {
+  background:
+    linear-gradient(180deg, rgba(14, 20, 19, 0.8) 0%, rgba(14, 20, 19, 0.35) 30%, rgba(14, 20, 19, 0.25) 60%, rgba(14, 20, 19, 0.85) 100%),
+    url('/ui/tower/bg_tower.webp') center top / cover no-repeat,
+    linear-gradient(180deg, #1d2a2b, var(--color-ink));
+}
+
+/* Tab tháp */
+.tw-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.tw-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 7px 0 4px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 22%, var(--color-panel-2)) 0%, var(--color-panel) 85%);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 214, 207, 0.35), 0 3px 0 rgba(6, 10, 9, 0.8);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.tw-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--tc);
+}
+.tw-tab:active { transform: translateY(2px); }
+.tw-tab.is-on {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 2px var(--tc), 0 3px 0 rgba(6, 10, 9, 0.8);
+}
+.tw-tab-name {
+  max-width: 100%;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--color-cream);
+}
+.tw-tab.is-on .tw-tab-name { color: var(--tc); }
+.tw-tab-sub {
+  margin-top: 1px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+}
+.tw-tab.is-open .tw-tab-sub { background: rgba(111, 180, 106, 0.22); color: var(--color-win); }
+.tw-tab.is-closed .tw-tab-sub { background: rgba(14, 20, 19, 0.6); color: var(--color-muted); }
+.tw-tab.is-locked .tw-tab-sub { color: #e0866f; }
+.tw-tab.is-closed:not(.is-on),
+.tw-tab.is-locked:not(.is-on) { filter: saturate(0.55) brightness(0.85); }
+
+/* Dải tên tháp */
+/* Tên tháp là tiêu đề ScreenShell (màu tháp), ô tiệm ở cạnh tiêu đề; dòng này chỉ còn tầng đã qua và tuần mở. */
+.tw-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 1px 3px rgba(11, 17, 16, 0.9);
+}
+.tw-name { color: var(--tc); }
+.tw-shop.shop-tile { margin-top: -4px; }
+.tw-week {
+  display: flex;
+  gap: 3px;
+}
+.tw-day {
+  display: grid;
+  width: 27px;
+  height: 18px;
+  place-items: center;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-panel);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--color-line);
+}
+.tw-day.is-open { background: color-mix(in srgb, var(--tc) 35%, var(--color-panel)); color: var(--color-cream); }
+.tw-day.is-today { box-shadow: 0 0 0 2px var(--color-ngoc); color: var(--color-ngoc); }
+.tw-day.is-today.is-open { color: var(--color-cream); background: color-mix(in srgb, var(--tc) 65%, var(--color-panel)); }
+
+/* Biển Đóng cửa: tấm giấy đóng dấu son, treo nghiêng. */
+.tw-closed {
+  position: sticky;
+  top: 4px;
+  z-index: 3;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto -58px;
+  padding: 6px 16px 7px;
+  border: 3px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 2.5px var(--color-son), 0 4px 0 rgba(6, 10, 9, 0.8);
+  text-align: center;
+  color: var(--color-son-deep);
+  transform: rotate(-2deg);
+}
+.tw-closed .text-muted { color: var(--color-inkmuted); }
+@keyframes tw-blink { 50% { opacity: 1; } }
+
+/* Khung tầng đang chọn */
+.tw-detail {
+  flex: none;
+  margin-bottom: 6px;
+  padding: 7px 9px 8px;
+  border-radius: 14px;
+}
+.tw-detail.is-boss { --rim: rgba(200, 64, 44, 0.8); }
+/* Ô thưởng, luật trong khung tầng: giấy lõm. */
+.tw-box {
+  padding: 2px 6px 4px;
+  color: var(--color-inkbrown);
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-paper);
+  background-image: var(--tex-paper);
+  background-size: 256px 256px;
+  background-blend-mode: multiply;
+}
+.tw-box .text-muted { color: var(--color-inkmuted); }
+.tw-box-tag { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; color: var(--color-inkmuted); text-transform: uppercase; }
+.tw-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+}
+.tw-reward-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.tw-rules {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-chip.is-next::after, .tw-cloud { animation: none; }
+  .tw-tab, .tw-chip { transition: none; }
+}
+
+/* 19.4b, việc 6 của 19.5: cảnh đứng sẵn, dải tầng, tự leo */
+/* Cảnh: canvas con rối (battle/clash/ClashStage) vẽ tranh cảnh tháp và hai đội; nền CSS cùng tranh để khung không trống lúc
+   chờ canvas. Các lớp DOM (HUD, góc, chữ kết quả, bóng thoại, biển đóng cửa) nằm đè lên. */
+.tw-scene {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-top: 3px solid var(--color-outline);
+  border-bottom: 3px solid var(--color-outline);
+  background: url('/ui/tower/stage.webp') center bottom / cover no-repeat, var(--color-ink);
+}
+.tw-scene-canvas { position: absolute; inset: 0; }
+.tw-scene-canvas canvas { display: block; }
+.tw-corner {
+  position: absolute;
+  top: 6px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+.tw-corner.is-left { left: 6px; width: 112px; }
+.tw-corner.is-right { right: 6px; align-items: flex-end; }
+.tw-corner > * { pointer-events: auto; }
+/* HUD giữa mép trên, chừa hai góc. */
+.tw-scene-hud {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  max-width: calc(100% - 236px);
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+.tw-scene-boss {
+  padding: 0 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--color-son);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-paper);
+}
+/* Chưa xếp đội: khung gạch nét bên trái cảnh, chỗ đội mình đứng. */
+.tw-scene-empty {
+  position: absolute;
+  left: 5%;
+  bottom: 14%;
+  z-index: 4;
+  display: flex;
+  width: 40%;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 2px dashed rgba(238, 241, 234, 0.55);
+  border-radius: 12px;
+  background: rgba(14, 20, 19, 0.55);
+}
+.tw-scene-empty-text { font-size: 15px; font-weight: 800; color: var(--color-cream); text-shadow: 0 2px 0 var(--color-outline); }
+/* Biển đóng cửa treo giữa cảnh. */
+.tw-scene .tw-closed {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 4;
+  margin: 0;
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+/* Dải tầng mỏng cuộn ngang: mỗi tầng một tấm đá nhỏ, tầng kế là giấy sương viền màu tháp. */
+.tw-strip {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 9px 8px 5px;
+  overscroll-behavior-x: contain;
+}
+.tw-chip {
+  position: relative;
+  display: flex;
+  width: 60px;
+  height: 44px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--color-panel-3) 0%, var(--color-panel-2) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(201, 214, 207, 0.35), 0 3px 0 rgba(6, 10, 9, 0.7);
+  color: var(--color-cream);
+  transition: transform 0.15s ease;
+}
+.tw-chip:active { transform: translateY(2px); }
+.tw-chip-n { font-size: 17px; line-height: 1; }
+.tw-chip-sub {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+.tw-chip-power.pw-sm { font-size: 10px; }
+.tw-chip-chest { width: 16px; height: 16px; object-fit: contain; filter: drop-shadow(0 1px 0 var(--color-outline)); }
+.tw-chip-chest.is-open { filter: grayscale(0.7) brightness(0.7); }
+.tw-chip.is-done { opacity: 0.6; background: var(--color-panel); }
+.tw-chip.is-next {
+  color: var(--color-inkbrown);
+  background: linear-gradient(180deg, #f4f7f1 0%, var(--color-paper-2) 100%);
+  box-shadow: inset 0 0 0 2.5px var(--tc), 0 3px 0 rgba(6, 10, 9, 0.7);
+}
+/* Tầng kế nhấp sáng bằng opacity của quầng ::after (trước là filter brightness, tốn vẽ lại). */
+.tw-chip.is-next::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 2px var(--tc), 0 0 12px 2px color-mix(in srgb, var(--tc) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: tw-blink 1.8s ease-in-out infinite;
+}
+.tw-chip.is-next .tw-chip-sub { color: var(--color-son-deep); }
+.tw-chip.is-boss { box-shadow: inset 0 0 0 2px rgba(200, 64, 44, 0.85), 0 3px 0 rgba(6, 10, 9, 0.7); }
+.tw-chip.is-boss .tw-chip-sub { color: #e6826f; }
+.tw-chip.is-boss.is-next { box-shadow: inset 0 0 0 2.5px var(--color-son), 0 3px 0 rgba(6, 10, 9, 0.7); }
+.tw-chip.is-milestone .tw-chip-sub { color: var(--color-gold); }
+.tw-chip.is-next.is-milestone .tw-chip-sub { color: var(--color-gold-deep); }
+.tw-chip.is-sel:not(.is-next) { opacity: 1; box-shadow: inset 0 0 0 2.5px var(--color-ngoc), 0 3px 0 rgba(6, 10, 9, 0.7); }
+.tw-chip-rule {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  padding: 0 4px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 5px;
+  background: var(--color-ngoc-deep);
+  font-size: 8.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--color-paper);
+  transform: translateX(-50%);
+}
+.tw-strip-more { flex: none; align-self: center; padding: 0 4px; font-size: 10.5px; font-weight: 800; color: var(--color-muted); }
+
+/* Nút vào trận đầy đủ ở đầu khung tầng. */
+.tw-manual {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-panel-3);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+.tw-manual:active { transform: translateY(1px); }
+
+/* Bảng xếp hạng nhỏ: tấm đá mực, mỗi dòng hạng, tên, số tầng; dòng của mình viền ngọc. */
+.tw-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px 5px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(50, 68, 63, 0.95), rgba(27, 38, 37, 0.95));
+  box-shadow: inset 0 0 0 1.5px rgba(216, 187, 114, 0.35), 0 3px 0 rgba(6, 10, 9, 0.75);
+  text-align: left;
+}
+.tw-mini:active { transform: translateY(1px); }
+.tw-mini-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+}
+.tw-mini-mock { font-size: 8.5px; color: var(--color-muted); text-transform: none; }
+.tw-mini-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 3px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-cream);
+}
+.tw-mini-rank { font-size: 10.5px; color: var(--color-muted); text-align: center; }
+.tw-mini-row.is-top .tw-mini-rank { color: var(--color-gold); }
+.tw-mini-name { min-width: 0; }
+.tw-mini-floor { color: var(--color-gold); }
+.tw-mini-row.is-me { background: rgba(79, 179, 148, 0.2); box-shadow: inset 0 0 0 1.5px var(--color-ngoc); }
+.tw-mini-row.is-me .tw-mini-floor { color: var(--color-ngoc); }
+.tw-mini-gap,
+.tw-mini-note { display: block; font-size: 9.5px; font-weight: 800; line-height: 1.2; color: var(--color-ngoc); }
+.tw-mini-note { color: var(--color-muted); }
+
+/* Rương mốc kế: rương và "Còn N tầng". */
+.tw-goal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px 3px 3px;
+  border: 3px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1.5px var(--tc), 0 3px 0 rgba(6, 10, 9, 0.75);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-inkmuted);
+}
+.tw-goal b { font-size: 12px; font-weight: 800; color: var(--color-son-deep); }
+.tw-goal-text { min-width: 0; white-space: nowrap; font-size: 9.5px; }
+.tw-goal-chest { width: 28px; height: 28px; flex: none; object-fit: contain; filter: drop-shadow(0 2px 0 var(--color-outline)); }
+
+/* Chưa xếp đội: thay thanh kéo co lực chiến. */
+.tw-noteam {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border: 2px dashed rgba(200, 64, 44, 0.7);
+  border-radius: 8px;
+  background: rgba(200, 64, 44, 0.12);
+}
+.tw-noteam-me { font-size: 13px; font-weight: 800; color: #e6826f; }
+
+/* Ô tích Tự leo: công tắc trượt dưới chữ, bật thì ngọc. */
+.tw-auto {
+  display: flex;
+  width: 58px;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--color-panel-3), var(--color-panel));
+  box-shadow: inset 0 0 0 1.5px rgba(201, 214, 207, 0.3), 0 3px 0 rgba(6, 10, 9, 0.8);
+}
+.tw-auto:active { transform: translateY(2px); }
+.tw-auto-box {
+  position: relative;
+  width: 32px;
+  height: 17px;
+  border: 2px solid var(--color-outline);
+  border-radius: 9px;
+  background: var(--color-ink);
+  transition: background 0.15s ease;
+}
+.tw-auto-box::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-paper-3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.tw-auto.is-on .tw-auto-box { background: var(--color-ngoc); }
+.tw-auto.is-on .tw-auto-box::after { transform: translateX(15px); background: var(--color-paper); }
+.tw-auto-label { font-size: 11px; font-weight: 800; line-height: 1; color: var(--color-muted); }
+.tw-auto.is-on .tw-auto-label { color: var(--color-ngoc); }
+
+/* Dải báo khi tự leo dừng. */
+.tw-auto-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 6px 4px 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: rgba(29, 97, 80, 0.4);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-cream);
+}
+.tw-auto-note.is-lost { background: rgba(132, 37, 26, 0.45); }
+.tw-auto-note-x {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(11, 17, 16, 0.5);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-muted);
+}
+
+/* Chip HUD trên cảnh lúc đánh. */
+.tw-climb-tag {
+  padding: 1px 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--color-son);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-paper);
+}
+.tw-climb-floor { font-size: 21px; line-height: 1; color: var(--color-cream); text-shadow: 0 2px 0 var(--color-outline); }
+.tw-climb-streak {
+  padding: 1px 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--color-ngoc-deep);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-paper);
+}
+.tw-climb-result {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  z-index: 4;
+  font-size: clamp(24px, 8.5vw, 34px);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  /* Nảy vào, giữ, mờ đi trước khi bóng thoại hiện (SAY_DELAY_MS ở TowerClimb.tsx). */
+  animation: tw-result 0.95s ease-out both;
+}
+.tw-scene.is-still .tw-climb-result { animation: none; }
+.tw-climb-result.is-win { color: #8fd6bb; }
+.tw-climb-result.is-lose { color: #e6826f; }
+@keyframes tw-result {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  72% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1); }
+}
+/* Bóng thoại: giấy sương, chân dung người nói, đuôi chỉ xuống đầu (--tail lệch khi bóng bị ép vào trong mép). */
+.tw-bubble {
+  --tail: 0px;
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  width: max-content;
+  max-width: 216px;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 5px 5px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-paper);
+  box-shadow: 0 3px 0 rgba(6, 10, 9, 0.7);
+  transform: translate(-50%, calc(-100% - 10px));
+  animation: tw-bubble 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.tw-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: calc(50% + var(--tail) - 7px);
+  border: 7px solid transparent;
+  border-top: 8px solid var(--color-outline);
+  border-bottom: 0;
+}
+.tw-bubble.is-top { top: 104px; left: 8px; max-width: calc(100% - 16px); transform: none; }
+.tw-bubble.is-top::after { display: none; }
+.tw-bubble-face { width: 32px; height: 32px; flex: none; border: 2px solid var(--color-outline); border-radius: 50%; background: var(--color-paper-2); object-fit: cover; }
+.tw-bubble-text { font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--color-inkbrown); }
+.tw-bubble-who { display: block; font-size: 9.5px; font-weight: 800; color: var(--color-ngoc-deep); text-transform: uppercase; }
+@keyframes tw-bubble {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-climb-result, .tw-bubble { animation: none; }
+  .tw-auto-box, .tw-auto-box::after { transition: none; }
+}
+
+/* Ô tiệm nằm trên tranh sáng cạnh tiêu đề: chữ tên xu và số cần bóng mực mới đọc được (chữ nhỏ không viền). */
+.tw-shop .shop-tile-coins,
+.tw-done {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 20, 19, 0.6);
+  text-shadow: 0 1px 2px rgba(11, 17, 16, 0.9);
+}
+.tw-shop .shop-tile-coins .text-muted, .tw-done { color: rgba(238, 243, 236, 0.85); }
+
+/* Mây trôi trên cảnh
+   Mây: hai lớp rộng 200% lặp lại sau nửa bề ngang, trôi translateX -50% (xa 70 giây mờ, gần 38 giây đậm hơn), chỉ ở nửa trên
+   cảnh (trời). Nằm trên canvas Pixi, dưới HUD và hai góc (z-index 4). */
+.tw-clouds { position: absolute; inset: 0 0 auto; z-index: 1; height: 46%; overflow: hidden; pointer-events: none; }
+.tw-cloud {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background:
+    radial-gradient(18% 30% at 10% 40%, rgba(236, 241, 236, 0.6), transparent 70%),
+    radial-gradient(14% 22% at 30% 70%, rgba(236, 241, 236, 0.4), transparent 70%),
+    radial-gradient(18% 30% at 60% 40%, rgba(236, 241, 236, 0.6), transparent 70%),
+    radial-gradient(14% 22% at 80% 70%, rgba(236, 241, 236, 0.4), transparent 70%);
+  animation: tw-cloud 70s linear infinite;
+}
+.tw-cloud.is-far { opacity: 0.35; }
+.tw-cloud.is-near { top: 18%; opacity: 0.5; animation-duration: 38s; animation-delay: -12s; }
+@keyframes tw-cloud { to { transform: translateX(-50%); } }
+
+/* Vệt sáng nút Leo tầng khi đánh được: lớp fx-shine của motion-kit (components/motion/motion.css). motion.css đặt
+   .gb.fx-shine overflow visible nên vệt lúc nghỉ (dịch -130%) lộ ra ngoài nút, đè lên ô Tự leo: cắt lại theo hộp nút. */
+.tw-detail [data-testid="tower-climb"].fx-shine { overflow: hidden; border-radius: 12px; }
+html.motion-off .tw-chip.is-next::after, html.motion-off .tw-cloud { animation: none; }
+html.motion-off .tw-clouds { display: none; }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: thử hiệu ứng Săn Boss</title>
+    <link rel="icon" href="data:,">
+    <style>
+      html, body { margin: 0; height: 100%; background: #17131c; color: #eadfc4; font: 13px/1.4 system-ui, sans-serif; }
+      #wrap { display: flex; height: 100%; }
+      #stage { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 9 / 16; max-width: 62vw; background: #17131c; }
+      #stage canvas { display: block; width: 100%; height: 100%; }
+      #hud { position: absolute; left: 6px; top: 6px; white-space: pre; font: 12px/1.35 ui-monospace, Consolas, monospace; color: #eadfc4; background: rgba(20,14,18,0.7); padding: 4px 6px; border-radius: 4px; pointer-events: none; }
+      #panel { flex: 1 1 auto; overflow-y: auto; padding: 10px 14px; background: #241c22; border-left: 1px solid #4a3428; }
+      h1 { font-size: 15px; margin: 0 0 8px; color: #eadfc4; }
+      h2 { font-size: 12px; margin: 14px 0 6px; color: #c9a87a; text-transform: uppercase; letter-spacing: 0.06em; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+      button { background: #3a2c26; color: #eadfc4; border: 1px solid #6b5040; border-radius: 6px; padding: 5px 8px; font: inherit; cursor: pointer; }
+      button:hover { background: #4a3830; }
+      button.on { background: #a8402f; border-color: #c96a52; }
+      .note { color: #b8a88c; font-size: 12px; }
+      /* fit=1: sân lấp cả cửa sổ như màn trận trên điện thoại, để chụp ảnh 390x844. */
+      body.fit #panel, body.fit #hud { display: none; }
+      body.fit #stage { width: 100%; max-width: none; aspect-ratio: auto; }
+      @media (max-width: 720px) {
+        #wrap { flex-direction: column; }
+        #stage { height: 70vh; max-width: none; width: auto; margin: 0 auto; }
+        #panel { border-left: 0; border-top: 1px solid #4a3428; }
+        body.fit #stage { height: 100%; width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="stage"><div id="hud"></div></div>
+      <div id="panel"></div>
+    </div>
+    <script type="module" src="./boss-lab.ts"></script>
+  </body>
+</html>

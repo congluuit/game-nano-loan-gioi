@@ -1,0 +1,48 @@
+{
+ "frames": {
+  "nhi_lang_than_dog": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 304,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 304,
+    "h": 230
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 304,
+    "h": 230
+   }
+  },
+  "nhi_lang_than_eye": {
+   "frame": {
+    "x": 308,
+    "y": 0,
+    "w": 121,
+    "h": 230
+   },
+   "sourceSize": {
+    "w": 121,
+    "h": 230
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 121,
+    "h": 230
+   }
+  }
+ },
+ "meta": {
+  "image": "nhi_lang_than_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 230
+  },
+  "scale": 1
+ }
+}

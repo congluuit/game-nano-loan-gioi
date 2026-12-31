@@ -1,0 +1,24 @@
+/* Luật ngày: dải mực mờ, nhãn nhỏ, tên luật thư pháp, câu luật chữ phụ. */
+.day-rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-outline);
+  padding: 5px 8px;
+  background: rgba(11, 17, 16, 0.66);
+  color: var(--color-cream);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.day-rule-tag {
+  border-radius: 6px;
+  padding: 0 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--color-outline);
+  background: var(--color-gold);
+}
+.day-rule-name { font-family: var(--font-brush); font-size: 14px; color: var(--color-gold); }
+.day-rule-desc { flex-basis: 100%; font-weight: 600; }

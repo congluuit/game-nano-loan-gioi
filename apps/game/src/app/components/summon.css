@@ -1,0 +1,746 @@
+/* Kiểu riêng cho màn Chiêu Mộ và Lịch sử chiêu mộ.
+   Tông Sơn Thủy. Màu bậc lấy token r, sr, ssr của app/rarity.ts; khung banner đá mực,
+   nền banner pha màu banner với mực lam, không quầng neon. Khung thẻ lật dùng ảnh public/ui/cards của hero-card. */
+
+.summon-root {
+  --sr-r: var(--color-r);
+  --sr-sr: var(--color-sr);
+  --sr-ssr: var(--color-ssr);
+}
+.rar-R { color: var(--sr-r); }
+.rar-SR { color: color-mix(in srgb, var(--sr-sr) 70%, #fff); }
+.rar-SSR { color: var(--sr-ssr); }
+
+/* Nút quay: Quay 10 Ấn Chiến, Quay 1 Ngọc Bài bản trơn; cả hai chữ việc và nhãn icon phù + số phù đang có cùng hàng.
+   Quay 10 to hơn Quay 1 khoảng 1,4 lần (cao 60 so với 46, rộng 1,4 phần so với 1). */
+.summon-pull { flex: 1; min-width: 0; }
+.summon-pull.gb-an { flex: 1.4; --h: 60px; }
+/* Khung 360: Quay 10 bớt bề ngang để chữ Quay 1 cùng nhãn phù khỏi co dưới 80%. */
+@media (max-width: 375px) {
+  .summon-pull.gb-an { flex: 1.2; font-size: 20px; }
+}
+/* Kiếm bắt chéo là dấu của việc đánh nhau, nút chiêu mộ không mang; bỏ đi cũng để chữ và nhãn giá đủ chỗ ở 360 px. */
+.summon-pull.gb-an .gb-in::before { display: none; }
+/* Nhãn phù (icon và số phù đang có, hay "Miễn phí") nằm dưới chữ việc: số phù nhiều chữ số không làm chữ Quay co lại. */
+.summon-pull { flex-direction: column; }
+.summon-pull .gb-in { gap: 1px; }
+.summon-pull .gb-tag { margin-left: 0; padding: 1px 7px 1px 4px; font-size: 12px; }
+.summon-pull .gb-tag-icon { width: 15px; height: 15px; }
+.summon-pull.gb-an .gb-tag { font-size: 13px; }
+/* Số phù đang có trong nhãn: thiếu thì son nhạt. */
+.summon-lack { color: #ff9a85; }
+
+/* Lịch sử: hàng một lượt. */
+.gh-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-bottom: 2px solid color-mix(in srgb, var(--color-line) 55%, transparent);
+}
+.gh-row.is-SSR { background: linear-gradient(90deg, color-mix(in srgb, var(--color-ssr) 16%, transparent), transparent 70%); }
+.gh-row.is-SR { background: linear-gradient(90deg, color-mix(in srgb, var(--color-sr) 14%, transparent), transparent 70%); }
+.gh-new {
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: var(--color-son);
+  color: var(--color-cream);
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 15px;
+}
+
+/* Màu bậc UR (token --color-ur, pha sáng để đọc trên đá mực), bản sẫm trên tấm giấy tỷ lệ. */
+.rar-UR { background: var(--grad-ur); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Số UR to dùng sticker (viền 0,22em): chữ trong suốt lấy nền dải màu nên viền đè kín, số "Còn 90 lượt chắc UR" thành khối đen
+   Bỏ viền chữ, thay bằng bóng khối để vẫn nổi trên ô tối. */
+.rar-UR.sticker,
+.rar-UR.sticker-sm { -webkit-text-stroke: 0; filter: drop-shadow(0 2px 0 var(--color-outline)) drop-shadow(0 0 1px var(--color-outline)); }
+
+
+/* Tranh banner tràn, tỉ lệ một dòng, vòng bảo đảm, dải mảnh tranh chọn banner */
+/* Luật: tranh là nền, chữ viết thẳng lên tranh có màn mực mờ; một khung giấy duy nhất là sheet trượt lên. */
+.smn-root {
+  overflow: hidden;
+  background-color: var(--color-ink);
+  background-image: var(--tex-grain);
+  background-size: 320px 320px;
+}
+
+/* Sân khấu tranh: cao khoảng 58% màn, không khung, không bo; hàng tiền nằm đè ở đỉnh. Nền pha màu banner khi tranh chưa tải. */
+.smn-stage {
+  --bc: var(--color-man);
+  position: relative;
+  /* Khoảng 58% màn: giãn lấp chỗ thừa dưới tranh, không thấp hơn 52% ở khung thấp. */
+  flex: 1 1 auto;
+  min-height: 52%;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 50% 32%, color-mix(in srgb, var(--bc) 30%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bc) 18%, var(--color-panel)) 0%, var(--color-ink) 100%);
+}
+.smn-art { position: absolute; inset: 0; }
+/* Vuốt ngang đổi banner: ngang do màn xử lý, dọc để trình duyệt. Tranh theo ngón khi kéo, buông thì bật về có
+   nhún; tranh banner mới trượt vào từ phía vuốt, vượt quá một chút rồi về chỗ. Chữ banner mới hiện dần. */
+.smn-stage { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.smn-slide { position: absolute; inset: 0; transition: transform 0.32s cubic-bezier(0.3, 1.6, 0.5, 1); will-change: transform; }
+.smn-slide.is-drag { transition: none; }
+.smn-slide.is-in-l { animation: smn-in-l 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.smn-slide.is-in-r { animation: smn-in-r 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@keyframes smn-in-l { 0% { transform: translateX(44%); opacity: 0.2; } 70% { transform: translateX(-2.5%); opacity: 1; } 100% { transform: none; } }
+@keyframes smn-in-r { 0% { transform: translateX(-44%); opacity: 0.2; } 70% { transform: translateX(2.5%); opacity: 1; } 100% { transform: none; } }
+.smn-cap.is-in { animation: smn-cap-in 0.36s ease-out 0.08s both; }
+@keyframes smn-cap-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+html[data-reduce-motion] .smn-slide,
+html[data-reduce-motion] .smn-cap { animation: none !important; transition: none; }
+.smn-stage .hero-splash {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.smn-stage .hero-splash-shade { display: none; }
+/* Tướng chưa có tranh ngầu: chân dung chibi giữa sân khấu. */
+.smn-stage .hero-splash-portrait.portrait {
+  left: 50%;
+  right: auto;
+  top: 16%;
+  bottom: auto;
+  width: 46%;
+  transform: translateX(-50%);
+}
+/* Màn mực: đỉnh tối để hàng tiền đọc được, đáy chìm hẳn vào nền màn để chữ và nút nối liền tranh. */
+.smn-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(14, 20, 19, 0.7) 0%, rgba(14, 20, 19, 0) 15%),
+    linear-gradient(180deg, rgba(14, 20, 19, 0) 48%, rgba(14, 20, 19, 0.55) 70%, rgba(14, 20, 19, 0.92) 90%, var(--color-ink) 100%);
+}
+.smn-top {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 6;
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: 12px;
+}
+
+/* Chữ góc dưới trái: dòng bảo đảm lượt đầu, tên banner thư pháp 30px xiên nhẹ, dòng nổi bật 12px; đếm giờ góc dưới phải. */
+.smn-cap {
+  position: absolute;
+  left: 14px;
+  right: 12px;
+  bottom: 6px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.smn-name {
+  display: block;
+  max-width: 94%;
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.04;
+  text-wrap: balance;
+  transform: rotate(-4deg);
+  transform-origin: 0 100%;
+}
+.smn-sub {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-cream);
+  text-shadow: 0 1px 2px rgba(5, 9, 8, 0.9);
+}
+.smn-sub b { font-weight: 700; }
+.smn-first {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-cream);
+}
+.smn-timer {
+  flex: none;
+  margin-bottom: 1px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--color-cream) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--color-cream);
+}
+/* Chữ Banner Tuần (weekly-banner.css) đặt trên tranh: bóng mực thay cho nền đá cũ. */
+.smn-cap .wkb-cap { text-shadow: 0 1px 2px rgba(5, 9, 8, 0.9); }
+/* Chữ UR tô dải màu cắt theo chữ: text-shadow đè lên dải làm chữ chìm, thay bằng bóng filter. */
+.smn-cap .rar-UR { text-shadow: none; filter: drop-shadow(0 1px 1px rgba(5, 9, 8, 0.95)); }
+
+/* Chọn phe: cột icon phe tròn ở mép phải tranh, phe đang chọn viền màu phe. */
+.smn-factions {
+  position: absolute;
+  right: 8px;
+  top: calc(max(10px, env(safe-area-inset-top)) + 46px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.smn-fac.icon-btn > .icon-btn-disc { background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--fc) 30%, var(--color-panel-3)) 0 45%, var(--color-panel) 100%); }
+.smn-fac.icon-btn:not(.is-on) > .icon-btn-disc > * { filter: grayscale(0.6) brightness(0.75); }
+.smn-fac.icon-btn.is-on > .icon-btn-disc { border-color: var(--fc); box-shadow: 0 2px 0 var(--color-outline), 0 0 0 2px color-mix(in srgb, var(--fc) 50%, transparent); }
+.smn-fac.icon-btn > .icon-btn-label { font-size: 10px; }
+.smn-fac.icon-btn:not(.is-on) > .icon-btn-label { color: color-mix(in srgb, var(--color-cream) 70%, var(--color-ink)); }
+
+/* Phần dưới tranh: dòng tỉ lệ và vòng bảo đảm, rồi hàng Ước Nguyện và hai nút quay. */
+.smn-body {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: -2px;
+  padding: 0 12px 4px;
+}
+.smn-info { display: flex; align-items: center; gap: 6px; min-height: 52px; }
+.smn-rates {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.smn-rate { white-space: nowrap; }
+.smn-ib { flex: none; }
+.smn-ib.icon-btn { --ib: 36px; width: 44px; }
+.smn-rings { display: flex; flex: none; gap: 6px; margin-left: auto; }
+.smn-ring { position: relative; display: flex; width: 40px; flex-direction: column; align-items: center; }
+.smn-ring svg { display: block; overflow: visible; }
+.smn-ring-track { fill: color-mix(in srgb, var(--color-ink) 70%, transparent); stroke: color-mix(in srgb, var(--color-cream) 14%, transparent); stroke-width: 4; }
+.smn-ring-fill { fill: none; stroke-width: 4; stroke-linecap: round; }
+.smn-ring-num {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: grid;
+  height: 40px;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.smn-ring-tier { margin-top: 1px; font-family: var(--font-display); font-size: 10px; font-weight: 600; line-height: 1.1; }
+.smn-pulls { display: flex; align-items: center; gap: 6px; }
+.smn-wish-num { margin-top: 2px; font-family: var(--font-display); font-size: 10px; font-weight: 700; line-height: 1; color: var(--color-cream); }
+
+/* Hàng đáy: nút Về tròn góc dưới trái (về Nhà), cạnh đó dải mảnh tranh chọn banner. Màn không có thanh tab. */
+.smn-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0 max(8px, env(safe-area-inset-bottom)) 10px;
+}
+.smn-back.gb-back {
+  --h: 52px;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 35%, var(--color-panel-3) 0 40%, var(--color-panel) 100%);
+  box-shadow: 0 2px 0 var(--color-outline), inset 0 1px 0 color-mix(in srgb, var(--mist) 35%, transparent);
+}
+.smn-back.gb-back:active { transform: translateY(2px); box-shadow: 0 0 0 var(--color-outline); }
+/* Dải mảnh tranh: 72x56 bo 8 viền mực, đang chọn viền ngọc và sáng, còn lại tối; cuộn ngang khi hơn bốn banner. */
+.smn-thumbs {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 12px 6px 4px;
+  scroll-snap-type: x proximity;
+}
+.smn-thumb {
+  position: relative;
+  flex: none;
+  width: 72px;
+  height: 56px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-panel);
+  box-shadow: 0 2px 0 var(--color-outline);
+  scroll-snap-align: center;
+}
+.smn-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14, 20, 19, 0) 0%, rgba(14, 20, 19, 0.85) 100%);
+  pointer-events: none;
+}
+.smn-thumb:active { transform: translateY(1px); }
+.smn-thumb-img,
+.smn-thumb-fac {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.55) saturate(0.8);
+  transition: filter 0.15s ease-out;
+}
+.smn-thumb-img { object-fit: cover; object-position: 50% 14%; }
+.smn-thumb-img.is-bg { object-position: 50% 46%; }
+/* Mảnh riêng (216x168, đúng tỉ lệ khung): lấp kín, không cắt; Thường không phủ mận nữa. */
+.smn-thumb-img.is-own { object-position: 50% 50%; }
+.smn-thumb.has-own.is-common::after { display: none; }
+/* Mặt tướng đè vào vòng tròn trống của thumb_hero: tâm (107,5; 80,3) đường kính 117 trên 216x168 (--fx, --fy phần trăm khung,
+   --fd phần trăm bề ngang). Ảnh thẻ 240x320 cắt lấy mặt ở phần ba trên. */
+.smn-thumb-face {
+  --fx: 49.8%;
+  --fy: 47.8%;
+  --fd: 54%;
+  position: absolute;
+  left: calc(var(--fx) - var(--fd) / 2);
+  top: calc(var(--fy) - var(--fd) * 72 / 56 / 2);
+  width: var(--fd);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  filter: brightness(0.55) saturate(0.8);
+  transition: filter 0.15s ease-out;
+}
+.smn-thumb-face > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; transform: scale(1.35); transform-origin: 50% 20%; }
+.smn-thumb.is-on .smn-thumb-face { filter: none; }
+.smn-thumb.is-locked .smn-thumb-face { filter: grayscale(1) brightness(0.4); }
+/* Thường: tướng SR phủ mận cho khác Thiên Thư và Phe. */
+.smn-thumb.is-common::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-man) 30%, transparent);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.smn-thumb-fac {
+  display: grid;
+  place-items: center;
+  padding-bottom: 12px;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--fc) 55%, var(--color-panel)) 0%, var(--color-ink) 92%);
+}
+.smn-thumb.is-on { border-color: var(--color-ngoc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ngoc) 45%, transparent), 0 2px 0 var(--color-outline); }
+.smn-thumb.is-on .smn-thumb-img,
+.smn-thumb.is-on .smn-thumb-fac { filter: none; }
+.smn-thumb.is-locked .smn-thumb-img,
+.smn-thumb.is-locked .smn-thumb-fac { filter: grayscale(1) brightness(0.4); }
+.smn-thumb-name {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 2px;
+  z-index: 2;
+  font-family: var(--font-brush);
+  font-size: 10px;
+  line-height: 1.05;
+  text-align: center;
+  color: color-mix(in srgb, var(--color-cream) 78%, var(--color-ink));
+  -webkit-text-stroke: 2px var(--color-outline);
+  paint-order: stroke fill;
+}
+.smn-thumb.is-on .smn-thumb-name { color: var(--color-cream); }
+.smn-thumb-note {
+  position: absolute;
+  inset: 3px 3px auto 3px;
+  z-index: 2;
+  padding: 1px 2px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-ink) 78%, transparent);
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--color-cream);
+}
+.smn-thumb .red-dot { z-index: 3; }
+
+/* Sheet giấy trượt lên (bảng tỉ lệ chi tiết, Ước Nguyện): chạm nền đóng. */
+.smn-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  animation: smn-fade 0.15s both;
+}
+.smn-sheet {
+  display: flex;
+  width: 100%;
+  max-height: 80%;
+  flex-direction: column;
+  padding: 0 14px calc(12px + env(safe-area-inset-bottom));
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  animation: smn-sheet-in 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.smn-sheet-grip { width: 44px; height: 5px; margin: 7px auto 0; border-radius: 3px; background: rgba(28, 40, 38, 0.25); }
+.smn-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0 6px; }
+.smn-sheet-body { min-height: 0; overflow-y: auto; }
+@keyframes smn-sheet-in { from { transform: translateY(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes smn-fade { from { opacity: 0; } to { opacity: 1; } }
+html[data-reduce-motion] .smn-veil,
+html[data-reduce-motion] .smn-sheet { animation-duration: 0.01s; }
+/* Màu bậc bản sẫm trên giấy. */
+.smn-sheet .rar-R { color: var(--color-ngoc-deep); }
+.smn-sheet .rar-SR { color: color-mix(in srgb, var(--sr-sr) 72%, var(--color-outline)); }
+.smn-sheet .rar-SSR { color: color-mix(in srgb, var(--sr-ssr) 62%, var(--color-outline)); }
+.smn-sheet .rar-UR { -webkit-text-stroke: 0.4px color-mix(in srgb, var(--color-outline) 60%, transparent); }
+/* Ô tỉ lệ in to trong sheet: ô lõm trên giấy. */
+.summon-rate {
+  flex: 1;
+  padding: 5px 0 3px;
+  border: 1.5px solid rgba(28, 40, 38, 0.3);
+  border-radius: 8px;
+  background: rgba(180, 194, 184, 0.34);
+  text-align: center;
+}
+.smn-pity-list { display: flex; flex-direction: column; margin-top: 8px; }
+.smn-pity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(28, 40, 38, 0.22);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Tướng có thể ra: nút tròn góc trên trái tranh và sheet lưới chân dung theo bậc. */
+.smn-pool-btn.icon-btn {
+  position: absolute;
+  left: 10px;
+  top: calc(max(10px, env(safe-area-inset-top)) + 46px);
+  z-index: 5;
+  width: 56px;
+}
+.smn-pool-btn.icon-btn > .icon-btn-label { font-size: 10px; }
+.smn-pool-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 4px; border-bottom: 1px dashed rgba(28, 40, 38, 0.22); }
+.smn-pool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin-top: 6px; }
+.smn-pool-hero .portrait { width: 78%; margin: 0 auto; }
+.smn-pool-hero { position: relative; min-width: 0; color: var(--color-inkbrown); }
+.smn-pool-hero.is-featured .portrait { border-color: var(--color-son); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-son) 40%, transparent); }
+.smn-pool-tag {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 5px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-son);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 13px;
+  white-space: nowrap;
+  color: var(--color-cream);
+}
+
+/* Cho màn Chiêu Mộ động
+   Chỉ transform, opacity, background-position (luật mục 14). Đứng yên khi .smn-root.is-still (useAttnMotionOff) hay
+   html.motion-off (motion-kit). Tên keyframes smn-*, đổi sang lớp chung fx-* khi motion-kit có nếu tiện. */
+
+/* Hạt theo banner (mountAmbient trên lớp này): trên màn mực, dưới chữ; đổi banner thì mờ đi rồi hiện lại với bộ hạt mới. */
+.smn-amb-host { position: absolute; inset: 0; z-index: 3; pointer-events: none; transition: opacity 0.3s ease-out; }
+.smn-amb-host.is-out { opacity: 0; }
+.smn-amb-host[data-amb="jade"] .amb-fireflies > i { background: radial-gradient(circle, #e2f5ea 0 22%, rgba(79, 179, 148, 0.55) 42%, rgba(79, 179, 148, 0) 70%); }
+.smn-amb-host[data-amb="white"] .amb-petals > i { background: #eceee7; }
+.smn-amb-host[data-amb="white"] .amb-petals.amb-alt > i { background: #dde3da; }
+.smn-amb-host[data-amb="white"] .amb-petals.amb-small > i { background: #f5f6f1; }
+.smn-amb-host[data-amb="ash"] .amb-embers > i { background: radial-gradient(circle, #e9b8a4 0 28%, rgba(176, 82, 62, 0.5) 50%, rgba(176, 82, 62, 0) 72%); }
+
+/* Lớp sương trên tranh: trôi rất chậm bằng background-position, dịch nửa nhịp ngón khi vuốt (parallax). */
+.smn-fog {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 36%;
+  height: 36%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, rgba(236, 241, 238, 0.22), rgba(236, 241, 238, 0)) no-repeat,
+    radial-gradient(closest-side, rgba(226, 233, 229, 0.17), rgba(226, 233, 229, 0)) no-repeat;
+  background-size: 50% 70%, 62% 85%;
+  background-position: 8% 50%, 74% 40%;
+  animation: smn-fog-drift 34s ease-in-out infinite alternate;
+  transition: transform 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes smn-fog-drift {
+  from { background-position: 8% 50%, 74% 40%; }
+  to { background-position: 32% 46%, 46% 44%; }
+}
+.smn-fog.is-drag, .smn-cap.is-drag { transition: none; }
+/* Tên banner theo ngón 1,3 lần, buông thì bật về có nhún. Animation trượt vào chỉ giữ khung đầu (backwards) để không đè
+   transform inline lúc vuốt sau đó. */
+.smn-cap { transition: transform 0.32s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.smn-slide.is-in-l, .smn-slide.is-in-r, .smn-cap.is-in { animation-fill-mode: backwards; }
+
+/* Sheet mở bằng InkSweep: chỉ lấy mặt nạ quét mép mực, bỏ mặt giấy và đệm của InkSweep (sheet đã là giấy). */
+.ink-sweep.smn-ink {
+  display: flex;
+  max-height: 80%;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  filter: none;
+}
+.smn-ink > .ink-sweep-body { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; }
+.smn-ink .smn-sheet { max-height: none; min-height: 0; flex: 1 1 auto; animation: none; }
+.smn-veil { transition: opacity 0.2s ease-in; }
+.smn-veil.is-closing { opacity: 0; }
+
+/* Quay 10: vệt sáng quét chéo 6 giây một lần khi đủ trả. */
+.summon-pull.is-shine::after {
+  content: "";
+  position: absolute;
+  inset: 4px 6px 7px;
+  border-radius: 12px;
+  pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 236, 214, 0) 42%, rgba(255, 236, 214, 0.4) 50%, rgba(255, 236, 214, 0) 58%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  mix-blend-mode: screen;
+  animation: smn-shine 6s ease-in-out 1.2s infinite;
+}
+@keyframes smn-shine {
+  0% { background-position: 0% 0; }
+  18%, 100% { background-position: 100% 0; }
+}
+/* Quay 1 miễn phí: viền lửa mực son nhịp. */
+.summon-pull.is-fire::after {
+  content: "";
+  position: absolute;
+  inset: 1px 2px 4px;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(214, 96, 60, 0.75), 0 0 12px 2px rgba(214, 96, 60, 0.45);
+  animation: smn-pulse 1.6s ease-in-out infinite;
+}
+@keyframes smn-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+/* Vòng bảo đảm gần mốc (UR, SSR dưới 10 lượt; SR lượt kế chắc chắn): vòng thở. */
+.smn-ring.is-near svg { animation: smn-ring-breathe 2.2s ease-in-out infinite; }
+.smn-ring.is-near .smn-ring-num { animation: smn-ring-breathe 2.2s ease-in-out infinite; }
+@keyframes smn-ring-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+/* Mảnh banner đang chọn: quầng ngọc thở bên trong viền. */
+.smn-thumb-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(79, 179, 148, 0.6), inset 0 0 10px 2px rgba(79, 179, 148, 0.55);
+  animation: smn-pulse 2.4s ease-in-out infinite;
+}
+
+/* Đứng yên. */
+.smn-root.is-still .smn-fog,
+.smn-root.is-still .summon-pull::after,
+.smn-root.is-still .smn-ring svg,
+.smn-root.is-still .smn-ring-num,
+.smn-root.is-still .smn-thumb-glow,
+html.motion-off .smn-fog,
+html.motion-off .summon-pull::after,
+html.motion-off .smn-ring svg,
+html.motion-off .smn-ring-num,
+html.motion-off .smn-thumb-glow { animation: none; }
+.smn-root.is-still .summon-pull.is-shine::after,
+html.motion-off .summon-pull.is-shine::after { display: none; }
+html.motion-off .smn-amb-host { display: none; }
+
+/* Banner tướng (giới hạn, Banner Tuần): học "Xem trước" của game tham khảo
+   Cột Xem trước ở mép phải tranh (ảnh thẻ tướng nổi bật, chạm mở Xem nhanh), dòng "N lượt nữa chắc chắn" trên tên banner,
+   con rối chibi động đứng trên tranh ngay trên đếm giờ (chạm thì ra đòn). */
+.smn-preview {
+  position: absolute;
+  right: 8px;
+  top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.smn-preview-k {
+  font-family: var(--font-brush);
+  font-size: 11px;
+  line-height: 1.1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 2.5px var(--color-outline);
+  paint-order: stroke fill;
+}
+.smn-preview-hero {
+  position: relative;
+  display: flex;
+  width: 64px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.smn-preview-hero:active { transform: translateY(1px); }
+.smn-preview-img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--color-ssr);
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.smn-preview-hero.is-UR .smn-preview-img { background: var(--grad-ur); }
+.smn-preview-img > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: 50% 10%;
+  background: var(--color-panel);
+}
+.smn-preview-tier {
+  position: absolute;
+  left: 2px;
+  top: -4px;
+  padding: 0 4px;
+  border: 1.5px solid var(--color-outline);
+  border-radius: 6px;
+  background-color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 13px;
+}
+.smn-preview-tier.rar-UR { background-color: var(--color-ink); -webkit-background-clip: border-box; background-clip: border-box; color: var(--color-cream); }
+.smn-preview-name {
+  display: block;
+  width: 64px;
+  margin-top: 2px;
+  font-family: var(--font-brush);
+  font-size: 10px;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--color-cream);
+  -webkit-text-stroke: 2px var(--color-outline);
+  paint-order: stroke fill;
+}
+.smn-guar {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  /* Tên banner xiên 4 độ nên đầu phải chồm lên: chừa khoảng và đặt dòng này trên tên. */
+  margin-bottom: 19px;
+  padding: 1px 10px 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-cream);
+}
+.smn-guar-n {
+  flex: none;
+  font-family: var(--font-brush);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-ssr);
+  -webkit-text-stroke: 2px var(--color-outline);
+  paint-order: stroke fill;
+}
+.smn-name.is-tap { cursor: pointer; }
+.smn-stage-chibi {
+  position: absolute;
+  right: 6px;
+  bottom: 30px;
+  z-index: 5;
+  width: 124px;
+  height: 136px;
+  padding: 0;
+  border: 0;
+  background: none;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.smn-stage-chibi.is-ready { opacity: 1; }
+.smn-chibi-cv { display: block; width: 100%; height: 100%; pointer-events: none; }
+/* Khung chữ trải ngang tranh: chỉ phần chữ bắt chạm, chỗ trống để chạm con rối và vuốt. */
+.smn-cap { z-index: 6; pointer-events: none; }
+.smn-cap > * { pointer-events: auto; }
+/* Banner tướng: cột chữ bên trái chừa bề ngang con rối (124px ở góc phải, đứng trên đếm giờ). */
+.smn-stage.is-limited .smn-cap > div:first-child,
+.smn-stage.is-weekly .smn-cap > div:first-child { max-width: calc(100% - 118px); }
+
+/* Sheet Xem nhanh tướng. */
+.smn-peek-top { display: flex; gap: 12px; }
+.smn-peek-art {
+  flex: none;
+  width: 84px;
+  height: 112px;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--color-ssr);
+}
+.smn-peek-art.is-UR { background: var(--grad-ur); }
+.smn-peek-art.is-SR { background: var(--color-sr); }
+.smn-peek-art > img { display: block; width: 100%; height: 100%; border: 1.5px solid var(--color-outline); border-radius: 10px; object-fit: cover; object-position: 50% 8%; }
+.smn-peek-skills { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.smn-peek-skill {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1.5px solid rgba(28, 40, 38, 0.3);
+  border-radius: 10px;
+  background: rgba(180, 194, 184, 0.34);
+  color: var(--color-inkbrown);
+}
+.smn-peek-skill:active { transform: translateY(1px); }

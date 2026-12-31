@@ -1,0 +1,72 @@
+{
+  "$comment": "Chiêu Linh Thú. Khóa là id chiêu trong packages/data/src/pets.json. Mốc t âm tính theo windup của petCast; x_pet_<id> đặt ở t = -lead chạy lấy đà, phóng và bóng linh thể; x_pet_<id>_hit ở t = 0 là dấu trúng và dư âm (vfx/custom/pets.ts). Chỉnh trong vfx.html?mode=pet&tab=skill.",
+  "heroes": {},
+  "skills": {
+    "pet_ho_bao": {
+      "hit": "blunt", "power": 1.1, "hitRamp": "pet_ho",
+      "timeline": [
+        { "t": -0.4, "fx": "ring", "at": "caster", "color": "#e0884a", "from": 0.3, "to": 1.8, "dur": 0.4 },
+        { "t": 0, "fx": "ring", "at": "targetsFeet", "color": "#e0884a", "from": 0.3, "to": 3, "dur": 0.5 },
+        { "t": 0, "fx": "shake", "amount": 0.35 }
+      ],
+      "timelineV2": [
+        { "t": -0.6, "fx": "x_pet_ho_bao", "at": "weapon", "params": { "lead": 0.6, "size": 360, "waves": 3 } },
+        { "t": 0, "fx": "x_pet_ho_bao_hit", "at": "targetsFeet" },
+        { "t": 0, "fx": "shake", "amount": 0.4 },
+        { "t": 0, "fx": "hitstop", "ms": 50 }
+      ]
+    },
+    "pet_than_dieu": {
+      "hit": "wind", "power": 1.0, "hitRamp": "pet_dieu",
+      "timeline": [
+        { "t": -0.5, "fx": "gust", "at": "caster", "swirl": true, "count": 3, "radius": 70, "dur": 0.5, "color": "#9fc0e0" },
+        { "t": 0, "fx": "gust", "at": "targets", "swirl": true, "count": 3, "radius": 80, "dur": 0.6, "color": "#9fc0e0" },
+        { "t": 0, "fx": "shake", "amount": 0.3 }
+      ],
+      "timelineV2": [
+        { "t": -0.7, "fx": "x_pet_than_dieu", "at": "weapon", "params": { "lead": 0.7, "size": 380, "dive": 0.34 } },
+        { "t": 0, "fx": "x_pet_than_dieu_hit", "at": "targetsFeet" },
+        { "t": 0, "fx": "shake", "amount": 0.35 },
+        { "t": 0, "fx": "hitstop", "ms": 40 }
+      ]
+    },
+    "pet_coc_vang": {
+      "hit": "blunt", "power": 0.7, "hitRamp": "pet_coc",
+      "timeline": [
+        { "t": -0.4, "fx": "ring", "at": "caster", "color": "#d6b45c", "from": 0.3, "to": 1.6, "dur": 0.4 },
+        { "t": 0, "fx": "rain", "at": "targetsFeet", "frame": "coin", "count": 10, "radius": 180, "dur": 0.4 }
+      ],
+      "timelineV2": [
+        { "t": -0.6, "fx": "x_pet_coc_vang", "at": "weapon", "params": { "lead": 0.6, "size": 330 } },
+        { "t": 0, "fx": "x_pet_coc_vang_hit", "at": "targetsFeet", "params": { "rain": 3 } },
+        { "t": 0, "fx": "shake", "amount": 0.25 }
+      ]
+    },
+    "pet_hao_thien_khuyen": {
+      "hit": "dark", "power": 1.2, "hitRamp": "pet_khuyen",
+      "timeline": [
+        { "t": -0.4, "fx": "ring", "at": "caster", "color": "#a796e0", "from": 0.3, "to": 1.6, "dur": 0.4 },
+        { "t": 0, "fx": "hit", "at": "target", "type": "dark", "power": 1.6 },
+        { "t": 0, "fx": "shake", "amount": 0.4 }
+      ],
+      "timelineV2": [
+        { "t": -0.55, "fx": "x_pet_hao_thien_khuyen", "at": "weapon", "params": { "lead": 0.55, "size": 330, "leap": 0.28 } },
+        { "t": 0, "fx": "x_pet_hao_thien_khuyen_hit", "at": "targetsFeet" },
+        { "t": 0, "fx": "shake", "amount": 0.45 },
+        { "t": 0, "fx": "hitstop", "ms": 70 }
+      ]
+    },
+    "pet_kim_quy": {
+      "hit": "water", "power": 0.8, "hitRamp": "pet_quy",
+      "timeline": [
+        { "t": -0.4, "fx": "ring", "at": "caster", "color": "#7fc4a0", "from": 0.3, "to": 1.6, "dur": 0.4 },
+        { "t": 0, "fx": "dome", "at": "allies", "color": "#7fc4a0", "radius": 70, "dur": 1.0 }
+      ],
+      "timelineV2": [
+        { "t": -0.7, "fx": "x_pet_kim_quy", "at": "weapon", "params": { "lead": 0.7, "size": 330 } },
+        { "t": 0, "fx": "x_pet_kim_quy_hit", "at": "targetsFeet" },
+        { "t": 0, "fx": "shake", "amount": 0.15 }
+      ]
+    }
+  }
+}

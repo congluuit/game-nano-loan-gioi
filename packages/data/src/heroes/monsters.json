@@ -1,0 +1,734 @@
+[
+  {
+    "id": "chot_rut",
+    "name": "Chốt Rút",
+    "title": "Trưởng phòng đổi chỗ ngồi",
+    "faction": "thanma",
+    "role": "control",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#ff5c8a",
+    "base": { "hp": 1900, "atk": 500, "def": 210, "spd": 112, "crit": 0.06, "dodge": 0.06, "rageGain": 1 },
+    "basic": {
+      "id": "q_chot_basic", "name": "Gõ Chốt", "vfx": "magic", "anim": "point", "color": "#ff9ab5",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "q_chot_ult", "name": "Rút Chốt Đổi Chỗ", "sub": "ai ngồi đâu tôi xếp lại hết", "vfx": "illusion", "anim": "point", "cast": 0.45, "color": "#ff5c8a",
+      "effects": [
+        { "kind": "swap", "target": "random2" },
+        { "kind": "damage", "target": "prev", "mult": 0.8 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 0.5, "chance": 0.6 }
+      ]
+    },
+    "passive": {
+      "name": "Sơ Đồ Mới",
+      "desc": "Cứ 15 giây đổi chỗ hai tướng ngẫu nhiên của GM. Sơ đồ chỗ ngồi cập nhật liên tục.",
+      "effect": { "kind": "everyNSeconds", "seconds": 15, "effects": [{ "kind": "swap", "target": "random2" }] }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Chốt Đôi", "line": "Đổi chỗ hai lần. Thế mới gọi là quy trình.",
+        "ultimate": {
+          "id": "q_chot_ult2", "name": "Chốt Đôi Liên Hoàn", "sub": "vừa ngồi ấm chỗ là phải dời", "vfx": "illusion", "anim": "point", "cast": 0.45, "color": "#ff3f73",
+          "effects": [
+            { "kind": "swap", "target": "random2" },
+            { "kind": "swap", "target": "front" },
+            { "kind": "damage", "target": "allEnemies", "mult": 0.6 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.4, "name": "Rút Hết Chốt", "line": "Hết chốt rồi. Giờ ai đứng đâu tùy duyên.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Chỗ của GM hả? Giờ là chỗ của người khác."
+  },
+  {
+    "id": "thang_dem_nguoi",
+    "name": "Thằng Đếm Người",
+    "title": "Số liệu đẹp là được",
+    "faction": "thanma",
+    "role": "support",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#ffd84d",
+    "base": { "hp": 1700, "atk": 440, "def": 190, "spd": 114, "crit": 0.08, "dodge": 0.05, "rageGain": 1 },
+    "basic": {
+      "id": "q_dem_basic", "name": "Đếm Đầu", "vfx": "magic", "anim": "point", "color": "#ffe88a",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.85 }]
+    },
+    "ultimate": {
+      "id": "q_dem_ult", "name": "Đếm Lại Từ Đầu", "sub": "một, hai, ba, nhầm rồi, đếm lại", "vfx": "illusion", "anim": "cast", "cast": 0.45, "color": "#ffd84d",
+      "effects": [
+        { "kind": "summon", "heroId": "bot_dem_tim", "seconds": 10, "count": 2, "statPct": 0.5 },
+        { "kind": "damage", "target": "allEnemies", "mult": 0.5 }
+      ]
+    },
+    "passive": {
+      "name": "Tăng Trưởng Ảo",
+      "desc": "Cứ 10 giây đếm thêm một Bot Đếm Tim mạnh bằng 40%, sống 10 giây. Báo cáo ghi tăng 100%.",
+      "effect": { "kind": "everyNSeconds", "seconds": 10, "effects": [{ "kind": "summon", "heroId": "bot_dem_tim", "seconds": 10, "statPct": 0.4 }] }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.6, "name": "Số Liệu Đẹp", "line": "Lượt xem tăng gấp ba. Đừng hỏi ai xem.",
+        "ultimate": {
+          "id": "q_dem_ult2", "name": "Báo Cáo Quý", "sub": "ba bot, tính là ba nghìn người", "vfx": "illusion", "anim": "cast", "cast": 0.45, "color": "#ffc400",
+          "effects": [
+            { "kind": "summon", "heroId": "bot_dem_tim", "seconds": 12, "count": 3, "statPct": 0.5 },
+            { "kind": "damage", "target": "allEnemies", "mult": 0.6 }
+          ]
+        },
+        "bonus": [{ "stat": "spd", "value": 0.2 }]
+      },
+      {
+        "hpBelow": 0.3, "name": "Đếm Không Kịp", "line": "Đếm tới đâu rồi? Thôi ghi đại một triệu.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Một người xem cũng là người xem. Ghi là một nghìn."
+  },
+  {
+    "id": "xe_keo_nguoc",
+    "name": "Xe Kéo Ngược",
+    "title": "Đỗ sai chỗ là kéo",
+    "faction": "tamquoc",
+    "role": "tank",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#ff9a3c",
+    "base": { "hp": 2700, "atk": 420, "def": 310, "spd": 80, "crit": 0.05, "dodge": 0.01, "rageGain": 1 },
+    "basic": {
+      "id": "q_xkn_basic", "name": "Húc Lùi", "vfx": "punch", "anim": "smash", "color": "#ffc07a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "q_xkn_ult", "name": "Kéo Về Bãi", "sub": "đỗ sai chỗ, kéo về nộp phạt", "vfx": "slam", "anim": "sweep", "cast": 0.5, "color": "#ff9a3c",
+      "effects": [
+        { "kind": "knock", "target": "back", "distance": -220 },
+        { "kind": "damage", "target": "prev", "mult": 1.2 },
+        { "kind": "taunt", "target": "prev", "seconds": 2 }
+      ]
+    },
+    "passive": {
+      "name": "Vỏ Thép",
+      "desc": "Thủ +20%. Xe kéo thì không sợ bị kéo.",
+      "effect": { "kind": "selfStat", "stat": "def", "value": 0.2 }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.5, "name": "Lùi Hết Ga", "line": "Cài số lùi, đạp hết ga. Ai sau thì chịu.",
+        "ultimate": {
+          "id": "q_xkn_ult2", "name": "Kéo Cả Đoàn", "sub": "kéo hai xe một lượt cho tiết kiệm xăng", "vfx": "slam", "anim": "sweep", "cast": 0.5, "color": "#ff7a00",
+          "effects": [
+            { "kind": "knock", "target": "random2", "distance": -200 },
+            { "kind": "damage", "target": "prev", "mult": 1.1 }
+          ]
+        },
+        "bonus": [{ "stat": "def", "value": 0.2 }]
+      }
+    ],
+    "quote": "Biển cấm đỗ treo ở đâu? Ở trong lòng tôi."
+  },
+  {
+    "id": "yeu_quai_giat_lag",
+    "name": "Yêu Quái Giật Lag",
+    "title": "Kết nối không ổn định",
+    "faction": "thanma",
+    "role": "warrior",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#ffcc33",
+    "base": { "hp": 2000, "atk": 600, "def": 220, "spd": 100, "crit": 0.12, "dodge": 0.1, "rageGain": 1 },
+    "basic": {
+      "id": "q_lag_basic", "name": "Gậy... Như... Ý", "vfx": "melee", "anim": "thrust", "color": "#ffe08a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "q_lag_ult", "name": "Đứng... Hình", "sub": "đợi... tôi... tải... xong... đã", "vfx": "dark", "anim": "smash", "cast": 0.6, "color": "#ffcc33",
+      "effects": [
+        { "kind": "damage", "target": "random3", "mult": 0.9 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 1, "chance": 0.5 }
+      ]
+    },
+    "passive": {
+      "name": "Mất Kết Nối",
+      "desc": "Né +15%. Đòn đánh tới rồi mà hình chưa tới.",
+      "effect": { "kind": "selfStat", "stat": "dodge", "value": 0.15 }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Rớt Gói Tin", "line": "Đang... tải... pha hai... 99%",
+        "ultimate": {
+          "id": "q_lag_ult2", "name": "Nhảy... Khung... Hình", "sub": "vừa ở đây... giờ... ở kia", "vfx": "dark", "anim": "thrust", "cast": 0.4, "color": "#ffb300",
+          "effects": [
+            { "kind": "damage", "target": "back", "mult": 1.8 },
+            { "kind": "dashBack" }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.35, "name": "Tràn Bộ Nhớ", "line": "Bộ... nhớ... đầy... rồi. Giờ... đánh... thật.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Ta... không phải... khỉ. Ta... là... Giật Lag."
+  },
+  {
+    "id": "chan_tinh",
+    "name": "Chằn Tinh",
+    "title": "Mỗi năm một suất",
+    "faction": "datviet",
+    "role": "tank",
+    "rarity": "SSR",
+    "monster": true,
+    "tags": ["thu"],
+    "tint": "#7e57c2",
+    "base": { "hp": 2800, "atk": 480, "def": 290, "spd": 82, "crit": 0.06, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "q_chan_basic", "name": "Vồ", "vfx": "punch", "anim": "smash", "color": "#a58ae0",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "q_chan_ult", "name": "Gầm Đòi Lễ", "sub": "mỗi năm một người, năm nay xin hai", "vfx": "sonic", "anim": "cry", "cast": 0.5, "color": "#7e57c2",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 1.4, "knockback": 90 },
+        { "kind": "slow", "target": "prev", "pct": 0.3, "seconds": 3 }
+      ]
+    },
+    "passive": {
+      "name": "Da Dày",
+      "desc": "Máu +20%. Chém mãi không thủng, búa cũng mẻ.",
+      "effect": { "kind": "selfStat", "stat": "hp", "value": 0.2 }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Về Hang", "line": "Vào hang đi. Trong này wifi mạnh hơn.",
+        "ultimate": {
+          "id": "q_chan_ult2", "name": "Gầm Trong Hang", "sub": "tiếng vang miễn phí, đau thì tính tiền", "vfx": "sonic", "anim": "cry", "cast": 0.5, "color": "#5e35b1",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 1.0 },
+            { "kind": "markTarget", "target": "prev", "pct": 0.2, "seconds": 5 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.4, "name": "Đòi Lễ Gấp", "line": "Không có lễ thì ăn luôn cả đội.",
+        "bonus": [{ "stat": "atk", "value": 0.35 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Lễ năm nay đâu? Không có thì ta tự lấy."
+  },
+  {
+    "id": "dai_bang_tinh",
+    "name": "Đại Bàng Tinh",
+    "title": "Cắp người giờ cao điểm",
+    "faction": "datviet",
+    "role": "assassin",
+    "rarity": "SSR",
+    "monster": true,
+    "tags": ["bay"],
+    "range": "melee",
+    "tint": "#ffab40",
+    "base": { "hp": 2000, "atk": 640, "def": 180, "spd": 135, "crit": 0.15, "dodge": 0.12, "rageGain": 1 },
+    "basic": {
+      "id": "q_dbt_basic", "name": "Mổ", "vfx": "slash", "anim": "slash", "color": "#ffcc80",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "q_dbt_ult", "name": "Cắp Người Bay Đi", "sub": "công chúa đâu, đưa đây, không thì ai cũng được", "vfx": "wind", "anim": "sweep", "cast": 0.45, "color": "#ffab40",
+      "effects": [
+        { "kind": "damage", "target": "back", "mult": 2.2 },
+        { "kind": "knock", "target": "prev", "distance": 160 },
+        { "kind": "dashBack" }
+      ]
+    },
+    "passive": {
+      "name": "Trên Trời",
+      "desc": "Bay trên trời nên không bị hất văng, kháng khống chế 30%. Muốn đánh thì mua thang.",
+      "effect": { "kind": "ccResist", "chance": 0.3 }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Bão Cánh", "line": "Vỗ cánh một cái, cả đội về chỗ cũ.",
+        "ultimate": {
+          "id": "q_dbt_ult2", "name": "Vỗ Cánh Gọi Bão", "sub": "gió cấp mười hai, khuyến mãi mưa đá", "vfx": "wind", "anim": "sweep", "cast": 0.45, "color": "#ff9100",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 1.0 },
+            { "kind": "slow", "target": "prev", "pct": 0.25, "seconds": 3 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.4, "name": "Lao Xuống", "line": "Hết kiên nhẫn. Lao xuống đây.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.4 }], "rage": 100
+      }
+    ],
+    "quote": "Trời là của ta. Đất thì cho thuê."
+  },
+  {
+    "id": "ho_canh_duong_cuong",
+    "name": "Hổ Cảnh Dương Cương",
+    "title": "Ghét người say",
+    "faction": "luongson",
+    "role": "warrior",
+    "rarity": "SR",
+    "monster": true,
+    "tags": ["thu"],
+    "tint": "#ff8f00",
+    "base": { "hp": 1800, "atk": 600, "def": 210, "spd": 110, "crit": 0.12, "dodge": 0.04, "rageGain": 1 },
+    "basic": {
+      "id": "q_ho_basic", "name": "Vồ Mồi", "vfx": "slash", "anim": "slash", "color": "#ffb74d",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "q_ho_ult", "name": "Hổ Gầm Trên Đồi", "sub": "ai uống rượu thì tránh ra", "vfx": "sonic", "anim": "cry", "cast": 0.45, "color": "#ff8f00",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 1.5 },
+        { "kind": "slow", "target": "prev", "pct": 0.25, "seconds": 3 }
+      ]
+    },
+    "passive": {
+      "name": "Hổ Bị Dồn",
+      "desc": "Máu dưới 30% thì +30% công trong 12 giây. Bị dồn vào góc là cắn.",
+      "effect": { "kind": "lowHp", "below": 0.3, "effects": [{ "kind": "buff", "target": "self", "stat": "atk", "value": 0.3, "turns": 3 }] }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Rình Mồi", "line": "Nấp sau gốc cây. Hổ không vồ trước mặt.",
+        "ultimate": {
+          "id": "q_ho_ult2", "name": "Vồ Từ Sau Lưng", "sub": "hổ không đánh trước mặt, mất uy", "vfx": "slash", "anim": "slash", "cast": 0.35, "color": "#ef6c00",
+          "effects": [
+            { "kind": "damage", "target": "back", "mult": 2.0 },
+            { "kind": "dot", "target": "prev", "dot": "burn", "pct": 0.2, "seconds": 4 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.4, "name": "Hổ Thật", "line": "Hết làm đại sứ thương hiệu. Giờ là hổ thật.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Ba bát là gục. Ai uống mười tám bát thì đừng lên đồi."
+  },
+  {
+    "id": "linh_quang_cao_bien",
+    "name": "Lính Quảng Cáo Cầm Biển",
+    "title": "Biển to hơn người",
+    "faction": "tamquoc",
+    "role": "tank",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#90a4ae",
+    "base": { "hp": 1500, "atk": 260, "def": 200, "spd": 84, "crit": 0.03, "dodge": 0.01, "rageGain": 1 },
+    "basic": {
+      "id": "q_lqcb_basic", "name": "Vả Biển", "vfx": "punch", "anim": "smash", "color": "#b0bec5",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 0.8 }]
+    },
+    "ultimate": {
+      "id": "q_lqcb_ult", "name": "Biển Hiệu To Đùng", "sub": "giảm giá năm mươi phần trăm, chữ nhỏ ghi điều kiện", "vfx": "shield", "anim": "bless", "cast": 0.45, "color": "#90a4ae",
+      "effects": [
+        { "kind": "taunt", "target": "nearest3", "seconds": 2 },
+        { "kind": "shield", "target": "self", "pctMaxHp": 0.15, "seconds": 4 }
+      ]
+    },
+    "passive": {
+      "name": "Che Khuất Tầm Nhìn",
+      "desc": "Thủ +10%. Ai đứng sau tấm biển đều được che.",
+      "effect": { "kind": "selfStat", "stat": "def", "value": 0.1 }
+    },
+    "quote": "Mua một tặng một. Tặng cái biển này."
+  },
+  {
+    "id": "linh_quang_cao_loa",
+    "name": "Lính Quảng Cáo Cầm Loa",
+    "title": "Phát lặp cả ngày",
+    "faction": "tamquoc",
+    "role": "control",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#4dd0e1",
+    "base": { "hp": 950, "atk": 360, "def": 100, "spd": 106, "crit": 0.04, "dodge": 0.05, "rageGain": 1 },
+    "basic": {
+      "id": "q_lqcl_basic", "name": "Rè Rè", "vfx": "sonic", "anim": "cast", "color": "#80deea",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.85 }]
+    },
+    "ultimate": {
+      "id": "q_lqcl_ult", "name": "Loa Phát Lặp", "sub": "chương trình chỉ hôm nay, hôm nào cũng hôm nay", "vfx": "sonic", "anim": "roar", "cast": 0.45, "color": "#4dd0e1",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 0.7 },
+        { "kind": "control", "target": "prev", "status": "silence", "turns": 1, "chance": 0.6 }
+      ]
+    },
+    "passive": {
+      "name": "Âm Lượng Tối Đa",
+      "desc": "Đòn thường có 20% làm câm 0,8 giây. Không ai nghe thấy mình nói nữa.",
+      "effect": { "kind": "onHit", "chance": 0.2, "effects": [{ "kind": "control", "target": "front", "status": "silence", "turns": 0.5, "chance": 1 }] }
+    },
+    "quote": "Alô alô. Thử loa. Thử loa. Thử loa."
+  },
+  {
+    "id": "linh_quang_cao_chot",
+    "name": "Lính Quảng Cáo Cầm Chốt",
+    "title": "Chốt đơn bằng mọi giá",
+    "faction": "tamquoc",
+    "role": "warrior",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#ef5350",
+    "base": { "hp": 1150, "atk": 400, "def": 130, "spd": 108, "crit": 0.08, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "q_lqcc_basic", "name": "Chọc Chốt", "vfx": "melee", "anim": "thrust", "color": "#ef9a9a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.0 }]
+    },
+    "ultimate": {
+      "id": "q_lqcc_ult", "name": "Chốt Đơn Giá Rẻ", "sub": "chốt nhanh kẻo hết, hết thì nhập thêm", "vfx": "slam", "anim": "smash", "cast": 0.45, "color": "#ef5350",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1.8 }]
+    },
+    "passive": {
+      "name": "Chỉ Tiêu Tháng",
+      "desc": "Hạ được ai thì +20 nộ. Thêm một đơn là thêm một dòng báo cáo.",
+      "effect": { "kind": "onKill", "effects": [{ "kind": "rage", "target": "self", "value": 20 }] }
+    },
+    "quote": "Chốt đơn không anh? Không chốt thì em chọc."
+  },
+  {
+    "id": "bot_dem_tim",
+    "name": "Bot Đếm Tim",
+    "title": "Một tim là một người",
+    "faction": "giangho",
+    "role": "assassin",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#f48fb1",
+    "base": { "hp": 650, "atk": 330, "def": 70, "spd": 130, "crit": 0.08, "dodge": 0.08, "rageGain": 1 },
+    "basic": {
+      "id": "q_bot_basic", "name": "Thả Tim", "vfx": "magic", "anim": "point", "color": "#f8bbd0",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "q_bot_ult", "name": "Thả Tim Hàng Loạt", "sub": "một nghìn tim trong một giây, rất tự nhiên", "vfx": "multi", "anim": "point", "cast": 0.4, "color": "#f48fb1",
+      "effects": [{ "kind": "damage", "target": "back", "mult": 1.5 }]
+    },
+    "passive": {
+      "name": "Không Có Tâm",
+      "desc": "Không có nội tại. Bot thì làm gì có tâm.",
+      "effect": { "kind": "none" }
+    },
+    "quote": "Tim. Tim. Tim. Tim. Tim."
+  },
+  {
+    "id": "ban_cap_nhat_1",
+    "name": "Bản Cập Nhật 1",
+    "title": "Đã sửa một số lỗi",
+    "faction": "thanma",
+    "role": "mage",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#00e5ff",
+    "base": { "hp": 2600, "atk": 620, "def": 220, "spd": 105, "crit": 0.1, "dodge": 0.04, "rageGain": 1 },
+    "basic": {
+      "id": "q_bcn1_basic", "name": "Vá Lỗi", "vfx": "magic", "anim": "cast", "color": "#84ffff",
+      "effects": [{ "kind": "damage", "target": "random2", "mult": 0.7 }]
+    },
+    "ultimate": {
+      "id": "q_bcn1_ult", "name": "Ghi Chú Phát Hành", "sub": "đã sửa một số lỗi, thêm một số lỗi", "vfx": "firestorm", "anim": "cast", "cast": 0.5, "color": "#00e5ff",
+      "effects": [
+        { "kind": "damage", "target": "allEnemies", "mult": 0.9 },
+        { "kind": "dispel", "target": "prev", "what": "buff", "count": 1 }
+      ]
+    },
+    "passive": {
+      "name": "Bảo Trì Định Kỳ",
+      "desc": "Cứ 15 giây bảo trì, mọi tướng của GM mất 10 nộ. Đền bù sẽ gửi qua thư.",
+      "effect": { "kind": "everyNSeconds", "seconds": 15, "effects": [{ "kind": "rageDrain", "target": "allEnemies", "value": 10 }] }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.75, "name": "Bản Vá 1.1: Cân Bằng Lại", "line": "Bản vá 1.1 đã lên. Tướng của GM vừa bị giảm sức mạnh.",
+        "ultimate": {
+          "id": "q_bcn1_ult2", "name": "Giảm Sức Mạnh", "sub": "vì cân bằng, không vì doanh thu", "vfx": "firestorm", "anim": "cast", "cast": 0.5, "color": "#18ffff",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 0.8 },
+            { "kind": "markTarget", "target": "prev", "pct": 0.2, "seconds": 5 }
+          ]
+        },
+        "bonus": [{ "stat": "def", "value": 0.3 }]
+      },
+      {
+        "hpBelow": 0.5, "name": "Bản Vá 1.2: Gỡ Hồi Máu", "line": "Đã gỡ tính năng hồi máu. Phản hồi gửi về hộp thư không ai đọc.",
+        "ultimate": {
+          "id": "q_bcn1_ult3", "name": "Gỡ Tính Năng", "sub": "tính năng cũ đã được đưa vào bảo tàng", "vfx": "dark", "anim": "cast", "cast": 0.5, "color": "#00b8d4",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 0.7 },
+            { "kind": "dispel", "target": "prev", "what": "buff", "count": 2 },
+            { "kind": "dot", "target": "prev", "dot": "poison", "pct": 0.15, "seconds": 6 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.25, "name": "Bản Vá 1.3: Tăng Tốc", "line": "Tăng tốc độ trận đấu theo yêu cầu cộng đồng. Không ai yêu cầu cả.",
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.5 }], "rage": 100
+      }
+    ],
+    "quote": "Cập nhật xong rồi. Giờ tới lượt GM thích nghi."
+  },
+  {
+    "id": "ban_cap_nhat_2",
+    "name": "Bản Cập Nhật 2",
+    "title": "Bắt buộc, không hỏi lại",
+    "faction": "thanma",
+    "role": "mage",
+    "rarity": "SSR",
+    "monster": true,
+    "tint": "#00e5ff",
+    "base": { "hp": 2600, "atk": 620, "def": 220, "spd": 105, "crit": 0.1, "dodge": 0.04, "rageGain": 1 },
+    "basic": {
+      "id": "q_bcn2_basic", "name": "Vá Nóng", "vfx": "magic", "anim": "cast", "color": "#84ffff",
+      "effects": [{ "kind": "damage", "target": "random2", "mult": 0.7 }]
+    },
+    "ultimate": {
+      "id": "q_bcn2_ult", "name": "Ghi Chú Phát Hành 2", "sub": "đã sửa lỗi cũ, thêm lỗi mới có bản quyền", "vfx": "firestorm", "anim": "cast", "cast": 0.5, "color": "#00e5ff",
+      "effects": [
+        { "kind": "damage", "target": "allEnemies", "mult": 0.9 },
+        { "kind": "dispel", "target": "prev", "what": "buff", "count": 1 }
+      ]
+    },
+    "passive": {
+      "name": "Tự Động Cập Nhật",
+      "desc": "Cứ 15 giây tự cập nhật, mọi tướng của GM mất 10 nộ. Không hỏi, không báo, không hoàn tiền.",
+      "effect": { "kind": "everyNSeconds", "seconds": 15, "effects": [{ "kind": "rageDrain", "target": "allEnemies", "value": 10 }] }
+    },
+    "startModifiers": [{ "kind": "ultLock", "side": 0, "until": 6, "duration": 6 }],
+    "startPhase": { "name": "Đang Tải 99%", "line": "Đang tải 99%. Không tắt máy, không tung chiêu." },
+    "phases": [
+      {
+        "hpBelow": 0.75, "name": "Bản Vá 2.1: Cân Bằng Lại", "line": "Vì cân bằng, không vì doanh thu. Tuyệt kỹ giảm 25%.",
+        "modifiers": [{ "kind": "ultPower", "side": 0, "pct": -0.25, "duration": 12 }],
+        "ultimate": {
+          "id": "q_bcn2_ult2", "name": "Giảm Sức Mạnh", "sub": "cộng đồng góp ý rất nhiều, chúng tôi đã đọc lướt", "vfx": "firestorm", "anim": "cast", "cast": 0.5, "color": "#18ffff",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 0.8 },
+            { "kind": "markTarget", "target": "prev", "pct": 0.15, "seconds": 5 }
+          ]
+        }
+      },
+      {
+        "hpBelow": 0.5, "name": "Bản Vá 2.2: Sự Kiện Giới Hạn", "line": "Sự kiện giới hạn: cả sân mất máu, chỉ mình ta mạnh dần.",
+        "modifiers": [
+          { "kind": "hazard", "every": 3, "pct": 0.02 },
+          { "kind": "escalate", "side": 1, "every": 4, "stat": "atk", "value": 0.04 }
+        ]
+      },
+      {
+        "hpBelow": 0.25, "name": "Bản Vá 2.3: Hoàn Tác", "line": "Hoàn tác mọi bản vá. Tạm khóa hồi máu, lùi đội về bản trước.",
+        "clearModifiers": true,
+        "modifiers": [{ "kind": "noHeal", "duration": 8 }],
+        "ultimate": {
+          "id": "q_bcn2_ult3", "name": "Lùi Bản", "sub": "quay về bản trước, chỗ ai nấy đổi", "vfx": "illusion", "anim": "point", "cast": 0.45, "color": "#00b8d4",
+          "effects": [
+            { "kind": "swap", "target": "random2" },
+            { "kind": "damage", "target": "prev", "mult": 0.8 },
+            { "kind": "control", "target": "prev", "status": "stun", "turns": 0.5, "chance": 0.6 }
+          ]
+        },
+        "bonus": [{ "stat": "atk", "value": 0.2 }], "rage": 100
+      }
+    ],
+    "quote": "Cập nhật là bắt buộc. Đồng ý là tự nguyện."
+  },
+  {
+    "id": "nien_thu",
+    "name": "Niên Thú",
+    "title": "Sợ màu đỏ, sợ tiếng trống",
+    "faction": "datviet",
+    "role": "tank",
+    "rarity": "SSR",
+    "monster": true,
+    "tags": ["thu", "holiday:tet"],
+    "tint": "#7e57c2",
+    "base": { "hp": 2800, "atk": 480, "def": 290, "spd": 82, "crit": 0.06, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "q_nien_basic", "name": "Vồ Mâm Cỗ", "vfx": "punch", "anim": "smash", "color": "#a58ae0",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 1 }]
+    },
+    "ultimate": {
+      "id": "q_nien_ult", "name": "Gầm Đầu Năm", "sub": "mỗi năm ra một lần, lần nào cũng đói", "vfx": "sonic", "anim": "cry", "cast": 0.5, "color": "#7e57c2",
+      "effects": [
+        { "kind": "damage", "target": "frontRow", "mult": 1.3, "knockback": 90 },
+        { "kind": "slow", "target": "prev", "pct": 0.3, "seconds": 3 }
+      ]
+    },
+    "passive": {
+      "name": "Da Dày Như Vỏ Bánh Chưng",
+      "desc": "Máu +20%. Dày như bánh chưng để quá rằm, chém mãi không thủng.",
+      "effect": { "kind": "selfStat", "stat": "hp", "value": 0.2 }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.7, "name": "Nghe Tiếng Trống", "line": "Tiếng trống! Ai đánh trống đấy? Ta không sợ, ta chỉ hơi run.",
+        "ultimate": {
+          "id": "q_nien_ult2", "name": "Cuộn Tròn Giả Ngủ", "sub": "trống ngừng thì dậy, trống đánh tiếp thì ngủ tiếp", "vfx": "shield", "anim": "bless", "cast": 0.45, "color": "#5e35b1",
+          "effects": [
+            { "kind": "shield", "target": "self", "pctMaxHp": 0.15, "seconds": 5 },
+            { "kind": "taunt", "target": "nearest3", "seconds": 2 }
+          ]
+        },
+        "bonus": [{ "stat": "def", "value": 0.25 }]
+      },
+      {
+        "hpBelow": 0.4, "name": "Thấy Câu Đối Đỏ", "line": "Đỏ! Đỏ khắp nơi! Thôi kệ, nhắm mắt ăn liều.",
+        "ultimate": {
+          "id": "q_nien_ult3", "name": "Cắn Liều", "sub": "nhắm mắt cắn, trúng ai người đó chịu", "vfx": "sonic", "anim": "roar", "cast": 0.5, "color": "#4527a0",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 1 },
+            { "kind": "markTarget", "target": "prev", "pct": 0.2, "seconds": 5 }
+          ]
+        },
+        "bonus": [{ "stat": "atk", "value": 0.35 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Năm nay nhà nào cũng treo đỏ. Ta biết ăn ở đâu bây giờ."
+  },
+  {
+    "id": "ong_gia_tuyet_nhai",
+    "name": "Ông Già Tuyết Hàng Nhái",
+    "title": "Túi quà rỗng, xe kéo ngược",
+    "faction": "giangho",
+    "role": "tank",
+    "rarity": "SSR",
+    "monster": true,
+    "tags": ["holiday:noel"],
+    "tint": "#ff9a3c",
+    "base": { "hp": 2700, "atk": 430, "def": 300, "spd": 82, "crit": 0.05, "dodge": 0.02, "rageGain": 1 },
+    "basic": {
+      "id": "q_ogtn_basic", "name": "Rung Chuông Giả", "vfx": "punch", "anim": "smash", "color": "#ffc07a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "q_ogtn_ult", "name": "Xe Kéo Tuần Lộc", "sub": "tuần lộc nghỉ Tết, thuê xe kéo chạy thay", "vfx": "slam", "anim": "sweep", "cast": 0.5, "color": "#ff9a3c",
+      "effects": [
+        { "kind": "knock", "target": "back", "distance": -220 },
+        { "kind": "damage", "target": "prev", "mult": 1.2 },
+        { "kind": "taunt", "target": "prev", "seconds": 2 }
+      ]
+    },
+    "passive": {
+      "name": "Túi Quà Rỗng",
+      "desc": "Cứ 12 giây mở túi quà cho GM: túi rỗng, ba tướng gần nhất thất vọng mất 15 nộ. Hàng nhái thì quà cũng nhái.",
+      "effect": { "kind": "everyNSeconds", "seconds": 12, "effects": [{ "kind": "rageDrain", "target": "nearest3", "value": 15 }] }
+    },
+    "phases": [
+      {
+        "hpBelow": 0.6, "name": "Phát Quà Hết Hạn", "line": "Ho ho ho. Quà năm nay là phiếu giảm giá, hạn dùng tới hôm qua.",
+        "ultimate": {
+          "id": "q_ogtn_ult2", "name": "Phiếu Giảm Giá Hết Hạn", "sub": "áp dụng cho đơn hàng từ năm ngoái", "vfx": "wind", "anim": "sweep", "cast": 0.5, "color": "#ff7a00",
+          "effects": [
+            { "kind": "damage", "target": "allEnemies", "mult": 0.8 },
+            { "kind": "slow", "target": "prev", "pct": 0.25, "seconds": 3 }
+          ]
+        },
+        "bonus": [{ "stat": "def", "value": 0.2 }]
+      },
+      {
+        "hpBelow": 0.3, "name": "Lùi Xe Về Bắc Cực", "line": "Cài số lùi. Bắc Cực ở phía sau, chắc vậy.",
+        "ultimate": {
+          "id": "q_ogtn_ult3", "name": "Kéo Cả Đoàn", "sub": "kéo hai người một chuyến cho đỡ xăng", "vfx": "slam", "anim": "sweep", "cast": 0.5, "color": "#e65100",
+          "effects": [
+            { "kind": "knock", "target": "random2", "distance": -200 },
+            { "kind": "damage", "target": "prev", "mult": 1.1 }
+          ]
+        },
+        "bonus": [{ "stat": "atk", "value": 0.3 }, { "stat": "spd", "value": 0.3 }], "rage": 100
+      }
+    ],
+    "quote": "Ho ho ho. Quà thật bán riêng, giao sau Tết."
+  },
+  {
+    "id": "thien_binh_tang_ca",
+    "name": "Thiên Binh Tăng Ca",
+    "title": "Ngáp từ canh ba",
+    "faction": "thanma",
+    "role": "tank",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#90a4ae",
+    "base": { "hp": 1550, "atk": 260, "def": 210, "spd": 82, "crit": 0.03, "dodge": 0.01, "rageGain": 1 },
+    "basic": {
+      "id": "q_tbtc_basic", "name": "Ngáp Dài", "vfx": "punch", "anim": "smash", "color": "#b0bec5",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 0.8 }]
+    },
+    "ultimate": {
+      "id": "q_tbtc_ult", "name": "Ở Lại Trực Thay", "sub": "tăng ca không lương, bù bằng bánh chưng", "vfx": "shield", "anim": "bless", "cast": 0.45, "color": "#90a4ae",
+      "effects": [
+        { "kind": "taunt", "target": "nearest3", "seconds": 2 },
+        { "kind": "shield", "target": "self", "pctMaxHp": 0.15, "seconds": 4 }
+      ]
+    },
+    "passive": {
+      "name": "Ngáp Lây",
+      "desc": "Thủ +10%. Đòn thường có 20% làm địch ngáp lây, mất 10 nộ.",
+      "effect": { "kind": "selfStat", "stat": "def", "value": 0.1 },
+      "extra": [{ "kind": "onHit", "chance": 0.2, "effects": [{ "kind": "rageDrain", "target": "front", "value": 10 }] }]
+    },
+    "quote": "Tăng ca tới Tết. Tết thì trực."
+  },
+  {
+    "id": "thien_tuong_cham_cong",
+    "name": "Thiên Tướng Chấm Công",
+    "title": "Quẹt vân tay mới được đánh",
+    "faction": "thanma",
+    "role": "control",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#4dd0e1",
+    "base": { "hp": 950, "atk": 360, "def": 100, "spd": 106, "crit": 0.04, "dodge": 0.05, "rageGain": 1 },
+    "basic": {
+      "id": "q_ttcc_basic", "name": "Quẹt Vân Tay", "vfx": "magic", "anim": "point", "color": "#80deea",
+      "effects": [{ "kind": "damage", "target": "random1", "mult": 0.85 }]
+    },
+    "ultimate": {
+      "id": "q_ttcc_ult", "name": "Chấm Đi Muộn", "sub": "muộn một phút, trừ một ngày công", "vfx": "sonic", "anim": "point", "cast": 0.45, "color": "#4dd0e1",
+      "effects": [
+        { "kind": "damage", "target": "highestAtkEnemy", "mult": 1 },
+        { "kind": "control", "target": "prev", "status": "stun", "turns": 1, "chance": 0.6 }
+      ]
+    },
+    "passive": {
+      "name": "Máy Không Nhận Vân Tay",
+      "desc": "Đòn thường có 20% làm câm 0,8 giây. Máy báo không nhận vân tay, mời thử lại.",
+      "effect": { "kind": "onHit", "chance": 0.2, "effects": [{ "kind": "control", "target": "front", "status": "silence", "turns": 0.5, "chance": 1 }] }
+    },
+    "quote": "Quẹt lại đi. Quẹt lại. Lần này nhẹ tay thôi."
+  },
+  {
+    "id": "thong_bao_cap_nhat",
+    "name": "Thông Báo Cập Nhật",
+    "title": "Để sau hay Cập nhật",
+    "faction": "thanma",
+    "role": "warrior",
+    "rarity": "R",
+    "monster": true,
+    "tint": "#ef5350",
+    "base": { "hp": 900, "atk": 340, "def": 100, "spd": 112, "crit": 0.06, "dodge": 0.03, "rageGain": 1 },
+    "basic": {
+      "id": "q_tbcn_basic", "name": "Hiện Giữa Màn Hình", "vfx": "melee", "anim": "thrust", "color": "#ef9a9a",
+      "effects": [{ "kind": "damage", "target": "front", "mult": 0.9 }]
+    },
+    "ultimate": {
+      "id": "q_tbcn_ult", "name": "Nhắc Lại Sau Năm Phút", "sub": "bấm Để sau thì năm phút nữa hỏi lại", "vfx": "slam", "anim": "smash", "cast": 0.45, "color": "#ef5350",
+      "effects": [
+        { "kind": "damage", "target": "front", "mult": 1.4 },
+        { "kind": "rageDrain", "target": "prev", "value": 15 }
+      ]
+    },
+    "passive": {
+      "name": "Để Sau",
+      "desc": "Gục lần đầu thì hiện lại với 30% máu. Bấm Để sau không có nghĩa là tắt.",
+      "effect": { "kind": "reviveOnce", "hpPct": 0.3 }
+    },
+    "quote": "Có bản cập nhật mới. Để sau hay Cập nhật?"
+  }
+]

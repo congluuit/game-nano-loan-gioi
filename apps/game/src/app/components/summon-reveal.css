@@ -1,0 +1,445 @@
+/* Màn lật thẻ chiêu mộ (SummonReveal). Trạng thái cuối là kiểu mặc định; lớp .is-dev trên gốc bật các
+   hoạt ảnh rửa ảnh với độ trễ theo biến --appear, --dev của từng thẻ, nên tua chỉ cần bỏ lớp. Chỉ đổi transform, opacity,
+   filter trên lớp nhỏ; lửa và viền cháy chỉ chạy trên thẻ cháy đang chờ (thường 0 đến 2 thẻ). */
+
+.srv {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.srv-defs { position: absolute; width: 0; height: 0; }
+
+.srv-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 45%, transparent 55%, color-mix(in srgb, var(--color-outline) 45%, transparent) 100%),
+    url(/ui/cards/bg_summon.webp) center / cover no-repeat,
+    var(--color-ink);
+  transition: filter 0.2s ease-out;
+}
+.is-dev .srv-bg { animation: srv-in 350ms ease-out 150ms both; }
+/* Tối nền khi thẻ cháy bừng (nhịp tối, giữ, chớp). */
+.srv:has(.srv-card.is-burst) .srv-bg { filter: brightness(0.62) saturate(0.85); }
+
+@keyframes srv-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes srv-out { from { opacity: 1; } to { opacity: 0; } }
+
+.srv-hint {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--color-cream);
+  -webkit-text-stroke: 4px var(--color-outline);
+  paint-order: stroke fill;
+  pointer-events: none;
+  animation: srv-pulse 1.6s ease-in-out infinite;
+}
+@keyframes srv-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Thẻ */
+
+.srv-board { position: absolute; inset: 0; }
+.srv-card {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  cursor: pointer;
+}
+.srv-card .hcard { width: 100%; }
+.srv-face, .srv-sketch { display: block; }
+.srv-sketch, .srv-seal, .srv-paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Ô thẻ là khung 360 x 520 của HeroCard; giấy và thẻ úp bo theo khung. */
+.srv-paper, .srv-seal { border-radius: 7% / 5%; }
+
+.srv-sketch { filter: url(#srv-pencil); }
+.srv-paper {
+  opacity: 0;
+  background:
+    radial-gradient(90% 70% at 50% 40%, #fbfaf4 0%, #efeee4 70%, #e3e3d6 100%);
+  box-shadow: 0 0 16px 4px color-mix(in srgb, #fbfaf4 60%, transparent);
+}
+
+.is-dev .srv-card { animation: srv-appear 260ms cubic-bezier(0.2, 0.8, 0.3, 1) var(--appear) both; }
+@keyframes srv-appear {
+  from { opacity: 0; scale: 0.82; translate: 0 14px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+/* Rửa ảnh: giấy trắng tan (0,26 giây) lộ nét chì, nét chì tan (0,4 giây) lộ màu. */
+.is-dev .srv-paper { animation: srv-out 260ms ease-out var(--dev) both; }
+.is-dev .srv-sketch { animation: srv-out 420ms ease-in calc(var(--dev) + 300ms) both; }
+
+/* Thẻ cháy úp, chờ chạm (art và lửa ở SealBack, summon-fx.css). Đã lộ thì bỏ thẻ úp, thấy mặt thẻ. */
+.srv-seal { display: none; }
+.srv-card.is-sealed .srv-seal, .srv-card.is-burst .srv-seal { display: block; }
+.srv-card.is-sealed .srv-face, .srv-card.is-burst .srv-face { visibility: hidden; }
+/* Rung nhẹ theo đợt khi chờ chạm (không rung lúc đang rửa ảnh). */
+.srv:not(.is-dev) .srv-card.is-sealed .srv-seal { animation: srv-shake 1.6s ease-in-out infinite; }
+@keyframes srv-shake {
+  0%, 72%, 100% { transform: rotate(0deg) scale(1); }
+  76% { transform: rotate(-2.2deg) scale(1.03); }
+  81% { transform: rotate(2deg) scale(1.03); }
+  86% { transform: rotate(-1.4deg) scale(1.02); }
+  91% { transform: rotate(0.8deg) scale(1.01); }
+}
+/* Lúc rửa ảnh, thẻ cháy bừng một nhịp khi giấy tan. */
+.is-dev .srv-seal { animation: srv-flare 420ms ease-out var(--dev) both; }
+@keyframes srv-flare {
+  from { filter: brightness(2.2) saturate(0.4); }
+  to { filter: brightness(1) saturate(1); }
+}
+
+/* Chạm thẻ cháy: thẻ nảy, lửa bùng và tờ thẻ cháy rụi (summon-fx.css), nét mực móng vuốt bung, mảnh giấy cháy bay. */
+.srv-card.is-burst { z-index: 5; }
+.srv:not(.is-dev) .srv-card.is-burst .srv-seal { animation: srv-ignite 560ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes srv-ignite {
+  0% { transform: scale(1); }
+  18% { transform: scale(1.1) rotate(-1.5deg); }
+  100% { transform: scale(1.14) rotate(0deg); }
+}
+.srv-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.srv-burst svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: srv-claws 420ms cubic-bezier(0.15, 0.7, 0.3, 1) 90ms both;
+}
+@keyframes srv-claws {
+  0% { transform: scale(0.25) rotate(-14deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: scale(1.2) rotate(6deg); opacity: 0; }
+}
+.srv-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 7px;
+  margin: -3px 0 0 -5px;
+  border: 1.5px solid #1b0b06;
+  border-radius: 2px 5px 1px 4px;
+  background: linear-gradient(135deg, var(--color-son) 55%, #3a1408);
+  scale: var(--s, 1);
+  animation: srv-bit 480ms ease-out 120ms both;
+}
+@keyframes srv-bit {
+  0% { transform: rotate(var(--a)) translateX(10px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateX(var(--d)) translateY(-26px) rotate(260deg); opacity: 0; }
+}
+
+.srv-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0 7px;
+  border: 2px solid var(--color-outline);
+  border-radius: 7px;
+  background: var(--color-panel);
+  color: var(--color-cream);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 17px;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+.srv-new { background: var(--color-son); }
+.is-dev .srv-tag { opacity: 0; }
+
+.srv-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+}
+/* Lật hết là Ngọc Bài, Xác Nhận là Mộc Bài, Quay thêm là Ấn Chiến (chiêu mộ); ở đây chỉ bố cục và lúc hiện. */
+.srv-btn {
+  pointer-events: auto;
+  min-width: 132px;
+  animation: srv-in 220ms ease-out both;
+}
+
+/* Lộ tướng */
+
+.srv-cut {
+  --fc: var(--color-man);
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    radial-gradient(90% 60% at 50% 35%, color-mix(in srgb, var(--fc) 30%, var(--color-ink)) 0%, var(--color-ink) 75%);
+}
+/* Chớp một khung khi cắt sang tranh. */
+.srv-cut::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #f4f1e6;
+  opacity: 0;
+  pointer-events: none;
+  animation: srv-out 200ms ease-out both;
+}
+.srv-cut-art {
+  position: absolute;
+  inset: 0 0 6% 0;
+  z-index: 0;
+  animation: srv-art 900ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+@keyframes srv-art {
+  0% { transform: translateX(7%) scale(1.1); }
+  100% { transform: translateX(0) scale(1); }
+}
+.srv-cut-img { position: absolute; inset: 0; }
+/* Có tranh thì hào quang (RevealHalo, summon-fx.css) bung trước trên nền mực, tranh hiện dần sau 0,14 giây; mép tranh tan
+   vào hào quang: giữ đặc vùng giữa, mỏng dần ra bốn góc và mép trên. */
+.srv-cut.has-halo .srv-cut-art {
+  -webkit-mask-image: radial-gradient(70% 54% at 50% 44%, #000 46%, transparent 100%);
+  mask-image: radial-gradient(70% 54% at 50% 44%, #000 46%, transparent 100%);
+  animation: srv-art 900ms cubic-bezier(0.2, 0.75, 0.3, 1) both, srv-in 320ms ease-out 140ms both;
+}
+/* Tướng đứng idle (art idle riêng, LivingSplash): nền trong suốt nên hào quang lộ quanh người, không cần
+   mặt nạ tan mép. Toàn thân, tỉ lệ 2:3 rộng 96% màn, gót đặt trên sóng mây ngà quét lên (đáy ô ở 24% từ đáy khối tranh). */
+.srv-cut.is-idle .srv-cut-art { -webkit-mask-image: none; mask-image: none; }
+.srv-cut-idle {
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  height: auto;
+  aspect-ratio: 640 / 960;
+  bottom: 24%;
+}
+.srv-cut-card { position: absolute; left: 22%; right: 22%; top: 10%; }
+.srv-cut-card .hcard { width: 100%; }
+
+/* Sóng mây ngà trên thân mực, quét lên từ góc dưới trái. */
+.srv-wave {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 0;
+  height: 54%;
+  background: left bottom / cover no-repeat;
+  animation: srv-wave 340ms cubic-bezier(0.2, 0.8, 0.3, 1) 150ms both;
+  pointer-events: none;
+}
+@keyframes srv-wave {
+  from { transform: translate(-72%, 48%); }
+  to { transform: translate(0, 0); }
+}
+
+.srv-stamp-wrap {
+  position: absolute;
+  left: 4%;
+  top: 46%;
+  z-index: 2;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.srv-stamp {
+  font-family: var(--font-brush);
+  font-size: clamp(52px, 15.5vw, 86px);
+  line-height: 1;
+  color: var(--color-son);
+  -webkit-text-stroke: 0.13em #efe9d8;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  /* Viền mực ngoài lớp viền ngà, như chữ son dập trên giấy. */
+  filter: drop-shadow(2px 0 0 #141c1b) drop-shadow(-2px 0 0 #141c1b) drop-shadow(0 2px 0 #141c1b) drop-shadow(0 -2px 0 #141c1b) drop-shadow(0 4px 0 #141c1b);
+}
+
+.srv-skills { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* Icon chiêu là nút (mở SkillDetail). Vòng tròn viền mực nằm trên chính icon; nút không cắt nội dung để nhãn Tuyệt kỹ thò ra
+   dưới. Nhấn thì lún nhẹ. */
+.srv-skill {
+  position: absolute;
+  left: calc(57% + var(--k) * 14.5%);
+  top: calc(59% - var(--k) * 5.4% + var(--k) * var(--k) * 0.4%);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: srv-pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1) calc(380ms + var(--k) * 80ms) both;
+}
+.srv-skill .skill-icon {
+  display: block;
+  border: 3px solid var(--color-outline);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #efe9d8 70%, transparent), 0 3px 0 var(--color-outline);
+  transition: transform 0.08s ease-out;
+}
+.srv-skill:active .skill-icon { transform: translateY(2px) scale(0.95); }
+/* Tuyệt kỹ: to hơn (60 so với 46), viền kim nhũ hai lớp, vòng kim nhũ mờ nở ra theo nhịp 1,8 giây phía sau, nhãn
+   "Tuyệt kỹ" chữ cọ ngà trên dải son dưới icon. Đứng trên hai chiêu kia. */
+.srv-skill.is-ult { z-index: 1; }
+.srv-skill.is-ult .skill-icon {
+  border-color: var(--color-gold-deep);
+  box-shadow: 0 0 0 2px var(--color-gold), 0 0 0 4px var(--color-outline), 0 0 12px 2px color-mix(in srgb, var(--color-gold) 45%, transparent), 0 4px 0 var(--color-outline);
+}
+.srv-skill.is-ult::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 2px solid color-mix(in srgb, var(--color-gold) 70%, transparent);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: srv-ult-ring 1.8s ease-out 0.7s infinite;
+}
+@keyframes srv-ult-ring {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+.srv-skill-tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 6px);
+  transform: translateX(-50%);
+  padding: 1px 8px 2px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  white-space: nowrap;
+  font-family: var(--font-brush);
+  font-size: 13px;
+  line-height: 1.15;
+  color: var(--color-cream);
+  background: linear-gradient(180deg, var(--color-son), var(--color-son-deep));
+  box-shadow: 0 2px 0 var(--color-outline);
+  pointer-events: none;
+}
+@keyframes srv-pop {
+  from { scale: 0.3; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+
+.srv-puppet {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  z-index: 1;
+  height: min(20%, 160px);
+  width: auto;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 4px 0 color-mix(in srgb, #000 45%, transparent));
+  pointer-events: none;
+  animation: srv-rise 300ms ease-out 450ms both, srv-bob 2.4s ease-in-out 750ms infinite;
+}
+@keyframes srv-rise {
+  from { translate: 0 30px; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes srv-bob {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1.01 1.025; }
+}
+
+.srv-name {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 88px;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+  animation: srv-in 220ms ease-out 550ms both;
+}
+.srv-name-main {
+  font-family: var(--font-brush-xl);
+  font-size: clamp(32px, 10vw, 46px);
+  line-height: 1.05;
+  color: var(--color-cream);
+  -webkit-text-stroke: 0.14em var(--color-outline);
+  paint-order: stroke fill;
+  text-shadow: 0 0.07em 0 var(--color-outline);
+}
+.srv-name-sub {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.srv-name .srv-tag { position: static; transform: none; }
+.srv-chip {
+  padding: 0 8px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  color: var(--color-outline);
+  line-height: 18px;
+}
+.srv-chip-role { background: var(--color-paper); }
+.srv-title { color: var(--color-cream); -webkit-text-stroke: 3px var(--color-outline); paint-order: stroke fill; }
+
+/* .ink-sweep.srv-line: không phụ thuộc thứ tự nạp CSS (ink-sweep.css đặt position, width riêng). */
+.ink-sweep.srv-line {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 2px);
+  z-index: 3;
+  width: auto;
+  pointer-events: none;
+}
+.srv-line-text { display: block; text-align: center; font-size: 13px; font-weight: 800; line-height: 1.35; }
+
+.srv-cut-hint {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  z-index: 3;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--color-cream);
+  -webkit-text-stroke: 3px var(--color-outline);
+  paint-order: stroke fill;
+  animation: srv-in 300ms ease-out 1200ms both;
+}
+
+/* Tua lộ tướng và giảm chuyển động: mọi phần ở trạng thái cuối (tua vẫn giữ hào quang xoay và bụi bay). */
+.srv-cut.is-skip *:not(.ssf-rays, .ssf-ring, .ssf-shafts, .ssf-dust i), .srv-cut.is-skip::before,
+.srv.is-still *, .srv.is-still::before, .srv.is-still .srv-cut::before { animation: none !important; }
+.srv.is-still .srv-skill.is-ult::before { animation: none; opacity: 0; }
+.srv.is-still .srv-cut::before { opacity: 0; }

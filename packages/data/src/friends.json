@@ -1,0 +1,23 @@
+{
+  "$comment": "Bạn bè và mượn tướng. Quy ước ở friends.ts. Tim: mỗi bạn gửi 1 Tim mỗi ngày game, bấm nhận tối đa receiveCap 30 Tim quà mỗi ngày (đúng bằng 30 bạn tối đa, nên người đủ bạn không bao giờ dồn quá nhiều), phần thừa nằm lại hộp; hộp giữ tối đa inboxMax 90 lượt (3 ngày quà của 30 bạn), quá thì lượt tới bị bỏ. Được mượn tướng: mỗi lần chủ tướng nhận borrow.ownerHearts 1 Tim, không tính vào trần 30 nhưng tối đa borrow.ownerHeartsCap 10 Tim mỗi ngày (quá thì bỏ) để tướng mạnh không biến thành máy in Tim. Người đều 30 bạn có khoảng 30 x 7 = 210 Tim quà mỗi tuần cộng vài lần được mượn (giả định 3 lần mỗi ngày, 21 Tim) là khoảng 231 Tim; Tiệm Tình Bạn (shops.json tinh_ban, làm mới tuần) mua sạch tốn 460 Tim, khoảng 2 tuần thu nhập, nên phải chọn món (test packages/data/test/friends.test.ts giữ tỷ lệ trong 1,6 đến 2,4). Tướng trợ giúp: 1 ô, thẻ tháng 2 ô. Mượn tướng: 1 lần mỗi ngày game, chỉ ở ải chiến dịch mới (ải kế tiếp chưa qua) và Mê Cung; lượt trừ lúc mở trận. mock: bạn giả cho bản offline và cờ ?mockfriends=1, sinh tất định theo save (count 5 đến 8 bạn, tên từ text/bot_names.vi.json); tướng trợ giúp là tướng gacha bậc rarities (không có tướng chỉ ở banner giới hạn), cấp lệch levelSpread so với cấp trung bình đội chiến dịch của người chơi (kẹp theo trần cấp của sao), sao lệch starSpread so với sao trung bình (kẹp theo bậc), ải lệch stageSpread; monthly là tỷ lệ bạn giả có thẻ tháng (2 tướng trợ giúp). Lệch dương một chút để tướng mượn đáng mượn nhưng không gánh hộ cả trận.",
+  "feature": "friends",
+  "maxFriends": 30,
+  "inviteDays": 7,
+  "suggest": 10,
+  "onlineDays": 3,
+  "heart": { "item": "tim", "perFriend": 1, "receiveCap": 30, "inboxMax": 90 },
+  "helper": { "slots": 1, "slotsMonthly": 2 },
+  "borrow": { "perDay": 1, "modes": ["campaign", "maze"], "ownerHearts": 1, "ownerHeartsCap": 10 },
+  "shop": "tinh_ban",
+  "mock": {
+    "min": 5,
+    "max": 8,
+    "rarities": ["SR", "SSR"],
+    "ssrChance": 0.6,
+    "monthly": 0.3,
+    "levelSpread": [-3, 5],
+    "starSpread": [-1, 1],
+    "stageSpread": [-15, 20],
+    "lastSeenHours": 60
+  }
+}

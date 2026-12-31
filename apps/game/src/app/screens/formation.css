@@ -1,0 +1,413 @@
+/* Màn Xếp trận đợt C: sân xem trước nửa trên, thanh kéo co, một hàng thẻ ngang,
+   hàng đáy Tự xếp, Lưu, Vào trận. Lưới fcell, khung địch ba hàng, vạch tiền tuyến đã bỏ. */
+
+.fm { background: var(--color-ink); }
+
+/* Sân */
+/* Sân chiếm phần còn lại giữa HUD và thanh kéo co (khoảng 52% màn ở 844, tối thiểu 300 px ở máy thấp). Nền chương đặt bằng
+   CSS làm lót khi BattlePreview chưa vẽ (bản tạm, hay lúc đang tải); canvas của bản thật phủ lên. */
+.fm-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+  overflow: hidden;
+  background-color: var(--color-ink);
+  background-image: linear-gradient(180deg, rgba(11, 17, 16, 0.35), rgba(11, 17, 16, 0) 30%, rgba(11, 17, 16, 0) 75%, rgba(11, 17, 16, 0.55)), var(--fm-bg);
+  background-size: cover;
+  background-position: center 40%;
+}
+.fm-stage-host {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+}
+.fm-stage.is-dragging .fm-stage-host { cursor: grabbing; }
+/* Lớp đè: không nhận chạm (chạm rơi xuống host để pickCell), trừ nút. */
+.fm-stage-over { position: absolute; inset: 0; pointer-events: none; }
+.fm-stage-over button, .fm-stage-over .pet-slot { pointer-events: auto; }
+
+/* Tên ải thư pháp nhỏ góc trên trái, số tướng dưới. Chữ đè tranh nên có viền mực. */
+.fm-stage-head { position: absolute; left: 12px; top: 8px; display: flex; flex-direction: column; max-width: 62%; }
+.fm-stage-title {
+  font-family: var(--font-brush);
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--color-cream);
+  -webkit-text-stroke: 3px var(--color-outline);
+  paint-order: stroke fill;
+}
+.fm-stage-count { margin-top: 1px; font-size: 11px; font-weight: 700; color: var(--color-mist, #c9d6cf); text-shadow: 0 1px 2px #000; }
+/* Câu giải thích chế độ (Cổng, Đấu trường, Boss): chữ phụ trên dải mực mờ, giữa nửa địch. */
+.fm-stage-note {
+  position: absolute;
+  left: 12px;
+  right: 64px;
+  top: 52px;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-cream);
+  background: rgba(11, 17, 16, 0.62);
+}
+
+/* Chữ mờ tên hàng phe ta, viết thẳng lên sân. */
+.fm-rowlab {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-brush);
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(244, 236, 216, 0.42);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+.fm-rowlab.is-front { color: rgba(216, 187, 114, 0.6); }
+
+/* Mốc từng ô: tâm ô là điểm đặt (cellCenter); nhãn cấp và chấm duyên dưới chân. */
+.fm-cell { position: absolute; width: 0; height: 0; }
+/* Nhãn cấp lệch sang phải bàn chân (không đè đầu con rối hàng sau đứng ngay dưới khi sân nhỏ). */
+.fm-unit-foot {
+  position: absolute;
+  left: 12px;
+  top: -6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.fm-unit-lv {
+  border-radius: 999px;
+  padding: 0 5px;
+  font-family: var(--font-brush);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--color-gold);
+  background: rgba(11, 17, 16, 0.7);
+}
+.fm-bond-pips { display: flex; gap: 2px; }
+
+/* Chân dung dự phòng: chỉ hiện khi host chưa có canvas (bản tạm của BattlePreview không vẽ con rối). Bản thật của lane
+   formation-stage chèn canvas vào host nên lớp này tự ẩn. Ô trống, ô gợi ý, ô cảnh báo vẽ vòng mờ cùng lý do. */
+.fm-fallback { display: none; }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-fallback {
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  transform: translateX(-50%);
+}
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-enemy .fm-fallback { opacity: 0.6; }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-enemy .fm-fallback.is-boss { width: 64px; }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell:not(.is-enemy)::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: -12px;
+  width: 56px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px dashed rgba(201, 214, 207, 0.32);
+  background: rgba(11, 17, 16, 0.25);
+}
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-hint::before { border: 2px solid var(--color-ngoc); background: color-mix(in srgb, var(--color-ngoc) 22%, transparent); }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-warn::before { border: 2px solid var(--color-son); }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-pick::before { border: 3px solid var(--color-ngoc); }
+.fm-stage-host:not(:has(canvas)) + .fm-stage-over .fm-cell.is-target::before { border: 3px solid var(--color-cream); background: color-mix(in srgb, var(--color-ngoc) 40%, transparent); }
+
+/* Cột phải: nút icon nhỏ chồng dọc; Linh Thú, Cổng ở chân. */
+.fm-side {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.fm-side-btn.icon-btn-sm { --ib: 38px; }
+.fm-side-btn.is-warn > .icon-btn-disc { border-color: var(--color-son); }
+.fm-side-btn .fm-mini { transform: scale(0.82); }
+.fm-side-btn .fm-combo-faces { transform: scale(0.8); padding: 0; }
+.fm-share { margin-bottom: 2px; }
+.fm-pet { position: absolute; right: 6px; bottom: 6px; max-width: 46%; }
+/* Cơm Hộp đứng góc trái đối diện Linh Thú, vì cột phải của sân thấp đã kín. */
+.fm-meal { position: absolute; left: 6px; bottom: 6px; }
+.fm-meal .fm-side-btn.icon-btn-sm { --ib: 44px; }
+.fm-pet .pet-slot-art { width: 30px; height: 30px; }
+.fm-pet .pet-slot-text { display: none; }
+.fm-pet.pet-slot { padding: 2px; }
+.fm-gate { position: absolute; left: 50%; bottom: 0; width: 34%; transform: translate(-50%, 52%); opacity: 0.8; }
+/* Sân thấp (máy 360x740 còn khoảng 300 px): cột phải bỏ nhãn chữ, đĩa nhỏ lại để không chạm ô Linh Thú. */
+.fm-stage { container-type: size; container-name: fm-stage; }
+@container fm-stage (max-height: 370px) {
+  .fm-side { gap: 5px; }
+  .fm-side-btn.icon-btn-sm { --ib: 34px; }
+  .fm-side-btn > .icon-btn-label { display: none; }
+}
+
+/* Thanh kéo co ngay dưới sân, bản một hàng: số ta, dây, số địch; câu nhắc (khi kém) xuống dòng dưới. Chỉ đổi bố cục bằng
+   lưới, không đổi PowerTug. */
+.fm-tug.pw-tug { flex: none; height: 44px; align-content: center; margin: 0; padding: 2px 10px; background: linear-gradient(180deg, rgba(11, 17, 16, 0.9), var(--color-panel-2)); }
+.fm-tug.pw-tug:not(.is-solo) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 8px; row-gap: 0; }
+.fm-tug .pw-tug-ends { display: contents; }
+.fm-tug .pw-tug-end { grid-row: 1; grid-column: 1; }
+.fm-tug .pw-tug-end.is-foe { grid-column: 3; }
+.fm-tug .pw-tug-rope { grid-row: 1; grid-column: 2; }
+.fm-tug .pw-tug-note { grid-row: 2; grid-column: 1 / -1; font-size: 11px; line-height: 1.2; }
+
+/* Hàng thẻ */
+.fm-tray {
+  flex: none;
+  padding: 4px 0 2px;
+  background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+.fm-tray.is-drop-zone { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-son) 55%, transparent); }
+.fm-tray.is-drop { background: linear-gradient(180deg, color-mix(in srgb, var(--color-son) 22%, var(--color-panel-2)), var(--color-panel)); box-shadow: inset 0 0 0 3px var(--color-son); }
+.fm-tray-head { display: flex; align-items: center; gap: 8px; padding: 0 10px; height: 34px; }
+.fm-filters { display: flex; flex: none; gap: 3px; }
+/* Lọc bậc: icon-btn 28 px, chữ bậc trong đĩa (màu bậc), chọn thì viền ngọc. */
+.fm-filter.icon-btn { --ib: 28px; width: 30px; }
+.fm-filter > .icon-btn-disc { box-shadow: 0 1px 0 var(--color-outline); }
+.fm-filter-t { font-size: 10px; font-weight: 800; line-height: 1; color: var(--color-cream); }
+.fm-filter-t.is-tier { color: var(--rc); -webkit-text-stroke: 2px var(--color-outline); paint-order: stroke fill; font-size: 10.5px; }
+.fm-filter.is-wide { width: 54px; }
+.fm-filter.is-wide > .icon-btn-disc { width: 52px; }
+.fm-filter-t.is-small { white-space: nowrap; }
+.fm-tray-hint { flex: 1; min-width: 0; font-size: 10.5px; font-weight: 500; line-height: 1.25; color: var(--color-muted); }
+.fm-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 10px 3px;
+  scroll-padding-inline: 10px;
+  touch-action: pan-x;
+  cursor: grab;
+}
+.fm-strip-empty { padding: 30px 0; font-size: 12px; font-weight: 700; color: var(--color-muted); }
+/* Thẻ 72 px (năm thẻ hiện ở 390): HeroCard bleed slim, cấp thư pháp vàng, tên ở chân. */
+.fm-card { position: relative; flex: none; width: 70px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.fm-card .hcard-row { width: 70px; }
+.fm-card .hcard-bleed .hcard-fac { display: none; }
+.fm-card[data-locked] { opacity: 0.6; }
+.fm-card.is-dragging { opacity: 0.35; }
+/* Thẻ đang cầm: viền ngọc thay kim nhũ. */
+.fm-card.is-held .hcard-bleed.is-selected .hcard-face { outline-color: var(--color-ngoc); }
+/* Nhãn vị trí của thẻ đã ra sân, góc trên phải, không che mặt. */
+.fm-card-pos {
+  position: absolute;
+  right: 2px;
+  top: 3px;
+  z-index: 2;
+  border-radius: 6px;
+  padding: 0 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--color-outline);
+  background: var(--color-ngoc);
+  pointer-events: none;
+}
+
+/* Hàng đáy */
+.fm-dock {
+  flex: none;
+  padding: 2px 12px 4px;
+  background: var(--color-panel);
+}
+.fm-dock-row { display: flex; align-items: center; gap: 8px; }
+.fm-fight { flex: 1; min-width: 0; }
+
+/* Kéo thả */
+.fm-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+  will-change: transform;
+}
+
+/* Popup, chi tiết nhanh */
+/* Lưới 3x3 nhỏ minh họa hình trận pháp. */
+.fm-mini {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 8px);
+  gap: 2px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  padding: 2px;
+  background: var(--color-ink);
+}
+.fm-mini > span { width: 8px; height: 8px; border-radius: 2px; background: var(--color-panel-2); }
+.fm-mini > span.is-cell { background: var(--color-paper-3); }
+.fm-mini.is-on > span.is-cell { background: var(--color-ngoc); }
+
+/* Dòng trận pháp, duyên: ô lõm đá mực, bật thì viền ngọc, xem trước viền kim nhũ, duyên viền xanh thắng. */
+.fm-row {
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, #000 35%, transparent);
+  transition: background-color 0.12s, border-color 0.12s;
+}
+.fm-row.is-on { border-color: var(--color-ngoc); background: color-mix(in srgb, var(--color-ngoc) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ngoc) 40%, transparent); }
+.fm-row.is-preview { border-color: var(--color-gold); background: color-mix(in srgb, var(--color-gold) 12%, transparent); }
+.fm-row.is-bond { border-color: var(--color-win); background: color-mix(in srgb, var(--color-win) 14%, transparent); }
+
+/* Chấm duyên trong đĩa nút Duyên. */
+.fm-tab-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-content: center;
+  justify-content: center;
+  width: 26px;
+}
+/* Chấm duyên: một chấm một duyên đang bật, màu khớp giữa chân con rối, nút Duyên, dòng Đang cộng và popup. */
+.fm-bond-pip {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+}
+.fm-bond-pip.is-empty { background: var(--color-panel-2); }
+
+/* Đang cộng: các dòng trận, duyên đang bật và chỉ số được cộng (đầu popup Trận pháp). */
+.fm-gains {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  padding: 6px 8px;
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+.fm-gain { display: flex; min-width: 0; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; line-height: 1.25; }
+.fm-gain.is-form::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 2px solid var(--color-outline);
+  border-radius: 3px;
+  background: var(--color-ngoc);
+}
+.fm-gain-name { min-width: 0; flex: 1; }
+.fm-gain-val { flex: none; color: var(--color-cream); }
+
+/* Chi tiết nhanh khi giữ lâu. */
+.fm-peek-role { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; }
+.fm-range {
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  padding: 0 4px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.fm-range.is-melee { color: var(--color-cream); background: var(--color-son); }
+.fm-range.is-ranged { color: var(--color-outline); background: var(--color-ngoc); }
+.fm-peek-box {
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  padding: 5px 8px;
+  background: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+.fm-peek-h { margin-bottom: 1px; font-size: 12px; font-weight: 800; color: var(--color-gold); }
+
+/* Hợp Kích: mỗi cặp một dòng trong popup, hai chân dung chồng nhau (không icon riêng) và tên cặp;
+   đủ hai người trên sân thì viền màu cặp sáng, thiếu một người đã sở hữu thì mờ nét đứt. */
+.fm-combos-list { display: flex; flex-direction: column; gap: 6px; }
+.fm-combo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  padding: 3px 8px 3px 4px;
+  text-align: left;
+  background: linear-gradient(180deg, var(--color-panel-3), var(--color-panel));
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.fm-combo:active { transform: translateY(2px); box-shadow: none; }
+.fm-combo.is-on {
+  border-color: color-mix(in srgb, var(--cc) 70%, var(--color-cream));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cc) 26%, var(--color-panel-3)), var(--color-panel));
+  box-shadow: 0 2px 0 var(--color-outline), 0 0 8px color-mix(in srgb, var(--cc) 40%, transparent);
+}
+.fm-combo.is-near { border-style: dashed; border-color: var(--color-line); opacity: 0.72; }
+.fm-combo-name { flex: 1; min-width: 0; font-size: 12px; font-weight: 800; line-height: 1.2; color: var(--color-cream); }
+.fm-combo-state { flex: none; font-size: 10.5px; font-weight: 500; color: var(--color-muted); }
+.fm-combo.is-near .fm-combo-name { color: var(--color-muted); }
+.fm-combo-faces { display: flex; flex: none; padding-bottom: 3px; }
+.fm-combo-face { width: 24px; border-width: 2px; border-radius: 7px; }
+.fm-combo-face + .fm-combo-face { margin-left: -9px; transform: translateY(3px); }
+.fm-combo-face.is-missing { opacity: 0.4; filter: grayscale(1); }
+
+/* Gợi ý Truyền Công nổi ngay trên hàng đáy (đè chân hàng thẻ, không đẩy bố cục làm sân co): một dòng, nút mở bảng Truyền
+   Công, nút bỏ. */
+.fm-dock { position: relative; }
+.fm-tc-hint {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% + 4px);
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  padding: 4px 6px 4px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-cream);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-ngoc) 18%, var(--color-panel-3)), var(--color-panel));
+}
+.fm-tc-hint b { color: var(--color-gold); }
+.fm-tc-x { flex: none; border-radius: 6px; padding: 2px 4px; font-size: 11px; font-weight: 800; color: var(--color-muted); }
+
+/* Nhãn khắc hệ dưới chân tướng (Khắc xanh ngọc, Bị khắc son) và câu tóm tắt khắc hệ. */
+.fm-ctr {
+  border-radius: 999px;
+  padding: 0 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  border: 1.5px solid var(--color-outline);
+}
+.fm-ctr.is-up { color: var(--color-outline); background: var(--color-ngoc); }
+.fm-ctr.is-down { color: var(--color-cream); background: var(--color-son); }
+.fm-counter-note { top: 52px; }
+.fm-counter-note.is-low { top: 104px; }
+.fm-counter-note.is-lower { top: 128px; }
+.fm-teams-n { font-size: 11px; font-weight: 800; color: var(--color-cream); }
+.fm-team-input {
+  border-radius: 8px;
+  border: 2px solid var(--color-outline);
+  padding: 2px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-outline);
+  background: var(--color-cream);
+}
+/* Nhãn khắc hệ nằm dưới chân, xếp dọc để không tràn sang cột nút bên phải. */
+.fm-ctrs { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; }

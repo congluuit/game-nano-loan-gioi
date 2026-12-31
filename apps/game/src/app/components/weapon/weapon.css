@@ -1,0 +1,315 @@
+/* Tab Bản Mệnh: Binh Khí Bản Mệnh và Thiên Phú. Tông Sơn Thủy, lớp tiền tố wp- (Binh Khí) và tf- (Thiên Phú). */
+
+/* Chuyển trang */
+.wp-seg .seg { width: 100%; }
+.wp-seg .seg > button { flex: 1 1 0; padding-block: 0.3rem; }
+
+/* Icon loại vũ khí tô màu phe trong khung món */
+.wp-frame {
+  --fc: var(--color-ssr);
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16%;
+  background:
+    var(--wp-frame) center / contain no-repeat,
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--fc) 26%, var(--color-panel-3)) 0 45%, var(--color-panel) 78%);
+}
+/* Màu phe cắt theo hình (mask), ảnh xám nhân multiply lên trên giữ viền mực và bóng. */
+.wp-icon {
+  position: relative;
+  width: 58%;
+  height: 58%;
+  /* Lòng khung lệch xuống do gờ đá ở đỉnh (README art-weapon): đẩy icon xuống 4%. */
+  transform: translateY(7%);
+  background: var(--fc);
+  -webkit-mask: var(--wp-img) center / contain no-repeat;
+  mask: var(--wp-img) center / contain no-repeat;
+}
+.wp-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--wp-img) center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+.wp-frame.is-ur .wp-icon { width: 50%; height: 50%; }
+.wp-frame.is-locked .wp-icon { filter: grayscale(0.9) brightness(0.7); }
+/* +20: viền trong kim nhũ mảnh; +30: thêm quầng màu phe nhẹ (không glow lớn). */
+.wp-frame.is-glow { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-gold) 70%, transparent); }
+.wp-frame.is-glow .wp-icon { filter: saturate(1.15); }
+.wp-frame.is-deep {
+  box-shadow: inset 0 0 0 2px var(--color-gold), inset 0 0 14px color-mix(in srgb, var(--fc) 55%, transparent);
+}
+.wp-frame.is-deep .wp-icon { filter: saturate(1.25) brightness(1.05); }
+
+/* Cấp */
+.wp-lv {
+  display: inline-flex;
+  align-items: baseline;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  padding: 0 6px;
+  background: var(--color-paper-2);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+.wp-lv.is-glow { background: color-mix(in srgb, var(--color-gold) 40%, var(--color-paper-2)); }
+
+.wp-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.wp-bar {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-inkmuted) 30%, var(--color-paper-2));
+}
+.wp-bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--color-ngoc), var(--color-gold));
+  transition: width 0.35s ease-out;
+}
+.wp-bar-t { flex-shrink: 0; font-size: 11px; font-weight: 800; color: var(--color-inkmuted); }
+
+/* Mốc +10, +20, +30 */
+.wp-ms {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 2px solid color-mix(in srgb, var(--color-inkmuted) 50%, transparent);
+  border-radius: 10px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--color-paper-3) 22%, transparent);
+  color: var(--color-inkbrown);
+}
+.wp-ms-at {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 30px;
+  border: 2px solid var(--color-outline);
+  border-radius: 8px;
+  background: var(--color-paper-2);
+  font-size: 15px;
+  font-weight: 900;
+}
+.wp-ms-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-inkmuted); }
+.wp-ms.is-on {
+  border-color: var(--color-gold-deep);
+  background: color-mix(in srgb, var(--color-gold) 26%, transparent);
+}
+.wp-ms.is-on .wp-ms-at { background: var(--color-gold); }
+.wp-ms.is-on .wp-ms-tag { color: var(--color-gold-deep); }
+.wp-ms.is-next { border-style: dashed; border-color: var(--color-ngoc-deep); }
+.wp-ms.is-next .wp-ms-tag { color: var(--color-ngoc-deep); }
+.wp-ms.is-later { opacity: 0.55; }
+.wp-ms.is-pop { animation: wp-ms-pop 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes wp-ms-pop {
+  0% { transform: scale(0.94); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 70%, transparent); }
+  60% { transform: scale(1.03); box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 0%, transparent); }
+  100% { transform: none; box-shadow: none; }
+}
+
+/* Nút rèn */
+.wp-forge .gb-in, .wp-forge:not(.gb) { flex-direction: column; align-items: center; gap: 1px; }
+.wp-forge-t { font-size: 15px; font-weight: 900; line-height: 1.1; }
+.wp-forge-s { font-size: 10px; font-weight: 800; opacity: 0.85; line-height: 1.1; }
+.wp-forge-c { display: inline-flex; gap: 3px; }
+.wp-forge-c .num { font-size: 12px; }
+
+/* Hộp thoại phủ cả màn */
+.wp-portal { position: fixed; inset: 0; z-index: 60; }
+
+/* Thiên Phú */
+.tf-points { display: flex; align-items: center; gap: 6px; }
+.tf-pt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 2px solid var(--color-outline);
+  border-radius: 9px;
+  padding: 1px 8px;
+  background: color-mix(in srgb, var(--color-ngoc) 30%, var(--color-paper-2));
+}
+.tf-pt b { font-size: 17px; font-weight: 900; line-height: 1.2; }
+.tf-pt.is-quiet { background: var(--color-paper-2); }
+.tf-pt.is-quiet b { font-size: 14px; }
+.tf-pt-l { font-size: 10px; font-weight: 800; color: var(--color-inkmuted); }
+
+.tf-tree { display: grid; gap: 6px; }
+.tf-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  border: 2px solid color-mix(in srgb, var(--color-inkmuted) 45%, transparent);
+  border-radius: 12px;
+  padding: 4px 4px 6px;
+  background: color-mix(in srgb, var(--color-paper-3) 25%, transparent);
+}
+.tf-bhead { display: flex; align-items: center; gap: 3px; margin-bottom: 2px; min-width: 0; }
+.tf-bname { min-width: 0; flex: 1; font-size: 12px; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+.tf-bcount { flex-shrink: 0; font-size: 10px; font-weight: 800; color: var(--color-inkmuted); }
+
+.tf-row { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 10px; }
+.tf-row:first-of-type { padding-top: 2px; }
+/* Nét nối giữa hai tầng: sáng khi tầng dưới đã có nút chọn. */
+.tf-link {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-inkmuted) 55%, transparent);
+}
+.tf-link.is-on { background: var(--color-gold-deep); }
+
+.tf-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 1px;
+  color: var(--color-inkbrown);
+  text-align: center;
+  transition: transform 0.08s;
+}
+.tf-node:active { transform: translateY(1px); }
+/* Ô đá (talent_slot*) và icon nhánh trắng xám tô màu theo trạng thái bằng mask như icon vũ khí. */
+.tf-slot {
+  --tc: #eef3ec;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--slot) center / contain no-repeat, var(--color-panel-3);
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.tf-ti {
+  position: relative;
+  width: 58%;
+  height: 58%;
+  background: var(--tc);
+  -webkit-mask: var(--ti) center / contain no-repeat;
+  mask: var(--ti) center / contain no-repeat;
+  opacity: 0.8;
+}
+.tf-ti::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ti) center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+.tf-cost {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  border: 2px solid var(--color-outline);
+  border-radius: 9px;
+  padding: 0 2px;
+  background: var(--color-paper-2);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+}
+.tf-node-name { max-width: 100%; font-size: 10.5px; font-weight: 800; line-height: 1.12; overflow-wrap: anywhere; }
+.tf-node.is-picked .tf-slot { --tc: var(--color-ngoc); box-shadow: 0 2px 0 var(--color-outline), 0 0 0 2px var(--color-gold-deep); }
+.tf-node.is-picked .tf-ti { opacity: 1; }
+.tf-node.is-picked .tf-cost { background: var(--color-gold); }
+.tf-node.is-picked .tf-node-name { color: var(--color-gold-deep); }
+.tf-node.is-open .tf-slot { box-shadow: 0 2px 0 var(--color-outline), 0 0 0 2px color-mix(in srgb, var(--color-ngoc) 70%, transparent); }
+.tf-node.is-open .tf-cost { background: var(--color-ngoc); color: var(--color-cream); }
+.tf-node.is-locked .tf-ti { --tc: #566862; opacity: 0.6; }
+.tf-node.is-locked .tf-node-name { opacity: 0.6; }
+.tf-node.is-sel .tf-slot { outline: 3px solid var(--color-son); outline-offset: 1px; }
+
+.tf-card {
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  padding: 6px 10px 8px;
+  background: var(--color-paper-2);
+  box-shadow: 0 3px 0 var(--color-outline);
+}
+.tf-card.is-picked { border-color: var(--color-gold-deep); }
+.tf-card.is-pop { animation: pop-in 0.32s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+
+/* Dòng vũ khí sáng dưới mỗi mốc (đạt thì chữ kim, chưa thì theo độ mờ của mốc), nhịp ngắn khi vừa vượt mốc. */
+.wp-ms-glow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-inkmuted);
+  overflow-wrap: anywhere;
+}
+.wp-ms-glow::before {
+  content: '';
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+.wp-ms.is-on .wp-ms-glow { color: var(--color-gold-deep); }
+.wp-ms.is-on .wp-ms-glow::before { background: var(--color-gold); }
+.wp-ms.is-next .wp-ms-glow { color: var(--color-ngoc-deep); }
+.wp-glow-beat {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-paper);
+  background: color-mix(in srgb, var(--color-gold-deep) 88%, transparent);
+  animation: wp-glow-beat 1.8s ease-out both;
+}
+@keyframes wp-glow-beat {
+  0% { opacity: 0; transform: translate(-50%, 6px); }
+  15% { opacity: 1; transform: translate(-50%, 0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-ms.is-pop, .tf-card.is-pop { animation: none; }
+  .wp-glow-beat { animation: wp-glow-beat-still 1.8s linear both; }
+  .wp-bar > span { transition: none; }
+}
+
+@keyframes wp-glow-beat-still { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Màn lễ mở Binh Khí và vượt mốc */
+.wp-cer-glow { margin-top: 4px; color: var(--color-gold-deep); font-weight: 800; }
+.wp-cer-icon { display: grid; place-items: center; margin: 6px 0 2px; }
+.wp-cer-lines { max-width: 300px; margin: 0 auto; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--color-inkbrown); }
+
+/* Hàng tab màn Tướng khi đủ 7 tab (SSR có Bảo Vật, Siêu Việt, Thăng UR và tab Bản Mệnh) */
+/* Chữ tab được xuống hai dòng, cỡ nhỏ hơn chút, để 7 tab vừa khung 360 tới 390 mà không cắt chữ. */
+.hd-tabs-7 { gap: 2px; padding: 0 2px; align-items: stretch; }
+.hd-tabs-7 .tab { flex: 1 1 0; min-width: 0; padding-inline: 0.15rem; font-size: 0.74rem; line-height: 1.05; white-space: normal; text-align: center; display: flex; align-items: center; justify-content: center; }

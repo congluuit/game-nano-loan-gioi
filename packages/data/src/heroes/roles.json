@@ -1,0 +1,13 @@
+{
+  "note": "Chỉ số mẫu theo vai, lấy trung bình 12 tướng gốc. base của tướng = mẫu của vai, mỗi chỉ số lệch tối đa 10% để có cá tính; bậc R, SR, SSR đã nhân trong sim (progression.rarityMult) nên không nhân ở đây. Quái và boss (monsters.json) không bị ràng buộc.",
+  "maxDeviation": 0.1,
+  "roles": {
+    "tank":     { "hp": 2250, "atk": 380, "def": 300, "spd": 88,  "crit": 0.05,  "dodge": 0.02,  "rageGain": 1 },
+    "warrior":  { "hp": 1780, "atk": 580, "def": 220, "spd": 104, "crit": 0.11,  "dodge": 0.03,  "rageGain": 1 },
+    "assassin": { "hp": 1250, "atk": 650, "def": 135, "spd": 130, "crit": 0.15,  "dodge": 0.1,   "rageGain": 1 },
+    "mage":     { "hp": 1150, "atk": 650, "def": 120, "spd": 110, "crit": 0.1,   "dodge": 0.04,  "rageGain": 1 },
+    "support":  { "hp": 1420, "atk": 470, "def": 175, "spd": 114, "crit": 0.09,  "dodge": 0.055, "rageGain": 1.05 },
+    "healer":   { "hp": 1400, "atk": 420, "def": 180, "spd": 112, "crit": 0.05,  "dodge": 0.05,  "rageGain": 1 },
+    "control":  { "hp": 1375, "atk": 435, "def": 175, "spd": 113, "crit": 0.055, "dodge": 0.085, "rageGain": 1 }
+  }
+}

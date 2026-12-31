@@ -1,0 +1,68 @@
+{
+  "$comment": "VFX riêng của trang phục chu_du_phao_hoa (mục trang phục). heroes.chu_du_phao_hoa: vệt vũ khí khi mặc (cây pháo hoa cán tre). skills: khóa <id chiêu gốc>@chu_du_phao_hoa thay timeline chiêu gốc khi tướng mặc skin này (đòn thường, tuyệt kỹ, Siêu Việt). Hiệu ứng riêng đặt tên x_skin_chu_du_phao_hoa_<tên>, mã ở battle/vfx/custom/skins/chu_du_phao_hoa.ts. Cùng anim, mốc chạm với cd_basic, cd_ult, cd_tc ở skills/tamquoc.json; hit, hitRamp, power chỉ là hình. Nội tại passive_chu_du (cháy khi thức tỉnh) cũng thành tàn pháo.",
+  "heroes": {
+    "chu_du_phao_hoa": { "trail": { "color": "#b06a48", "core": "#f2e2c6", "base": 0.45, "width": 1.0, "alpha": 0.6 } }
+  },
+  "skills": {
+    "cd_basic@chu_du_phao_hoa": {
+      "anim": "chu_du_flare", "hit": "magic", "hitRamp": "sk_cdph_son", "power": 0.55,
+      "projectile": {
+        "kind": "orb", "color": "#0a0806", "color2": "#0a0806", "size": 0.3, "trail": false,
+        "muzzle": [
+          { "t": 0, "fx": "x_skin_chu_du_phao_hoa_shot", "at": "weapon", "params": { "size": 130 } }
+        ],
+        "impact": [
+          { "t": 0, "fx": "x_skin_chu_du_phao_hoa_pop", "at": "target", "params": { "size": 200 } }
+        ]
+      }
+    },
+    "cd_ult@chu_du_phao_hoa": {
+      "anim": "chu_du_fire", "hit": "magic", "hitRamp": "sk_cdph_son", "power": 0.6,
+      "timelineV2": [
+        { "t": -0.42, "fx": "x_skin_chu_du_phao_hoa_barrage", "at": "caster", "params": { "lead": 0.42, "count": 6, "size": 300, "lift": 30 } },
+        { "t": 0, "fx": "x_skin_chu_du_phao_hoa_ulthit", "at": "targetsFeet", "params": { "size": 360 } },
+        { "t": 0, "fx": "flash", "color": "#e0b48c", "alpha": 0.06, "dur": 0.2 },
+        { "t": 0, "fx": "shake", "amount": 0.5 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.1, "fx": "text", "at": "targets", "dy": -170, "text": "Đẹp chưa!", "color": "#f0d6b0", "size": 34, "dur": 0.8 }
+      ],
+      "timeline": [
+        { "t": -0.42, "fx": "ring", "at": "caster", "color": "#c46a44", "from": 0.3, "to": 2, "dur": 0.45 },
+        { "t": 0, "fx": "ring", "at": "targetsFeet", "color": "#c46a44", "from": 0.4, "to": 3.4, "dur": 0.55, "flat": 0.34 },
+        { "t": 0, "fx": "burst", "at": "target", "frame": "star", "count": 10, "color": "#f6e6c8", "color2": "#c46a44", "speed": [150, 400], "life": [0.4, 0.7], "gravity": 260, "drag": 2, "size": 0.6, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0, "fx": "shake", "amount": 0.5 },
+        { "t": 0, "fx": "hitstop", "ms": 70 },
+        { "t": 0.1, "fx": "text", "at": "targets", "dy": -170, "text": "Đẹp chưa!", "color": "#f0d6b0", "size": 34, "dur": 0.8 }
+      ]
+    },
+    "cd_tc@chu_du_phao_hoa": {
+      "anim": "chu_du_wrong_note", "hit": "magic", "hitRamp": "sk_cdph_son", "power": 0.8,
+      "trail": { "alpha": 0 },
+      "timelineV2": [
+        { "t": -0.42, "fx": "sigil", "at": "caster", "ramp": "sk_cdph_dong", "size": 230, "dur": 1.3, "spin": [0.9, 0.9], "power": 0.95 },
+        { "t": -0.42, "fx": "x_skin_chu_du_phao_hoa_countdown", "at": "caster", "params": { "lead": 0.42, "size": 300 } },
+        { "t": 0, "fx": "x_skin_chu_du_phao_hoa_sky", "at": "caster", "params": { "count": 12, "size": 380, "dur": 1.1 } },
+        { "t": 0, "fx": "shockwave", "at": "casterCenter", "dur": 0.8, "amplitude": 26, "wavelength": 150 },
+        { "t": 0, "fx": "flash", "color": "#e8c49c", "alpha": 0.1, "dur": 0.25 },
+        { "t": 0, "fx": "shake", "amount": 0.7 },
+        { "t": 0, "fx": "hitstop", "ms": 90 },
+        { "t": 0.05, "fx": "text", "at": "caster", "dx": 70, "dy": -175, "text": "Giao thừa! Đốt!", "color": "#f0d6b0", "size": 34, "dur": 0.9 },
+        { "t": 0.35, "fx": "shake", "amount": 0.55 },
+        { "t": 0.35, "fx": "flash", "color": "#c46a44", "alpha": 0.07, "dur": 0.2 },
+        { "t": 0.7, "fx": "shake", "amount": 0.4 }
+      ],
+      "timeline": [
+        { "t": -0.42, "fx": "ring", "at": "caster", "color": "#c49a5a", "from": 0.3, "to": 2.2, "dur": 0.45 },
+        { "t": 0, "fx": "ring", "at": "targetFeet", "color": "#c46a44", "from": 0.3, "to": 1.6, "dur": 0.4 },
+        { "t": 0, "fx": "burst", "at": "target", "frame": "star", "count": 10, "color": "#f6e6c8", "color2": "#c46a44", "speed": [150, 420], "life": [0.4, 0.7], "gravity": 260, "drag": 2, "size": 0.6, "size2": 0.2, "alpha": 0.85 },
+        { "t": 0, "fx": "shake", "amount": 0.4 },
+        { "t": 0.05, "fx": "text", "at": "caster", "dx": 70, "dy": -175, "text": "Giao thừa! Đốt!", "color": "#f0d6b0", "size": 34, "dur": 0.9 }
+      ]
+    },
+    "passive_chu_du@chu_du_phao_hoa": {
+      "timeline": [
+        { "t": 0, "fx": "burst", "at": "targetFeet", "frame": "star", "count": 5, "color": "#e6be98", "color2": "#8a2e1e", "speed": [20, 90], "life": [0.4, 0.7], "gravity": -160, "size": 0.45, "size2": 0.15, "radius": 30, "flat": 0.4, "fadeIn": 0.1, "alpha": 0.8, "priority": 0 }
+      ]
+    }
+  }
+}

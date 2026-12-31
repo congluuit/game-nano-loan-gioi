@@ -1,0 +1,15 @@
+{
+  "$comment": "Chữ mùa nội dung. themes theo id chủ đề của season.json: name là tên mùa, tagline dưới 80 ký tự. newSeason là câu mở mùa mới cho thư và push; {season} là số mùa, {theme} là tên chủ đề. Không gạch dài, không emoji.",
+  "label": "Mùa {n}",
+  "themes": {
+    "tam_quoc": { "name": "Mùa Tam Quốc", "tagline": "Ba nước tranh thiên hạ, riêng Lữ Bố vẫn tranh suất phỏng vấn." },
+    "than_ma": { "name": "Mùa Thần Ma", "tagline": "Thiên đình tăng ca, yêu quái đình công, sếp đứng giữa ký duyệt." },
+    "luong_son": { "name": "Mùa Lương Sơn", "tagline": "108 hảo hán họp mặt, phòng kế toán xin nghỉ phép trước." },
+    "giang_ho": { "name": "Mùa Giang Hồ", "tagline": "Võ lâm mở đại hội, ai cũng tự nhận mình là minh chủ." },
+    "dat_viet": { "name": "Mùa Đất Việt", "tagline": "Thánh Gióng vươn vai, Cuội vẫn ngồi gốc đa kể chuyện cũ." }
+  },
+  "newSeason": {
+    "title": "Mùa {season} đã mở: {theme}",
+    "body": "Pass đổi chủ đề, Đấu trường chốt bảng cũ và mở bảng mới. Thực Tập Sinh đã dọn bàn, mời sếp vào ca."
+  }
+}

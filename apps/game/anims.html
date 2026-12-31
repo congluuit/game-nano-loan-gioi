@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: soát animation</title>
+    <style>
+      html, body { margin: 0; background: #241c48; color: #fff; font-family: system-ui, sans-serif; }
+      #bar { padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+      .ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .ctl select, .ctl input, .ctl button { background: #3b3170; color: #fff; border: 0; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+      .ctl button { cursor: pointer; }
+      .ctl button.on { background: #ffd23f; color: #241c48; }
+      .ctl .info { font-size: 12px; opacity: 0.8; flex-basis: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="app"></div>
+    <script type="module" src="/src/anim-lab/strip.ts"></script>
+  </body>
+</html>

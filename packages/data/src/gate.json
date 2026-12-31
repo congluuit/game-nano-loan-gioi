@@ -1,0 +1,96 @@
+{
+  "$comment": "Giữ Cổng Thiên Thư. Quy ước ở gate.ts, lý do số ở đầu scripts/gate-lib.ts. Ba độ khó mở theo ải đã qua (60 là hết chương 2, tức đang ở chương 3; 150 chương 6; 240 chương 9). Sóng sinh tất định từ (độ khó, ải gốc, tuần game) bằng gateWaves; ải gốc là ải cao nhất đã qua lúc gate_start. curve và bonus độ khó dò bằng pnpm --filter @nxt/data gate:tune: mẫu tham chiếu (vừa qua trọn chương) thắng Thường khoảng 90%, Khó khoảng 25% (mẫu chương sau khoảng 75%), Ác Mộng gần như không (mẫu chương sau khoảng 20%). Bậc thưởng theo điểm thô 0, 300 (3 sóng), 700 (7 sóng), 1500 (thắng), 2000 (thắng giữ Cổng khoảng một nửa) nhân scoreMult; Gạch Cổng của độ khó cao hơn ở bậc 7 sóng ngang bậc thắng của độ khó dưới, nên thua Khó vẫn lời bằng thắng Thường. Vàng bậc cao nhất khoảng 1 giờ treo máy ở chương mở độ khó, kim cương tối đa 30, 40, 50 mỗi lượt, Bản Vẽ bậc 3, 4, 5 (bậc trang bị mở ở chương mở độ khó) chỉ ở bậc cao nhất. Từ: máu Cổng theo ải gốc (gateHp của độ khó nhân waves.gateHpCurve, hệ số bám công gốc của quái thường theo ải so với ải 60: 1,5 ở ải 90, 3,3 ở ải 180, 6,45 ở ải 300, 10,45 ở ải 450), trước đó cố định nên Cổng mỏng dần theo chương và curve phải hạ chỉ số quái tới -47% ở ải 300; dò lại bằng gate:tune thì curve chỉ còn từ -0,14 tới +0,05, bonus Khó 0,21 xuống 0,1, Ác Mộng 0,4 xuống 0,2. Bản Vẽ ở bậc cao nhất nâng theo ải gốc (gateReward: bậc trang bị mở ở chương đang đánh nếu cao hơn bậc ghi ở đây, ví dụ Thường ở ải 270 ra Bản Vẽ bậc 6). Sim hoãn sóng khi sân đã đủ 18 đơn vị (FIELD_UNIT_CAP của sim battle/waves.ts).",
+  "feature": "gate",
+  "ticket": "ve_thuthanh",
+  "currency": "xu_thuthanh",
+  "epoch": "2026-01-05",
+  "waves": {
+    "count": 10,
+    "first": 3,
+    "interval": 12,
+    "tail": 40,
+    "size": [3, 5],
+    "levelPerWave": 1,
+    "curve": [
+      { "stage": 60, "bonus": 0.04 },
+      { "stage": 90, "bonus": -0.06 },
+      { "stage": 120, "bonus": 0.05 },
+      { "stage": 150, "bonus": -0.03 },
+      { "stage": 180, "bonus": -0.02 },
+      { "stage": 210, "bonus": -0.07 },
+      { "stage": 240, "bonus": -0.07 },
+      { "stage": 270, "bonus": -0.02 },
+      { "stage": 300, "bonus": -0.14 }
+    ],
+    "gateHpCurve": [
+      { "stage": 60, "mult": 1 },
+      { "stage": 90, "mult": 1.5 },
+      { "stage": 120, "mult": 1.85 },
+      { "stage": 150, "mult": 2.5 },
+      { "stage": 180, "mult": 3.3 },
+      { "stage": 210, "mult": 3.75 },
+      { "stage": 240, "mult": 4.7 },
+      { "stage": 270, "mult": 5.25 },
+      { "stage": 300, "mult": 6.45 },
+      { "stage": 360, "mult": 7.6 },
+      { "stage": 420, "mult": 9.8 },
+      { "stage": 450, "mult": 10.45 }
+    ],
+    "pool": ["linh_quang_cao_bien", "linh_quang_cao_loa", "linh_quang_cao_chot", "bot_dem_tim"],
+    "bosses": [
+      { "wave": 5, "heroes": ["thang_dem_nguoi", "xe_keo_nguoc"], "level": 3, "escorts": 2 },
+      { "wave": 10, "heroes": ["chot_rut"], "level": 5, "escorts": 3 }
+    ]
+  },
+  "score": { "perWave": 100, "gate": 1000, "win": 500, "timePerSecond": 2 },
+  "difficulties": [
+    {
+      "id": "normal",
+      "unlockStage": 60,
+      "gateHp": 30000,
+      "levelAdd": 0,
+      "starAdd": 0,
+      "bonus": 0,
+      "scoreMult": 1,
+      "rewards": [
+        { "score": 0, "reward": [{ "item": "xu_thuthanh", "qty": 8 }, { "item": "vang", "qty": 2000 }] },
+        { "score": 300, "reward": [{ "item": "xu_thuthanh", "qty": 15 }, { "item": "vang", "qty": 5000 }] },
+        { "score": 700, "reward": [{ "item": "xu_thuthanh", "qty": 25 }, { "item": "vang", "qty": 10000 }, { "item": "kimcuong", "qty": 10 }] },
+        { "score": 1500, "reward": [{ "item": "xu_thuthanh", "qty": 40 }, { "item": "vang", "qty": 18000 }, { "item": "kimcuong", "qty": 20 }] },
+        { "score": 2000, "reward": [{ "item": "xu_thuthanh", "qty": 50 }, { "item": "vang", "qty": 24000 }, { "item": "kimcuong", "qty": 30 }, { "item": "ban_ve_t3", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": "hard",
+      "unlockStage": 150,
+      "gateHp": 36000,
+      "levelAdd": 5,
+      "starAdd": 0,
+      "bonus": 0.1,
+      "scoreMult": 1.6,
+      "rewards": [
+        { "score": 0, "reward": [{ "item": "xu_thuthanh", "qty": 12 }, { "item": "vang", "qty": 4000 }] },
+        { "score": 480, "reward": [{ "item": "xu_thuthanh", "qty": 22 }, { "item": "vang", "qty": 10000 }] },
+        { "score": 1120, "reward": [{ "item": "xu_thuthanh", "qty": 38 }, { "item": "vang", "qty": 20000 }, { "item": "kimcuong", "qty": 15 }] },
+        { "score": 2400, "reward": [{ "item": "xu_thuthanh", "qty": 58 }, { "item": "vang", "qty": 35000 }, { "item": "kimcuong", "qty": 30 }] },
+        { "score": 3200, "reward": [{ "item": "xu_thuthanh", "qty": 72 }, { "item": "vang", "qty": 45000 }, { "item": "kimcuong", "qty": 40 }, { "item": "ban_ve_t4", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": "nightmare",
+      "unlockStage": 240,
+      "gateHp": 42000,
+      "levelAdd": 10,
+      "starAdd": 0,
+      "bonus": 0.2,
+      "scoreMult": 2.5,
+      "rewards": [
+        { "score": 0, "reward": [{ "item": "xu_thuthanh", "qty": 16 }, { "item": "vang", "qty": 6000 }] },
+        { "score": 750, "reward": [{ "item": "xu_thuthanh", "qty": 30 }, { "item": "vang", "qty": 15000 }] },
+        { "score": 1750, "reward": [{ "item": "xu_thuthanh", "qty": 50 }, { "item": "vang", "qty": 30000 }, { "item": "kimcuong", "qty": 20 }] },
+        { "score": 3750, "reward": [{ "item": "xu_thuthanh", "qty": 78 }, { "item": "vang", "qty": 45000 }, { "item": "kimcuong", "qty": 40 }] },
+        { "score": 5000, "reward": [{ "item": "xu_thuthanh", "qty": 96 }, { "item": "vang", "qty": 60000 }, { "item": "kimcuong", "qty": 50 }, { "item": "ban_ve_t5", "qty": 1 }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "$comment": "Chữ Mê Cung (kiểu MazeText trong maze.ts). Đọc bằng mazeText, mazeRelicText, mazeRelicEffectLines của @nxt/data hay t('maze.<khóa>'). Giọng: Mê Cung là ba tầng văn phòng của công ty Thiên Thư, mỗi tuần sắp lại hành lang; địch là nhân viên đi lạc, boss là quản lý tầng (nói với GM). Luật viết: câu tối đa 72 ký tự, không gạch dài, không ba chấm, không emoji. Tên di vật là đồ vật văn phòng nhận ra ngay khi vẽ icon; desc là câu đùa, hiệu ứng số do mazeRelicEffectLines điền từ maze.json. Mẫu effects thay {who} {sign} {value} {stat} {pct}.",
+  "name": "Mê Cung",
+  "tagline": "Ba tầng văn phòng, thêm một tầng đổi theo mùa. Máu không tự hồi, nhớ ghé suối.",
+  "floors": [
+    { "name": "Tầng Hành Chính", "desc": "Giấy tờ chất cao như núi. Lạc đường ở đây là chuyện thường ngày." },
+    { "name": "Tầng Kế Toán", "desc": "Ai vào cũng bị tính tiền, kể cả người đi nhầm cửa." },
+    { "name": "Tầng Ban Giám Đốc", "desc": "Cửa nào cũng ghi không phận sự miễn vào. Sếp có phận sự." }
+  ],
+  "kinds": {
+    "battle": { "name": "Trận Thường", "desc": "Một nhóm nhân viên đi lạc chặn đường. Máu mất là mất thật." },
+    "elite": { "name": "Trận Tinh Anh", "desc": "Tổ trưởng dẫn quân, khó hơn. Thắng được chọn một di vật." },
+    "boss": { "name": "Quản Lý Tầng", "desc": "Đánh xong mới được lên tầng. Thắng được chọn một di vật xịn." },
+    "chest": { "name": "Rương", "desc": "Rương ai bỏ quên giữa hành lang. Nhặt được là của sếp." },
+    "spring": { "name": "Suối Hồi", "desc": "Hồi máu cả đội, tướng ngã cũng đứng dậy đi làm tiếp." },
+    "merchant": { "name": "Thương Nhân", "desc": "Bán thuốc bổ, di vật, người làm thời vụ. Trả bằng Xu Mê Cung." },
+    "relic": { "name": "Di Vật", "desc": "Chọn một trong ba món. Món nào cũng giữ tới hết lượt." },
+    "camp": { "name": "Trại Lính", "desc": "Thuê một tướng đánh giúp tới hết lượt, hay mượn tướng bạn." },
+    "event": { "name": "Tình huống", "desc": "Một tình huống giữa hành lang. Đọc hệ quả rồi hẵng chọn." }
+  },
+  "rarity": { "1": "Thường", "2": "Hiếm", "3": "Huyền Thoại" },
+  "effects": {
+    "bonus": "{who}: {sign}{value} {stat}",
+    "rage": "{who}: thêm {value} nộ đầu trận",
+    "heal": "Thắng trận hồi {pct}% máu tối đa",
+    "all": "Cả đội"
+  },
+  "bosses": [
+    { "name": "Trưởng Phòng Họp", "line": "Họp thêm mười phút nữa thôi. GM ngồi xuống đi.", "rule": "Họp Giao Ban: địch được nộ đều đặn" },
+    { "name": "Kế Toán Trưởng", "line": "GM đánh tôi một đồng, tôi trừ lương GM hai đồng.", "rule": "Đối Soát Sổ Sách: địch phản đòn" },
+    { "name": "Giám Đốc Lạm Phát", "line": "Lương GM không tăng, sức tôi thì tăng theo quý.", "rule": "Lạm Phát: công địch tăng dần" }
+  ],
+  "relics": {
+    "ca_phe_den": { "name": "Cà Phê Đen", "desc": "Uống vào làm việc hăng, chiều có tụt thì tính sau." },
+    "com_hop": { "name": "Cơm Hộp", "desc": "Ăn no mới có sức chịu đòn. Hộp không hoàn lại." },
+    "ghe_cong_thai": { "name": "Ghế Công Thái Học", "desc": "Ngồi thẳng lưng, đòn đánh vào cũng đỡ đau hơn." },
+    "giay_deadline": { "name": "Giày Chạy Deadline", "desc": "Đi đâu cũng chạy, quen từ hồi nộp báo cáo." },
+    "kinh_soi_loi": { "name": "Kính Soi Lỗi", "desc": "Nhìn đâu cũng thấy chỗ yếu, như người phòng kiểm thử." },
+    "ao_mua_giay": { "name": "Áo Mưa Giấy", "desc": "Mỏng tang nhưng né được vài giọt mưa, vài cú đánh." },
+    "loa_phuong": { "name": "Loa Phường", "desc": "Sáng nào cũng gọi dậy, nộ lên nhanh hơn hẳn." },
+    "bang_ca_nhan": { "name": "Băng Cá Nhân", "desc": "Dán vết thương sau trận. Hình con mèo, miễn chê." },
+    "nuoc_tang_luc": { "name": "Nước Tăng Lực", "desc": "Một lon vào trận là muốn tung chiêu liền." },
+    "goi_om": { "name": "Gối Ôm Đỡ Đòn", "desc": "Ôm gối đứng hàng đầu, êm cho cả mình lẫn đồng đội." },
+    "dao_roc_giay": { "name": "Dao Rọc Giấy", "desc": "Chiến binh văn phòng chỉ cần một lưỡi dao này." },
+    "dep_le": { "name": "Dép Lê Lén Lút", "desc": "Sát thủ đi dép lê, không ai nghe tiếng bước chân." },
+    "but_bi_bon_mau": { "name": "Bút Bi Bốn Màu", "desc": "Bấm màu đỏ là ra phép, màu xanh là để ký nhận." },
+    "tui_cuu_thuong": { "name": "Túi Cứu Thương", "desc": "Người hồi máu có đồ nghề riêng, khỏi xin hành chính." },
+    "co_co_vu": { "name": "Cờ Cổ Vũ", "desc": "Hỗ trợ phất cờ, cả đội tưởng đang dự hội thao." },
+    "day_nhay": { "name": "Dây Nhảy", "desc": "Tập thể dục giờ nghỉ, ra tay khống chế nhanh hẳn." },
+    "the_tamquoc": { "name": "Thẻ Nhân Viên Tam Quốc", "desc": "Kết nghĩa vườn đào xong thì chấm công chung một máy." },
+    "the_thanma": { "name": "Thẻ Nhân Viên Thần Ma", "desc": "Ca trực Thiên Đình, quẹt thẻ bằng phép." },
+    "the_luongson": { "name": "Thẻ Nhân Viên Lương Sơn", "desc": "Một trăm lẻ tám người, đúng một máy chấm công." },
+    "the_giangho": { "name": "Thẻ Nhân Viên Giang Hồ", "desc": "Hành tẩu giang hồ nhưng vẫn phải có hợp đồng." },
+    "the_datviet": { "name": "Thẻ Nhân Viên Đất Việt", "desc": "Con Rồng cháu Tiên, quẹt thẻ là đi làm đúng giờ." },
+    "com_trua_free": { "name": "Cơm Trưa Miễn Phí", "desc": "Công ty bao cơm trưa. Ai cũng khỏe ra, hiếm lắm đó." },
+    "noi_lau": { "name": "Nồi Lẩu Liên Hoan", "desc": "Thắng trận là ngồi lẩu, mất bao nhiêu máu cũng bù." },
+    "dieu_hoa_hong": { "name": "Điều Hòa Hỏng", "desc": "Phòng địch nóng như lò, đánh ai cũng uể oải." },
+    "loa_keo": { "name": "Loa Kéo", "desc": "Mở nhạc cả trận, nộ phe ta cứ thế lên đều." },
+    "xuong_rong": { "name": "Chậu Xương Rồng", "desc": "Để trên bàn, ai đụng vào là bị đâm lại." },
+    "micro_karaoke": { "name": "Micro Karaoke", "desc": "Tuyệt kỹ hát qua micro nghe to hơn hẳn." },
+    "wifi_cham": { "name": "Wifi Phòng Địch", "desc": "Địch bấm chiêu thì quay vòng tròn, đợi mạng vào." },
+    "thang_luong": { "name": "Thang Lương Mới", "desc": "Đánh càng lâu càng lên bậc, công tăng dần theo giờ." },
+    "kinh_ram": { "name": "Kính Râm Hàng Hiệu", "desc": "Đeo vào thấy mình ngầu, đánh hiểm hơn, né khéo hơn." },
+    "thuong_tet": { "name": "Thưởng Tết", "desc": "Có thưởng là có động lực. Tháng giêng đánh hăng nhất." },
+    "bao_hiem": { "name": "Bảo Hiểm Trọn Gói", "desc": "Đóng đủ thì bị đánh đâu cũng có người bù, chỉ hơi chậm." },
+    "phieu_spa": { "name": "Phiếu Spa", "desc": "Thắng xong đi spa, quay lại như mới mua." },
+    "luong_tang_ca": { "name": "Lương Tăng Ca Gấp Ba", "desc": "Nghe tới gấp ba là nộ dâng ngay từ giây đầu." },
+    "cat_dien": { "name": "Cầu Dao Phòng Địch", "desc": "Cúp điện phòng bên kia. Địch mò mẫm, đánh hụt, đỡ hụt." },
+    "dai_hoi_co_dong": { "name": "Đại Hội Cổ Đông", "desc": "Tuyệt kỹ nào cũng phải hoành tráng cho cổ đông xem." },
+    "chi_tieu_quy": { "name": "Chỉ Tiêu Quý", "desc": "Cuối quý thì ai cũng đánh như chưa từng được đánh." },
+    "lenh_cam_nghi": { "name": "Lệnh Cấm Nghỉ Phép", "desc": "Không ai được nghỉ, không ai được hồi máu. Cả địch cũng vậy." },
+    "hop_khong_loi_ra": { "name": "Cuộc Họp Không Lối Ra", "desc": "Địch bị kéo vào họp, máu cứ thế mòn dần." },
+    "ban_giao_ca": { "name": "Biên Bản Giao Ca", "desc": "Giao ca liên tục, ai cũng có việc, nộ lên đều tay." },
+    "khau_trang_vai": { "name": "Khẩu Trang Vải", "desc": "Lọc được khói xe và cả lời đồn dưới hầm." },
+    "ve_gui_xe": { "name": "Vé Gửi Xe", "desc": "Cầm chắc trong tay, chạy đâu cũng không sợ mất xe." },
+    "coi_xe_may": { "name": "Còi Xe Máy", "desc": "Bấm một tiếng là cả đội giật mình, nộ lên theo." },
+    "nap_cong": { "name": "Nắp Cống Lung Lay", "desc": "Hàng trước phe địch cứ bước tới là hụt chân." },
+    "xe_may_doc": { "name": "Xe Máy Dựng Dốc", "desc": "Rồ ga lên dốc hầm, không ai dám đứng cản." },
+    "ao_khoac_gio": { "name": "Áo Khoác Gió", "desc": "Gió sân thượng thổi bay cả đòn đánh nhẹ." },
+    "day_phoi_do": { "name": "Dây Phơi Đồ", "desc": "Phơi đồ xong tay chân nhanh nhẹn hẳn." },
+    "cuc_phat_song": { "name": "Cục Phát Sóng", "desc": "Cả sân thượng có đúng cục này bắt được mạng." },
+    "loa_canh_bao": { "name": "Loa Cảnh Báo", "desc": "Hú lên đúng lúc địch định ra chiêu, mất cả hứng." },
+    "lan_can_kinh": { "name": "Lan Can Kính", "desc": "Địch đứng gần là chóng mặt, đụng vào là đau tay." }
+  },
+  "merchant": [
+    "Hàng rong trong mê cung đây sếp. Chỉ nhận Xu Mê Cung.",
+    "Thuốc bổ, di vật, người làm thời vụ. Cái gì cũng có, trừ lối ra.",
+    "Mỗi món bán một lần. Tuần sau tôi dọn sang hành lang khác.",
+    "Giá niêm yết, không mặc cả. Mặc cả là tôi tăng giá.",
+    "Quảng cáo bảo vào là thoát ngay. Tôi bán ở đây ba năm rồi.",
+    "Xu để dành ra tiệm cũng được. Tiêu ở đây thì đi được xa hơn."
+  ],
+  "spring": [
+    "Suối hồi đây. Uống một ngụm, tướng ngã cũng đứng dậy đi làm.",
+    "Nước suối miễn phí, giống nước lọc văn phòng mà hồi được máu.",
+    "Nghỉ chân một chút. Đường tới boss còn dài lắm sếp."
+  ],
+  "chest": [
+    "Rương ai bỏ quên. Nhặt được thì của sếp.",
+    "Rương không khóa, chắc phòng kế toán quên.",
+    "Mở ra toàn xu. Ai cất xu ở đây vậy trời."
+  ],
+  "camp": [
+    "Trại lính đánh thuê. Làm thời vụ, hết lượt là về.",
+    "Chọn một người. Lương trả bằng niềm tin, đánh bằng thật.",
+    "Hồ sơ duyệt sẵn rồi, ký là vào đội liền."
+  ],
+  "relicPick": [
+    "Chọn một món. Hai món kia để người khác nhặt.",
+    "Di vật cộng dồn tới hết lượt. Chọn món hợp đội nha sếp.",
+    "Món nào cũng xịn, chỉ có hợp đội hay không hợp đội."
+  ],
+  "sweep": [
+    "Quét Nhanh xong. Tuần trước đi rồi, tuần này khỏi đi lại.",
+    "Thưởng các tầng đã qua về kho. Mê cung vẫn đợi sếp ở đó.",
+    "Không cần đi lại đường cũ, giấy tờ đã có sẵn."
+  ],
+  "win": [
+    "Qua ô này rồi. Máu ai mất thì giữ, đi tiếp thôi.",
+    "Thắng. Nhân viên đi lạc đã được đưa về phòng.",
+    "Dọn xong. Ô tiếp theo đang đợi sếp."
+  ],
+  "lose": [
+    "Đội ngã hết rồi. Tìm suối hay thuê thêm người thôi sếp.",
+    "Thua ô này. Mê cung không chạy đâu, sếp chuẩn bị lại.",
+    "Lạc đường thì không sao, lạc cả đội mới khổ."
+  ],
+  "seasons": {
+    "ham_xe": {
+      "name": "Tầng Hầm Gửi Xe",
+      "desc": "Khói xe mù mịt, đi lâu ai cũng tức ngực.",
+      "rule": "Khói Xe",
+      "boss": {"name": "Trưởng Ban Gửi Xe", "line": "Mất vé phạt gấp mười. GM có vé không?", "rule": "Khóa Bánh: hàng trước của ta đi chậm"}
+    },
+    "san_thuong": {
+      "name": "Sân Thượng Mất Sóng",
+      "desc": "Gió lớn, sóng yếu, đầu trận chẳng ai tung được chiêu.",
+      "rule": "Mất Sóng",
+      "boss": {"name": "Thợ Dựng Trạm Sóng", "line": "Tôi lắp trạm này ba năm rồi, GM đừng đụng vào.", "rule": "Gió Giật: đội ta mòn máu dần"}
+    }
+  },
+  "events": {
+    "may_in": {
+      "name": "Máy In Kẹt Giấy",
+      "desc": "Máy in nuốt hợp đồng rồi nháy đèn đỏ. Cả hàng người đang nhìn sếp.",
+      "choices": [
+        {"label": "Đập nhẹ một cái", "results": ["Máy nhả giấy, kèm nắm xu ai nhét nhầm vào khay.", "Mực phun khắp phòng, cả đội ho sặc sụa."]},
+        {"label": "Gọi kỹ thuật viên", "results": ["Kỹ thuật sửa xong, đưa luôn món đồ kẹt trong máy."]},
+        {"label": "Lướt qua như chưa in gì", "results": ["Cả đội nín cười đi qua, bực mình mà có khí thế."]}
+      ]
+    },
+    "thang_may": {
+      "name": "Thang Máy Quá Tải",
+      "desc": "Chuông kêu quá tải. Mọi ánh mắt dồn vào người bước vào sau cùng.",
+      "choices": [
+        {"label": "Bước ra, leo thang bộ", "results": ["Leo sáu tầng, chân mỏi nhưng máu nóng hẳn lên."]},
+        {"label": "Đứng im nhìn bóng đèn", "results": ["Có người khác chịu ra. Cả đội nhẹ người.", "Thang kẹt giữa chừng, địch kịp khởi động xong."]}
+      ]
+    },
+    "ket_sat": {
+      "name": "Két Sắt Quên Khóa",
+      "desc": "Két phòng kế toán hé cửa, bên trong có tiếng xu lách cách.",
+      "choices": [
+        {"label": "Thò tay lấy một nắm", "results": ["Trót lọt. Két đóng lại êm như chưa từng mở.", "Chuông reo inh ỏi, trận sau địch đã đứng chờ."]},
+        {"label": "Khép két lại giúp", "results": ["Kế toán cảm ơn bằng một phong bì, có chữ ký hẳn hoi."]}
+      ]
+    },
+    "suat_com": {
+      "name": "Suất Cơm Dư",
+      "desc": "Căn tin còn đúng một suất cơm, cô bếp đang đợi người nhận.",
+      "choices": [
+        {"label": "Nhường người yếu nhất", "results": ["Ăn xong hai chén, mặt mũi hồng hào trở lại."]},
+        {"label": "Chia đều cả đội", "results": ["Mỗi người ba muỗng, có người được miếng trứng."]}
+      ]
+    },
+    "wifi_khach": {
+      "name": "Wifi Hỏi Mật Khẩu",
+      "desc": "Mạng khách đòi mật khẩu. Tờ giấy dán tường chỉ còn nửa dòng.",
+      "choices": [
+        {"label": "Đoán đại một lần", "results": ["Là tên công ty viết liền. Cả đội vào mạng ầm ầm.", "Sai năm lần, mạng khóa. Cả đội cụt hứng."]},
+        {"label": "Biếu lễ tân gói kẹo", "results": ["Lễ tân đọc mật khẩu, dặn đừng tải phim."]},
+        {"label": "Tắt wifi, nghỉ mắt", "results": ["Năm phút không nhìn màn hình, ai cũng tỉnh ra."]}
+      ]
+    },
+    "hop_gap": {
+      "name": "Họp Gấp Mười Phút",
+      "desc": "Thư mời họp ghi mười phút. Phòng họp đã có người khóa cửa ngoài.",
+      "choices": [
+        {"label": "Vào họp cho phải phép", "results": ["Ngồi máy lạnh khỏe hẳn, còn địch thì có thêm giờ."]},
+        {"label": "Trốn ra cửa sau", "results": ["Ra lọt, còn nhặt được xu rơi ở bậc thềm.", "Vướng gờ cửa, người khỏe nhất ngã sóng soài."]}
+      ]
+    },
+    "ghe_xoay": {
+      "name": "Chiếc Ghế Xoay",
+      "desc": "Ghế xoay của giám đốc nằm giữa hành lang, nệm còn ấm.",
+      "choices": [
+        {"label": "Ngồi thử một vòng", "results": ["Nệm êm thật. Hiểu vì sao giám đốc ít đứng dậy.", "Ghế gãy chân, cả đội ngã chồng lên nhau."]},
+        {"label": "Đẩy đi bán lại", "results": ["Bán được giá, nhưng đẩy ghế hai tầng cũng oải."]}
+      ]
+    },
+    "hop_sua": {
+      "name": "Hộp Sữa Có Tên",
+      "desc": "Tủ lạnh còn hộp sữa ghi tên phòng nhân sự, hạn dùng hôm nay.",
+      "choices": [
+        {"label": "Uống luôn cho kịp hạn", "results": ["Sữa còn ngon. Người yếu nhất khỏe lại thấy rõ.", "Hạn dùng hôm nay của năm ngoái."]},
+        {"label": "Để lại xu rồi mới uống", "results": ["Uống trong thanh thản nên khỏe hơn hẳn."]},
+        {"label": "Đóng tủ lại", "results": ["Nhịn được là giỏi. Cả đội khát mà hăng."]}
+      ]
+    },
+    "chau_cay": {
+      "name": "Chậu Cây Sắp Héo",
+      "desc": "Chậu cây trước phòng tổng giám đốc rũ lá, đất khô nứt.",
+      "choices": [
+        {"label": "Tưới nước uống của đội", "results": ["Cây tươi lại, đất mềm ra lộ một món đồ."]},
+        {"label": "Chụp ảnh gửi hành chính", "results": ["Hành chính thưởng nóng người báo tin đầu tiên."]}
+      ]
+    },
+    "xin_chu_ky": {
+      "name": "Đơn Xin Chữ Ký",
+      "desc": "Đơn cần bảy chữ ký. Phòng nào cũng chỉ sang phòng bên cạnh.",
+      "choices": [
+        {"label": "Đi đủ bảy phòng", "results": ["Đủ bảy chữ ký, mỏi nhừ chân, lãnh được món hiếm."]},
+        {"label": "Ký thay một phát", "results": ["Chữ ký giống thật đến mức thủ kho khen đẹp.", "Bị soi ra ngay. Trận sau địch đòi hỏi tội."]},
+        {"label": "Gấp đơn làm quạt", "results": ["Quạt mát, tinh thần lên được một chút."]}
+      ]
+    },
+    "cham_cong": {
+      "name": "Máy Chấm Công",
+      "desc": "Đồng hồ chạy nhanh năm phút, ai vào cũng thành đi muộn.",
+      "choices": [
+        {"label": "Chỉnh lại cho đúng", "results": ["Cả công ty hết bị trừ lương, góp Vàng cảm ơn.", "Bảo trì phạt tại chỗ vì tự ý mở máy."]},
+        {"label": "Quẹt thẻ rồi đi tiếp", "results": ["Bị ghi đi muộn oan, cả đội sôi máu."]}
+      ]
+    },
+    "bac_bao_ve": {
+      "name": "Bác Bảo Vệ Hỏi Thẻ",
+      "desc": "Bác bảo vệ chặn lại hỏi thẻ. Thẻ thì để ở nhà từ tuần trước.",
+      "choices": [
+        {"label": "Mời bác ly cà phê", "results": ["Bác kéo ghế mời ngồi nghỉ, kể chuyện hồi trẻ."]},
+        {"label": "Chạy thật nhanh", "results": ["Bác đuổi hai bước rồi thôi. Tim đập mà vui.", "Chạy đâm vào cửa kính vừa lau sạch bong."]}
+      ]
+    },
+    "san_uot": {
+      "name": "Sàn Vừa Lau",
+      "desc": "Biển vàng ghi coi chừng trơn, cô lao công đang nhìn sếp.",
+      "choices": [
+        {"label": "Đi vòng đường xa", "results": ["Mỏi chân nhưng đường xa có xu rơi."]},
+        {
+          "label": "Trượt qua luôn",
+          "results": ["Trượt một mạch tới cuối hành lang, cả đội hò reo.", "Người khỏe nhất xung phong trước, và ngã trước."]
+        }
+      ]
+    },
+    "sinh_nhat": {
+      "name": "Tiệc Sinh Nhật Lạ",
+      "desc": "Phòng bên hát mừng sinh nhật, không ai nhớ tên chủ tiệc.",
+      "choices": [
+        {"label": "Hát theo, ăn bánh", "results": ["Bánh kem ba tầng, cả đội no nê đi tiếp."]},
+        {"label": "Tặng một di vật làm quà", "results": ["Chủ tiệc cảm động, tặng lại món xịn hơn nhiều."]}
+      ]
+    },
+    "giay_vun": {
+      "name": "Thùng Giấy Vụn",
+      "desc": "Thùng giấy vụn cao ngang ngực, có gì đó cấn cấn ở đáy.",
+      "choices": [
+        {
+          "label": "Bới tới tận đáy",
+          "results": ["Dưới cùng là một món đồ còn nguyên hộp.", "Xu lẻ rơi vãi từ mấy phong bì cũ.", "Dưới đáy toàn ghim bấm."]
+        },
+        {"label": "Bán ve chai cả thùng", "results": ["Cân lên được nhiêu đó, trả tiền mặt."]}
+      ]
+    },
+    "micro_mo": {
+      "name": "Micro Quên Tắt",
+      "desc": "Micro thông báo toàn công ty đang bật, phòng phát thanh vắng tanh.",
+      "choices": [
+        {"label": "Đọc bài cổ vũ đội nhà", "results": ["Tiếng vọng khắp bảy tầng, ai nghe cũng nổi da gà."]},
+        {"label": "Rao bán đồ cũ", "results": ["Ba phút hết hàng, có người còn trả giá thêm.", "Địch nghe thấy hết, biết luôn sếp đang ở đâu."]}
+      ]
+    },
+    "vong_quay": {
+      "name": "Vòng Quay Tất Niên",
+      "desc": "Vòng quay còn sót từ tiệc tất niên, kim vẫn chạy tốt.",
+      "choices": [
+        {
+          "label": "Quay một lượt",
+          "results": ["Trúng ô xu, dàn loa cũ kêu lên một tiếng.", "Trúng ô quà lớn mà năm ngoái không ai trúng.", "Ô chúc may mắn lần sau, kèm bịch kẹo dẻo."]
+        },
+        {"label": "Tháo vòng quay đem bán", "results": ["Người mua chỉ lấy cái trục, trả giá nửa vời."]}
+      ]
+    },
+    "phong_y_te": {
+      "name": "Phòng Y Tế Giờ Nghỉ",
+      "desc": "Cửa khép hờ, trên bàn còn bông băng và lọ dầu gió.",
+      "choices": [
+        {"label": "Dìu người ngã vào giường", "results": ["Nằm mười phút, dậy đòi đi đánh tiếp."]},
+        {"label": "Xoa dầu cho cả đội", "results": ["Cay mắt cả phòng nhưng khỏe ra thật."]},
+        {"label": "Mua hộp thuốc bổ", "results": ["Thuốc bổ vị cam, uống xong ai cũng tươi."]}
+      ]
+    },
+    "day_cap": {
+      "name": "Dây Cáp Lòng Thòng",
+      "desc": "Dây cáp thả từ trên nóc xuống, đầu kia dẫn sang phòng địch.",
+      "choices": [
+        {"label": "Rút phắt ra", "results": ["Phòng địch la ó mất mạng. Đội ta hả hê.", "Rút nhầm dây điện, tê rần cả cánh tay."]},
+        {"label": "Cuộn gọn lại", "results": ["Phòng kỹ thuật trả công người ngăn nắp."]}
+      ]
+    },
+    "sach_lam_giau": {
+      "name": "Kệ Sách Làm Giàu",
+      "desc": "Cả kệ sách dạy làm giàu, quyển nào cũng còn mới tinh.",
+      "choices": [
+        {"label": "Đọc hết một quyển", "results": ["Học được một mẹo, đổi lại buồn ngủ díp mắt."]},
+        {"label": "Gối đầu chợp mắt", "results": ["Sách dày nằm rất êm, tỉnh dậy khỏe re."]}
+      ]
+    },
+    "giao_hang": {
+      "name": "Đơn Hàng Nhầm Người",
+      "desc": "Anh giao hàng đưa gói đồ ghi tên lạ, giục ký nhận cho lẹ.",
+      "choices": [
+        {"label": "Ký nhận luôn", "results": ["Mở ra là món đồ hiếm, chủ thật chắc quên rồi.", "Hàng thu tiền hộ, bên trong là ba đôi vớ."]},
+        {"label": "Chỉ đúng phòng nhận", "results": ["Anh giao hàng chia cho sếp một ít tiền công."]}
+      ]
+    },
+    "nhan_vien_thang": {
+      "name": "Nhân Viên Của Tháng",
+      "desc": "Khung ảnh nhân viên của tháng bỏ trống, hồ dán nằm ngay bên dưới.",
+      "choices": [
+        {"label": "Dán ảnh đội mình", "results": ["Đi ngang ai cũng liếc nhìn, oai hẳn ra."]},
+        {
+          "label": "Dán ảnh tổng giám đốc",
+          "results": ["Tổng giám đốc đi ngang, gật gù rồi gửi thưởng.", "Ảnh dán ngược. Phe địch được dịp cười hả hê."]
+        }
+      ]
+    },
+    "cay_nuoc": {
+      "name": "Cây Nước Mất Nhãn",
+      "desc": "Hai vòi không nhãn, một nóng một lạnh, cả đội đang khát.",
+      "choices": [
+        {"label": "Uống vòi bên trái", "results": ["Nước mát lạnh, uống tới đâu khỏe tới đó.", "Nước sôi. Cả đội phỏng lưỡi, nói chuyện ngọng."]},
+        {"label": "Rót ra ly chờ nguội", "results": ["Chờ hơi lâu nhưng không ai phỏng lưỡi."]}
+      ]
+    },
+    "kiem_ke": {
+      "name": "Đợt Kiểm Kê Tài Sản",
+      "desc": "Tổ kiểm kê đòi dán nhãn mọi món sếp đang cầm trên tay.",
+      "choices": [
+        {"label": "Nộp lại một di vật", "results": ["Có biên lai, có tiền đền, thủ tục gọn lạ thường."]},
+        {"label": "Xin đổi sang món khác", "results": ["Thủ kho đưa món mới, dặn đừng khai với ai."]},
+        {"label": "Bảo là đồ cá nhân", "results": ["Họ tin, nhưng cãi nhau to nên địch nghe thấy."]}
+      ]
+    },
+    "gian_co": {
+      "name": "Lớp Giãn Cơ Giờ Trưa",
+      "desc": "Cô giáo đếm nhịp, cả phòng gập người, còn trống hai tấm thảm.",
+      "choices": [
+        {"label": "Vào tập cả buổi", "results": ["Lưng thẳng, vai nhẹ, chỉ là hiền đi hơi nhiều."]},
+        {"label": "Đứng ngoài đếm nhịp", "results": ["Đếm to quá thành ra tự lên tinh thần."]}
+      ]
+    },
+    "goc_khuat": {
+      "name": "Góc Khuất Camera",
+      "desc": "Camera không quay tới góc này, dưới đất có một phong bì dày.",
+      "choices": [
+        {"label": "Nhặt phong bì lên", "results": ["Vàng thưởng năm ngoái ai làm rơi, dày cộm.", "Phong bì buộc dây vào xô nước treo trên cao."]},
+        {"label": "Vẫy tay rồi đi tiếp", "results": ["Sống ngay thẳng nên bước đi cũng mạnh hơn."]}
+      ]
+    },
+    "may_ban_nuoc": {
+      "name": "Máy Bán Nước Nuốt Xu",
+      "desc": "Máy bán nước nháy đèn mời gọi, hông máy in đầy vết giày.",
+      "choices": [
+        {"label": "Bỏ xu mua nước", "results": ["Rơi xuống hai lon. Cả đội uống xong muốn bay.", "Máy nuốt xu. Cả đội tức quá hóa hăng."]},
+        {"label": "Đá vào hông máy", "results": ["Máy ói xu lẻ của ba đời khách trước.", "Máy không sao, chân người đá thì có sao."]},
+        {"label": "Uống nước lọc mang theo", "results": ["Nhạt nhưng khỏe, lại chẳng tốn xu nào."]}
+      ]
+    },
+    "thuc_tap": {
+      "name": "Thực Tập Sinh Đi Lạc",
+      "desc": "Bạn thực tập ôm chồng hồ sơ, hỏi đường ra từ hôm qua tới giờ.",
+      "choices": [
+        {"label": "Dẫn ra tận cửa", "results": ["Bạn ấy tặng lại món nhặt được lúc đi lạc."]},
+        {"label": "Vẽ sơ đồ cho bạn ấy", "results": ["Bạn ấy bán lại sơ đồ, chia cho sếp một nửa."]},
+        {"label": "Nhờ ôm đồ giùm", "results": ["Đỡ nặng tay, cả đội đi nhẹ hẳn.", "Bạn ấy lại lạc, mang theo luôn túi xu lẻ."]}
+      ]
+    },
+    "den_nhap_nhay": {
+      "name": "Bóng Đèn Nhấp Nháy",
+      "desc": "Hành lang chập chờn, có tiếng bước chân không khớp với ai.",
+      "choices": [
+        {"label": "Nín thở đi thẳng", "results": ["Chỉ là cô lao công. Cô trả lại túi xu đánh rơi.", "Đúng là địch. Nó chạy về báo cho cả nhóm."]},
+        {"label": "Đứng lại thay bóng đèn", "results": ["Leo thang mỏi tay, tòa nhà trả công đàng hoàng."]}
+      ]
+    },
+    "phong_van": {
+      "name": "Phỏng Vấn Nội Bộ",
+      "desc": "Nhân sự hỏi điểm yếu của bản thân, cả đội quay sang nhìn nhau.",
+      "choices": [
+        {"label": "Nhận là quá chăm chỉ", "results": ["Nhân sự gật đầu, ghi vào mục đề nghị thưởng.", "Nhân sự cười rất lâu. Cả đội xấu hổ."]},
+        {"label": "Kể thật cho nhẹ lòng", "results": ["Nhẹ cả người, chỉ là chuyện đã lan sang phe địch."]}
+      ]
+    }
+  },
+  "eventFx": {
+    "hpAll": "cả đội {sign}{pct}% máu",
+    "hpWeak": "người yếu nhất {sign}{pct}% máu",
+    "hpStrong": "người khỏe nhất {sign}{pct}% máu",
+    "revive": "một người ngã đứng dậy với {pct}% máu",
+    "rage": "cả đội {sign}{value} nộ",
+    "xu": "{sign}{value} Xu Mê Cung",
+    "gold": "+{value} Vàng",
+    "relic": "một di vật {rarity}",
+    "loseRelic": "mất một di vật bất kỳ",
+    "foeRage": "trận kế địch có sẵn {value} nộ",
+    "odds": "{pct}%: {fx}"
+  }
+}

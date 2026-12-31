@@ -1,0 +1,38 @@
+/* Thanh "Bản mới, tải lại" (src/pwa/UpdatePrompt.tsx). Sơn Thủy: dải đá mực viền mảnh như toast, nút ngọc. Nằm sát đỉnh khung
+   game dưới vùng tai thỏ, không che thanh tiền tệ quá lâu vì chỉ hiện khi có bản mới. */
+.pwa-update {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 14px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background-color: var(--color-panel);
+  background-image: linear-gradient(180deg, rgba(238, 243, 236, 0.1) 0%, rgba(11, 17, 16, 0.25) 100%), var(--tex-stone);
+  background-size: 100% 100%, 256px 256px;
+  box-shadow: 0 4px 0 var(--color-outline), inset 0 0 0 1.5px rgba(201, 214, 207, 0.18);
+  transform: translateX(-50%);
+  animation: pwa-update-in 0.32s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.pwa-update-text {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-cream);
+  white-space: nowrap;
+  text-shadow: 0 1px 0 var(--color-outline);
+}
+.pwa-update-btn { flex: none; }
+@keyframes pwa-update-in {
+  from { opacity: 0; transform: translate(-50%, -14px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwa-update { animation: none; }
+}

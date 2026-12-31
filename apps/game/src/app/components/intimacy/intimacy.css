@@ -1,0 +1,121 @@
+/* Độ thân mật tướng (IntimacyPanel.tsx). Hai nền: itm-night (trang tướng Thiên Thư Lục, nền tối) và itm-paper (tờ giấy ở
+   màn Tướng chi tiết, chữ mực). Màu đi qua biến --itm-* để hai nền dùng chung một bộ luật. Tiền tố itm-. */
+.itm {
+  --itm-fg: var(--color-cream);
+  --itm-muted: var(--color-muted);
+  --itm-well: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  --itm-well-off: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  --itm-edge: var(--color-line);
+  --itm-accent: var(--color-gold);
+  color: var(--itm-fg);
+}
+.itm-paper {
+  --itm-fg: var(--color-inkbrown);
+  --itm-muted: var(--color-inkmuted);
+  --itm-well: color-mix(in srgb, var(--color-paper-2) 80%, transparent);
+  --itm-well-off: color-mix(in srgb, var(--color-paper-3) 30%, transparent);
+  --itm-edge: var(--color-paper-3);
+  --itm-accent: color-mix(in srgb, var(--color-gold) 60%, var(--color-inkbrown));
+}
+
+.itm-head { display: flex; align-items: center; gap: 10px; }
+.itm-lv {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 3px solid var(--color-outline);
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--color-son) 55%, var(--color-panel)), var(--color-panel));
+  font-family: var(--font-brush);
+  font-size: 20px;
+  color: var(--color-cream);
+}
+.itm-name { display: block; font-family: var(--font-brush); font-size: 20px; line-height: 1.15; color: var(--itm-accent); }
+.itm-sub { display: block; font-size: 11.5px; color: var(--itm-muted); }
+.itm-bar { margin-top: 8px; }
+
+.itm-claim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 8px;
+  border: 2px solid var(--color-gold);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-gold) 14%, transparent);
+}
+
+.itm-k { margin: 12px 0 5px; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--itm-accent); }
+.itm-left { font-size: 11px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--itm-muted); }
+
+.itm-lines { display: flex; flex-direction: column; gap: 4px; }
+.itm-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 2px solid var(--itm-edge);
+  border-radius: 10px;
+  background: var(--itm-well);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.itm-line.is-locked { background: var(--itm-well-off); color: var(--itm-muted); font-size: 11.5px; }
+.itm-line-k {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-son) 70%, transparent);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--color-cream);
+}
+.itm-line.is-locked .itm-line-k { background: var(--itm-edge); }
+
+.itm-bios { display: flex; flex-direction: column; gap: 6px; }
+.itm-bio { font-size: 12.5px; line-height: 1.4; }
+.itm-bio.is-locked {
+  padding: 5px 8px;
+  border: 2px dashed var(--itm-edge);
+  border-radius: 10px;
+  font-size: 11.5px;
+  color: var(--itm-muted);
+}
+
+.itm-gifts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.itm-gift {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 4px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-son) 18%, var(--color-panel)), var(--color-panel));
+  box-shadow: 0 3px 0 var(--color-outline);
+  color: var(--color-cream);
+  text-align: center;
+}
+.itm-gift:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-outline); }
+.itm-gift:disabled { opacity: 0.5; }
+.itm-gift-name { font-size: 12px; font-weight: 800; line-height: 1.15; }
+.itm-gift-pts { font-size: 11px; font-weight: 700; color: var(--color-ngoc); }
+.itm-gift-cost { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; }
+
+.itm-msg {
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--itm-well);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.itm-note { margin-top: 8px; font-size: 11px; line-height: 1.35; color: var(--itm-muted); }

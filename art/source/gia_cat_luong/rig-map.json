@@ -1,0 +1,6 @@
+{
+  "parts": { "head": [3], "torso": [4], "frontArm": [6], "backArm": [1], "frontLeg": [5], "backLeg": [2], "weapon": [7] },
+  "grip": 0.65,
+  "fit": { "shoulder": [365, 360], "hand": [462, 478] },
+  "overrides": {}
+}

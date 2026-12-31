@@ -1,0 +1,50 @@
+{
+  "$comment": "Người chơi ảo (net-virtual.ts của core). levels: mức tiến độ theo ngày chơi, core virtualState lấy mức có day lớn nhất không vượt ngày yêu cầu. Dò theo bot 30 ngày (pnpm simulate seed 2 ba hồ sơ, seed 3 f2p: ải 55 tới 75, 101 tới 142, 142 tới 179, 191 tới 239, 254 tới 300; tướng sở hữu 17, 34 tới 46, 38 tới 53, 47 tới 54, 52 tới 59; SSR 1 tới 4, 3 tới 6, 5 tới 9, 7 tới 10, 8 tới 12; cấp 15, 33 tới 38, 53 tới 61, 72 tới 83, 100 tới 127; sao cao nhất 3, 3 tới 4, 4 tới 5, 4 tới 5, 4 tới 6) và lực chiến đường cong (26.000, 47.000, 85.000, 125.000, 220.000; test core virtual.test.ts giữ lực đội trong khoảng 25 phần trăm, đo 8 seed ngày 5/11/2026: trung bình 28.700, 53.500, 92.100, 140.300, 229.600, ngày 60 là 344.400 là 362.500 vì có tướng Thăng UR; nằm trong khoảng bot f2p tới mid). Ngày 60 chưa có bot nên nội suy (ngày 90 cấp 160, 8 tới 9 sao, có UR). stage: ải đã qua; level: cấp tướng trong đội (kẹp trần sao); star: sao theo bậc của tướng trong đội (thiếu là sao khởi điểm), tướng ngoài đội thấp hơn ngẫu nhiên; awakened: bậc đã thức tỉnh (cần progression.awaken.star sao); gear: 4 món cùng bậc, phẩm, cường hóa cho mỗi tướng trong đội (bậc kẹp theo chương đang đánh); roster: số tướng sở hữu (gồm 5 tướng đội và hai tướng khởi đầu); owned: số tướng SSR, UR sở hữu (gồm trong đội; phần còn lại là R và SR); tower: tầng Tháp chính đã qua (khi tháp đã mở); pet: Linh Thú đang mang (sao, cấp; theo bot nuôi Linh Thú người không nạp: ngày 14 hai sao cấp 60, ngày 30 bốn sao cấp 100, ngày 60 năm sao cấp 120; cấp không vượt cấp đội như bot; ngày 1 chưa qua ải 55 nên không có); dungeons: bậc cao nhất đã thắng theo phó bản (core kẹp theo luật mở bậc); elite: số ải Tinh Anh đã thắng theo thứ tự và số ải đầu 3 sao (core kẹp theo eliteLock, nhận rương sao đủ sao); ascend: số tướng chủ lực đã Thăng UR; transcend: bậc Siêu Việt tướng đội đủ 10 sao (chưa mức nào đủ nên không ghi). nợ, dò theo bot f2p seed 1 tới 4 (monthly, mid seed 1 tương tự): phó bản (Kho Bạc, Lò Luyện, Lò Rèn) ngày 1 là 1, 1, 1; ngày 3 là 3, 3, 2 tới 3; ngày 7 là 7, 7, 6 tới 7; ngày 14 là 9 tới 10, 9, 8; ngày 30 là 10 tới 12, 11 tới 12, 11 tới 12; ngày 60 đủ 12. Tinh Anh thắng (3 sao) ngày 1 là 0 tới 3 (0 tới 2), ngày 3 là 6 tới 9 (4 tới 7), ngày 7 là 15 tới 18 (7 tới 10), ngày 14 là 21 (7 tới 11), ngày 30 là 27 tới 30 (7 tới 12), ngày 60 ở ải 390 là 39 (9 tới 17). Thăng UR: bot chưa thăng trong 60 ngày (chỉ thăng tướng có trong ascend.json mà đội bot ít khi có), nhưng ngày 42 đã có SSR 6 sao thức tỉnh và ngày 60 có 68 tới 78 Ấn (giá 60), nên người tự chọn tướng thăng được một tướng ở ngày 60; trước đó chưa đủ sao hay Ấn. Siêu Việt cần 10 sao và 20 Tinh Thể, bot ngày 60 còn 6 tới 7 sao, 14 tới 19 Tinh Thể nên chưa mức nào có. vip: cấp VIP; items: khoảng [thấp, cao] số vật phẩm ban đầu. maxBatch: tối đa người một lần tạo. defaults: cấu hình lịch tự chạy khi KV chưa có.",
+  "maxBatch": 200,
+  "maxTotal": 1000,
+  "defaults": { "enabled": false, "chatPerHour": 6, "arenaPerDay": 3 },
+  "levels": [
+    {
+      "day": 1, "stage": 50, "level": 15, "star": {}, "awakened": {},
+      "gear": { "tier": 2, "rarity": "common", "plus": 2 },
+      "roster": 16, "owned": { "SSR": 2 }, "tower": 5, "vip": 0,
+      "dungeons": { "kho_bac": 1, "lo_luyen": 1, "lo_ren": 1 }, "elite": { "won": 2, "three": 1 },
+      "items": { "kimcuong": [1500, 3000], "vang": [2000, 20000], "kinhnghiem": [1000, 6000] }
+    },
+    {
+      "day": 3, "stage": 105, "level": 33, "star": { "SSR": 4 }, "awakened": {},
+      "gear": { "tier": 2, "rarity": "common", "plus": 2 },
+      "roster": 34, "owned": { "SSR": 3 }, "tower": 22, "vip": 0, "pet": { "star": 1, "level": 30 },
+      "dungeons": { "kho_bac": 3, "lo_luyen": 3, "lo_ren": 2 }, "elite": { "won": 9, "three": 5 },
+      "items": { "kimcuong": [1000, 3000], "vang": [5000, 50000], "kinhnghiem": [2000, 15000] }
+    },
+    {
+      "day": 7, "stage": 160, "level": 53, "star": { "SSR": 4, "SR": 4 }, "awakened": {},
+      "gear": { "tier": 3, "rarity": "uncommon", "plus": 4 },
+      "roster": 42, "owned": { "SSR": 5 }, "tower": 33, "vip": 0, "pet": { "star": 2, "level": 50 },
+      "dungeons": { "kho_bac": 7, "lo_luyen": 7, "lo_ren": 6 }, "elite": { "won": 15, "three": 7 },
+      "items": { "kimcuong": [1000, 3000], "vang": [10000, 100000], "kinhnghiem": [5000, 30000] }
+    },
+    {
+      "day": 14, "stage": 205, "level": 72, "star": { "SSR": 5, "SR": 4 }, "awakened": {},
+      "gear": { "tier": 4, "rarity": "uncommon", "plus": 5 },
+      "roster": 48, "owned": { "SSR": 8 }, "tower": 38, "vip": 1, "pet": { "star": 2, "level": 60 },
+      "dungeons": { "kho_bac": 9, "lo_luyen": 9, "lo_ren": 8 }, "elite": { "won": 21, "three": 7 },
+      "items": { "kimcuong": [1000, 3000], "vang": [20000, 300000], "kinhnghiem": [10000, 60000] }
+    },
+    {
+      "day": 30, "stage": 285, "level": 103, "star": { "SSR": 5, "SR": 5 }, "awakened": { "SSR": true },
+      "gear": { "tier": 5, "rarity": "uncommon", "plus": 8 },
+      "roster": 54, "owned": { "SSR": 10 }, "tower": 55, "vip": 2, "pet": { "star": 4, "level": 100 },
+      "dungeons": { "kho_bac": 11, "lo_luyen": 12, "lo_ren": 12 }, "elite": { "won": 27, "three": 8 },
+      "items": { "kimcuong": [1500, 4000], "vang": [500000, 3000000], "kinhnghiem": [20000, 120000] }
+    },
+    {
+      "day": 60, "stage": 300, "level": 125, "star": { "SSR": 6, "SR": 6, "UR": 5 }, "awakened": { "SSR": true, "SR": true, "UR": true },
+      "gear": { "tier": 6, "rarity": "epic", "plus": 12 },
+      "roster": 62, "owned": { "SSR": 13, "UR": 2 }, "tower": 80, "vip": 3, "pet": { "star": 5, "level": 120 },
+      "dungeons": { "kho_bac": 12, "lo_luyen": 12, "lo_ren": 12 }, "elite": { "won": 30, "three": 8 }, "ascend": 1,
+      "items": { "kimcuong": [2000, 5000], "vang": [1000000, 5000000], "kinhnghiem": [50000, 200000] }
+    }
+  ]
+}

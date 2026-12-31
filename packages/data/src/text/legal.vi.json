@@ -1,0 +1,144 @@
+{
+  "$comment": "Chữ màn Điều khoản (legal-screens giữ file này). docs là bản rút gọn cùng cấu trúc với bản đầy đủ: sửa một bên thì sửa bên kia và tăng version ở legal.json. {v}, {date}, {age}, {min} được thay khi hiện.",
+  "ui": {
+    "gateTitle": "Trước khi vào trận",
+    "reviewTitle": "Điều khoản",
+    "gateIntro": "Thiên Thư có vài điều cần bạn đọc và đồng ý. Ngắn thôi, đọc xong là chơi.",
+    "updateIntro": "Điều khoản vừa cập nhật lên bản {v}. Đọc lại và đồng ý để chơi tiếp.",
+    "tabTerms": "Điều khoản",
+    "tabPrivacy": "Riêng tư",
+    "updated": "Bản {v}, cập nhật {date}",
+    "draft": "Bản nháp thử nghiệm, chưa phải văn bản chính thức.",
+    "rating": "12+",
+    "ratingNote": "Dành cho người từ 12 tuổi. Đánh nhau hoạt hình hài, có mua vật phẩm, có chat bang.",
+    "playWarning": "Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe.",
+    "birthLabel": "Năm sinh của bạn",
+    "birthPlaceholder": "Ví dụ 2008",
+    "birthAge": "Năm nay bạn {age} tuổi.",
+    "birthInvalid": "Năm sinh chưa đúng. Ghi đủ bốn số.",
+    "underAge": "Thiên Thư dành cho người từ {min} tuổi. Hẹn bạn vài năm nữa, lúc đó tướng còn mập hơn.",
+    "agreeTerms": "Tôi đã đọc và đồng ý với Điều khoản dịch vụ và Chính sách riêng tư.",
+    "parentConsent": "Cha, mẹ hoặc người giám hộ của tôi đã đọc và đồng ý cho tôi chơi, kể cả việc nạp tiền.",
+    "accept": "Tôi đồng ý",
+    "acceptedAt": "Bạn đã đồng ý bản {v} ngày {date}.",
+    "done": "Đã ghi nhận. Vào chơi thôi."
+  },
+  "docs": {
+    "terms": {
+      "title": "Điều khoản dịch vụ",
+      "sections": [
+        {
+          "h": "Đồng ý",
+          "p": [
+            "Bấm Tôi đồng ý nghĩa là bạn đã đọc và chấp nhận Điều khoản dịch vụ và Chính sách riêng tư. Khi điều khoản đổi đáng kể, màn này hiện lại để bạn đồng ý bản mới. Đọc lại bất cứ lúc nào trong Cài đặt."
+          ]
+        },
+        {
+          "h": "Độ tuổi",
+          "p": [
+            "Trò chơi phân loại 12+. Người dưới 12 tuổi không được chơi. Bạn phải khai năm sinh thật.",
+            "Từ 12 đến dưới 16 tuổi: cha, mẹ hoặc người giám hộ phải đồng ý và giám sát thời gian chơi, nội dung, việc nạp tiền.",
+            "Người dưới 18 tuổi bị giới hạn thời gian chơi mỗi ngày theo quy định. Chơi quá 180 phút một ngày sẽ ảnh hưởng xấu đến sức khỏe, nhớ nghỉ ngơi và vận động."
+          ]
+        },
+        {
+          "h": "Tài khoản",
+          "p": [
+            "Lần đầu bạn chơi bằng tài khoản khách gắn với máy. Chưa liên kết mà gỡ game hay xóa dữ liệu trình duyệt thì có thể mất tài khoản.",
+            "Liên kết Google, Apple hoặc Zalo để giữ tiến độ khi đổi máy. Không mua bán, cho thuê, chuyển nhượng tài khoản.",
+            "Xóa tài khoản ngay trong game ở màn Tài khoản: khóa ngay, xóa hẳn sau 7 ngày, hủy được trong 7 ngày đó."
+          ]
+        },
+        {
+          "h": "Vật phẩm và giao dịch",
+          "p": [
+            "Kim cương, tướng, trang bị và mọi vật phẩm là vật phẩm ảo: bạn được dùng trong game, không đổi ra tiền, không chuyển cho tài khoản khác.",
+            "Nạp tiền đi qua App Store, Google Play hoặc cổng thanh toán của nhà phát hành. Hoàn tiền theo chính sách nơi thanh toán và pháp luật về bảo vệ người tiêu dùng.",
+            "Chiêu Mộ ra tướng ngẫu nhiên, tỉ lệ ghi rõ ở màn Chiêu Mộ trước khi quay. Người dưới 18 tuổi cần cha mẹ đồng ý trước khi nạp.",
+            "Giao dịch gian lận, hoàn tiền trái phép hay lỗi hệ thống cấp sai thì vật phẩm tương ứng có thể bị thu hồi."
+          ]
+        },
+        {
+          "h": "Ứng xử",
+          "p": [
+            "Không dùng phần mềm thứ ba, sửa dữ liệu, khai thác lỗi. Thấy lỗi thì báo giúp.",
+            "Tên nhân vật, tên bang, tin nhắn không được vi phạm pháp luật, xúc phạm, quấy rối, lừa đảo, quảng cáo hay lộ thông tin người khác.",
+            "Vi phạm có thể bị xóa nội dung, cấm chat, thu hồi vật phẩm, khóa tài khoản tùy mức. Bạn được khiếu nại quyết định."
+          ]
+        },
+        {
+          "h": "Nội dung và dịch vụ",
+          "p": [
+            "Tướng và câu chuyện là sáng tác hài lấy cảm hứng từ truyện dân gian, văn học, không nhằm xuyên tạc lịch sử hay xúc phạm ai.",
+            "Game có thể cập nhật, cân bằng lại, bảo trì. Ngừng hẳn thì báo trước và xử lý quyền lợi người chơi theo quy định.",
+            "Bạn được quay và chia sẻ clip chơi game cho mục đích phi thương mại."
+          ]
+        },
+        {
+          "h": "Hỗ trợ và luật áp dụng",
+          "p": [
+            "Liên hệ nhà phát hành qua mục Hỗ trợ, ghi kèm mã người chơi. Tranh chấp giải quyết theo pháp luật Việt Nam."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Chính sách riêng tư",
+      "sections": [
+        {
+          "h": "Thu gì",
+          "p": [
+            "Định danh thiết bị: khóa công khai do game tạo trên máy và mã băm của nó. Khóa bí mật không rời máy.",
+            "Năm sinh bạn khai, lúc và bản điều khoản bạn đồng ý.",
+            "Tiến độ chơi: tướng, vật phẩm, ải, đội hình, kết quả trận, cài đặt.",
+            "Hồ sơ công khai: tên, chân dung, lực chiến, điểm xếp hạng, bang. Người chơi khác thấy được.",
+            "Khi bạn liên kết: mã người dùng, email và tên từ Google, Apple hoặc Zalo.",
+            "Tin nhắn chat bang, lịch sử giao dịch (không có số thẻ), số liệu sử dụng như mở game, qua ải, chiêu mộ, địa chỉ IP và nhật ký lỗi.",
+            "Không thu số điện thoại, danh bạ, vị trí, ảnh, micro, máy ảnh."
+          ]
+        },
+        {
+          "h": "Dùng làm gì",
+          "p": [
+            "Chạy game: lưu và đồng bộ tiến độ, xếp hạng, bang, thư, sự kiện. Kiểm tra tuổi. Xử lý giao dịch. Chống gian lận, kiểm duyệt chat. Đo lường dạng tổng hợp để cân bằng và sửa lỗi.",
+            "Không bán dữ liệu. Không dùng để quảng bá hay chia sẻ cho bên khác vì tiếp thị khi bạn chưa đồng ý riêng."
+          ]
+        },
+        {
+          "h": "Lưu ở đâu, ai cùng xử lý",
+          "p": [
+            "Dữ liệu nằm trên hạ tầng Cloudflare, máy chủ có thể ở ngoài Việt Nam.",
+            "Google, Apple, Zalo chỉ khi bạn liên kết. App Store, Google Play, cổng thanh toán khi bạn nạp. Cơ quan nhà nước khi có yêu cầu bằng văn bản theo luật."
+          ]
+        },
+        {
+          "h": "Lưu bao lâu",
+          "p": [
+            "Tới khi bạn xóa tài khoản. Yêu cầu xóa thì khóa ngay, xóa hẳn sau 7 ngày.",
+            "Thông tin tối thiểu pháp luật buộc giữ thì giữ thêm 6 tháng, lịch sử giao dịch theo thời hạn kế toán, thuế. Số liệu sử dụng tự hết hạn sau khoảng 3 tháng."
+          ]
+        },
+        {
+          "h": "Quyền của bạn",
+          "p": [
+            "Bạn có quyền được biết, đồng ý, rút lại đồng ý, xem, sao chép, sửa, xóa, hạn chế, phản đối xử lý dữ liệu, khiếu nại và yêu cầu bồi thường.",
+            "Xóa tài khoản ở màn Tài khoản (rút lại đồng ý). Xuất tiến độ ở Cài đặt, Xuất save. Hủy liên kết ở màn Tài khoản. Yêu cầu khác gửi qua mục Hỗ trợ."
+          ]
+        },
+        {
+          "h": "Trẻ em",
+          "p": [
+            "Game không dành cho trẻ dưới 12 tuổi: khai dưới 12 thì không qua được màn này và năm sinh đó không được gửi lên máy chủ.",
+            "Từ 12 đến dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý. Cha mẹ biết con dưới 12 tuổi đã chơi thì liên hệ để xóa dữ liệu."
+          ]
+        },
+        {
+          "h": "Bảo mật",
+          "p": [
+            "Kết nối mã hóa HTTPS, đăng nhập khách bằng chữ ký số, trang quản trị có lớp xác thực riêng. Có sự cố lộ dữ liệu thì báo cơ quan chức năng và người bị ảnh hưởng theo quy định."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$comment": "Tuyển Dụng Nội Bộ. bindDays: người mới nhập mã trong bấy nhiêu ngày đầu kể từ lúc tạo nhân vật. codePerDay: một mã nhận tối đa bấy nhiêu lượt nhập mỗi ngày game. sameSourceHours: cùng thiết bị hay cùng IP với người mời, hoặc với người khác vừa nhập cùng mã, trong bấy nhiêu giờ thì vẫn ghi quan hệ mà không tính thưởng. hashKeepDays: xóa bản băm IP, thiết bị sau bấy nhiêu ngày. freeBorrowDays: mượn tướng của người mời không tốn lượt trong bấy nhiêu ngày sau khi nhập mã. welcome: gói chào của người mới. steps: thưởng người mời theo từng người được mời (stage là đã qua ải đó, topup là đã nạp lần đầu), chỉ maxCounted người đầu tiên được tính; từ người sau nhận extra ở mỗi mốc. totals: mốc theo số người được tính đã qua ải totalStage. listMax: số người giữ trong danh sách.",
+  "feature": "referral",
+  "bindDays": 7,
+  "codePerDay": 20,
+  "sameSourceHours": 24,
+  "hashKeepDays": 3,
+  "freeBorrowDays": 7,
+  "maxCounted": 10,
+  "listMax": 40,
+  "welcome": [{ "item": "phu_thuong", "qty": 10 }, { "item": "kimcuong", "qty": 200 }],
+  "extra": [{ "item": "tim", "qty": 5 }],
+  "steps": [
+    { "id": "s30", "stage": 30, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "tim", "qty": 5 }] },
+    { "id": "s120", "stage": 120, "reward": [{ "item": "kimcuong", "qty": 80 }, { "item": "phu_thuong", "qty": 2 }] },
+    { "id": "s240", "stage": 240, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "manh_ssr", "qty": 5 }] },
+    { "id": "topup", "topup": true, "reward": [{ "item": "phu_thienthu", "qty": 2 }] }
+  ],
+  "totalStage": 120,
+  "totals": [
+    { "count": 1, "reward": [{ "item": "kimcuong", "qty": 100 }] },
+    { "count": 3, "reward": [{ "item": "phu_thuong", "qty": 5 }] },
+    { "count": 5, "reward": [{ "item": "phu_thienthu", "qty": 2 }] },
+    { "count": 10, "reward": [{ "item": "khung_tuyen_dung", "qty": 1 }, { "item": "phu_thienthu", "qty": 3 }] }
+  ]
+}

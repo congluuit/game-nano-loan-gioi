@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: thử sân xem trước</title>
+    <link rel="icon" href="data:,">
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #17131c; color: #eadfc4; font: 13px/1.4 system-ui, sans-serif; }
+      #wrap { display: flex; gap: 0; min-height: 100vh; }
+      #col { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; padding: 8px; gap: 6px; }
+      #host { position: relative; width: 390px; height: 440px; background: #0e1413; overflow: hidden; touch-action: none; }
+      #host canvas { display: block; }
+      #labels { position: absolute; inset: 0; pointer-events: none; }
+      #labels span { position: absolute; transform: translate(-50%, 6px); font: 700 10px/1 system-ui, sans-serif; color: #eef3ec; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+      #hud { white-space: pre; font: 11px/1.35 ui-monospace, Consolas, monospace; color: #eadfc4; background: rgba(20,14,18,0.8); padding: 4px 6px; border-radius: 4px; width: 378px; }
+      #strip { display: flex; gap: 4px; overflow-x: auto; width: 390px; padding-bottom: 4px; }
+      #strip button { flex: 0 0 auto; width: 72px; height: 44px; font-size: 11px; line-height: 1.1; }
+      #panel { flex: 1 1 auto; overflow-y: auto; padding: 10px 14px; background: #241c22; border-left: 1px solid #4a3428; }
+      h1 { font-size: 15px; margin: 0 0 8px; color: #eadfc4; }
+      h2 { font-size: 12px; margin: 14px 0 6px; color: #c9a87a; text-transform: uppercase; letter-spacing: 0.06em; }
+      .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+      button { background: #3a2c26; color: #eadfc4; border: 1px solid #6b5040; border-radius: 6px; padding: 5px 8px; font: inherit; cursor: pointer; }
+      button:hover { background: #4a3830; }
+      button.on { background: #a8402f; border-color: #c96a52; }
+      button.out { opacity: 0.5; }
+      .note { color: #b8a88c; font-size: 12px; }
+      /* fit=1: chỉ còn sân, để chụp ảnh. */
+      body.fit #panel, body.fit #hud, body.fit #strip { display: none; }
+      body.fit #col { padding: 0; }
+      @media (max-width: 760px) {
+        #wrap { flex-direction: column; }
+        #panel { border-left: 0; border-top: 1px solid #4a3428; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="col">
+        <div id="host"><div id="labels"></div></div>
+        <div id="strip"></div>
+        <div id="hud"></div>
+      </div>
+      <div id="panel"></div>
+    </div>
+    <script type="module" src="./preview-lab.ts"></script>
+  </body>
+</html>

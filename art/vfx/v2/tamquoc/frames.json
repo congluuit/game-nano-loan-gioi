@@ -1,0 +1,12 @@
+{
+  "frames": [
+    {"name": "tq_bagua", "sheet": "sheet_a_v1.png", "box": [0, 0, 515, 505], "max": 200},
+    {"name": "tq_feather", "sheet": "sheet_a_v1.png", "box": [540, 20, 1024, 480], "max": 160},
+    {"name": "tq_tear", "sheet": "sheet_a_v1.png", "box": [70, 505, 470, 1010], "max": 128},
+    {"name": "tq_heart", "sheet": "sheet_a_v1.png", "box": [515, 520, 1024, 1010], "max": 150},
+    {"name": "tq_crescent", "sheet": "sheet_b_v1.png", "box": [0, 50, 640, 590], "max": 200},
+    {"name": "tq_roar", "sheet": "sheet_b_v1.png", "box": [640, 20, 1254, 610], "max": 200},
+    {"name": "tq_spear", "sheet": "sheet_b_v1.png", "box": [0, 780, 622, 1060], "max": 200},
+    {"name": "tq_ngucam", "sheet": "sheet_b_v1.png", "box": [622, 620, 1254, 1254], "max": 200}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$comment": "Bang. Quy ước ở guild.ts, logic người chơi ở @nxt/core reducers/guild.ts, bang ở apps/api GuildActor. Công Đức (xu_bang) là tiền riêng của người chơi, chỉ có từ bang, tiêu ở cửa hàng cong_duc (shops.json); điểm kinh nghiệm bang (exp) là của cả bang, GuildActor cộng. Thu nhập Công Đức của một thành viên chăm, không nạp, đúng đường cong, mỗi ngày: đóng góp vàng 10 và kim cương 30 (20 kim cương, khoảng 3% thu nhập kim cương ổn định 500 đến 700), hai lượt Boss Bang khoảng 2 x (10 + 26) = 72 (lượt đầu Săn Boss của đội đúng đường cong bào khoảng 26% máu riêng, reducers/boss.ts; boss.pctCap 40 chặn đội vượt đường cong ăn quá nhiều), cho 3 mảnh 15, cộng thư boss ngã 60 khoảng nửa số ngày là 30: khoảng 155 mỗi ngày, 1.050 đến 1.100 mỗi tuần. Đóng góp lớn 100 kim cương thêm 80 cho người nạp. Cửa hàng cong_duc mua sạch một tuần tốn 1.230, khoảng 1,15 tuần thu nhập (Danh Vọng 1,9, Vảy Boss 1,25 đến 1,7), test packages/data/test/guild.test.ts giữ tỷ lệ trong 1 đến 2. Tinh Thể Siêu Việt là nguồn chính: 2 viên mỗi tuần, 16 viên mỗi mùa 8 tuần, cộng Đấu trường (Bạch Kim 13 mỗi mùa) là 29 mỗi mùa, Siêu Việt 1 (20 viên) sau khoảng 5,5 tuần thay vì 1,5 mùa, cả 5 bậc (185) khoảng 6,4 mùa. Boss Bang: bosses là 7 boss Săn Boss xoay theo ngày game (bossDayIndex của bosses.ts) lệch rotation của Săn Boss 3 ngày nên không bao giờ trùng boss thế giới cùng ngày; đội là đội Săn Boss (lineups.boss); máu chung GuildActor chốt đầu ngày bằng guildBossMaxHp = max(minHp, hpShare x tổng máu Săn Boss riêng của từng thành viên (bossMaxHpAt theo lực chiến, ải gốc)); hpShare 0,35 với hai lượt mỗi người khoảng 52% máu riêng thì boss ngã khi khoảng 67% sức của bang ra đánh đủ hai lượt. Thưởng lượt: 10 Công Đức cộng 1 mỗi phần trăm máu riêng (máu tham chiếu, không phải máu chung) bào được, tối đa 40, cộng 10 phút vàng treo máy; boss ngã: GuildActor gửi killReward cho mọi người đã đánh trong ngày (50 kim cương nhỏ so với 500 đến 700 mỗi ngày). Cấp bang: kinh nghiệm từ đóng góp (vàng 10, kim cương 30, lớn 80), bang 20 người chăm khoảng 600 đến 700 mỗi ngày nên cấp 5 sau khoảng 2 tuần, cấp 10 sau khoảng 3 tháng; cấp chỉ mở thêm chỗ (membersPerLevel). Xin mảnh: mỗi ngày một yêu cầu mảnh riêng của tướng R (10 mảnh) hoặc SR (5) đang có, SSR không xin được để mảnh SSR vẫn đi qua gacha và cửa hàng; một người cho một yêu cầu tối đa 3 mảnh, tối đa 6 mảnh mỗi ngày, mỗi mảnh 5 Công Đức.",
+  "maxMembers": 30,
+  "createCost": [{ "item": "kimcuong", "qty": 500 }],
+  "createMinStage": 30,
+  "name": { "min": 2, "max": 14 },
+  "intro": { "max": 80 },
+  "notice": { "max": 120 },
+  "rejoinHours": 12,
+  "officers": 3,
+  "badges": ["but_long", "quat_mo", "chuong_dong", "den_long", "trong_dong", "thuyen_rong"],
+  "levels": [0, 1000, 3000, 6000, 10000, 16000, 24000, 34000, 46000, 60000],
+  "membersPerLevel": [20, 22, 24, 26, 27, 28, 29, 30, 30, 30],
+  "shop": "cong_duc",
+  "contribute": [
+    { "id": "vang", "cost": [{ "item": "vang", "qty": 20000 }], "reward": [{ "item": "xu_bang", "qty": 10 }], "exp": 10 },
+    { "id": "kimcuong", "cost": [{ "item": "kimcuong", "qty": 20 }], "reward": [{ "item": "xu_bang", "qty": 30 }], "exp": 30 },
+    { "id": "lon", "cost": [{ "item": "kimcuong", "qty": 100 }], "reward": [{ "item": "xu_bang", "qty": 80 }], "exp": 80 }
+  ],
+  "boss": {
+    "fightsPerDay": 2,
+    "bosses": ["chan_tinh", "ho_canh_duong_cuong", "xe_keo_nguoc", "chot_rut", "yeu_quai_giat_lag", "thang_dem_nguoi", "dai_bang_tinh"],
+    "hpShare": 0.35,
+    "minHp": 2000000,
+    "rewardPerFight": [{ "item": "xu_bang", "qty": 10 }],
+    "perPct": [{ "item": "xu_bang", "qty": 1 }],
+    "pctCap": 40,
+    "goldMinutes": 10,
+    "killReward": [{ "item": "xu_bang", "qty": 60 }, { "item": "kimcuong", "qty": 50 }]
+  },
+  "request": { "perDay": 1, "need": { "R": 10, "SR": 5 }, "donateMax": 3, "donatePerDay": 6, "donateReward": [{ "item": "xu_bang", "qty": 5 }] },
+  "stickers": ["cuoi_lan", "khoc_thet", "quat_mo", "het_to", "chot_don", "cam_on", "xin_manh", "danh_boss", "ngu_gat", "an_mung", "hoi_cham", "bai_lay"]
+}

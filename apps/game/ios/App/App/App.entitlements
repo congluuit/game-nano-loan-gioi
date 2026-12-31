@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Quyền của app iOS. Cần tài khoản Apple Developer trả phí: tài khoản miễn phí không ký được
+  aps-environment và associated-domains, khi đó tạm xóa CODE_SIGN_ENTITLEMENTS trong Build Settings để chạy thử.
+  applinks: tên miền Universal Links, trùng APP_LINK_HOSTS của apps/game/src/platform/app-native.ts.
+  aps-environment: development khi chạy từ Xcode; bản TestFlight, App Store tự đổi thành production lúc archive.
+-->
+<plist version="1.0">
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:game.example.com</string>
+	</array>
+</dict>
+</plist>

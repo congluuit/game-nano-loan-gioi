@@ -1,0 +1,309 @@
+{
+ "id": "coc_vang",
+ "version": 1,
+ "kind": "toad",
+ "image": "pet.webp",
+ "size": [
+  1024,
+  1344
+ ],
+ "height": 380.0,
+ "width": 426.1,
+ "frames": {
+  "body": [
+   0,
+   1035,
+   294,
+   203
+  ],
+  "head": [
+   0,
+   349,
+   478,
+   339
+  ],
+  "head_cast": [
+   0,
+   0,
+   480,
+   345
+  ],
+  "head_blink": [
+   482,
+   349,
+   479,
+   339
+  ],
+  "leg_front_near": [
+   498,
+   1035,
+   121,
+   146
+  ],
+  "leg_front_far": [
+   623,
+   1035,
+   121,
+   146
+  ],
+  "foot_back": [
+   748,
+   1035,
+   127,
+   109
+  ],
+  "coin": [
+   298,
+   1035,
+   196,
+   197
+  ],
+  "tongue": [
+   104,
+   1242,
+   271,
+   54
+  ],
+  "coin_small": [
+   0,
+   1242,
+   100,
+   100
+  ],
+  "foot_back_far": [
+   879,
+   1035,
+   127,
+   109
+  ],
+  "head_lips": [
+   0,
+   692,
+   478,
+   339
+  ],
+  "head_cast_lips": [
+   484,
+   0,
+   480,
+   345
+  ],
+  "head_blink_lips": [
+   482,
+   692,
+   479,
+   339
+  ]
+ },
+ "bones": [
+  {
+   "name": "root",
+   "parent": null,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "s": 1
+  },
+  {
+   "name": "body",
+   "parent": "root",
+   "x": -13.98,
+   "y": -101.99,
+   "rot": 0.0,
+   "s": 1.25
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": 28.77,
+   "y": -44.08,
+   "rot": -0.0125,
+   "s": 0.6702,
+   "spring": {
+    "stiff": 170,
+    "damp": 11,
+    "inertia": 1,
+    "limit": 8
+   }
+  },
+  {
+   "name": "leg_front_near",
+   "parent": "body",
+   "x": 113.95,
+   "y": -5.93,
+   "rot": 0.0,
+   "s": 0.68
+  },
+  {
+   "name": "foot_back",
+   "parent": "body",
+   "x": -111.53,
+   "y": 19.83,
+   "rot": 0.0,
+   "s": 0.68
+  },
+  {
+   "name": "leg_front_far",
+   "parent": "body",
+   "x": 57.59,
+   "y": -1.61,
+   "rot": -0.1047,
+   "s": 0.68
+  },
+  {
+   "name": "foot_back_far",
+   "parent": "body",
+   "x": -78.41,
+   "y": 22.39,
+   "rot": 0.0,
+   "s": 0.68
+  },
+  {
+   "name": "coin",
+   "parent": "head",
+   "x": 67.57,
+   "y": -24.59,
+   "rot": -0.0,
+   "s": 0.78
+  },
+  {
+   "name": "tongue",
+   "parent": "head",
+   "x": 53.23,
+   "y": -53.39,
+   "rot": 0.0,
+   "s": 0.8
+  }
+ ],
+ "slots": [
+  {
+   "name": "leg_front_far",
+   "bone": "leg_front_far",
+   "frame": "leg_front_far",
+   "px": 58.81,
+   "py": 18.23,
+   "z": 12
+  },
+  {
+   "name": "foot_back_far",
+   "bone": "foot_back_far",
+   "frame": "foot_back_far",
+   "px": 74.03,
+   "py": 17.55,
+   "z": 14
+  },
+  {
+   "name": "leg_front_near",
+   "bone": "leg_front_near",
+   "frame": "leg_front_near",
+   "px": 62.1,
+   "py": 17.41,
+   "z": 17
+  },
+  {
+   "name": "foot_back",
+   "bone": "foot_back",
+   "frame": "foot_back",
+   "px": 74.03,
+   "py": 17.55,
+   "z": 18
+  },
+  {
+   "name": "body",
+   "bone": "body",
+   "frame": "body",
+   "px": 147.23,
+   "py": 142.21,
+   "z": 20
+  },
+  {
+   "name": "head",
+   "bone": "head",
+   "frame": "head",
+   "px": 243.05,
+   "py": 277.05,
+   "z": 40,
+   "variants": {
+    "cast": {
+     "frame": "head_cast",
+     "x": -239.09,
+     "y": -281.46,
+     "rot": 0.0214,
+     "s": 1.0015
+    },
+    "blink": {
+     "frame": "head_blink",
+     "x": -242.26,
+     "y": -279.11,
+     "rot": 0.006,
+     "s": 1.0076
+    }
+   }
+  },
+  {
+   "name": "coin",
+   "bone": "coin",
+   "frame": "coin",
+   "px": 97.88,
+   "py": 98.29,
+   "z": 41
+  },
+  {
+   "name": "head_lips",
+   "bone": "head",
+   "frame": "head_lips",
+   "px": 243.05,
+   "py": 277.05,
+   "z": 42,
+   "variants": {
+    "cast": {
+     "frame": "head_cast_lips",
+     "x": -239.09,
+     "y": -281.46,
+     "rot": 0.0214,
+     "s": 1.0015
+    },
+    "blink": {
+     "frame": "head_blink_lips",
+     "x": -242.26,
+     "y": -279.11,
+     "rot": 0.006,
+     "s": 1.0076
+    }
+   }
+  },
+  {
+   "name": "tongue",
+   "bone": "tongue",
+   "frame": "tongue",
+   "px": 13.02,
+   "py": 27.55,
+   "z": 45,
+   "rope": {
+    "segments": 6,
+    "angle": 10,
+    "curl": 3,
+    "stiff": 420,
+    "damp": 32,
+    "inertia": 0.4,
+    "limit": 22,
+    "length": 257.98
+   }
+  }
+ ],
+ "points": {
+  "cast": {
+   "bone": "coin",
+   "x": 0.12,
+   "y": 0.21
+  },
+  "center": {
+   "bone": "body",
+   "x": -0.23,
+   "y": -40.71
+  }
+ },
+ "free": [
+  "coin_small"
+ ]
+}

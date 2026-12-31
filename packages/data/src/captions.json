@@ -1,0 +1,68 @@
+{
+  "watermark": "NANO Loạn Giới",
+  "hashtags": ["#NANOXepTran", "#XepTran", "#GameTheTuong"],
+  "share": {
+    "title": "Clip trận NANO Loạn Giới",
+    "text": "Trận này đánh trong NANO Loạn Giới. Sếp thử xếp hay hơn xem."
+  },
+  "captions": [
+    { "id": "flawless_1", "when": "flawless", "text": "Tuyệt đối điện ảnh", "season": true },
+    { "id": "flawless_2", "when": "flawless", "text": "Cả đội ra về không một vết xước" },
+    { "id": "flawless_3", "when": "flawless", "text": "Không ai gục, phòng y tế được nghỉ sớm" },
+    { "id": "flawless_4", "when": "flawless", "text": "Đội hình này xin đừng ai báo nerf" },
+    { "id": "flawless_5", "when": "flawless", "text": "Ra đường tôi nể mỗi đội này", "season": true },
+    { "id": "flawless_6", "when": "flawless", "text": "Họp xong sớm, cả phòng về đủ người" },
+
+    { "id": "close_1", "when": "close", "text": "Thắng sát nút, tim chưa kịp đập lại" },
+    { "id": "close_2", "when": "close", "text": "Còn một giọt máu, vẫn tính là thắng" },
+    { "id": "close_3", "when": "close", "text": "Kịp chốt chỉ tiêu trước giờ tan làm" },
+    { "id": "close_4", "when": "close", "text": "Thân chưa mà giỡn, suýt nữa thì thua", "season": true },
+    { "id": "close_5", "when": "close", "text": "Thắng kiểu này phải xin thêm lương" },
+    { "id": "close_6", "when": "close", "text": "Một vạch máu, vẫn thắng có kế hoạch" },
+
+    { "id": "win_1", "when": "win", "text": "Xếp trận là nghệ thuật, thắng là hệ quả" },
+    { "id": "win_2", "when": "win", "text": "Mượn gió Đông, trả lại bằng chiến thắng" },
+    { "id": "win_3", "when": "win", "text": "Thắng rồi, giờ đi treo máy tiếp" },
+    { "id": "win_4", "when": "win", "text": "Bốc trúng sít rịt, xếp cũng sít rịt", "season": true },
+    { "id": "win_5", "when": "win", "text": "Đội hình này xứng đáng được tăng lương" },
+    { "id": "win_6", "when": "win", "text": "Giảm sức mạnh đội này giúp em", "season": true },
+    { "id": "win_7", "when": "win", "text": "Sếp đa nghi xem xong cũng gật đầu" },
+    { "id": "win_8", "when": "win", "text": "Báo cáo sếp, chỉ tiêu tuần đã xong" },
+    { "id": "win_9", "when": "win", "text": "Không nạp, chỉ xếp, vẫn thắng" },
+    { "id": "win_10", "when": "win", "text": "Kế hoạch trên giấy, chiến thắng trên sân" },
+    { "id": "win_11", "when": "win", "text": "Thắng lúc đối thủ đi ăn mì, vẫn tính", "modes": ["arena"] },
+    { "id": "win_12", "when": "win", "text": "Boss gục, cả phòng chia thưởng", "modes": ["boss"] },
+    { "id": "win_13", "when": "win", "text": "Cổng vẫn đứng, quái về tay trắng", "modes": ["gate"] },
+    { "id": "win_14", "when": "win", "text": "Lên thêm một tầng, thang máy vẫn hỏng", "modes": ["tower"] },
+
+    { "id": "lose_1", "when": "lose", "text": "Thua cũng phải thua cho đẹp" },
+    { "id": "lose_2", "when": "lose", "text": "Thua Gia Cát Lượng đúng cây quạt", "season": true },
+    { "id": "lose_3", "when": "lose", "text": "Lỗi do mạng, không phải do người xếp" },
+    { "id": "lose_4", "when": "lose", "text": "Họp rút kinh nghiệm, mai đánh lại" },
+    { "id": "lose_5", "when": "lose", "text": "Hướng nội hết phần đời còn lại", "season": true },
+    { "id": "lose_6", "when": "lose", "text": "Đội hình đúng, chỉ sai đối thủ" },
+    { "id": "lose_7", "when": "lose", "text": "Ghi biên bản: trận này là tập dượt" },
+    { "id": "lose_8", "when": "lose", "text": "Nói dối như Cuội: tôi cố tình thua" },
+    { "id": "lose_9", "when": "lose", "text": "Hết giờ, bên phòng thủ thắng. Cay.", "modes": ["arena"] },
+    { "id": "lose_10", "when": "lose", "text": "Bào được bao nhiêu máu, mai bào tiếp", "modes": ["boss"] },
+    { "id": "lose_11", "when": "lose", "text": "Cổng vỡ, mai gọi thợ tới sửa", "modes": ["gate"] },
+    { "id": "lose_12", "when": "lose", "text": "Tầng này khó, xin nghỉ giải lao", "modes": ["tower"] },
+
+    { "id": "any_1", "when": "any", "text": "Một trận hỗn chiến rất có tổ chức" },
+    { "id": "any_2", "when": "any", "text": "Đánh nhau theo đúng quy trình công ty" },
+    { "id": "any_3", "when": "any", "text": "+1 máy, xem lại lần nữa", "season": true },
+    { "id": "any_4", "when": "any", "text": "Đạo diễn trận này là người xếp đội" },
+    { "id": "any_5", "when": "any", "text": "Đây là clip thật, không phải quảng cáo" },
+    { "id": "any_6", "when": "any", "text": "Rạp chiếu hôm nay không bán bỏng ngô" },
+
+    { "id": "summit_final_win_1", "when": "win", "text": "Lên đỉnh Đỉnh Cao, xuống núi nhớ chụp ảnh", "modes": ["summit_final"] },
+    { "id": "summit_final_win_2", "when": "win", "text": "Vô địch tuần này, tuần sau tính tiếp", "modes": ["summit_final"] },
+    { "id": "summit_final_win_3", "when": "win", "text": "Cả server xem tôi thắng chung kết, áp lực ghê", "modes": ["summit_final"] },
+    { "id": "summit_final_lose_1", "when": "lose", "text": "Á quân cũng là quân, chỉ hơi á", "modes": ["summit_final"] },
+    { "id": "summit_final_lose_2", "when": "lose", "text": "Thua chung kết vẫn đứng cao hơn cả server", "modes": ["summit_final"] },
+    { "id": "summit_final_any_1", "when": "any", "text": "Chung kết tuần: một người lên đỉnh, một người lên mạng kể khổ", "modes": ["summit_final"] },
+    { "id": "summit_final_any_2", "when": "any", "text": "Đỉnh Cao không có chỗ cho hai người", "modes": ["summit_final"] },
+    { "id": "summit_final_any_3", "when": "any", "text": "Cả server nín thở, chỉ có máy chủ thở dốc", "modes": ["summit_final"] },
+    { "id": "summit_final_any_4", "when": "any", "text": "Chung kết Đỉnh Cao, ghế khán giả hết chỗ", "modes": ["summit_final"] }
+  ]
+}

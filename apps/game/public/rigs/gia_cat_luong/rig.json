@@ -1,0 +1,162 @@
+{
+ "id": "gia_cat_luong",
+ "height": 460,
+ "atlas": "atlas.json",
+ "bones": [
+  {
+   "name": "root",
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0
+   ],
+   "rot": 0.0,
+   "z": 0
+  },
+  {
+   "name": "backLeg",
+   "parent": "root",
+   "frame": "backLeg",
+   "pivot": [
+    79.96,
+    13.38
+   ],
+   "pos": [
+    -50.14,
+    -116.32
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontLeg",
+   "parent": "root",
+   "frame": "frontLeg",
+   "pivot": [
+    45.49,
+    14.39
+   ],
+   "pos": [
+    47.97,
+    -123.96
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "torso",
+   "parent": "root",
+   "frame": "torso",
+   "pivot": [
+    123.01,
+    173.2
+   ],
+   "pos": [
+    13.66,
+    -124.25
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backArm",
+   "parent": "torso",
+   "frame": "backArm",
+   "pivot": [
+    66.29,
+    20.19
+   ],
+   "pos": [
+    -71.13,
+    -155.31
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "backFore",
+   "parent": "backArm",
+   "frame": "backFore",
+   "pivot": [
+    49.63,
+    3.41
+   ],
+   "pos": [
+    -31.07,
+    58.74
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "head",
+   "parent": "torso",
+   "frame": "head",
+   "pivot": [
+    165.18,
+    184.3
+   ],
+   "pos": [
+    21.42,
+    -151.45
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontArm",
+   "parent": "torso",
+   "frame": "frontArm",
+   "pivot": [
+    24.21,
+    22.48
+   ],
+   "pos": [
+    58.56,
+    -128.23
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "frontFore",
+   "parent": "frontArm",
+   "frame": "frontFore",
+   "pivot": [
+    0.54,
+    41.01
+   ],
+   "pos": [
+    10.91,
+    77.33
+   ],
+   "rot": 0.0
+  },
+  {
+   "name": "weapon",
+   "parent": "frontFore",
+   "frame": "weapon",
+   "pivot": [
+    39.85,
+    276.74
+   ],
+   "pos": [
+    46.23,
+    -8.11
+   ],
+   "rot": 0.0
+  }
+ ],
+ "draw": [
+  "backLeg",
+  "frontLeg",
+  "frontArm",
+  "torso",
+  "backArm",
+  "backFore",
+  "head",
+  "weapon",
+  "frontFore"
+ ],
+ "faces": {
+  "hit": "head_hit",
+  "shout": "head_shout",
+  "blink": "head_blink"
+ }
+}

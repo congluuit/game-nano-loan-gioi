@@ -1,0 +1,59 @@
+{
+  "$comment": "Thưởng phe. factions: đủ 3, 4, 5 tướng cùng phe thì các tướng phe đó nhận bonus mốc cao nhất. mixed (Liên Quân): đội không phe nào đủ 3 người thì cả đội nhận bonus theo số phe khác nhau. Giá trị tỉ lệ (0,06 là 6%) như trận pháp, rageGain cộng thẳng vào hệ số nộ (gốc khoảng 1). Dò bằng packages/data/scripts/synergy.ts và test synergy.test.ts.",
+  "factions": {
+    "tamquoc": {
+      "name": "Binh Pháp",
+      "desc": "thiên công, đánh đau và hay chí mạng",
+      "tiers": [
+        { "n": 3, "bonus": [{ "stat": "atk", "value": 0.06 }, { "stat": "crit", "value": 0.02 }] },
+        { "n": 4, "bonus": [{ "stat": "atk", "value": 0.09 }, { "stat": "crit", "value": 0.04 }] },
+        { "n": 5, "bonus": [{ "stat": "atk", "value": 0.12 }, { "stat": "crit", "value": 0.06 }] }
+      ]
+    },
+    "giangho": {
+      "name": "Khinh Công",
+      "desc": "thiên tốc, ra đòn nhanh và né giỏi",
+      "tiers": [
+        { "n": 3, "bonus": [{ "stat": "spd", "value": 0.05 }, { "stat": "dodge", "value": 0.03 }] },
+        { "n": 4, "bonus": [{ "stat": "spd", "value": 0.09 }, { "stat": "dodge", "value": 0.05 }] },
+        { "n": 5, "bonus": [{ "stat": "spd", "value": 0.12 }, { "stat": "dodge", "value": 0.07 }, { "stat": "atk", "value": 0.04 }] }
+      ]
+    },
+    "luongson": {
+      "name": "Huynh Đệ",
+      "desc": "thiên thủ, dày máu và chịu đòn",
+      "tiers": [
+        { "n": 3, "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "def", "value": 0.05 }] },
+        { "n": 4, "bonus": [{ "stat": "hp", "value": 0.09 }, { "stat": "def", "value": 0.07 }] },
+        { "n": 5, "bonus": [{ "stat": "hp", "value": 0.12 }, { "stat": "def", "value": 0.1 }] }
+      ]
+    },
+    "thanma": {
+      "name": "Pháp Lực",
+      "desc": "thiên nộ, tung tuyệt kỹ sớm và dày",
+      "tiers": [
+        { "n": 3, "bonus": [{ "stat": "rageGain", "value": 0.08 }, { "stat": "atk", "value": 0.02 }] },
+        { "n": 4, "bonus": [{ "stat": "rageGain", "value": 0.14 }, { "stat": "atk", "value": 0.03 }] },
+        { "n": 5, "bonus": [{ "stat": "rageGain", "value": 0.2 }, { "stat": "atk", "value": 0.06 }] }
+      ]
+    },
+    "datviet": {
+      "name": "Đồng Lòng",
+      "desc": "cân bằng, máu công thủ cùng tăng",
+      "tiers": [
+        { "n": 3, "bonus": [{ "stat": "hp", "value": 0.04 }, { "stat": "atk", "value": 0.03 }, { "stat": "def", "value": 0.03 }] },
+        { "n": 4, "bonus": [{ "stat": "hp", "value": 0.06 }, { "stat": "atk", "value": 0.05 }, { "stat": "def", "value": 0.05 }] },
+        { "n": 5, "bonus": [{ "stat": "hp", "value": 0.1 }, { "stat": "atk", "value": 0.07 }, { "stat": "def", "value": 0.07 }] }
+      ]
+    }
+  },
+  "mixed": {
+    "name": "Liên Quân",
+    "desc": "đội nhiều phe, cả đội cùng tăng nhẹ",
+    "tiers": [
+      { "n": 3, "bonus": [{ "stat": "hp", "value": 0.03 }, { "stat": "atk", "value": 0.03 }] },
+      { "n": 4, "bonus": [{ "stat": "hp", "value": 0.04 }, { "stat": "atk", "value": 0.04 }] },
+      { "n": 5, "bonus": [{ "stat": "hp", "value": 0.05 }, { "stat": "atk", "value": 0.05 }, { "stat": "def", "value": 0.03 }] }
+    ]
+  }
+}

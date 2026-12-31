@@ -1,0 +1,79 @@
+/* Thiên Thư Lục: hàng bậc UR, SSR, SR, R. Mỗi ô là tấm giấy viền màu bậc (--rc), nhãn bậc chữ cọ, số ghi danh. */
+.codex-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 2px 3px;
+  border: 3px solid var(--color-outline);
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 22%, var(--color-panel)), var(--color-panel) 75%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rc) 55%, transparent), 0 3px 0 var(--color-outline);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.codex-tier:active { transform: translateY(2px); }
+.codex-tier-t {
+  font-family: var(--font-brush);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--rc);
+  -webkit-text-stroke: 4px var(--color-outline);
+  paint-order: stroke fill;
+}
+.codex-tier-n { font-size: 11px; font-weight: 700; color: var(--color-muted); }
+.codex-tier-n b { color: var(--color-cream); }
+/* UR: dải son ở mép dưới để hàng UR nổi hơn SSR. */
+.codex-tier-ur { background: linear-gradient(180deg, color-mix(in srgb, var(--color-son) 30%, var(--color-panel)), var(--color-panel) 80%); }
+.codex-tier-ur .codex-tier-t { color: var(--color-gold); }
+.codex-tier.is-on {
+  box-shadow: inset 0 0 0 2px var(--rc), 0 0 0 2px var(--color-gold), 0 3px 0 var(--color-outline);
+  transform: translateY(-1px);
+}
+.codex-tier.is-off { opacity: 0.55; }
+
+/* Ô "Sắp ra mắt". Dùng khung và vị trí của HeroCard (hcard-*); ô ảnh là bóng đen đứng ngược sáng màu bậc. */
+.hcard.codex-soon .hcard-win {
+  background:
+    radial-gradient(95% 70% at 50% 50%, color-mix(in srgb, var(--rc) 34%, transparent) 0%, transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fcol) 16%, var(--color-night)), color-mix(in srgb, var(--fcol) 22%, var(--color-night)));
+}
+.hcard.codex-soon .hcard-frame { opacity: 0.72; filter: saturate(0.5); }
+.hcard.codex-soon .hcard-name { color: var(--color-inkbrown); }
+.codex-shade { position: absolute; inset: 0; display: block; }
+.codex-shade-head {
+  filter: brightness(0) drop-shadow(0 0 1.5cqw color-mix(in srgb, var(--rc) 70%, transparent));
+  opacity: 0.92;
+}
+.codex-shade-fig {
+  position: absolute;
+  left: 8%;
+  bottom: 13%;
+  width: 84%;
+  height: 80%;
+  fill: #05090a;
+  filter: drop-shadow(0 0 0.8cqw color-mix(in srgb, var(--rc) 85%, transparent)) drop-shadow(0 0 3cqw color-mix(in srgb, var(--rc) 45%, transparent));
+}
+.codex-soon-tag {
+  position: absolute;
+  left: var(--wl);
+  width: var(--ww);
+  bottom: calc(100% - var(--wt) - var(--wh) + 6cqw);
+  padding: 1.5cqw 0;
+  text-align: center;
+  font-size: max(9px, 8.5cqw);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fbf0e8;
+  background: color-mix(in srgb, var(--color-son-deep) 82%, transparent);
+  border-top: 2px solid var(--color-outline);
+  border-bottom: 2px solid var(--color-outline);
+  pointer-events: none;
+}
+.codex-soon-date {
+  display: block;
+  padding-top: 1px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--color-gold);
+}

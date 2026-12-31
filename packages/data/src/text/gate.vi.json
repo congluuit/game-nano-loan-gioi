@@ -1,0 +1,111 @@
+{
+  "$comment": "Chữ Giữ Cổng Thiên Thư. Luật viết difficulties khóa là id độ khó trong gate.json; enter khóa là id quái trong pool và bosses của gate.json. Các mục waves, enter, record chưa có trong kiểu GateText (gate.ts), đọc thẳng từ JSON tới khi data-gate thêm trường. Không có chỗ trống mẫu câu: số sóng do HUD hiện.",
+  "name": "Giữ Cổng Thiên Thư",
+  "tagline": "Cổng Thiên Thư làm bằng sách. Mười sóng quảng cáo kéo tới đòi vào.",
+  "difficulties": {
+    "normal": { "name": "Thường", "desc": "Lính Quảng Cáo đi theo đoàn, còn biết xếp hàng chờ lượt." },
+    "hard": { "name": "Khó", "desc": "Quái đông hơn, cứng hơn. Biển quảng cáo giờ có đèn nháy." },
+    "nightmare": { "name": "Ác Mộng", "desc": "Quảng cáo không có nút tắt. Chỉ còn cách đánh." }
+  },
+  "tips": [
+    "Đỡ đòn đứng hàng trước, làm cánh cửa thứ hai che Cổng.",
+    "Đánh xa đứng sát Cổng, quái lọt qua là bắn được ngay.",
+    "Đừng để hở cột nào. Quảng cáo thích chen vào chỗ trống.",
+    "Hồi máu đứng sau đỡ đòn, gần Cổng, xa mấy cái loa.",
+    "Chốt Rút hay đổi chỗ người của sếp. Xếp sao cho đổi vẫn ổn."
+  ],
+  "waves": {
+    "normal": [
+      "Sóng mới. Quảng cáo lại tới.",
+      "Thêm một đoàn quảng cáo, không bỏ qua.",
+      "Quảng cáo kéo tới, biển giơ cao.",
+      "Có tiếng loa. Sóng mới đang lên.",
+      "Lại nữa. Quảng cáo không biết mệt.",
+      "Sóng sau đông hơn sóng trước."
+    ],
+    "boss": [
+      "Sóng boss. Quảng cáo dẫn quản lý tới.",
+      "Hội gửi người có chức tới gõ cổng.",
+      "Có kẻ to xác đi đầu đoàn quảng cáo.",
+      "Sóng giữa. Hội cử trưởng phòng ra mặt."
+    ],
+    "final": [
+      "Sóng cuối. Chốt Rút đích thân tới.",
+      "Chốt Rút cầm cái chốt to nhất tới.",
+      "Sóng cuối. Giữ nốt sóng này là xong."
+    ]
+  },
+  "enter": {
+    "linh_quang_cao_bien": [
+      "Biển to chữ đỏ: Cổng này giảm giá chín mươi phần trăm!",
+      "Tôi chỉ cầm biển thôi. Chữ trên biển không phải tôi viết.",
+      "Đọc biển đi GM. Đọc xong nhớ mở cổng cho bọn tôi."
+    ],
+    "linh_quang_cao_loa": [
+      "Alo alo! Chỉ một phần trăm người chơi qua được sóng này!",
+      "Tải ngay, tải ngay! Cổng này không có quảng cáo!",
+      "Loa tôi không có nút giảm âm lượng, GM ạ."
+    ],
+    "linh_quang_cao_chot": [
+      "Rút chốt nào, rút chốt nào! Rút sai thì nạp lại.",
+      "Cổng này có chốt. Tôi rút một phát là mở.",
+      "Chốt này sếp tôi cho mượn. Rút xong còn phải trả."
+    ],
+    "bot_dem_tim": [
+      "Bíp. Đã tăng chín nghìn tim. Thật hay không đừng hỏi.",
+      "Bíp. Đếm được một GM. Báo cáo lên thành mười GM.",
+      "Tim bay đầy cổng. Người xem thật thì chưa thấy ai."
+    ],
+    "thang_dem_nguoi": [
+      "Tôi đếm rồi: đội GM có năm người. Ghi vào là năm trăm.",
+      "Một tôi, hai tôi, ba tôi. Bản sao nào cũng là thật.",
+      "Người xem tăng một trăm phần trăm. Từ một lên hai."
+    ],
+    "xe_keo_nguoc": [
+      "Lùi, lùi, lùi. Kéo một người của GM về đây chơi.",
+      "Xe tôi chỉ có số lùi. Đứng xa mấy cũng kéo về được.",
+      "Bản mới à? Để tôi kéo về bản cũ cho quen tay."
+    ],
+    "chot_rut": [
+      "Chốt Rút đây. Rút sai thì nạp lại, GM nhớ chưa?",
+      "Đổi chỗ, đổi chỗ. Đội GM đứng sai hết, để tôi xếp lại.",
+      "Cổng sách to thế này, dán vừa đúng một tấm quảng cáo."
+    ]
+  },
+  "win": [
+    "Cổng còn nguyên. Quảng cáo đi về tay trắng.",
+    "Mười sóng xong. Cổng Thiên Thư vẫn đóng, đúng giờ.",
+    "Chốt Rút rút lui. Lần này rút đúng hướng.",
+    "Hết quảng cáo. Server yên được một lúc.",
+    "Cổng đứng vững. Thợ xây khen sếp một câu, hiếm lắm.",
+    "Giữ cổng xong. Gạch về túi, quảng cáo thì không.",
+    "Lính Quảng Cáo cuốn biển đi về. Biển ghi: Hẹn mai.",
+    "Thắng trọn. Lần này quảng cáo bị bỏ qua, không phải sếp."
+  ],
+  "lose": [
+    "Cổng còn đứng, sóng thì chưa hết. Điểm vẫn tính.",
+    "Hết giờ. Quảng cáo còn vài đứa, gạch vẫn nhặt được.",
+    "Chưa giữ trọn, nhưng sóng nào đã dọn đều có điểm.",
+    "Thử đưa đỡ đòn lên trước Cổng thêm một nấc xem sao.",
+    "Có cột hở là quảng cáo đi lối đó. Xếp lại thử.",
+    "Đánh xa đứng gần Cổng hơn chút, quái lọt là bắn ngay.",
+    "Quảng cáo dai thật. Mai có vé mới, Cổng vẫn đợi.",
+    "Lần này thua, điểm vẫn ghi sổ. Kỷ lục đợi lần sau."
+  ],
+  "broken": [
+    "Cổng vỡ. Quảng cáo tràn vào, Thiên Thư hiện popup.",
+    "Cổng sập. Mỗi trang sách giờ kèm một banner.",
+    "Cổng vỡ rồi. Thợ xây đang gom gạch, điểm vẫn tính.",
+    "Quảng cáo lọt vào. Đọc Thiên Thư phải xem năm giây trước.",
+    "Cổng đổ. Chốt Rút treo biển: Đã mở cửa, mời vào.",
+    "Vỡ cổng không mất gạch. Mai xây lại, đánh tiếp."
+  ],
+  "record": [
+    "Kỷ lục mới. Thợ xây khắc tên sếp lên gạch.",
+    "Điểm cao nhất từ trước tới giờ. Không phải quảng cáo đâu.",
+    "Kỷ lục mới, số thật, không có tim ảo.",
+    "Phá kỷ lục cũ. Thằng Đếm Người đếm lại vẫn ra số đó.",
+    "Kỷ lục mới. Cổng ghi vào sổ, bút mực hẳn hoi."
+  ],
+  "noTicket": "Hết Vé Thủ Thành. Mai có vé mới, Cổng vẫn đứng đó."
+}

@@ -1,0 +1,117 @@
+/* Màn Tài khoản (tông Sơn Thủy). Lớp riêng tiền tố acc-; lớp kit (panel, ribbon,
+   silk, btn-*) chỉ dùng, không đè. Trên đá mực chữ ngà, trong hộp thoại (giấy sương) chữ mực. */
+
+.acc-card { display: flex; align-items: center; gap: 12px; padding: 12px; }
+.acc-name {
+  font-family: var(--font-brush);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--color-cream);
+  text-shadow: 0 2px 0 var(--color-outline);
+}
+.acc-sub { margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--color-muted); }
+
+/* Dấu triện trạng thái: khách là son, đã liên kết là ngọc. Hơi nghiêng như đóng tay. */
+.acc-seal {
+  flex-shrink: 0;
+  padding: 2px 8px 1px;
+  border: 2px solid var(--color-outline);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.4;
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.acc-seal.is-guest { background: var(--color-son); color: var(--color-cream); }
+.acc-seal.is-linked { background: var(--color-ngoc); color: #0f3a30; }
+
+/* Dải báo trên nền màn: mực đặc viền mực; cảnh báo viền son, lỗi chữ son nhạt. */
+.acc-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 2px solid var(--color-outline);
+  border-radius: 12px;
+  background: var(--color-panel);
+  color: var(--color-cream);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 3px 0 var(--color-outline);
+}
+.acc-banner.is-warn { border-left: 6px solid var(--color-son); }
+.acc-banner.is-error { color: #f2b5a8; }
+
+.acc-panel { padding: 22px 12px 10px; }
+.acc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+.acc-row + .acc-row { border-top: 1px solid rgb(157 176 168 / 0.18); }
+.acc-label { font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--color-cream); }
+.acc-note { margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--color-muted); }
+
+/* Dấu chữ cái của provider: tròn, viền mực, màu trầm riêng (không phải logo của hãng). */
+.acc-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--color-outline);
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 0 var(--color-outline);
+}
+.acc-mark-google { background: var(--color-paper); color: #b2442f; }
+.acc-mark-apple { background: #2a3533; color: var(--color-cream); }
+.acc-mark-zalo { background: #3f6fa8; color: var(--color-cream); }
+.acc-mark.is-dim { opacity: 0.55; box-shadow: none; }
+
+.acc-logins { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; padding-bottom: 4px; }
+.acc-login { display: flex; align-items: center; justify-content: center; gap: 6px; padding-left: 6px; padding-right: 8px; }
+.acc-login .acc-mark { width: 24px; height: 24px; font-size: 13px; box-shadow: none; }
+
+/* Khối đang chờ xóa: panel viền son. */
+.acc-pending { padding: 12px; }
+.acc-pending-title { font-family: var(--font-brush); font-size: 20px; color: #f2b5a8; text-shadow: 0 2px 0 var(--color-outline); }
+.acc-pending-text { margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--color-cream); }
+.acc-pending-text b { color: var(--color-gold); }
+
+/* Hộp thoại (trên giấy sương) */
+.acc-dialog-text { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.acc-dialog-text > * + * { margin-top: 6px; }
+.acc-warn-text { padding: 6px 8px; border-left: 4px solid var(--color-son); border-radius: 4px; background: rgb(200 64 44 / 0.1); color: var(--color-son-deep); }
+.acc-muted-text { color: var(--color-inkmuted); font-size: 13px; }
+.acc-word { padding: 0 6px; border: 2px solid var(--color-outline); border-radius: 6px; background: var(--color-son); color: var(--color-cream); }
+.acc-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: #f8faf6;
+  color: var(--color-inkbrown);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  outline: none;
+}
+.acc-input:focus { border-color: var(--color-son-deep); }
+.acc-other {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-paper-2);
+}
+.acc-other-name { font-size: 15px; font-weight: 900; color: var(--color-inkbrown); }
+.acc-other-sub { font-size: 12px; font-weight: 700; color: var(--color-inkmuted); }

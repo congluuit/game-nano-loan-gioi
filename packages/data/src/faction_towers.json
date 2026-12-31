@@ -1,0 +1,45 @@
+{
+  "$comment": "Tháp Phe: mỗi phe một tháp 100 tầng, chỉ dùng tướng phe đó, mở theo ngày trong tuần (ISO: 1 thứ Hai đến 7 Chủ Nhật, tính theo ngày game), mở khóa ở ải 5-30. Quy ước ở tower.ts. Địch là tướng và quái của chính phe, boss tầng mốc là boss hay tướng chủ chốt của phe. enemy.points dò bằng scripts/tower-tune.ts theo đội mẫu ngày N chỉ gồm tướng phe (scripts/tower-lib.ts): tầng 1 cấp, sao như đầu chương 6, lực sao cho đội phe yếu nhất ngày 7 (vừa mở) vẫn qua 2 tầng đầu; trung vị 5 đội phe leo tới tầng 9 ngày 7, 24 ngày 14, 59 ngày 30 (đội phe chênh nhau nhiều, Lương Sơn ngày 30 chỉ 29, Đất Việt 69), tầng 100 là mục tiêu dài hạn. healerPower, heroPower như tower.json. Thưởng mỗi tầng Trang Thiên Thư, mỗi 5 tầng mảnh một tướng phe chọn tất định theo tầng, tầng mốc Phù Phe và kim cương. Nhóm B: kim cương tầng mốc 100, 150 hạ còn 50, 75, bù 60, 90 Trang Thiên Thư, vì khi bot chơi đủ chế độ người không nạp leo 130 tới 200 tầng Tháp Phe trong 56 ngày và kim cương tuần vượt mốc vong-tuan.",
+  "feature": "tower_faction",
+  "floors": 100,
+  "maxTime": 90,
+  "enemy": {
+    "points": [
+      { "floor": 1, "stage": 150, "power": 89200 },
+      { "floor": 20, "stage": 210, "power": 127800 },
+      { "floor": 50, "stage": 300, "power": 215500 }
+    ],
+    "levelPerFloor": 0.5,
+    "starEvery": 20,
+    "powerGrowth": 0.012,
+    "teamSize": 5,
+    "monsters": [0, 1],
+    "bossEscorts": 3,
+    "bossLevel": 2,
+    "bossPower": 1.15,
+    "roleCap": 2,
+    "healerPower": 0.6,
+    "heroPower": { "son_tinh": 0.75, "lo_tri_tham": 0.8, "hoa_thuong_thieu_lam": 0.85 }
+  },
+  "reward": [
+    { "item": "xu_thap", "qty": 15 }
+  ],
+  "milestoneEvery": 10,
+  "milestones": [
+    { "from": 10, "reward": [{ "item": "phu_phe", "qty": 1 }, { "item": "kimcuong", "qty": 50 }, { "item": "xu_thap", "qty": 60 }] },
+    { "from": 50, "reward": [{ "item": "phu_phe", "qty": 2 }, { "item": "kimcuong", "qty": 75 }, { "item": "xu_thap", "qty": 90 }] }
+  ],
+  "shards": { "every": 5, "qty": { "R": 10, "SR": 5, "SSR": 3 } },
+  "towers": [
+    { "faction": "tamquoc", "days": [1, 6, 7], "bg": "bg/ch09.webp",
+      "bosses": ["lu_bo", "xe_keo_nguoc", "luc_ton", "truong_lieu", "tu_ma_y", "truong_phi", "chu_du", "gia_cat_luong", "trieu_van", "dieu_thuyen"] },
+    { "faction": "thanma", "days": [2, 6, 7], "bg": "bg/ch02.webp",
+      "bosses": ["yeu_quai_giat_lag", "nguu_ma_vuong", "bach_cot_tinh", "chot_rut", "na_tra", "thang_dem_nguoi", "nhi_lang_than", "ban_cap_nhat_1", "hong_hai_nhi", "luc_nhi_mi_hau"] },
+    { "faction": "luongson", "days": [3, 6, 7], "bg": "bg/ch03.webp",
+      "bosses": ["vo_tong", "ho_canh_duong_cuong", "lo_tri_tham", "ly_quy", "doi_tong", "yen_thanh", "hoa_vinh", "cong_ton_thang", "ngo_dung", "tong_giang"] },
+    { "faction": "giangho", "days": [4, 6, 7], "bg": "bg/ch10.webp",
+      "bosses": ["bang_chu_an_xin", "bot_dem_tim", "kiem_khach_huong_noi", "nguy_quan_tu", "lao_dien_nui_sau", "hoa_thuong_thieu_lam", "tieu_luu_manh", "nu_hiep_lai_nhai", "dao_si_vo_dang", "tieu_su_mat_hang"] },
+    { "faction": "datviet", "days": [5, 6, 7], "bg": "bg/ch05.webp",
+      "bosses": ["chan_tinh", "son_tinh", "dai_bang_tinh", "thuy_tinh", "thach_sanh", "thanh_giong", "chu_cuoi", "trang_quynh", "luc_van_tien", "tam"] }
+  ]
+}

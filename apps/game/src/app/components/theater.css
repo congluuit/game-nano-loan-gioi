@@ -1,0 +1,84 @@
+/* Thanh điều khiển Rạp (TheaterBar). Nằm trên viền mực ngoài khung 9:16 nên không che hình trong clip (DOM cũng
+   không lọt vào clip). Tông Giấy Mực: nhãn bút lông ngà có dấu son nhỏ, dấu "Đang quay" là tờ giấy dó viền mực có chấm son
+   nhịp, nút gỗ tối. Chỉ đổi opacity khi nhịp, tắt nhịp khi prefers-reduced-motion. */
+
+.theater-bar {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 0;
+  pointer-events: none;
+}
+.theater-bar > * { pointer-events: auto; }
+.theater-bar > .flex-1 { pointer-events: none; }
+
+/* Nhãn "Rạp Chiếu": chữ bút lông ngà mờ, dấu son vuông nghiêng phía trước như con dấu trên bìa phim. */
+.theater-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-brush);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--color-cream);
+  opacity: 0.82;
+  text-shadow: 0 2px 0 var(--color-outline);
+  pointer-events: none;
+  user-select: none;
+}
+.theater-title::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border-radius: 2px;
+  background: var(--color-son);
+  box-shadow: inset 0 0 0 2px var(--color-son), inset 0 0 0 3px color-mix(in srgb, var(--color-paper) 80%, transparent);
+  transform: rotate(-8deg);
+}
+
+/* Dấu "Đang quay": tờ giấy dó nhỏ, chữ nâu mực, đồng hồ son đậm. */
+.theater-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 9px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background-color: var(--color-paper);
+  background-image: var(--tex-paper);
+  background-size: 160px;
+  color: var(--color-inkbrown);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 var(--color-outline), inset 0 0 0 1px color-mix(in srgb, var(--color-paper-3) 70%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.theater-rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-son);
+  border: 1.5px solid var(--color-son-deep);
+  animation: theater-rec-pulse 1.1s ease-in-out infinite;
+}
+.theater-rec-time {
+  min-width: 3.4ch;
+  color: var(--color-son-deep);
+  font-variant-numeric: tabular-nums;
+}
+@keyframes theater-rec-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.theater-btn { min-width: 84px; padding-block: 0.3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theater-rec-dot { animation: none; }
+}

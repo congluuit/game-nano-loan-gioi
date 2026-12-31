@@ -1,0 +1,57 @@
+{
+  "$comment": "Chữ của chat thế giới phía server. system: câu Hệ Thống tự động, mỗi loại vài câu chọn ngẫu nhiên; {name} tên người chơi, {hero} tên tướng (nhiều tướng nối bằng dấu phẩy), {rank} hạng, {names} danh sách tên khi gom, {more} số người còn lại. _group là câu gom khi quá systemPerMinute; groupMore thêm vào sau {names} khi còn người không kể tên. virtualWorld: câu người ảo nói ở kênh Thế Giới (trộn với các chủ đề virtualTopics của text/virtual_chat.vi.json); {hero} như trên.",
+  "system": {
+    "ur_pull": [
+      "{name} vừa quay ra {hero} bậc UR. Nhân phẩm hôm nay vượt mức cho phép.",
+      "{name} ra {hero} bậc UR. Máy quay xin phép nghỉ ốm nửa ngày.",
+      "Tin nóng: {name} có {hero} bậc UR. Cả server đang xếp hàng xin vía.",
+      "{name} vừa ra {hero} bậc UR, ai chưa ra thì đừng nhìn trực tiếp."
+    ],
+    "ur_pull_group": [
+      "{names}{more} vừa cùng ra UR. Máy quay hôm nay hào phóng bất thường.",
+      "Mưa UR: {names}{more}. Ai chưa ra thì hít thở sâu."
+    ],
+    "arena_top10": [
+      "{name} vừa leo lên hạng {rank} Đấu trường. Top 10 thêm một người khó ở.",
+      "{name} chen vào top 10 Đấu trường, đang ở hạng {rank}. Ghế nóng lắm, ngồi cẩn thận.",
+      "{name} lên hạng {rank} Đấu trường. Ai đang ở top 10 thì kiểm tra lại đội phòng thủ."
+    ],
+    "arena_top1": [
+      "{name} vừa đoạt hạng 1 Đấu trường. Cả server xin chừa đường.",
+      "{name} ngồi ghế số 1 Đấu trường. Ghế này ai cũng muốn, ít ai ngồi lâu."
+    ],
+    "arena_top10_group": [
+      "Top 10 Đấu trường vừa đổi chủ liên tục: {names}{more}. Ghế chưa kịp ấm."
+    ],
+    "summit_champion": [
+      "{name} vô địch Giải Đỉnh Cao tuần này. Đề nghị cả server vỗ tay ba lần.",
+      "{name} vừa vô địch Giải Đỉnh Cao. Tuần sau ai đòi lại ngôi thì báo danh."
+    ],
+    "summit_champion_group": [
+      "Giải Đỉnh Cao có nhà vô địch: {names}{more}."
+    ],
+    "groupMore": " và {more} người khác"
+  },
+  "virtualWorld": [
+    "server hôm nay đông ghê",
+    "có bang nào nhận người mới không",
+    "ai đổi {hero} lấy lời khen không",
+    "vừa qua ải khó, phê thật",
+    "ae đánh Đấu trường chưa",
+    "{hero} có đáng nuôi không mn",
+    "quay 10 lượt toàn R, ai an ủi với",
+    "chào cả server",
+    "Mê Cung tuần này khó quá",
+    "ai qua tầng 3 Mê Cung chỉ mình với",
+    "boss thế giới hôm nay máu trâu thật",
+    "treo máy qua đêm dậy giàu to",
+    "đội mình toàn tướng hài, thắng nhờ duyên",
+    "kẹt ải mà không muốn nạp, ai có bí kíp không",
+    "hôm nay ai ra UR chưa",
+    "vừa lên sao {hero}, mạnh hẳn",
+    "ngủ dậy mất top Đấu trường, buồn",
+    "game này hài thật sự",
+    "ai rảnh kết bạn mượn tướng không",
+    "mới chơi, cho xin lời khuyên"
+  ]
+}

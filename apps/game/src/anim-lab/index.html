@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NANO Loạn Giới: xưởng động tác</title>
+    <link rel="stylesheet" href="./anim-lab.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="bar">
+        <label>Tướng <input id="hero" size="14" title="Id tướng, __dummy__ là hình nộm" /></label>
+        <label>Lọc <input id="filter" size="12" placeholder="chữ trong tên" /></label>
+        <label>Động tác <select id="anim"></select></label>
+        <label>Thu phóng <select id="zoom">
+          <option value="1">100%</option>
+          <option value="0.75">75%</option>
+          <option value="0.5">50%</option>
+        </select></label>
+        <span id="info" class="muted"></span>
+      </header>
+      <main>
+        <div id="left">
+          <div id="view"></div>
+          <div class="transport">
+            <button id="play">Chạy</button>
+            <button id="back">Lùi 1 khung</button>
+            <button id="fwd">Tới 1 khung</button>
+            <input id="time" type="range" min="0" max="1" step="0.001" value="0" />
+            <span id="tlabel" class="num"></span>
+            <label class="chk"><input id="loop" type="checkbox" checked /> Lặp</label>
+            <label>Tốc độ <input id="speed" type="range" min="0.1" max="2" step="0.05" value="1" /></label>
+            <span id="slabel" class="num">1x</span>
+          </div>
+          <div id="tlWrap"><canvas id="tl"></canvas></div>
+          <div id="curveWrap"><canvas id="curve"></canvas></div>
+          <p id="curveNote" class="hint" hidden>Khóa đầu và cuối của bend lấy theo độ gập lúc nghỉ của từng tướng</p>
+          <p class="hint">Bấm chấm trên timeline để chọn khóa, kéo chấm sang ngang để đổi thời điểm. Shift+bấm chấm để thêm hoặc bớt khóa
+            khỏi vùng chọn; kéo trên chỗ trống để vẽ khung chọn nhiều khóa. Khi chọn nhiều khóa, kéo một chấm dời cả nhóm. Bấm chỗ trống
+            trong một hàng để chọn hàng và nhảy tới thời điểm đó. Trên đồ thị, kéo chấm lên xuống để đổi giá trị. Phím cách: chạy, dừng.
+            Phím trái phải: lùi, tới 1 khung. Delete: xóa các khóa đang chọn. Ctrl+Z: hoàn tác. Ctrl+Y hoặc Ctrl+Shift+Z: làm lại.</p>
+        </div>
+        <aside>
+          <section>
+            <h2>Khóa đang chọn</h2>
+            <div id="keyInfo" class="muted">Chưa chọn hàng nào.</div>
+            <div id="keyCtl" class="grid" hidden>
+              <label>t <input id="kt" type="number" step="0.01" /></label>
+              <label>v <input id="kv" type="number" step="1" /></label>
+              <label>ease <select id="ke">
+                <option value="inOut">inOut</option>
+                <option value="in">in</option>
+                <option value="out">out</option>
+                <option value="linear">linear</option>
+                <option value="step">step</option>
+              </select></label>
+            </div>
+            <div class="row">
+              <button id="addKey">Thêm khóa tại thời điểm này</button>
+              <button id="delKey">Xóa khóa đang chọn</button>
+            </div>
+            <div class="row">
+              <button id="undo" disabled>Hoàn tác</button>
+              <button id="redo" disabled>Làm lại</button>
+            </div>
+            <div id="msg" class="warn"></div>
+          </section>
+          <section id="groupCtl" hidden>
+            <h2>Nhóm khóa đang chọn</h2>
+            <div id="groupInfo" class="muted"></div>
+            <div class="grid">
+              <label>Dời thời gian (giây) <span class="pair"><input id="shiftT" type="number" step="0.01" value="0" /><button id="applyShift">Dời</button></span></label>
+              <label>Nhân giá trị <span class="pair"><input id="mulV" type="number" step="0.1" value="1" /><button id="applyMul">Nhân</button></span></label>
+            </div>
+          </section>
+          <section>
+            <h2>Hiện thêm</h2>
+            <label class="chk"><input id="onion" type="checkbox" /> Bóng mờ khung trước sau (0,05 giây)</label>
+            <label class="chk"><input id="path" type="checkbox" /> Đường đi mũi vũ khí</label>
+          </section>
+          <section>
+            <h2>Cờ chuyển động</h2>
+            <div id="flags"></div>
+          </section>
+          <section>
+            <h2>Xuất</h2>
+            <div class="row">
+              <button id="copy">Chép khóa</button>
+            </div>
+            <pre id="out"></pre>
+            <p class="hint">Sửa trong trang chỉ sống trong bộ nhớ. Dán đoạn đã chép vào anims.ts hoặc anims/&lt;phe&gt;.ts để giữ lại.</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

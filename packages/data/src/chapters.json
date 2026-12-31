@@ -1,0 +1,291 @@
+{
+  "stagesPerChapter": 30,
+  "bossEvery": 10,
+  "gold": { "base": 150, "perStage": 20, "bossMult": 3 },
+  "opening": [
+    { "count": 3, "level": 1, "monsters": 2 },
+    { "count": 3, "level": 1, "monsters": 2 },
+    { "count": 2, "level": 1, "monsters": 2 },
+    { "count": 3, "level": 1, "monsters": 3 },
+    { "count": 3, "level": 2, "monsters": 2 },
+    { "count": 2, "level": 3, "monsters": 1 },
+    { "count": 3, "level": 3, "monsters": 2 },
+    { "count": 3, "level": 3, "monsters": 2 },
+    { "count": 3, "level": 3, "monsters": 2 },
+    { "count": 2, "level": 4, "monsters": 1 },
+    { "count": 3, "level": 5, "monsters": 1 },
+    { "count": 3, "level": 5, "monsters": 1 },
+    { "count": 3, "level": 6, "monsters": 1 },
+    { "count": 4, "level": 6, "monsters": 2 },
+    { "count": 4, "level": 6, "monsters": 1 },
+    { "count": 4, "level": 7, "monsters": 1 },
+    { "count": 4, "level": 7, "monsters": 1 },
+    { "count": 4, "level": 7, "monsters": 1 },
+    { "count": 4, "level": 8, "monsters": 1 },
+    { "count": 3, "level": 8, "monsters": 1 },
+    { "count": 5, "level": 8, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 8, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 9, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 9, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 9, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 9, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 10, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 10, "monsters": 2, "bonus": -0.1 },
+    { "count": 5, "level": 10, "monsters": 2, "bonus": -0.1 },
+    { "count": 4, "level": 10, "monsters": 1, "bonus": -0.35 }
+  ],
+  "teamSize": 5,
+  "bossEscorts": 3,
+  "bossLevel": { "mini": 1, "chapter": 2 },
+  "mix": { "normal": 1, "extraEvery": 3, "boss": 1 },
+  "roleCap": 2,
+  "chapters": [
+    {
+      "id": 1, "name": "Tam Quốc gộp nhầm",
+      "intro": "Lưu Bị đi tìm hai em ở vườn đào, gặp một ông heo và một ông say.",
+      "theme": "Vườn đào đêm bị gộp server: cây đào cắt nửa như lỗi hiển thị, khối điểm ảnh lơ lửng, lồng đèn đỏ.",
+      "pool": ["lu_bo", "tao_thao", "chu_du", "gia_cat_luong", "luu_bi", "vo_tong", "tru_bat_gioi"],
+      "monsters": ["linh_quang_cao_chot", "linh_quang_cao_bien", "linh_quang_cao_loa"],
+      "boss": { "heroId": "lu_bo", "name": "Lữ Bố Mập", "line": "Tôi không mập, đây là lỗi hiển thị.", "bonus": 0.885 },
+      "miniBosses": [{ "heroId": "tao_thao", "name": "Tào Tháo Nghi Ngờ Đường Truyền" }, { "heroId": "chu_du", "name": "Chu Du Tức Vì Ping" }],
+      "bg": "bg/ch01.webp", "music": "battle",
+      "enemy": { "level": [1, 10], "star": [1, 2], "bonus": -0.014 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 3000 }, { "item": "kinhnghiem", "qty": 3000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 2 }, { "item": "kinhnghiem", "qty": 5000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "phu_thienthu", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": 2, "name": "Tây Du bản vá lỗi",
+      "intro": "Đường Tăng đi thỉnh kinh. Kinh là patch note dài 81 trang.",
+      "theme": "Hoa Quả Sơn đang tải: núi đá, thác nước, thanh tải 99% khổng lồ trên trời, mây hình đồng hồ cát.",
+      "pool": ["ton_ngo_khong", "tru_bat_gioi", "duong_tang", "chu_cuoi", "thanh_giong", "tao_thao"],
+      "monsters": [],
+      "boss": { "heroId": "yeu_quai_giat_lag", "name": "Yêu Quái Giật Lag", "line": "Đợi. Tôi. Load. Xong.", "bonus": 0.751 },
+      "miniBosses": [{ "heroId": "tru_bat_gioi", "name": "Bát Giới Ăn Hết Băng Thông" }, { "heroId": "dai_bang_tinh", "name": "Đại Bàng Tinh Rớt Mạng" }],
+      "bg": "bg/ch02.webp", "music": "battle",
+      "enemy": { "level": [10, 20], "star": [2, 3], "bonus": -0.276 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 6000 }, { "item": "kinhnghiem", "qty": 6000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 2 }, { "item": "da_dotpha", "qty": 10 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "phu_thienthu", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": 3, "name": "Lương Sơn còn 36 vị",
+      "intro": "108 vị bị gộp thành 36. Ai cũng sợ mình bị xóa tiếp theo.",
+      "theme": "Lương Sơn 36 ghế: sảnh Trung Nghĩa Đường bên hồ, 108 ghế chỉ còn 36, ghế trống phủ vải, cờ Thế Thiên Hành Đạo.",
+      "pool": ["vo_tong", "lu_bo", "nguy_quan_tu", "tru_bat_gioi", "luu_bi", "chu_du"],
+      "monsters": [],
+      "boss": { "heroId": "vo_tong", "name": "Võ Tòng Say Xỉn", "line": "Hổ đâu? Không có hổ thì đánh anh.", "bonus": 0.796 },
+      "miniBosses": [{ "heroId": "lu_bo", "name": "Lữ Bố Giành Ghế" }, { "heroId": "chu_du", "name": "Chu Du Xin Ghế Thứ 37" }],
+      "bg": "bg/ch03.webp", "music": "battle",
+      "enemy": { "level": [20, 30], "star": [3, 4], "bonus": -0.293 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 10000 }, { "item": "kinhnghiem", "qty": 10000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 2 }, { "item": "da_dotpha", "qty": 15 }, { "item": "da_cuonghoa", "qty": 20 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "phu_thienthu", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": 4, "name": "Võ lâm livestream",
+      "intro": "Đại hội võ lâm bầu minh chủ bằng livestream. Ai nhiều tim nhất thắng.",
+      "theme": "Sân khấu livestream võ lâm: lôi đài gỗ dưới đèn LED, tim bay, màn hình bình luận chạy chữ, núi xa.",
+      "pool": ["nguy_quan_tu", "tao_thao", "chu_cuoi", "gia_cat_luong", "ton_ngo_khong", "duong_tang"],
+      "monsters": ["bot_dem_tim"],
+      "boss": { "heroId": "nguy_quan_tu", "name": "Ngụy Quân Tử Minh Chủ", "line": "Bấm theo dõi để ủng hộ đạo đức.", "bonus": 0.096 },
+      "miniBosses": [{ "heroId": "ton_ngo_khong", "name": "Ngộ Không Lộn Nhào Xin Tim" }, { "heroId": "tao_thao", "name": "Tào Tháo Mua Tim Ảo" }],
+      "bg": "bg/ch04.webp", "music": "battle",
+      "enemy": { "level": [30, 40], "star": [4, 4], "bonus": 0.321 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 15000 }, { "item": "kinhnghiem", "qty": 15000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 3 }, { "item": "da_dotpha", "qty": 20 }, { "item": "da_cuonghoa", "qty": 30 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 150 }, { "item": "phu_thienthu", "qty": 1 }] }
+      ]
+    },
+    {
+      "id": 5, "name": "Cuội kể chuyện",
+      "intro": "Chú Cuội kể rằng Thiên Thư chưa bao giờ hỏng. Không ai tin, kể cả Cuội.",
+      "theme": "Gốc đa cung trăng: cây đa cổ thụ trên mặt trăng, Trái Đất xa xa, nước dâng giả in trên tấm bạt quảng cáo.",
+      "pool": ["chu_cuoi", "thanh_giong", "duong_tang", "luu_bi", "lu_bo", "tru_bat_gioi", "gia_cat_luong"],
+      "monsters": ["linh_quang_cao_bien"],
+      "boss": { "heroId": "chu_cuoi", "name": "Cuội Cấp Độ Boss", "line": "Tôi chưa từng là boss. Thật.", "bonus": 0.45 },
+      "miniBosses": [{ "heroId": "thanh_giong", "name": "Thánh Gióng Lớn Như Thổi" }, { "heroId": "lu_bo", "name": "Lữ Bố Tin Lời Cuội" }],
+      "bg": "bg/ch05.webp", "music": "battle",
+      "enemy": { "level": [40, 50], "star": [4, 5], "bonus": -0.287 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 20000 }, { "item": "kinhnghiem", "qty": 20000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 3 }, { "item": "da_dotpha", "qty": 25 }, { "item": "da_cuonghoa", "qty": 40 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "phu_thienthu", "qty": 2 }] }
+      ]
+    },
+    {
+      "id": 6, "name": "Miếu Chằn Tinh có wifi",
+      "intro": "Lý Thông mở dịch vụ nhận vơ công trạng. Thạch Sanh chém xong, Lý Thông đăng bài.",
+      "theme": "Miếu Chằn Tinh trong rừng đêm: gốc đa cổ thụ, cột phát wifi trên mái miếu, đèn lồng xanh, khói sương.",
+      "pool": ["thach_sanh", "tam", "mai_an_tiem", "trang_quynh", "coc_kien_troi", "so_dua", "chu_cuoi", "thanh_giong", "luc_van_tien"],
+      "monsters": ["linh_quang_cao_bien", "linh_quang_cao_loa"],
+      "boss": { "heroId": "chan_tinh", "name": "Chằn Tinh Kiểm Duyệt", "line": "Nội dung của bạn vi phạm tiêu chuẩn. Của tôi thì không.", "bonus": 0.025 },
+      "miniBosses": [{ "heroId": "chu_cuoi", "name": "Cuội Phát Wifi Miễn Phí" }, { "heroId": "thach_sanh", "name": "Thạch Sanh Chưa Được Ghi Công" }],
+      "bg": "bg/ch06.webp", "music": "battle",
+      "enemy": { "level": [50, 60], "star": [5, 6], "bonus": 0.07 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 25000 }, { "item": "kinhnghiem", "qty": 25000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 3 }, { "item": "da_dotpha", "qty": 30 }, { "item": "da_cuonghoa", "qty": 50 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 400 }, { "item": "phu_thienthu", "qty": 2 }] }
+      ]
+    },
+    {
+      "id": 7, "name": "Cảnh Dương Cương có hổ thật",
+      "intro": "Võ Tòng cuối cùng cũng gặp hổ thật. Hổ là linh vật của Hội, có hợp đồng quảng cáo.",
+      "theme": "Đồi Cảnh Dương Cương lúc chạng vạng: quán rượu treo biển ba bát không qua đồi, biển quảng cáo dựng giữa rừng thông.",
+      "pool": ["vo_tong", "lo_tri_tham", "lam_xung", "ly_quy", "hoa_vinh", "tong_giang", "ton_nhi_nuong", "thoi_thien", "co_dai_tau", "yen_thanh"],
+      "monsters": ["linh_quang_cao_bien"],
+      "boss": { "heroId": "ho_canh_duong_cuong", "name": "Hổ Đại Sứ Thương Hiệu", "line": "Gầm một tiếng là ba nghìn lượt thích.", "bonus": 0.741 },
+      "miniBosses": [{ "heroId": "vo_tong", "name": "Võ Tòng Chưa Say Đủ" }, { "heroId": "ly_quy", "name": "Lý Quỳ Chặt Biển Quảng Cáo" }],
+      "bg": "bg/ch07.webp", "music": "battle",
+      "enemy": { "level": [60, 70], "star": [6, 6], "bonus": 0.106 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 30000 }, { "item": "kinhnghiem", "qty": 30000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 3 }, { "item": "da_dotpha", "qty": 35 }, { "item": "da_cuonghoa", "qty": 60 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 500 }, { "item": "phu_thienthu", "qty": 2 }] }
+      ]
+    },
+    {
+      "id": 8, "name": "Bảng Phong Thần xếp hạng nạp",
+      "intro": "Khương Tử Nha câu cá câu view. Bảng Phong Thần thành bảng xếp hạng ai nạp nhiều nhất.",
+      "theme": "Đài Phong Thần trên biển mây: bảng đá khắc tên biến thành màn LED xếp hạng, cần câu cắm bên mép đài.",
+      "pool": ["na_tra", "nhi_lang_than", "khuong_tu_nha", "bach_cot_tinh", "hong_hai_nhi", "nguu_ma_vuong", "thai_thuong_lao_quan", "tho_dia", "ton_ngo_khong", "duong_tang"],
+      "monsters": ["bot_dem_tim"],
+      "boss": { "heroId": "thang_dem_nguoi", "name": "Thằng Đếm Người", "line": "Một, hai, một, hai. Mười triệu người xem rồi đấy.", "bonus": -0.057 },
+      "miniBosses": [{ "heroId": "nhi_lang_than", "name": "Nhị Lang Thần Soi Bảng Nạp" }, { "heroId": "na_tra", "name": "Na Tra Nạp Đầu", "bonus": -0.16 }],
+      "bg": "bg/ch08.webp", "music": "battle",
+      "enemy": { "level": [70, 80], "star": [6, 7], "bonus": 0.345 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 35000 }, { "item": "kinhnghiem", "qty": 35000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 4 }, { "item": "da_dotpha", "qty": 40 }, { "item": "da_cuonghoa", "qty": 70 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 550 }, { "item": "phu_thienthu", "qty": 2 }] }
+      ]
+    },
+    {
+      "id": 9, "name": "Xích Bích kéo ngược",
+      "intro": "Trận Xích Bích đánh lại lần thứ một trăm. Lửa cháy ngược vì có kẻ tua lại.",
+      "theme": "Sông Xích Bích ban đêm: thuyền xích liền nhau, lửa cháy hắt ngược lên trời, mũi tên bay lùi, nút tua lại khổng lồ trên mây.",
+      "pool": ["quan_vu", "truong_phi", "trieu_van", "tu_ma_y", "dieu_thuyen", "hoa_da", "hua_chu", "hoang_cai", "tieu_kieu", "chu_du", "tao_thao"],
+      "monsters": ["linh_quang_cao_chot"],
+      "boss": { "heroId": "xe_keo_nguoc", "name": "Xe Kéo Ngược", "line": "Lùi lại! Lùi về bản trước! Bản trước tôi thắng!", "bonus": 0.368 },
+      "miniBosses": [{ "heroId": "truong_phi", "name": "Trương Phi Hét Tua Lại" }, { "heroId": "quan_vu", "name": "Quan Vũ Chém Ngược Chiều" }],
+      "bg": "bg/ch09.webp", "music": "battle",
+      "enemy": { "level": [80, 90], "star": [7, 7], "bonus": -0.33 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 40000 }, { "item": "kinhnghiem", "qty": 40000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 4 }, { "item": "da_dotpha", "qty": 45 }, { "item": "da_cuonghoa", "qty": 80 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 10, "name": "Trụ sở Hội Nhà Phát Hành Láo",
+      "intro": "Tòa nhà cao nhất server, phủ kín quảng cáo game không có thật. Chốt Rút ngồi tầng thượng.",
+      "theme": "Tòa tháp văn phòng đêm phủ kín biển LED quảng cáo láo, ống dung nham và chốt vàng khổng lồ cắm ngang tường kính.",
+      "pool": ["kiem_khach_huong_noi", "lao_dien_nui_sau", "bang_chu_an_xin", "ni_co_nga_mi", "tieu_luu_manh", "nu_hiep_lai_nhai", "cong_tu_si_tinh", "hoa_thuong_thieu_lam", "dao_si_vo_dang", "nguy_quan_tu"],
+      "monsters": ["linh_quang_cao_bien", "linh_quang_cao_loa", "linh_quang_cao_chot"],
+      "boss": { "heroId": "chot_rut", "name": "Chốt Rút Chủ Tịch", "line": "Rút tôi ra thì cứu được cô gái. Rút sai thì nạp lại.", "bonus": 0.895 },
+      "miniBosses": [{ "heroId": "kiem_khach_huong_noi", "name": "Kiếm Khách Tắt Cam" }, { "heroId": "nguy_quan_tu", "name": "Ngụy Quân Tử Trưởng Phòng PR" }],
+      "bg": "bg/ch10.webp", "music": "battle",
+      "enemy": { "level": [90, 100], "star": [7, 8], "bonus": -0.414 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 50000 }, { "item": "kinhnghiem", "qty": 50000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 5 }, { "item": "da_dotpha", "qty": 50 }, { "item": "da_cuonghoa", "qty": 100 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 11, "name": "Thiên Đình họp tất niên",
+      "intro": "Cuối năm Thiên Đình chấm KPI. Thái Bạch Kim Tinh phát phiếu tự chấm, Ngộ Không đòi truy lĩnh lương Bật Mã Ôn năm trăm năm.",
+      "theme": "Điện Lăng Tiêu trang hoàng tất niên: bàn tiệc dài trên biển mây, băng rôn tổng kết cuối năm, máy chấm công vân tay gắn vào cột rồng, chồng phiếu KPI chất cao ngang mái.",
+      "pool": ["ton_ngo_khong", "na_tra", "nhi_lang_than", "thai_thuong_lao_quan", "thai_bach_kim_tinh", "tho_dia", "sa_tang", "bach_long_ma", "tru_bat_gioi", "khuong_tu_nha", "duong_tang"],
+      "monsters": ["thien_binh_tang_ca", "thien_tuong_cham_cong"],
+      "boss": { "heroId": "nhi_lang_than", "name": "Nhị Lang Thần Máy Chấm Công", "line": "Mắt thứ ba giờ chấm công. Đi vệ sinh bốn phút, trừ nửa ngày.", "bonus": 0.341 },
+      "miniBosses": [{ "heroId": "thai_thuong_lao_quan", "name": "Lão Quân Lò Bát Quái Hết Ga" }, { "heroId": "na_tra", "name": "Na Tra Thực Tập Không Lương" }],
+      "bg": "bg/ch11.webp", "music": "tatnien",
+      "enemy": { "level": [100, 110], "star": [8, 8], "bonus": 0.239 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 55000 }, { "item": "kinhnghiem", "qty": 55000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 5 }, { "item": "da_dotpha", "qty": 55 }, { "item": "da_cuonghoa", "qty": 110 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 12, "name": "Nước dâng đúng lịch",
+      "intro": "Thủy Tinh giữ lời hẹn mùa trước: dâng nước thật, đúng lịch, ngay ngày Táo Quân lên trời. Cá chép đang bơi nên Ông Táo kẹt dưới đất.",
+      "theme": "Bến sông ngày nước dâng: núi đất đắp vội cắm biển nhà tài trợ, đò ngang chở khách, cá chép bơi ngang trời vì không bay nổi, tờ lịch khoanh đỏ ngày 23 tháng Chạp.",
+      "pool": ["son_tinh", "chu_cuoi", "thuy_tinh", "lac_long_quan", "thach_sanh", "tam", "mai_an_tiem", "trang_quynh", "coc_kien_troi", "thang_bom", "anh_khoai"],
+      "monsters": ["thien_binh_tang_ca", "thien_tuong_cham_cong", "linh_quang_cao_loa"],
+      "boss": {
+        "heroId": "thuy_tinh", "name": "Thủy Tinh Dâng Nước Đúng Lịch", "line": "Hẹn rồi thì giữ lời. Nước lên đúng giờ, không trễ một phút.", "bonus": 1.061,
+        "modifiers": [{ "kind": "rowSlow", "side": 0, "row": 0, "pct": 0.25 }]
+      },
+      "miniBosses": [{ "heroId": "chu_cuoi", "name": "Cuội Bán Vé Đò" }, { "heroId": "son_tinh", "name": "Sơn Tinh Đắp Núi Theo Hợp Đồng", "bonus": -0.282 }],
+      "bg": "bg/ch12.webp", "music": "tatnien",
+      "enemy": { "level": [110, 120], "star": [8, 8], "bonus": -0.254 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 60000 }, { "item": "kinhnghiem", "qty": 60000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 5 }, { "item": "da_dotpha", "qty": 60 }, { "item": "da_cuonghoa", "qty": 120 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 13, "name": "Hỏa Diễm Sơn hỏng điều hòa",
+      "intro": "Hỏa Diễm Sơn hỏng điều hòa. Quạt Ba Tiêu đòi mã bản quyền, Ngưu Ma Vương làm việc từ xa, Hồng Hài Nhi đòi lì xì từ tháng Chạp.",
+      "theme": "Núi lửa đỏ giữa sa mạc: cục nóng điều hòa khổng lồ gắn vách đá kêu rè rè, quạt Ba Tiêu khóa bằng ổ bản quyền, dung nham chảy thành bể, bảng giá lì xì dựng ven đường.",
+      "pool": ["hong_hai_nhi", "thiet_phien_cong_chua", "nguu_ma_vuong", "ton_ngo_khong", "tru_bat_gioi", "sa_tang", "duong_tang", "tieu_yeu_tuan_nui", "dai_hiep_doi_no", "luc_nhi_mi_hau", "bach_long_ma"],
+      "monsters": ["thien_binh_tang_ca", "thien_tuong_cham_cong", "linh_quang_cao_chot"],
+      "boss": {
+        "heroId": "nguu_ma_vuong", "name": "Ngưu Ma Vương Tắt Máy Bật Lại", "line": "Đã thử tắt máy bật lại chưa? Chưa thì để tôi tắt hộ cả đội.", "bonus": -0.011,
+        "modifiers": [{ "kind": "hazard", "every": 4, "pct": 0.02 }]
+      },
+      "miniBosses": [{ "heroId": "hong_hai_nhi", "name": "Hồng Hài Nhi Đòi Lì Xì Sớm" }, { "heroId": "thiet_phien_cong_chua", "name": "Thiết Phiến Quạt Hết Hạn Bản Quyền", "bonus": -0.429 }],
+      "bg": "bg/ch13.webp", "music": "tatnien",
+      "enemy": { "level": [120, 130], "star": [8, 8], "bonus": 0.313 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 65000 }, { "item": "kinhnghiem", "qty": 65000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 6 }, { "item": "da_dotpha", "qty": 65 }, { "item": "da_cuonghoa", "qty": 130 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 14, "name": "Đạo hữu xin dừng bước",
+      "intro": "Thân Công Báo chặn đường từng người: đạo hữu xin dừng bước, tham gia hệ thống không? Tuyến dưới đông tới mức tự xếp hàng.",
+      "theme": "Đường núi Phong Thần có bàn hội thảo chắn ngang: Bảng Phong Thần bản cao cấp bày bán, hàng dài tuyến dưới mặc đồng phục cầm biển, sơ đồ kim tự tháp vẽ lên vách đá, hổ ngồi gác cổng.",
+      "pool": ["than_cong_bao", "khuong_tu_nha", "na_tra", "nhi_lang_than", "thai_thuong_lao_quan", "tho_dia", "hong_hai_nhi", "luc_nhi_mi_hau", "thiet_phien_cong_chua", "tieu_yeu_tuan_nui", "bach_long_ma"],
+      "monsters": ["linh_quang_cao_bien", "linh_quang_cao_loa", "linh_quang_cao_chot"],
+      "monsterNames": { "linh_quang_cao_bien": "Tuyến Dưới Cầm Biển", "linh_quang_cao_loa": "Tuyến Dưới Cầm Loa", "linh_quang_cao_chot": "Tuyến Dưới Chốt Đơn" },
+      "boss": { "heroId": "than_cong_bao", "name": "Thân Công Báo Tuyến Trên", "line": "Đạo hữu xin dừng bước. Rủ thêm hai người là lên tuyến.", "bonus": -0.45 },
+      "miniBosses": [{ "heroId": "bach_cot_tinh", "name": "Bạch Cốt Tinh Ba Tài Khoản Phụ", "bonus": -0.45 }, { "heroId": "dat_ky", "name": "Đát Kỷ Trưởng Nhóm Chốt Đơn", "bonus": -0.006 }],
+      "bg": "bg/ch14.webp", "music": "tatnien",
+      "enemy": { "level": [130, 140], "star": [8, 9], "bonus": 0.332 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 70000 }, { "item": "kinhnghiem", "qty": 70000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 6 }, { "item": "da_dotpha", "qty": 70 }, { "item": "da_cuonghoa", "qty": 140 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 600 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    },
+    {
+      "id": 15, "name": "Nam Thiên Môn cập nhật bắt buộc",
+      "intro": "Cổng trời hiện thanh tải 99%, ai muốn qua phải cập nhật. Hằng Nga trực đêm một mình, Ngộ Không đòi đại náo lần hai nhưng phải chờ tải xong.",
+      "theme": "Nam Thiên Môn lúc nửa đêm: cổng đá trắng trên mây phủ hộp thoại cập nhật, thanh tải 99% chạy ngang vòm cổng, vầng trăng sau lưng thành vòng tròn đang tải, thiên binh xếp hàng ngáp.",
+      "pool": ["ton_ngo_khong", "na_tra", "nhi_lang_than", "hang_nga", "thai_bach_kim_tinh", "thai_thuong_lao_quan", "sa_tang", "tru_bat_gioi", "tho_dia", "bach_long_ma", "khuong_tu_nha", "duong_tang"],
+      "monsters": ["thong_bao_cap_nhat", "thien_binh_tang_ca", "thien_tuong_cham_cong"],
+      "boss": { "heroId": "ban_cap_nhat_2", "name": "Bản Cập Nhật 2", "line": "Bắt buộc, không hỏi lại. Bấm Để sau cũng tính là đồng ý.", "bonus": 0.62 },
+      "miniBosses": [{ "heroId": "thai_bach_kim_tinh", "name": "Thái Bạch Kim Tinh Phỏng Vấn Lần Cuối" }, { "heroId": "hang_nga", "name": "Hằng Nga Trực Đêm Không Ai Thay Ca", "bonus": -0.115 }],
+      "bg": "bg/ch15.webp", "music": "tatnien",
+      "enemy": { "level": [140, 150], "star": [9, 9], "bonus": -0.356 },
+      "chests": [
+        { "at": 10, "reward": [{ "item": "vang", "qty": 75000 }, { "item": "kinhnghiem", "qty": 75000 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 20, "reward": [{ "item": "phu_thuong", "qty": 6 }, { "item": "da_dotpha", "qty": 75 }, { "item": "da_cuonghoa", "qty": 150 }, { "item": "phu_thienthu", "qty": 1 }] },
+        { "at": 30, "reward": [{ "item": "kimcuong", "qty": 800 }, { "item": "phu_thienthu", "qty": 3 }] }
+      ]
+    }
+  ]
+}

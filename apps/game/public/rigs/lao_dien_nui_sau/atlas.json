@@ -1,0 +1,173 @@
+{
+ "frames": {
+  "torso": {
+   "frame": {
+    "x": 3,
+    "y": 3,
+    "w": 225,
+    "h": 218
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 225,
+    "h": 218
+   },
+   "sourceSize": {
+    "w": 225,
+    "h": 218
+   }
+  },
+  "head": {
+   "frame": {
+    "x": 234,
+    "y": 3,
+    "w": 214,
+    "h": 205
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 214,
+    "h": 205
+   },
+   "sourceSize": {
+    "w": 214,
+    "h": 205
+   }
+  },
+  "backLeg": {
+   "frame": {
+    "x": 3,
+    "y": 227,
+    "w": 113,
+    "h": 157
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 113,
+    "h": 157
+   },
+   "sourceSize": {
+    "w": 113,
+    "h": 157
+   }
+  },
+  "frontLeg": {
+   "frame": {
+    "x": 122,
+    "y": 227,
+    "w": 136,
+    "h": 150
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 136,
+    "h": 150
+   },
+   "sourceSize": {
+    "w": 136,
+    "h": 150
+   }
+  },
+  "frontArm": {
+   "frame": {
+    "x": 264,
+    "y": 227,
+    "w": 65,
+    "h": 124
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 65,
+    "h": 124
+   },
+   "sourceSize": {
+    "w": 65,
+    "h": 124
+   }
+  },
+  "frontFore": {
+   "frame": {
+    "x": 335,
+    "y": 227,
+    "w": 56,
+    "h": 114
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 56,
+    "h": 114
+   },
+   "sourceSize": {
+    "w": 56,
+    "h": 114
+   }
+  },
+  "backArm": {
+   "frame": {
+    "x": 397,
+    "y": 227,
+    "w": 85,
+    "h": 108
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 85,
+    "h": 108
+   },
+   "sourceSize": {
+    "w": 85,
+    "h": 108
+   }
+  },
+  "backFore": {
+   "frame": {
+    "x": 3,
+    "y": 390,
+    "w": 78,
+    "h": 106
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 78,
+    "h": 106
+   },
+   "sourceSize": {
+    "w": 78,
+    "h": 106
+   }
+  }
+ },
+ "meta": {
+  "image": "atlas.webp",
+  "format": "RGBA8888",
+  "size": {
+   "w": 512,
+   "h": 512
+  },
+  "scale": "1"
+ }
+}

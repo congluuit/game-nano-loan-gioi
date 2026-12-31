@@ -1,0 +1,78 @@
+/* Thông báo nổi ngắn (Toast trong kit.tsx)., ảnh: dải mực đen
+   viền mảnh, chữ ngà, ở giữa màn. Cột neo theo đáy ở giữa màn: dải mới mở ra ở dưới (toast-slot nở chiều cao bằng
+   grid-template-rows nên các dải cũ trượt lên mượt), dải hết giờ trượt lên và mờ đi. Dời từ styles.css (trước là tờ giấy
+   sương vạch ngọc). */
+.toast-stack {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 50%;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 12px;
+  pointer-events: none;
+}
+/* Dải lực chiến (PowerToast, power.css) nằm quanh 40% màn, trùng chỗ cột toast. Lúc dải đang hiện thì cột toast neo theo
+   đỉnh, ngay dưới mép dải (PowerToast ghi --pw-toast-bottom), để hai dải không chạm nhau (ví dụ ở Kho: Mặc tốt nhất). */
+:root:has(.pw-toast:not(.is-out)) .toast-stack {
+  bottom: auto;
+  top: calc(var(--pw-toast-bottom, 58%) + 8px);
+}
+
+.toast-slot {
+  display: grid;
+  grid-template-rows: 1fr;
+  width: 100%;
+  justify-items: center;
+  animation: toast-in 0.18s ease-out both;
+}
+.toast-slot > .toast { min-height: 0; }
+.toast-slot.is-out { animation: toast-out 0.38s ease-in both; }
+@keyframes toast-in {
+  from { grid-template-rows: 0fr; opacity: 0; }
+  to { grid-template-rows: 1fr; opacity: 1; }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-14px); }
+}
+
+/* Dải mực: nền mực đặc ở giữa, nhạt dần ở hai mép như vệt cọ, viền ngà mảnh trên dưới, chữ ngà đậm. */
+.toast {
+  position: relative;
+  max-width: 100%;
+  margin: 3px 0;
+  overflow: hidden;
+  padding: 0.36rem 2.4rem;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--color-cream);
+  text-shadow: 0 1px 0 var(--color-outline);
+  background: linear-gradient(90deg, rgba(14, 20, 19, 0), rgba(14, 20, 19, 0.9) 14%, rgba(14, 20, 19, 0.94) 50%, rgba(14, 20, 19, 0.9) 86%, rgba(14, 20, 19, 0));
+  animation: toast-ink 0.18s ease-out both;
+}
+.toast::before, .toast::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 222, 196, 0), rgba(232, 222, 196, 0.55) 30%, rgba(232, 222, 196, 0.55) 70%, rgba(232, 222, 196, 0));
+}
+.toast::before { top: 0; }
+.toast::after { bottom: 0; }
+/* Mực quét ngang khi dải hiện. */
+@keyframes toast-ink {
+  from { transform: scaleX(0.6); }
+  to { transform: scaleX(1); }
+}
+
+[data-reduce-motion] .toast-slot, [data-reduce-motion] .toast { animation: none; }
+[data-reduce-motion] .toast-slot.is-out { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .toast-slot, .toast { animation: none; }
+  .toast-slot.is-out { animation: none; opacity: 0; }
+}

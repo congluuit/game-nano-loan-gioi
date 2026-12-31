@@ -1,0 +1,66 @@
+{
+ "frames": {
+  "thai_thuong_lao_quan_furnace": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 319,
+    "h": 330
+   },
+   "sourceSize": {
+    "w": 319,
+    "h": 330
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 319,
+    "h": 330
+   }
+  },
+  "thai_thuong_lao_quan_gourd": {
+   "frame": {
+    "x": 323,
+    "y": 0,
+    "w": 91,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 91,
+    "h": 120
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 91,
+    "h": 120
+   }
+  },
+  "thai_thuong_lao_quan_pill": {
+   "frame": {
+    "x": 418,
+    "y": 0,
+    "w": 63,
+    "h": 64
+   },
+   "sourceSize": {
+    "w": 63,
+    "h": 64
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 63,
+    "h": 64
+   }
+  }
+ },
+ "meta": {
+  "image": "thai_thuong_lao_quan_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 330
+  },
+  "scale": 1
+ }
+}

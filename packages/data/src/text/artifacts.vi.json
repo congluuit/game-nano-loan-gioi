@@ -1,0 +1,196 @@
+{
+  "$comment": "Chữ Bảo Vật. Tên, câu hài theo id Bảo Vật trong artifacts.json. Mô tả hiệu ứng từng mốc nằm ở artifacts.json (tiers[].desc) vì phải khớp số. Giữ đủ khóa của ArtifactText.",
+  "title": "Bảo Vật",
+  "locked": "Tướng đạt {star} sao mới được giao Bảo Vật",
+  "unlock": "Nhận Bảo Vật",
+  "upgrade": "Mài giũa",
+  "max": "Đã mài tới nóc",
+  "shared": "Bảo Vật chung của vai",
+  "own": "Bảo Vật riêng",
+  "names": {
+    "bv_gia_cat_luong": {
+      "name": "Quạt Lông",
+      "flavor": "Phẩy một cái ra kế, phẩy hai cái ra kế dự phòng."
+    },
+    "bv_tao_thao": {
+      "name": "Ấn Thừa Tướng",
+      "flavor": "Đóng dấu là duyệt. Ai không đồng ý thì họp lại."
+    },
+    "bv_lu_bo": {
+      "name": "Phương Thiên Họa Kích",
+      "flavor": "Theo chủ qua ba công ty, chưa đổi họ lần nào."
+    },
+    "bv_chu_du": {
+      "name": "Đàn Cầm Xích Bích",
+      "flavor": "Gảy sai một nốt là chủ nhân quay lại nhìn ngay."
+    },
+    "bv_quan_vu": {
+      "name": "Thanh Long Đao",
+      "flavor": "Nặng tám mươi hai cân. Phòng gym công ty không dám cho mượn."
+    },
+    "bv_tu_ma_y": {
+      "name": "Gối Nằm Chờ",
+      "flavor": "Nằm đủ lâu thì đối thủ tự hết nhiệm kỳ."
+    },
+    "bv_ton_ngo_khong": {
+      "name": "Gậy Như Ý",
+      "flavor": "To nhỏ tùy ý. Lúc kiểm kê kho thì nhỏ bằng cây kim."
+    },
+    "bv_na_tra": {
+      "name": "Càn Khôn Quyển",
+      "flavor": "Ném đi tự bay về. Đồ công ty mà được vậy thì tốt."
+    },
+    "bv_nhi_lang_than": {
+      "name": "Tam Tiêm Đao",
+      "flavor": "Ba mũi, ba hướng, một chỉ tiêu."
+    },
+    "bv_bach_cot_tinh": {
+      "name": "Gương Hóa Thân",
+      "flavor": "Soi một lần ra ba dáng. Ảnh hồ sơ không cần chỉnh."
+    },
+    "bv_khuong_tu_nha": {
+      "name": "Cần Câu Thẳng",
+      "flavor": "Lưỡi thẳng, không mồi. Cá tự nộp đơn ứng tuyển."
+    },
+    "bv_lo_tri_tham": {
+      "name": "Thiền Trượng Sắt",
+      "flavor": "Sáu mươi hai cân. Gõ mõ cũng được, gõ cửa thì cửa đi luôn."
+    },
+    "bv_lam_xung": {
+      "name": "Giáo Báo Tử",
+      "flavor": "Giáo đầu tám mươi vạn cấm quân, giờ dạy ca tối."
+    },
+    "bv_ngo_dung": {
+      "name": "Quạt Trí Đa Tinh",
+      "flavor": "Quạt của quân sư thứ hai. Kế thì nhiều, quạt thì nhỏ hơn."
+    },
+    "bv_yen_thanh": {
+      "name": "Nỏ Lãng Tử",
+      "flavor": "Bắn trúng chim sẻ cách trăm bước. Bắn deadline thì hụt."
+    },
+    "bv_kiem_khach_huong_noi": {
+      "name": "Kiếm Không Rút",
+      "flavor": "Rút kiếm ra là phải nói chuyện với người lạ."
+    },
+    "bv_lao_dien_nui_sau": {
+      "name": "Hồ Lô Rượu",
+      "flavor": "Rót mãi không cạn. Hỏi bí quyết thì lão quên rồi."
+    },
+    "bv_bang_chu_an_xin": {
+      "name": "Gậy Trúc Bang Chủ",
+      "flavor": "Gậy chức vụ của bang chủ. Lương thì vẫn đi xin."
+    },
+    "bv_ni_co_nga_mi": {
+      "name": "Tràng Hạt Nga Mi",
+      "flavor": "Mỗi hạt một lần nhịn đồng nghiệp. Đã phải xâu thêm dây."
+    },
+    "bv_thanh_giong": {
+      "name": "Tre Làng Gióng",
+      "flavor": "Roi sắt gãy thì nhổ tre. Tre làng không hết hàng."
+    },
+    "bv_thach_sanh": {
+      "name": "Đàn Thần",
+      "flavor": "Đàn lên là cả phòng họp tự khai thật."
+    },
+    "bv_tam": {
+      "name": "Hài Thêu",
+      "flavor": "Rơi một chiếc, được cả vua đi tìm. Giữ kỹ chiếc còn lại."
+    },
+    "bv_son_tinh": {
+      "name": "Gậy Thần Dời Núi",
+      "flavor": "Nước dâng bao nhiêu, núi cao bấy nhiêu. Năm nào cũng vậy."
+    },
+    "bv_thuy_tinh": {
+      "name": "Ngọc Rẽ Nước",
+      "flavor": "Rẽ được biển. Rẽ không được lịch hẹn đến sau."
+    },
+    "bv_tank": {
+      "name": "Khiên Gia Truyền",
+      "flavor": "Đời nào cũng méo một góc. Đó là góc đỡ cho đồng đội."
+    },
+    "bv_warrior": {
+      "name": "Gươm Gia Truyền",
+      "flavor": "Mài bằng tiền lương ba đời. Đời thứ tư mới được dùng."
+    },
+    "bv_assassin": {
+      "name": "Dao Găm Gia Truyền",
+      "flavor": "Nhỏ, nhẹ, bỏ túi được. Kiểm tra an ninh chưa ai thấy."
+    },
+    "bv_mage": {
+      "name": "Sách Phép Gia Truyền",
+      "flavor": "Trang nào cũng ghi chú bên lề. Trang cuối ghi mật khẩu wifi."
+    },
+    "bv_support": {
+      "name": "Cờ Hiệu Gia Truyền",
+      "flavor": "Phất lên là cả đội có động lực. Hạ xuống là tan ca."
+    },
+    "bv_healer": {
+      "name": "Bình Thuốc Gia Truyền",
+      "flavor": "Uống một ngụm hết mệt. Không chữa được bệnh lười họp."
+    },
+    "bv_control": {
+      "name": "Dây Trói Gia Truyền",
+      "flavor": "Trói ai cũng được, trừ sếp. Đã thử, không nên."
+    },
+    "bv_ho_tam_nuong": {
+      "name": "Dây Thừng Hỗ Gia Trang",
+      "flavor": "Dây buộc trâu nhà họ Hỗ, buộc người cũng chắc y vậy."
+    },
+    "bv_lang_bam_giang_ho": {
+      "name": "Hộp Thuốc Không Nhãn",
+      "flavor": "Uống xong khỏi hay không là tùy duyên, tiền thì không hoàn."
+    },
+    "bv_truong_lieu": {
+      "name": "Song Kích Tiêu Dao Tân",
+      "flavor": "Nhắc tên là trẻ con Giang Đông nín khóc, người lớn cũng nín luôn."
+    },
+    "bv_luc_ton": {
+      "name": "Bản Đồ Bảy Trăm Dặm",
+      "flavor": "Vẽ đủ bảy trăm dặm doanh trại, khoanh đỏ chỗ nào dễ bắt lửa."
+    },
+    "bv_dat_ky": {
+      "name": "Trâm Cửu Vĩ",
+      "flavor": "Cài lên tóc là cả triều đình quên giờ thiết triều."
+    },
+    "bv_luc_nhi_mi_hau": {
+      "name": "Gậy Như Ý Hàng Nhái",
+      "flavor": "Tem chống hàng giả dán trên gậy cũng là hàng giả."
+    },
+    "bv_lu_tuan_nghia": {
+      "name": "Thương Ngọc Kỳ Lân",
+      "flavor": "Gia sản phủ Đại Danh, mang lên núi thành của chung."
+    },
+    "bv_doi_tong": {
+      "name": "Giáp Mã Buộc Chân",
+      "flavor": "Buộc vào đi tám trăm dặm một ngày, cởi ra thì đi bộ về."
+    },
+    "bv_kiem_thanh_ve_huu": {
+      "name": "Ấm Trà Lương Hưu",
+      "flavor": "Kiếm treo tường cho đẹp, ấm trà thì không rời tay."
+    },
+    "bv_giao_chu_livestream": {
+      "name": "Đèn Vòng Ma Giáo",
+      "flavor": "Đèn sáng thì mặt đẹp, ma công lên hình cũng đẹp."
+    },
+    "bv_lac_long_quan": {
+      "name": "Ngọc Thủy Cung",
+      "flavor": "Quà nhà ngoại dưới biển, đeo vào là nhớ nhà."
+    },
+    "bv_au_co": {
+      "name": "Gùi Trăm Trứng",
+      "flavor": "Gùi lên núi đủ trăm, về tới nơi đếm lại vẫn đủ trăm."
+    },
+    "bv_hang_nga": {
+      "name": "Cối Thuốc Thỏ Ngọc",
+      "flavor": "Thỏ giã ngày đêm không nghỉ. Hỏi thuốc gì, thỏ bảo bí mật nghề nghiệp."
+    },
+    "bv_than_cong_bao": {
+      "name": "Hợp Đồng Tuyến Dưới",
+      "flavor": "Chữ to ghi quyền lợi, chữ nhỏ ghi nghĩa vụ. Phần chữ nhỏ dài ba trang."
+    },
+    "bv_ong_tao": {
+      "name": "Sổ Báo Cáo Cuối Năm",
+      "flavor": "Ghi đủ việc tốt việc xấu của cả nhà. Trang cuối để dành chúc Tết."
+    }
+  }
+}

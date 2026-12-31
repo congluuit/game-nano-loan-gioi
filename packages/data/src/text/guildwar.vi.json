@@ -1,0 +1,140 @@
+{
+  "$comment": "Chữ màn Bang chiến (giai đoạn tuần, ghi danh, bản đồ hai thành ba cổng, xem trước ô, đánh, nhật ký, kết quả tuần, bảng mùa). matching: khung đang ghép cặp (status.matching). phantom_names: tên bang ảo server đặt khi số bang lẻ (guildWarPhantomNames của guildwar.ts, apps/api guildwar/snapshot.ts), dài 2 đến 14 ký tự như tên bang. Đọc qua t('guildwar.<khóa>'). Giọng: gọi người chơi là sếp, câu ngắn, không gạch dài, không emoji, không chữ ba chấm.",
+  "title": "Bang chiến",
+  "entry": "Bang chiến",
+  "entry_locked": "Bang chiến mở ở ải {stage}. Lính chưa đủ lông cánh để đi đánh hội đồng.",
+  "mock": "Bang chiến giả để thử giao diện. Sao giả, thắng cũng giả, chỉ cái vui là thật.",
+  "loading": "Đang trinh sát chiến trường",
+  "offline": {
+    "title": "Bang chiến cần mạng",
+    "body": "Đánh nhau với bang khác thì phải có bang khác. Bản không mạng chỉ có sếp với cái gương. Nối mạng rồi quay lại nhé."
+  },
+  "error_title": "Không mở được chiến trường",
+  "retry": "Thử lại",
+  "week": "Tuần {date}",
+  "season": "Mùa {n}",
+  "phase": { "register": "Ghi danh", "battle": "Giao chiến", "result": "Công bố", "rest": "Nghỉ chiến" },
+  "next": {
+    "register": "Còn {time} tới lúc giao chiến",
+    "battle": "Còn {time} tới lúc công bố",
+    "result": "Còn {time} tới ngày nghỉ",
+    "rest": "Còn {time} tới lúc ghi danh tuần mới"
+  },
+  "time": { "day": "{d} ngày {h} giờ", "hour": "{h} giờ {m} phút", "min": "{m} phút {s} giây", "now": "vài giây" },
+  "tabs": { "register": "Ghi danh", "battle": "Chiến trường", "result": "Kết quả", "rest": "Kết quả", "log": "Nhật ký", "rank": "Bảng mùa" },
+  "register": {
+    "title": "Ghi danh Bang chiến",
+    "body": "Thứ Hai ghi danh, thứ Ba tới thứ Sáu đánh, thứ Bảy chia thưởng, Chủ Nhật nằm thở. Bang cần từ {min} người, bang trưởng hay phó bang bấm nút.",
+    "rules": [
+      "Mỗi thành viên giữ một ô bằng đội phòng thủ Đấu trường.",
+      "Mỗi người {n} lượt đánh mỗi ngày, bỏ lượt là phí của giời.",
+      "Phá ô lấy 1 tới 3 sao theo số tướng còn đứng.",
+      "Bang nhiều sao thắng. Bằng sao thì bang đánh nhanh hơn thắng."
+    ],
+    "btn": "Ghi danh",
+    "busy": "Đang nộp đơn",
+    "done": "Đã ghi danh. Chờ máy chủ tìm đối thủ xứng tầm.",
+    "waiting_title": "Đã ghi danh",
+    "waiting": "Bang đã có tên trong sổ. Hết thứ Hai máy chủ ghép cặp theo lực chiến {top} người mạnh nhất. Sếp đi mài kiếm trước đi.",
+    "locked": "Chưa ghi danh được"
+  },
+  "matching": {
+    "title": "Đang ghép cặp",
+    "body": "Bang đã có tên trong sổ, máy chủ đang dò lực chiến để tìm đối thủ. Chờ một lát rồi kéo lại màn này nhé sếp."
+  },
+  "nomatch": {
+    "title": "Tuần này bang ngồi xem",
+    "body": "Bang không có tên trong sổ Bang chiến tuần này. Thứ Hai tới nhớ nhắc bang trưởng bấm nút."
+  },
+  "map": {
+    "them": "Thành địch",
+    "us": "Thành ta",
+    "virtual": "Bang ảo",
+    "gates": ["Tả Môn", "Chính Môn", "Hữu Môn"],
+    "cell": "Ô {n}",
+    "me": "Sếp",
+    "broken": "Đã phá",
+    "attacks": "Lượt hôm nay",
+    "attacks_none": "Hết lượt hôm nay. Mai đánh tiếp, kiếm cũng cần nghỉ.",
+    "tie": "Bằng sao, bang đánh nhanh hơn đang dẫn.",
+    "stars_us": "Sao ta",
+    "stars_them": "Sao địch",
+    "tap_hint": "Chạm ô thành địch để xem đội và đánh.",
+    "own_cell": "Ô của {name}, đang giữ thành bên ta.",
+    "team": "Đội tấn công",
+    "formation": "Đội hình"
+  },
+  "cell": {
+    "title": "{gate}, ô {n}",
+    "power": "Lực chiến",
+    "team": "Đội phòng thủ",
+    "stars_now": "Ô đã mất {n} sao. Đánh lại chỉ tính phần sao vượt lên.",
+    "stars_full": "Ô đã nát đủ 3 sao. Đánh nữa chỉ để xả giận, không thêm sao.",
+    "stars_zero": "Ô còn nguyên, chưa ai sờ tới.",
+    "rules": "Thắng còn {a} tướng: {s} sao",
+    "reward": "Mỗi sao mới",
+    "fight": "Đánh",
+    "cancel": "Thôi",
+    "no_attacks": "Hết lượt hôm nay rồi sếp.",
+    "not_battle": "Chưa tới giờ giao chiến.",
+    "busy": "Đang ra trận"
+  },
+  "fight": {
+    "win": "Thắng",
+    "lose": "Thua",
+    "mock_title": "Trận giả",
+    "alive": "Còn {n} tướng đứng",
+    "stars": "Lấy {n} sao ở ô này",
+    "gained": "Bang thêm {n} sao",
+    "gained_zero": "Ô đã có sao bằng hay cao hơn, bang không thêm sao.",
+    "lose_line": "Đối thủ giữ ô chắc như két sắt. Về xếp lại đội rồi đánh tiếp.",
+    "back_win": "Lấy {n} sao ở {cell}, bang thêm {g} sao.",
+    "back_lose": "Lượt ở {cell} không thêm sao cho bang. Về xếp lại đội rồi thử lần nữa.",
+    "ok": "Về chiến trường"
+  },
+  "log": {
+    "title": "Nhật ký trận",
+    "empty": "Chưa ai ra tay. Hai bên đang nhìn nhau thăm dò.",
+    "line": "{attacker} đánh {cell} của {defender}",
+    "stars": "{n} sao",
+    "gained": "bang +{n}",
+    "lose": "thua",
+    "more": "Xem cũ hơn"
+  },
+  "result": {
+    "win_title": "Bang thắng",
+    "lose_title": "Bang thua",
+    "win_line": "Thành địch tan tành. Bang trưởng đãi trà sữa cả bang, hứa vậy thôi.",
+    "lose_line": "Thua tuần này, tuần sau gỡ. Đối thủ chắc nạp hơi nhiều.",
+    "score": "Tổng sao",
+    "mine": "Sếp góp",
+    "my_stars": "{n} sao",
+    "my_attacks": "{n} lượt đánh",
+    "mail": "Thưởng tuần đã gửi vào thư.",
+    "mail_none": "Không đánh lượt nào nên thưởng tuần đi lạc. Tuần sau nhớ ra tay.",
+    "reward": "Thưởng tuần",
+    "per_star": "Mỗi sao góp thêm",
+    "no_war": "Tuần này bang không có trận để công bố.",
+    "rest": "Chủ Nhật nghỉ chiến. Thứ Hai ghi danh tuần mới.",
+    "final_map": "Bản đồ chung cuộc"
+  },
+  "rank": {
+    "title": "Bảng mùa {n}",
+    "hint": "Mùa dài {w} tuần. Điểm theo thắng thua từng tuần.",
+    "points": "điểm",
+    "record": "{w} thắng, {l} thua",
+    "empty": "Mùa mới chưa có trận nào. Bảng còn thơm mùi giấy.",
+    "mine": "Bang ta"
+  },
+  "dev": { "title": "Dev: nhảy giai đoạn", "done": "Đã nhảy sang {phase}." },
+  "mock_names": {
+    "us": "Treo Máy Đường Dài",
+    "them": "Hội Nạp Đầu",
+    "ranking": ["Hội Nạp Đầu", "Treo Máy Đường Dài", "Thiên Hạ Ngủ Gật", "Lương Sơn Tăng Ca", "Đào Viên Kết Nghĩa", "Hội Quẹt Thẻ", "Bộ Tộc Gà Mờ", "Phái Ăn Vặt", "Hiệp Sĩ Wifi Yếu", "Hội Thức Khuya", "Tổ Đội Đi Muộn", "Hội Xin Mảnh"]
+  },
+  "phantom_names": [
+    "Hắc Phong Trại", "Lương Sơn Dỏm", "Thiên Địa Giả", "Bang Đi Lạc", "Hội Ngủ Quên", "Trại Mây Mù",
+    "Bang Gương Soi", "Hội Nhân Bản", "Đội Quân Giấy", "Hội Lính Rơm", "Bang Đánh Thuê", "Phái Hình Nộm",
+    "Bang Ảo Tưởng", "Hội Diễn Viên", "Bang Chạy Thay", "Hội Bù Nhìn", "Trại Bóng Ma", "Bang Hàng Mẫu"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$comment": "Ra Đề: người chơi tự dựng câu đố xếp trận cho nhau. Chỉ số tướng ở mức chuẩn (standard.json), chụp vào đề lúc đăng. modifiers bỏ chí mạng và né như câu đố ngày. weekly: Đề Tuyển mỗi tuần. Chữ ở text/ugc.vi.json.",
+  "feature": "ugc",
+  "bg": "bg/ch01.webp",
+  "postsPerDay": 1,
+  "maxOpen": 5,
+  "defenseMin": 3,
+  "basket": 8,
+  "pick": 5,
+  "maxTime": 90,
+  "modifiers": [
+    { "kind": "stat", "side": 0, "stat": "crit", "value": -1 },
+    { "kind": "stat", "side": 1, "stat": "crit", "value": -1 },
+    { "kind": "stat", "side": 0, "stat": "dodge", "value": -1 },
+    { "kind": "stat", "side": 1, "stat": "dodge", "value": -1 }
+  ],
+  "solveRewardsPerDay": 3,
+  "solveReward": [{ "item": "kimcuong", "qty": 10 }],
+  "rateMax": 5,
+  "reportHide": 5,
+  "pageSize": 10,
+  "maxPage": 20,
+  "weekly": {
+    "count": 10,
+    "perOwner": 2,
+    "minSolveRate": 0.05,
+    "maxSolveRate": 0.4,
+    "minPlayers": 15,
+    "minRaters": 5,
+    "maxAgeDays": 28,
+    "reviewHours": 20,
+    "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "meme_ticket", "qty": 2 }],
+    "mailDays": 30
+  },
+  "titles": {
+    "a": ["a01", "a02", "a03", "a04", "a05", "a06", "a07", "a08", "a09", "a10", "a11", "a12", "a13", "a14", "a15", "a16", "a17", "a18", "a19", "a20", "a21", "a22", "a23", "a24", "a25", "a26"],
+    "b": ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b09", "b10", "b11", "b12", "b13", "b14", "b15", "b16", "b17", "b18", "b19", "b20", "b21", "b22", "b23", "b24", "b25", "b26"]
+  },
+  "reports": ["copy", "boring", "broken"]
+}

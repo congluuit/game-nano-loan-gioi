@@ -1,0 +1,11 @@
+{
+  "expireDays": 30,
+  "maxInbox": 100,
+  "system": [
+    { "id": "m_welcome", "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "phu_thuong", "qty": 2 }], "trigger": { "kind": "always" } },
+    { "id": "m_chapter1", "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "phu_thienthu", "qty": 1 }], "trigger": { "kind": "stage", "stage": 30 } },
+    { "id": "m_chapter3", "reward": [{ "item": "kimcuong", "qty": 150 }, { "item": "phu_thienthu", "qty": 2 }], "trigger": { "kind": "stage", "stage": 90 } },
+    { "id": "m_chapter5", "reward": [{ "item": "kimcuong", "qty": 200 }, { "item": "phu_thienthu", "qty": 3 }], "trigger": { "kind": "stage", "stage": 150 } },
+    { "id": "m_chapter10", "reward": [{ "item": "kimcuong", "qty": 300 }, { "item": "phu_thienthu", "qty": 5 }], "trigger": { "kind": "stage", "stage": 300 } }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "$comment": "Chữ giao diện màn Linh Thú, đọc qua t('pets.<khóa>') ở apps/game/src/app/components/pet/text.ts. Tên, danh hiệu, câu, chiêu, mô tả nâng cấp và hào quang nằm ở pets.json. Chỗ thay {tên} lấy từ vars.",
+  "title": "Linh Thú",
+  "locked": {
+    "title": "Chuồng còn khóa",
+    "body": "Qua ải {stage} thì sở thú mới mở cửa. Linh Thú chưa nhận người lạ.",
+    "go": "Đi đánh ải"
+  },
+  "starter": {
+    "kicker": "Nhận nuôi miễn phí",
+    "title": "Chọn một bé về nhà",
+    "lead": "Năm bé đang ngồi chờ. Chọn một bé, nuôi miễn phí, không phải ký giấy. Bé còn lại thì ấp trứng mà gom mảnh.",
+    "pick": "Nhận nuôi",
+    "confirmTitle": "Nhận {name}?",
+    "confirmBody": "Chỉ được chọn miễn phí một lần. {name} sẽ theo mọi đội của sếp.",
+    "confirmOk": "Nhận luôn",
+    "confirmNo": "Nghĩ lại",
+    "doneTitle": "Nhận Nuôi",
+    "doneKicker": "{name} đã về nhà"
+  },
+  "tabs": {
+    "feed": "Nuôi",
+    "hatch": "Ấp Trứng",
+    "nest": "Ổ Linh Thú"
+  },
+  "list": {
+    "active": "Đang mang",
+    "locked": "Chưa có",
+    "ready": "Đủ mảnh"
+  },
+  "stage": {
+    "tapHint": "Chạm để xoa đầu",
+    "noArt": "Tranh đang vẽ"
+  },
+  "detail": {
+    "level": "Cấp",
+    "cap": "Cấp tối đa {cap} ở {star} sao",
+    "atk": "Công",
+    "power": "Lực chiến",
+    "faction": "Phe",
+    "skill": "Chiêu",
+    "rhythm": "Tung lần đầu ở giây {first}, sau đó cứ {cooldown} giây một lần.",
+    "milestones": "Nâng theo sao",
+    "upgrade": "Nâng chiêu",
+    "aura": "Hào quang",
+    "auraHint": "Hào quang cộng cho cả đội đang mang bé này.",
+    "now": "Đang có",
+    "next": "Kế tiếp",
+    "atStar": "{star} sao",
+    "noAura": "Chưa có hào quang. Lên 2 sao là có."
+  },
+  "feed": {
+    "up1": "Lên 1",
+    "up10": "Lên 10",
+    "upMax": "Tối đa",
+    "upMaxN": "Tối đa {n}",
+    "capped": "Đã lên hết cấp. Lên sao để mở thêm cấp.",
+    "maxed": "Cấp đã tối đa rồi.",
+    "lack": "Thiếu {item}",
+    "levelDone": "Lên {n} cấp. Bé ăn no, bé vui.",
+    "star": "Lên sao",
+    "starMax": "Đã đủ 5 sao",
+    "starLack": "Còn thiếu {n} mảnh",
+    "starTitle": "Lên Sao",
+    "starCap": "Cấp tối đa",
+    "equip": "Mang theo",
+    "equipped": "Đang mang",
+    "equipDone": "{name} theo đội rồi. Mọi đội, mọi trận.",
+    "unlock": "Mở",
+    "unlockTitle": "Linh Thú Mới",
+    "unlockKicker": "{name} gia nhập chuồng",
+    "unlockLack": "Gom đủ {need} mảnh để mở. Ấp trứng là ra mảnh.",
+    "goHatch": "Đi ấp trứng",
+    "shards": "Mảnh"
+  },
+  "hatch": {
+    "lead": "Mỗi trứng nở ra {min} đến {max} mảnh của một bé ngẫu nhiên. Trứng không ghi tên, trứng chỉ ghi số phận.",
+    "eggs": "Trứng đang có",
+    "free": "Miễn phí hôm nay",
+    "freeLeft": "Còn {n} lượt",
+    "freeUsed": "Mai có lại",
+    "price": "Thiếu trứng thì {price} Kim Cương một quả",
+    "tenBonus": "Ấp 10 quả một lần thêm {n} mảnh cho bé ra nhiều nhất (mang một bé thì bé đó nhận)",
+    "tenBonusOf": "Ấp 10 quả một lần thêm {n} mảnh {name}",
+    "bonusLabel": "Thưởng ấp 10",
+    "one": "Ấp 1",
+    "ten": "Ấp 10",
+    "tagFree": "Miễn phí",
+    "waiting": "Đang ấp",
+    "lackGem": "Thiếu Kim Cương: cần {need}, sếp có {have}.",
+    "confirmGemTitle": "Ấp bằng Kim Cương?",
+    "confirmGemBody": "Hết trứng rồi. Ấp {count} quả sẽ tốn {gems} Kim Cương.",
+    "confirmGemOk": "Ấp luôn",
+    "confirmGemNo": "Thôi",
+    "shardsTitle": "Mảnh đang có",
+    "revealTitle": "Trứng Nở",
+    "revealKicker": "Ấp {count} quả",
+    "revealHint": "Chạm để xem mảnh",
+    "revealClose": "Chạm để đóng",
+    "revealEmpty": "Trứng rỗng. Lạ thật."
+  },
+  "nest": {
+    "lead": "Ổ tự sinh {perHour} Linh Thực mỗi giờ, đầy sau {cap} giờ. Đầy rồi thì ổ ngủ, không sinh thêm.",
+    "have": "Trong ổ",
+    "fullAt": "Đầy lúc {time}",
+    "full": "Ổ đầy rồi, nhận đi kẻo phí",
+    "empty": "Ổ vừa dọn, chờ chút",
+    "collect": "Nhận",
+    "collected": "Nhận {n} Linh Thực.",
+    "food": "Linh Thực đang có",
+    "notStarted": "Ổ chưa có ai trông. Nhận nuôi một bé là ổ bắt đầu sinh."
+  },
+  "slot": {
+    "label": "Linh Thú",
+    "none": "Chưa mang",
+    "pick": "Chọn bé",
+    "locked": "Mở ở ải {stage}"
+  },
+  "badge": {
+    "level": "Cấp {level}"
+  },
+  "time": {
+    "today": "{hh}:{mm}",
+    "tomorrow": "{hh}:{mm} mai"
+  }
+}

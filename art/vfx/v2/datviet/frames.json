@@ -1,0 +1,12 @@
+{
+ "frames": [
+  {"name": "dv_drum", "sheet": "sheet_a_v1.png", "box": [0, 0, 384, 512], "max": 200},
+  {"name": "dv_bamboo", "sheet": "sheet_a_v1.png", "box": [384, 0, 768, 512], "max": 200},
+  {"name": "dv_wave", "sheet": "sheet_a_v1.png", "box": [768, 0, 1152, 512], "max": 200},
+  {"name": "dv_bird", "sheet": "sheet_a_v1.png", "box": [1152, 0, 1536, 512], "max": 180},
+  {"name": "dv_sound", "sheet": "sheet_a_v1.png", "box": [0, 512, 384, 1024], "max": 180},
+  {"name": "dv_leaf", "sheet": "sheet_a_v1.png", "box": [384, 512, 768, 1024], "max": 128},
+  {"name": "dv_cloud", "sheet": "sheet_a_v1.png", "box": [768, 512, 1152, 1024], "max": 200},
+  {"name": "dv_moon", "sheet": "sheet_a_v1.png", "box": [1152, 512, 1536, 1024], "max": 180}
+ ]
+}

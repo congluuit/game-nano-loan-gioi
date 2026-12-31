@@ -1,0 +1,22 @@
+{
+  "$comment": "Chat thế giới và chat riêng; giao thức ở @nxt/core net-chat.ts, DO WorldChat, DirectChat ở apps/api. Từ cấm dùng chung onlineGuildChat.banned. keep: tin giữ mỗi kênh mỗi phòng (world); helloSide: số tin recruit và system gửi kèm hello. cooldownSec áp chung world và recruit trong một phòng, recruitCooldownSec riêng cho tin tuyển bang (bắt buộc kèm thẻ bang). dupWindowSec: cùng người, cùng nội dung sau khi bỏ dấu và gộp khoảng trắng. roomCap: số người (theo playerId, cộng vé vừa cấp chưa nối) mỗi phòng; maxRooms là trần phòng (đủ cho 20 000 người cùng lúc). onlineEverySec: số online phát lại tối đa mỗi chừng này giây (alarm), không phát mỗi lần có người vào ra. systemPerMinute: tin Hệ Thống tự động tối đa mỗi phút, dư thì gom thành một tin mỗi loại ở alarm kế. reportPerDay: một người báo cáo tối đa chừng này tin mỗi ngày. virtualPerTick: số người ảo nói ở kênh world mỗi lượt cron 10 phút (admin đổi được ở KV chat:virtual), virtualTopics: chủ đề lấy từ text/virtual_chat.vi.json, trộn với worldchat.vi.json virtualWorld. Đo trên wrangler dev (máy dev Windows, 100 người X-Dev-Player nối WebSocket cùng một phòng, mỗi người nói một tin mỗi 10,5 đến 20 giây trong 3 phút): 100/100 kết nối, 0 lỗi, 1 194 tin gửi, 119 400 bản phát; vé cộng nối tới lúc nhận hello p50 1,5 giây khi cả 100 người xin cùng lúc; tin vang về người gửi p50 9 ms, p95 26 ms, p99 281 ms; phát tới người khác p50 6 ms, p95 10 ms, p99 125 ms. CPU workerd khoảng 12 ms mỗi tin đến (một lần ghi SQLite cộng 100 bản phát, tức khoảng 0,12 ms mỗi bản phát), khoảng 30 ms mỗi lần vào chat (state, vé, nối). Một phòng 500 người nói 2 tin mỗi giây tốn khoảng 120 ms CPU mỗi giây của DO, còn dư nhiều. Ước chi phí Workers theo tháng (gói 5 USD: 10 triệu request Worker, 1 triệu request DO, 400 000 GB-giây DO, dùng chung với phần còn lại của game): DO tính theo thời gian thức (128 MB), socket ngủ đông không tính; tin WebSocket gửi vào tính 1/20 request, tin phát ra không tính, ping do runtime trả không đánh thức DO. Giả định giờ cao điểm 12 giờ mỗi ngày, mỗi người 15 tin mỗi giờ, nối lại 2 lần mỗi giờ (mỗi lần: 2 request Worker, 3 request DO). 500 người online: 1 phòng thức 12 giờ mỗi ngày là 0,128 x 43 200 x 30 = 166 000 GB-giây; 2,7 triệu tin vào là 0,14 triệu request DO; 0,36 triệu lần nối là 0,72 triệu request Worker và 1,1 triệu request DO. Nếu chỉ có chat thì thời gian thức nằm trong gói, request DO 1,24 triệu vượt 0,24 triệu là 0,04 USD; tính như phần thêm khi gói đã hết thì khoảng 2,1 USD thời gian thức cộng 0,2 USD request, chừng 2,3 USD mỗi tháng. 2 000 người online: 4 phòng là 664 000 GB-giây; 10,8 triệu tin vào là 0,54 triệu request DO; 1,44 triệu lần nối là 2,9 triệu request Worker và 4,3 triệu request DO. Trừ phần kèm gói: vượt 264 000 GB-giây là 3,3 USD, vượt 3,8 triệu request DO là 0,6 USD, chừng 3,9 USD mỗi tháng; tính như phần thêm khi gói đã hết thì chừng 9 USD (8,3 USD thời gian thức, 0,7 USD request DO). Thời gian thức là phần lớn: alarm phát số online mỗi onlineEverySec giây cũng giữ phòng thức lúc đông, tăng onlineEverySec hay roomCap sẽ giảm.",
+  "feature": "world_chat",
+  "keep": 200,
+  "helloSide": 50,
+  "maxLen": 100,
+  "cooldownSec": 10,
+  "recruitCooldownSec": 300,
+  "dupWindowSec": 60,
+  "roomCap": 500,
+  "maxRooms": 40,
+  "ticketSeconds": 60,
+  "onlineEverySec": 10,
+  "dmKeep": 100,
+  "dmMaxLen": 200,
+  "dmPerMinute": 20,
+  "systemEvents": ["ur_pull", "arena_top10", "summit_champion"],
+  "systemPerMinute": 4,
+  "reportPerDay": 30,
+  "virtualPerTick": 4,
+  "virtualTopics": ["chao", "khoe", "than", "meme"]
+}

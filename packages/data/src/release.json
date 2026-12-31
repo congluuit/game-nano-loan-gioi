@@ -1,0 +1,24 @@
+{
+  "$comment": "Nội dung hẹn giờ theo mùa. Mỗi mục là ngày giờ ra mắt ISO có múi giờ của một nội dung đã có trong dữ liệu: trước giờ đó tướng không vào hồ chiêu mộ, không rơi mảnh, không bán mảnh, Thiên Thư Lục hiện Sắp ra mắt; chương bị khóa trên bản đồ kèm ngày mở; skin, gói ẩn ở màn Nạp. Không có mục là đã ra mắt từ trước. Admin đè từng mục qua live:events release (khóa <loại>:<id>), core applyLiveEvents chép vào overrides. Hàm thuần ở release.ts (data) và packages/core/src/release.ts.",
+  "hero": {
+    "hang_nga": "2026-12-28T05:00:00+07:00",
+    "thai_bach_kim_tinh": "2026-12-28T05:00:00+07:00",
+    "dai_hiep_doi_no": "2026-12-28T05:00:00+07:00",
+    "than_cong_bao": "2027-01-04T05:00:00+07:00",
+    "ong_tao": "2027-01-25T05:00:00+07:00"
+  },
+  "chapter": {
+    "11": "2026-12-28T05:00:00+07:00",
+    "12": "2026-12-28T05:00:00+07:00",
+    "13": "2026-12-28T05:00:00+07:00",
+    "14": "2027-01-11T05:00:00+07:00",
+    "15": "2027-01-18T05:00:00+07:00"
+  },
+  "skin": {
+    "chu_du_phao_hoa": "2026-12-28T05:00:00+07:00",
+    "nhi_lang_than_mua_lan": "2026-12-28T05:00:00+07:00"
+  },
+  "product": {
+    "skin_chu_du_phao_hoa": "2026-12-28T05:00:00+07:00"
+  }
+}

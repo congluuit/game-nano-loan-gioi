@@ -1,0 +1,3338 @@
+{
+  "$comment": "Bảo Vật: ô 5 của tướng. SSR có Bảo Vật riêng (hero), R và SR dùng Bảo Vật chung theo vai (role). Mở khi tướng đủ star sao bằng unlock, nâng tới maxLevel bằng upgrade[cấp hiện tại - 1]. stats: mỗi cấp cộng value của từng dòng (cấp L nhận L lần). tiers: hiệu ứng riêng theo mốc cấp, tier có at lớn nhất không vượt cấp hiện tại là tier đang bật (passives thay hẳn tier trước), desc là chữ hiện ở tab Bảo Vật. Hiệu ứng riêng và chỉ số dò ở (pnpm --filter @nxt/data artifact, cách đo ở scripts/artifact-lib.ts): chỉ số mỗi cấp theo vai (đỡ đòn Máu 1,2% Thủ 0,8%; chiến binh Công, Máu 0,8%; sát thủ Công 1% Chí mạng 0,3%; pháp sư Công 1% Máu 0,5%; hỗ trợ, khống chế Công 0,6% Máu 0,8%; hồi máu Công, Máu 0,8%), Bảo Vật chung theo vai bằng 0,8 lần và chỉ sửa đòn thường hay dùng nội tại trong trận vì tướng R không có tuyệt kỹ. Tiến trình ngày 30, đối thủ là chính đội đó không Bảo Vật: cả đội cấp 10 lực chiến x1,04 tới x1,05 (nội tại không tính vào lực chiến), chênh máu bằng 0,64 tới 1,46 lần mốc cả đội lên một sao (trung vị khoảng 0,8); từng món cấp 10 trên một tướng bằng 0,14 tới 2,5 lần mốc tướng đó lên một sao, trung vị 0,82 (cao nhất Tư Mã Ý vì lên sao của Tư Mã Ý đáng ít, chênh tuyệt đối vẫn ở giữa bảng). UR cũng có Bảo Vật riêng, thêm 12 món cho 2 SSR mới (Hỗ Tam Nương, Lang Băm Giang Hồ) và 10 UR, chỉ số theo vai như SSR; đo bằng 3 đội UR có một đỡ đòn (artifact-lib ur_a, ur_b, ur_c), lúc kit 21 tướng còn chiêu tạm: 0,5 tới 1,9 lần mốc tướng đó lên một sao (Hộp Thuốc Không Nhãn của Lang Băm 3 lần vì lên sao của Lang Băm đáng ít, chênh tuyệt đối vẫn ở giữa bảng); đo lại khi có kit thật.",
+  "feature": "artifact",
+  "star": 5,
+  "maxLevel": 10,
+  "item": "manh_baovat",
+  "unlock": [
+    {
+      "item": "manh_baovat",
+      "qty": 30
+    }
+  ],
+  "upgrade": [
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 8
+      },
+      {
+        "item": "vang",
+        "qty": 50000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 10
+      },
+      {
+        "item": "vang",
+        "qty": 100000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 12
+      },
+      {
+        "item": "vang",
+        "qty": 150000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 14
+      },
+      {
+        "item": "vang",
+        "qty": 200000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 16
+      },
+      {
+        "item": "vang",
+        "qty": 250000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 18
+      },
+      {
+        "item": "vang",
+        "qty": 300000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 22
+      },
+      {
+        "item": "vang",
+        "qty": 350000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 26
+      },
+      {
+        "item": "vang",
+        "qty": 400000
+      }
+    ],
+    [
+      {
+        "item": "manh_baovat",
+        "qty": 30
+      },
+      {
+        "item": "vang",
+        "qty": 450000
+      }
+    ]
+  ],
+  "artifacts": [
+    {
+      "id": "bv_gia_cat_luong",
+      "hero": "gia_cat_luong",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Mượn Gió Đông cộng thêm 5 nộ cho cả đội.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rage",
+                  "target": "allAllies",
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Mượn Gió Đông cộng thêm 8 nộ cho cả đội, sát thương +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "rage",
+                  "target": "allAllies",
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Mượn Gió Đông cộng thêm 10 nộ cho cả đội, sát thương +20%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.2,
+              "effects": [
+                {
+                  "kind": "rage",
+                  "target": "allAllies",
+                  "value": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_tao_thao",
+      "hero": "tao_thao",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "crit",
+          "value": 0.003
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nhắc Là Tới đóng dấu lên mục tiêu: nhận thêm 15% sát thương trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "back",
+                  "pct": 0.15,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nhắc Là Tới đóng dấu lên mục tiêu: nhận thêm 20% sát thương trong 5 giây; sát thương chiêu +5%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.05,
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "back",
+                  "pct": 0.2,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nhắc Là Tới đóng dấu lên mục tiêu: nhận thêm 25% sát thương trong 5 giây; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "back",
+                  "pct": 0.25,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lu_bo",
+      "hero": "lu_bo",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Phương Thiên Quét Ngang hất văng xa gấp đôi.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "knockback": 2
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Phương Thiên Quét Ngang hất văng xa gấp đôi, sát thương +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "knockback": 2,
+              "mult": 1.15
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Phương Thiên Quét Ngang hất văng xa gấp hai lần rưỡi, sát thương +25%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "knockback": 2.5,
+              "mult": 1.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_chu_du",
+      "hero": "chu_du",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Hỏa Thiêu Xích Bích quay lại nhìn kẻ có Công cao nhất: đánh thêm 60% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "highestAtkEnemy",
+                  "mult": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Hỏa Thiêu Xích Bích quay lại nhìn kẻ có Công cao nhất: đánh thêm 80% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "highestAtkEnemy",
+                  "mult": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Hỏa Thiêu Xích Bích quay lại nhìn kẻ có Công cao nhất: đánh thêm 100% Công; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "highestAtkEnemy",
+                  "mult": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_quan_vu",
+      "hero": "quan_vu",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Thanh Long Yển Nguyệt sát thương +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Thanh Long Yển Nguyệt sát thương +15%, chém xong được thêm 10% Công trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "self",
+                  "stat": "atk",
+                  "value": 0.1,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Thanh Long Yển Nguyệt sát thương +20%, chém xong được thêm 15% Công trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.2,
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "self",
+                  "stat": "atk",
+                  "value": 0.15,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_tu_ma_y",
+      "hero": "tu_ma_y",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nằm Chờ xong ngồi dậy hồi 3% máu tối đa.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "self",
+                  "mult": 0,
+                  "pctMaxHp": 0.03
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nằm Chờ xong ngồi dậy hồi 4% máu tối đa.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "self",
+                  "mult": 0,
+                  "pctMaxHp": 0.04
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nằm Chờ xong ngồi dậy hồi 5% máu tối đa, xin lại 5 nộ của kẻ vừa đánh mình.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "self",
+                  "mult": 0,
+                  "pctMaxHp": 0.05
+                },
+                {
+                  "kind": "rageDrain",
+                  "target": "lastAttacker",
+                  "value": 5,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_ton_ngo_khong",
+      "hero": "ton_ngo_khong",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "crit",
+          "value": 0.003
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Gậy dài ra: Phân Thân quét thêm một lượt lên 2 địch ngẫu nhiên, 40% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random2",
+                  "mult": 0.4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Gậy dài ra: Phân Thân quét thêm một lượt lên 3 địch ngẫu nhiên, 50% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random3",
+                  "mult": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Gậy dài ra: Phân Thân quét thêm một lượt lên 3 địch ngẫu nhiên, 65% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random3",
+                  "mult": 0.65
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_na_tra",
+      "hero": "na_tra",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Càn Khôn Quyển bay về: Tam Đầu Lục Tý có 35% làm choáng mỗi địch trúng chiêu 1 lượt, sát thương +5%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.05,
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "nearest3",
+                  "status": "stun",
+                  "turns": 1,
+                  "chance": 0.35
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Càn Khôn Quyển bay về: Tam Đầu Lục Tý có 45% làm choáng mỗi địch trúng chiêu 1 lượt, sát thương +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "nearest3",
+                  "status": "stun",
+                  "turns": 1,
+                  "chance": 0.45
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Càn Khôn Quyển bay về: Tam Đầu Lục Tý có 55% làm choáng mỗi địch trúng chiêu 1 lượt, sát thương +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "nearest3",
+                  "status": "stun",
+                  "turns": 1,
+                  "chance": 0.55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_nhi_lang_than",
+      "hero": "nhi_lang_than",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Thiên Nhãn mọc thêm mũi thứ ba: đánh thêm địch ít máu nhất 60% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Thiên Nhãn mọc thêm mũi thứ ba: đánh thêm địch ít máu nhất 80% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 0.8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Thiên Nhãn mọc thêm mũi thứ ba: đánh thêm địch ít máu nhất 100% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_bach_cot_tinh",
+      "hero": "bach_cot_tinh",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Ba Lần Hóa Thân soi gương làm duyên: 40% mê hoặc 1 địch ngẫu nhiên trong 1,2 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "charm",
+                  "target": "random1",
+                  "seconds": 1.2,
+                  "chance": 0.4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Ba Lần Hóa Thân soi gương làm duyên: 50% mê hoặc 1 địch ngẫu nhiên trong 1,5 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "charm",
+                  "target": "random1",
+                  "seconds": 1.5,
+                  "chance": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Ba Lần Hóa Thân soi gương làm duyên: 50% mê hoặc 2 địch ngẫu nhiên trong 1,5 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "charm",
+                  "target": "random2",
+                  "seconds": 1.5,
+                  "chance": 0.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_khuong_tu_nha",
+      "hero": "khuong_tu_nha",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Phong Thần Bảng câu mất 15 nộ của địch có Công cao nhất.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "highestAtkEnemy",
+                  "value": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Phong Thần Bảng câu mất 20 nộ của địch có Công cao nhất, nộ câu được bỏ giỏ mình.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "highestAtkEnemy",
+                  "value": 20,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Phong Thần Bảng câu mất 25 nộ của địch có Công cao nhất, nộ câu được bỏ giỏ mình.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "highestAtkEnemy",
+                  "value": 25,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lo_tri_tham",
+      "hero": "lo_tri_tham",
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 0.012
+        },
+        {
+          "stat": "def",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nhổ Liễu xong dựng khiên 10% máu tối đa trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.1,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nhổ Liễu xong dựng khiên 12% máu tối đa trong 5 giây, khiêu khích hàng trước địch 1,5 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "taunt",
+                  "target": "frontRow",
+                  "seconds": 1.5
+                },
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.12,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nhổ Liễu xong dựng khiên 15% máu tối đa trong 5 giây, khiêu khích hàng trước địch 2 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "taunt",
+                  "target": "frontRow",
+                  "seconds": 2
+                },
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.15,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lam_xung",
+      "hero": "lam_xung",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Giáo đầu dạy ca tối: đòn thường +12% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.12
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Giáo đầu dạy ca tối: đòn thường +18%, Báo Tử Đầu +10% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.18
+            },
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Giáo đầu dạy ca tối: đòn thường +25%, Báo Tử Đầu +20% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.25
+            },
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_ngo_dung",
+      "hero": "ngo_dung",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Trí Đa Tinh thêm một kế: 60% làm câm 1 địch ngẫu nhiên 1 lượt.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "random1",
+                  "status": "silence",
+                  "turns": 1,
+                  "chance": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Trí Đa Tinh thêm một kế: 60% làm câm 2 địch ngẫu nhiên 1 lượt.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "random2",
+                  "status": "silence",
+                  "turns": 1,
+                  "chance": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Trí Đa Tinh thêm một kế: 80% làm câm 2 địch ngẫu nhiên 1 lượt.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "control",
+                  "target": "random2",
+                  "status": "silence",
+                  "turns": 1,
+                  "chance": 0.8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_yen_thanh",
+      "hero": "yen_thanh",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "crit",
+          "value": 0.003
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nỏ Tay bắn kèm mũi phụ 30% Công vào hàng sau; Lãng Tử Hồi Đầu +10% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "back",
+                  "mult": 0.3
+                }
+              ]
+            },
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nỏ Tay bắn kèm mũi phụ 40% Công vào hàng sau; Lãng Tử Hồi Đầu +15% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "back",
+                  "mult": 0.4
+                }
+              ]
+            },
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nỏ Tay bắn kèm mũi phụ 50% Công vào hàng sau; Lãng Tử Hồi Đầu +20% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "back",
+                  "mult": 0.5
+                }
+              ]
+            },
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_kiem_khach_huong_noi",
+      "hero": "kiem_khach_huong_noi",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "crit",
+          "value": 0.003
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Rút Kiếm Rồi Về xong thì trốn luôn: ẩn thân 1,5 giây, sát thương chiêu +5%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.05,
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "stealth",
+                  "seconds": 1.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Rút Kiếm Rồi Về xong thì trốn luôn: ẩn thân 2 giây, sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "stealth",
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Rút Kiếm Rồi Về xong thì trốn luôn: ẩn thân 2,5 giây, sát thương chiêu +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "stealth",
+                  "seconds": 2.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lao_dien_nui_sau",
+      "hero": "lao_dien_nui_sau",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Chửi Đổng xong phun rượu: thiêu mọi địch 3% Công mỗi giây trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "allEnemies",
+                  "dot": "burn",
+                  "pct": 0.03,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Chửi Đổng xong phun rượu: thiêu mọi địch 4% Công mỗi giây trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "allEnemies",
+                  "dot": "burn",
+                  "pct": 0.04,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Chửi Đổng xong phun rượu: thiêu mọi địch 5% Công mỗi giây trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "allEnemies",
+                  "dot": "burn",
+                  "pct": 0.05,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_bang_chu_an_xin",
+      "hero": "bang_chu_an_xin",
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 0.012
+        },
+        {
+          "stat": "def",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Hóa Duyên Đại Pháp xin luôn 4 nộ của mỗi địch trúng chiêu.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "nearest3",
+                  "value": 4,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Hóa Duyên Đại Pháp xin luôn 6 nộ của mỗi địch trúng chiêu.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "nearest3",
+                  "value": 6,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Hóa Duyên Đại Pháp xin luôn 8 nộ của mỗi địch trúng chiêu.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "nearest3",
+                  "value": 8,
+                  "steal": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_ni_co_nga_mi",
+      "hero": "ni_co_nga_mi",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Từ Bi Kiếm lần tràng hạt: xóa một hiệu ứng xấu của cả đội.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Từ Bi Kiếm lần tràng hạt: xóa một hiệu ứng xấu của cả đội, cả đội nhận khiên 5% máu tối đa trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                },
+                {
+                  "kind": "shield",
+                  "target": "allAllies",
+                  "pctMaxHp": 0.05,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Từ Bi Kiếm lần tràng hạt: xóa một hiệu ứng xấu của cả đội, cả đội nhận khiên 8% máu tối đa trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                },
+                {
+                  "kind": "shield",
+                  "target": "allAllies",
+                  "pctMaxHp": 0.08,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_thanh_giong",
+      "hero": "thanh_giong",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nhổ Tre quét thêm cả hàng trước địch 50% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "frontRow",
+                  "mult": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nhổ Tre quét thêm cả hàng trước địch 70% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "frontRow",
+                  "mult": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nhổ Tre quét thêm cả hàng trước địch 90% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "frontRow",
+                  "mult": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_thach_sanh",
+      "hero": "thach_sanh",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Tiếng Đàn Thần làm cả phòng khai thật: xóa một hiệu ứng tốt của mọi địch.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allEnemies",
+                  "what": "buff",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Tiếng Đàn Thần làm cả phòng khai thật: xóa một hiệu ứng tốt của mọi địch, mỗi địch mất 8 nộ.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allEnemies",
+                  "what": "buff",
+                  "count": 1
+                },
+                {
+                  "kind": "rageDrain",
+                  "target": "allEnemies",
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Tiếng Đàn Thần làm cả phòng khai thật: xóa một hiệu ứng tốt của mọi địch, mỗi địch mất 12 nộ; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allEnemies",
+                  "what": "buff",
+                  "count": 1
+                },
+                {
+                  "kind": "rageDrain",
+                  "target": "allEnemies",
+                  "value": 12
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_tam",
+      "hero": "tam",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Chim Vàng Anh thả hài thêu: đồng đội ít máu nhất nhận khiên 4% máu tối đa trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.04,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Chim Vàng Anh thả hài thêu: đồng đội ít máu nhất nhận khiên 5% máu tối đa trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.05,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Chim Vàng Anh thả hài thêu: đồng đội ít máu nhất nhận khiên 6% máu tối đa trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.06,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_son_tinh",
+      "hero": "son_tinh",
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 0.012
+        },
+        {
+          "stat": "def",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Núi Cao Thêm: nước dâng bao nhiêu, núi chắc bấy nhiêu, giảm 15% sát thương nhận vào trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "reduce",
+                  "value": 0.15,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Núi Cao Thêm: nước dâng bao nhiêu, núi chắc bấy nhiêu, giảm 20% sát thương nhận vào trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "reduce",
+                  "value": 0.2,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Núi Cao Thêm: nước dâng bao nhiêu, núi chắc bấy nhiêu, giảm 25% sát thương nhận vào trong 5 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "status",
+                  "target": "self",
+                  "status": "reduce",
+                  "value": 0.25,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_thuy_tinh",
+      "hero": "thuy_tinh",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Dâng Nước Đúng Lịch đẩy lùi mọi địch 40 bước.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "allEnemies",
+                  "distance": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Dâng Nước Đúng Lịch đẩy lùi mọi địch 50 bước, sát thương +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "allEnemies",
+                  "distance": 50
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Dâng Nước Đúng Lịch đẩy lùi mọi địch 60 bước, sát thương +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "allEnemies",
+                  "distance": 60
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_ho_tam_nuong",
+      "hero": "ho_tam_nuong",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Nhất Trượng Thanh quăng thêm vòng dây: làm chậm 1 địch ngẫu nhiên 30% trong 2 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "random1",
+                  "pct": 0.3,
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Nhất Trượng Thanh quăng thêm vòng dây: làm chậm 2 địch ngẫu nhiên 30% trong 2 giây; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "random2",
+                  "pct": 0.3,
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Nhất Trượng Thanh quăng thêm vòng dây: làm chậm 2 địch ngẫu nhiên 40% trong 3 giây; sát thương chiêu +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "random2",
+                  "pct": 0.4,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lang_bam_giang_ho",
+      "hero": "lang_bam_giang_ho",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Thuốc Gia Truyền phát nhầm một viên cho phe mình: đồng đội ít máu nhất hồi 3% máu tối đa.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAlly",
+                  "mult": 0,
+                  "pctMaxHp": 0.03
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Thuốc Gia Truyền phát nhầm một viên cho phe mình: đồng đội ít máu nhất hồi 4% máu tối đa; lọ thừa ném sang địch, mọi địch trúng độc 2% Công mỗi giây trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAlly",
+                  "mult": 0,
+                  "pctMaxHp": 0.04
+                },
+                {
+                  "kind": "dot",
+                  "target": "allEnemies",
+                  "dot": "poison",
+                  "pct": 0.02,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Thuốc Gia Truyền phát nhầm một viên cho phe mình: đồng đội ít máu nhất hồi 5% máu tối đa; lọ thừa ném sang địch, mọi địch trúng độc 2% Công mỗi giây trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAlly",
+                  "mult": 0,
+                  "pctMaxHp": 0.05
+                },
+                {
+                  "kind": "dot",
+                  "target": "allEnemies",
+                  "dot": "poison",
+                  "pct": 0.02,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_truong_lieu",
+      "hero": "truong_lieu",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Uy Chấn Tiêu Dao Tân dọa cả sân: mọi địch mất 5 nộ.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "allEnemies",
+                  "value": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Uy Chấn Tiêu Dao Tân dọa cả sân: mọi địch mất 8 nộ; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "allEnemies",
+                  "value": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Uy Chấn Tiêu Dao Tân dọa cả sân: mọi địch mất 10 nộ; sát thương chiêu +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "rageDrain",
+                  "target": "allEnemies",
+                  "value": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_luc_ton",
+      "hero": "luc_ton",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Hỏa Thiêu Liên Doanh thổi thêm gió: hàng sau địch bị thiêu 4% Công mỗi giây trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "backRow",
+                  "dot": "burn",
+                  "pct": 0.04,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Hỏa Thiêu Liên Doanh thổi thêm gió: hàng sau địch bị thiêu 5% Công mỗi giây trong 3 giây; sát thương chiêu +5%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.05,
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "backRow",
+                  "dot": "burn",
+                  "pct": 0.05,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Hỏa Thiêu Liên Doanh thổi thêm gió: hàng sau địch bị thiêu 6% Công mỗi giây trong 4 giây; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "dot",
+                  "target": "backRow",
+                  "dot": "burn",
+                  "pct": 0.06,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_dat_ky",
+      "hero": "dat_ky",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Cửu Vĩ Mê Hồn để lại dấu: địch có Công cao nhất nhận thêm 10% sát thương trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "highestAtkEnemy",
+                  "pct": 0.1,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Cửu Vĩ Mê Hồn để lại dấu: địch có Công cao nhất nhận thêm 15% sát thương trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "highestAtkEnemy",
+                  "pct": 0.15,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Cửu Vĩ Mê Hồn để lại dấu: địch có Công cao nhất nhận thêm 20% sát thương trong 5 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "highestAtkEnemy",
+                  "pct": 0.2,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_luc_nhi_mi_hau",
+      "hero": "luc_nhi_mi_hau",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "crit",
+          "value": 0.003
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Hàng Nhái Chính Hãng xong ăn theo luôn: hút 15% sát thương gây ra thành máu trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "lifesteal",
+                  "target": "self",
+                  "pct": 0.15,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Hàng Nhái Chính Hãng xong ăn theo luôn: hút 20% sát thương gây ra thành máu trong 3 giây; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "lifesteal",
+                  "target": "self",
+                  "pct": 0.2,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Hàng Nhái Chính Hãng xong ăn theo luôn: hút 25% sát thương gây ra thành máu trong 4 giây; sát thương chiêu +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "lifesteal",
+                  "target": "self",
+                  "pct": 0.25,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lu_tuan_nghia",
+      "hero": "lu_tuan_nghia",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Ngọc Kỳ Lân quét xong hô anh em giữ thế: cả đội thêm 6% Thủ trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "def",
+                  "value": 0.06,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Ngọc Kỳ Lân quét xong hô anh em giữ thế: cả đội thêm 8% Thủ trong 2 hiệp; sát thương chiêu +5%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.05,
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "def",
+                  "value": 0.08,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Ngọc Kỳ Lân quét xong hô anh em giữ thế: cả đội thêm 10% Thủ trong 2 hiệp; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "def",
+                  "value": 0.1,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_doi_tong",
+      "hero": "doi_tong",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Thần Hành Pháp chạy thêm một vòng giao hàng: cả đội thêm 4% Công trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.04,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Thần Hành Pháp chạy thêm một vòng giao hàng: cả đội thêm 6% Công trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.06,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Thần Hành Pháp chạy thêm một vòng giao hàng: cả đội thêm 8% Công trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.08,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_kiem_thanh_ve_huu",
+      "hero": "kiem_thanh_ve_huu",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Kiếm Ý Lương Hưu sát thương +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Kiếm Ý Lương Hưu sát thương +15%, chém xong nhấp ngụm trà hồi 3% máu tối đa.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "self",
+                  "mult": 0,
+                  "pctMaxHp": 0.03
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Kiếm Ý Lương Hưu sát thương +20%, chém xong nhấp ngụm trà hồi 5% máu tối đa.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.2,
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "self",
+                  "mult": 0,
+                  "pctMaxHp": 0.05
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_giao_chu_livestream",
+      "hero": "giao_chu_livestream",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.01
+        },
+        {
+          "stat": "hp",
+          "value": 0.005
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Lên Sóng bật đèn vòng soi kẻ yếu nhất: đánh thêm địch ít máu nhất 50% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 0.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Lên Sóng bật đèn vòng soi kẻ yếu nhất: đánh thêm địch ít máu nhất 70% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 0.7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Lên Sóng bật đèn vòng soi kẻ yếu nhất: đánh thêm địch ít máu nhất 90% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "lowestHpEnemy",
+                  "mult": 0.9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_lac_long_quan",
+      "hero": "lac_long_quan",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Diệt Ngư Tinh đẩy lùi hàng trước địch thêm 30 bước.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "frontRow",
+                  "distance": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Diệt Ngư Tinh đẩy lùi hàng trước địch thêm 40 bước; sát thương chiêu +10%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.1,
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "frontRow",
+                  "distance": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Diệt Ngư Tinh đẩy lùi hàng trước địch thêm 50 bước; sát thương chiêu +15%.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "mult": 1.15,
+              "effects": [
+                {
+                  "kind": "knock",
+                  "target": "frontRow",
+                  "distance": 50
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_au_co",
+      "hero": "au_co",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Bọc Trăm Trứng xong dỗ cả nhà: xóa một hiệu ứng xấu của cả đội.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Bọc Trăm Trứng xong dỗ cả nhà: xóa một hiệu ứng xấu của cả đội, cả đội thêm 5% Thủ trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                },
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "def",
+                  "value": 0.05,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Bọc Trăm Trứng xong dỗ cả nhà: xóa một hiệu ứng xấu của cả đội, cả đội thêm 8% Thủ trong 2 hiệp.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "dispel",
+                  "target": "allAllies",
+                  "what": "debuff",
+                  "count": 1
+                },
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "def",
+                  "value": 0.08,
+                  "turns": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_tank",
+      "role": "tank",
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 0.0096
+        },
+        {
+          "stat": "def",
+          "value": 0.0064
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Vào trận dựng khiên 6% máu tối đa trong 4 giây.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.06,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Vào trận dựng khiên 8% máu tối đa trong 5 giây.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.08,
+                  "seconds": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Vào trận dựng khiên 10% máu tối đa trong 6 giây.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "self",
+                  "pctMaxHp": 0.1,
+                  "seconds": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_warrior",
+      "role": "warrior",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.0064
+        },
+        {
+          "stat": "hp",
+          "value": 0.0064
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Đòn thường +5% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.05
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Đòn thường +8% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.08
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Đòn thường +12% sát thương.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "mult": 1.12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_assassin",
+      "role": "assassin",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "crit",
+          "value": 0.0024
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Chí mạng gây thêm 10% sát thương.",
+          "passives": [
+            {
+              "kind": "critDamage",
+              "value": 0.1
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Chí mạng gây thêm 15% sát thương.",
+          "passives": [
+            {
+              "kind": "critDamage",
+              "value": 0.15
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Chí mạng gây thêm 20% sát thương.",
+          "passives": [
+            {
+              "kind": "critDamage",
+              "value": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_mage",
+      "role": "mage",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.004
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Mỗi 10 giây đọc một trang phép: đánh một địch ngẫu nhiên 40% Công.",
+          "passives": [
+            {
+              "kind": "everyNSeconds",
+              "seconds": 10,
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random1",
+                  "mult": 0.4,
+                  "knockback": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Mỗi 10 giây đọc một trang phép: đánh một địch ngẫu nhiên 55% Công.",
+          "passives": [
+            {
+              "kind": "everyNSeconds",
+              "seconds": 10,
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random1",
+                  "mult": 0.55,
+                  "knockback": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Mỗi 8 giây đọc một trang phép: đánh một địch ngẫu nhiên 60% Công.",
+          "passives": [
+            {
+              "kind": "everyNSeconds",
+              "seconds": 8,
+              "effects": [
+                {
+                  "kind": "damage",
+                  "target": "random1",
+                  "mult": 0.6,
+                  "knockback": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_support",
+      "role": "support",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.0048
+        },
+        {
+          "stat": "hp",
+          "value": 0.0064
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Vào trận phất cờ: cả đội thêm 4% Công trong 3 hiệp.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.04,
+                  "turns": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Vào trận phất cờ: cả đội thêm 6% Công trong 3 hiệp.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.06,
+                  "turns": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Vào trận phất cờ: cả đội thêm 8% Công trong 4 hiệp.",
+          "passives": [
+            {
+              "kind": "battleStart",
+              "effects": [
+                {
+                  "kind": "buff",
+                  "target": "allAllies",
+                  "stat": "atk",
+                  "value": 0.08,
+                  "turns": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_healer",
+      "role": "healer",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.0064
+        },
+        {
+          "stat": "hp",
+          "value": 0.0064
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Đòn thường hồi máu xong tặng khiên 3% máu tối đa trong 3 giây cho đồng đội ít máu nhất.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.03,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Đòn thường hồi máu xong tặng khiên 4% máu tối đa trong 3 giây cho đồng đội ít máu nhất.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.04,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Đòn thường hồi máu xong tặng khiên 5% máu tối đa trong 4 giây cho đồng đội ít máu nhất.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "basic",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "lowestHpAlly",
+                  "pctMaxHp": 0.05,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_control",
+      "role": "control",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.0048
+        },
+        {
+          "stat": "hp",
+          "value": 0.0064
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Đòn thường có 15% quấn dây: làm chậm mục tiêu 25% trong 2 giây.",
+          "passives": [
+            {
+              "kind": "onHit",
+              "chance": 0.15,
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "front",
+                  "pct": 0.25,
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Đòn thường có 20% quấn dây: làm chậm mục tiêu 30% trong 2 giây.",
+          "passives": [
+            {
+              "kind": "onHit",
+              "chance": 0.2,
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "front",
+                  "pct": 0.3,
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Đòn thường có 25% quấn dây: làm chậm mục tiêu 30% trong 2 giây.",
+          "passives": [
+            {
+              "kind": "onHit",
+              "chance": 0.25,
+              "effects": [
+                {
+                  "kind": "slow",
+                  "target": "front",
+                  "pct": 0.3,
+                  "seconds": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_hang_nga",
+      "hero": "hang_nga",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.008
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Trăng Rằm thêm một mẻ thuốc: đồng minh thấp máu nhất hồi thêm bằng 40% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAlly",
+                  "mult": 0.4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Trăng Rằm thêm một mẻ thuốc: đồng minh thấp máu nhất hồi thêm bằng 60% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAlly",
+                  "mult": 0.6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Trăng Rằm thêm một mẻ thuốc: hai đồng minh thấp máu nhất hồi thêm bằng 60% Công.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "heal",
+                  "target": "lowestHpAllies2",
+                  "mult": 0.6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_than_cong_bao",
+      "hero": "than_cong_bao",
+      "stats": [
+        {
+          "stat": "atk",
+          "value": 0.006
+        },
+        {
+          "stat": "hp",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Đạo Hữu Xin Dừng Bước kèm hợp đồng: người bị mời nhận thêm 10% sát thương trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "prev",
+                  "pct": 0.1,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Đạo Hữu Xin Dừng Bước kèm hợp đồng: người bị mời nhận thêm 15% sát thương trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "prev",
+                  "pct": 0.15,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Đạo Hữu Xin Dừng Bước kèm hợp đồng: người bị mời nhận thêm 20% sát thương trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "markTarget",
+                  "target": "prev",
+                  "pct": 0.2,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bv_ong_tao",
+      "hero": "ong_tao",
+      "stats": [
+        {
+          "stat": "hp",
+          "value": 0.012
+        },
+        {
+          "stat": "def",
+          "value": 0.008
+        }
+      ],
+      "tiers": [
+        {
+          "at": 1,
+          "desc": "Cá Chép Chầu Trời che cả bếp: cả hàng của ông nhận khiên bằng 4% máu tối đa mỗi người trong 3 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "allyRow",
+                  "pctMaxHp": 0.04,
+                  "ofTarget": true,
+                  "seconds": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 5,
+          "desc": "Cá Chép Chầu Trời che cả bếp: cả hàng của ông nhận khiên bằng 5% máu tối đa mỗi người trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "allyRow",
+                  "pctMaxHp": 0.05,
+                  "ofTarget": true,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "at": 10,
+          "desc": "Cá Chép Chầu Trời che cả bếp: cả hàng của ông nhận khiên bằng 7% máu tối đa mỗi người trong 4 giây.",
+          "passives": [
+            {
+              "kind": "skillMod",
+              "skill": "ultimate",
+              "effects": [
+                {
+                  "kind": "shield",
+                  "target": "allyRow",
+                  "pctMaxHp": 0.07,
+                  "ofTarget": true,
+                  "seconds": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

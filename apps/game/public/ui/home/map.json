@@ -1,0 +1,1102 @@
+{
+  "$comment": "Màn Nhà ba lớp (cách thêm công trình). plots: ô đất, x y là điểm chân (phần trăm bản đồ), w bề rộng tối đa. buildings: ảnh công trình đặt lên ô đất; ar là tỉ lệ ảnh. spots chỉ còn idle cho HomeCrew.",
+  "tiles": [
+    "/ui/home/map_1.webp",
+    "/ui/home/map_2.webp",
+    "/ui/home/map_3.webp"
+  ],
+  "aspect": 4.3125,
+  "startY": 62,
+  "plots": {
+    "p01": {
+      "x": 58.5,
+      "y": 19.5,
+      "w": 30
+    },
+    "p02": {
+      "x": 19.5,
+      "y": 25.9,
+      "w": 30
+    },
+    "p03": {
+      "x": 78,
+      "y": 26.5,
+      "w": 31
+    },
+    "p04": {
+      "x": 20,
+      "y": 36.5,
+      "w": 36
+    },
+    "p05": {
+      "x": 76,
+      "y": 36.3,
+      "w": 38
+    },
+    "p06": {
+      "x": 21,
+      "y": 44.8,
+      "w": 40
+    },
+    "p07": {
+      "x": 75,
+      "y": 47.1,
+      "w": 44
+    },
+    "p08": {
+      "x": 19,
+      "y": 62.9,
+      "w": 28
+    },
+    "p09": {
+      "x": 50,
+      "y": 64.6,
+      "w": 18
+    },
+    "p10": {
+      "x": 84,
+      "y": 63.4,
+      "w": 19
+    },
+    "p11": {
+      "x": 18,
+      "y": 70.8,
+      "w": 30
+    },
+    "p12": {
+      "x": 78,
+      "y": 71.2,
+      "w": 34
+    },
+    "p13": {
+      "x": 21,
+      "y": 77.0,
+      "w": 33
+    },
+    "p14": {
+      "x": 76,
+      "y": 77.0,
+      "w": 37
+    },
+    "p15": {
+      "x": 21,
+      "y": 83.6,
+      "w": 32
+    },
+    "p16": {
+      "x": 86,
+      "y": 80.9,
+      "w": 18
+    },
+    "p17": {
+      "x": 50,
+      "y": 91.4,
+      "w": 56
+    },
+    "s1": {
+      "x": 12,
+      "y": 40.6,
+      "w": 18,
+      "spare": true
+    },
+    "s2": {
+      "x": 84,
+      "y": 40.8,
+      "w": 20,
+      "spare": true
+    },
+    "s3": {
+      "x": 50,
+      "y": 53.2,
+      "w": 30,
+      "spare": true
+    },
+    "s4": {
+      "x": 13,
+      "y": 91.6,
+      "w": 22,
+      "spare": true
+    },
+    "s5": {
+      "x": 88,
+      "y": 86.6,
+      "w": 18,
+      "spare": true
+    },
+    "s6": {
+      "x": 57.5,
+      "y": 81,
+      "w": 18,
+      "spare": true
+    }
+  },
+  "buildings": {
+    "tower": {
+      "plot": "p01",
+      "art": "/ui/home/b/tower.webp",
+      "w": 34,
+      "ar": 1.3599,
+      "parts": [
+        {
+          "kind": "bob",
+          "art": "/ui/home/p/book.webp",
+          "at": [
+            0.86,
+            0.2
+          ],
+          "w": 0.2,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.45,
+            0.78
+          ],
+          "w": 0.1,
+          "night": true
+        }
+      ],
+      "guard": {
+        "hero": "gia_cat_luong",
+        "at": [
+          0.22,
+          0.95
+        ],
+        "size": 0.42
+      },
+      "bubble": [
+        0.66,
+        0.1
+      ],
+      "snow": "/ui/home/b/tower_snow.webp"
+    },
+    "resonance": {
+      "plot": "p02",
+      "art": "/ui/home/b/resonance.webp",
+      "ar": 1.015,
+      "parts": [
+        {
+          "kind": "smoke",
+          "at": [
+            0.5,
+            0.74
+          ],
+          "w": 0.07,
+          "rate": 0.4
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/resonance_snow.webp"
+    },
+    "boss": {
+      "plot": "p03",
+      "art": "/ui/home/b/boss.webp",
+      "ar": 0.9552,
+      "parts": [
+        {
+          "kind": "smoke",
+          "at": [
+            0.5,
+            0.6
+          ],
+          "w": 0.12,
+          "rate": 0.3
+        }
+      ],
+      "guard": {
+        "hero": "nhi_lang_than",
+        "at": [
+          0.14,
+          0.94
+        ],
+        "size": 0.4
+      },
+      "bubble": [
+        0.8,
+        0.14
+      ],
+      "snow": "/ui/home/b/boss_snow.webp"
+    },
+    "codex": {
+      "plot": "p04",
+      "art": "/ui/home/b/codex.webp",
+      "ar": 0.9804,
+      "parts": [
+        {
+          "kind": "bob",
+          "art": "/ui/home/p/scroll.webp",
+          "at": [
+            0.88,
+            0.22
+          ],
+          "w": 0.16,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.5,
+            0.3
+          ],
+          "w": 0.12,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/codex_snow.webp"
+    },
+    "puzzle": {
+      "plot": "p05",
+      "art": "/ui/home/b/puzzle.webp",
+      "ar": 0.775,
+      "parts": [
+        {
+          "kind": "glow",
+          "at": [
+            0.19,
+            0.11
+          ],
+          "w": 0.06,
+          "night": true
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.79,
+            0.11
+          ],
+          "w": 0.06,
+          "night": true
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.12,
+            0.44
+          ],
+          "w": 0.06,
+          "night": true
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.84,
+            0.46
+          ],
+          "w": 0.06,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.12,
+        0.3
+      ],
+      "snow": "/ui/home/b/puzzle_snow.webp"
+    },
+    "arena": {
+      "plot": "p06",
+      "art": "/ui/home/b/arena.webp",
+      "ar": 0.8946,
+      "parts": [
+        {
+          "kind": "flag",
+          "art": "/ui/home/p/flag_red.webp",
+          "at": [
+            0.335,
+            0.36
+          ],
+          "w": 0.24,
+          "sway": 5
+        },
+        {
+          "kind": "flag",
+          "art": "/ui/home/p/flag_jade.webp",
+          "at": [
+            0.795,
+            0.31
+          ],
+          "w": 0.24,
+          "sway": 5
+        }
+      ],
+      "guard": {
+        "hero": "lu_bo",
+        "at": [
+          0.56,
+          0.62
+        ],
+        "size": 0.4,
+        "face": -1
+      },
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/arena_snow.webp"
+    },
+    "gate": {
+      "plot": "p07",
+      "art": "/ui/home/b/gate.webp",
+      "ar": 0.9554,
+      "parts": [
+        {
+          "kind": "banner",
+          "art": "/ui/home/p/banner.webp",
+          "at": [
+            0.3,
+            0.38
+          ],
+          "w": 0.1,
+          "sway": 4
+        },
+        {
+          "kind": "banner",
+          "art": "/ui/home/p/banner.webp",
+          "at": [
+            0.7,
+            0.38
+          ],
+          "w": 0.1,
+          "sway": 4
+        }
+      ],
+      "guard": {
+        "hero": "quan_vu",
+        "at": [
+          0.15,
+          0.95
+        ],
+        "size": 0.4
+      },
+      "bubble": [
+        0.9,
+        0.3
+      ],
+      "snow": "/ui/home/b/gate_snow.webp"
+    },
+    "summon": {
+      "plot": "p08",
+      "art": "/ui/home/b/summon.webp",
+      "ar": 1.0517,
+      "parts": [
+        {
+          "kind": "smoke",
+          "at": [
+            0.69,
+            0.66
+          ],
+          "w": 0.07,
+          "rate": 0.5
+        },
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern.webp",
+          "at": [
+            0.12,
+            0.29
+          ],
+          "w": 0.09,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.12,
+            0.407
+          ],
+          "w": 0.099,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/summon_snow.webp"
+    },
+    "idle": {
+      "plot": "p09"
+    },
+    "quests": {
+      "plot": "p10",
+      "art": "/ui/home/b/quests.webp",
+      "ar": 0.9177,
+      "parts": [],
+      "bubble": [
+        0.12,
+        0.3
+      ],
+      "snow": "/ui/home/b/quests_snow.webp"
+    },
+    "mail": {
+      "plot": "p11",
+      "art": "/ui/home/b/mail.webp",
+      "ar": 0.9286,
+      "parts": [
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern.webp",
+          "at": [
+            0.34,
+            0.36
+          ],
+          "w": 0.08,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.34,
+            0.46399999999999997
+          ],
+          "w": 0.08800000000000001,
+          "night": true
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.68,
+            0.53
+          ],
+          "w": 0.08,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/mail_snow.webp"
+    },
+    "shop": {
+      "plot": "p12",
+      "art": "/ui/home/b/shop.webp",
+      "ar": 0.8179,
+      "parts": [
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern_pair.webp",
+          "at": [
+            0.07,
+            0.33
+          ],
+          "w": 0.09,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.07,
+            0.447
+          ],
+          "w": 0.099,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.12,
+        0.3
+      ],
+      "snow": "/ui/home/b/shop_snow.webp"
+    },
+    "equipment": {
+      "plot": "p13",
+      "art": "/ui/home/b/equipment.webp",
+      "ar": 0.9161,
+      "parts": [
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern.webp",
+          "at": [
+            0.14,
+            0.33
+          ],
+          "w": 0.08,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.14,
+            0.43400000000000005
+          ],
+          "w": 0.08800000000000001,
+          "night": true
+        },
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern.webp",
+          "at": [
+            0.86,
+            0.33
+          ],
+          "w": 0.08,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.86,
+            0.43400000000000005
+          ],
+          "w": 0.08800000000000001,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/equipment_snow.webp"
+    },
+    "dungeons": {
+      "plot": "p14",
+      "art": "/ui/home/b/dungeons.webp",
+      "ar": 0.775,
+      "parts": [
+        {
+          "kind": "smoke",
+          "at": [
+            0.3,
+            0.04
+          ],
+          "w": 0.14,
+          "rate": 0.7
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.2,
+            0.62
+          ],
+          "w": 0.1,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.12,
+        0.3
+      ],
+      "snow": "/ui/home/b/dungeons_snow.webp"
+    },
+    "expedition": {
+      "plot": "p15",
+      "art": "/ui/home/b/expedition.webp",
+      "ar": 0.8554,
+      "parts": [
+        {
+          "kind": "swing",
+          "art": "/ui/home/p/lantern.webp",
+          "at": [
+            0.5,
+            0.36
+          ],
+          "w": 0.08,
+          "sway": 3
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.5,
+            0.46399999999999997
+          ],
+          "w": 0.08800000000000001,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.3
+      ],
+      "snow": "/ui/home/b/expedition_snow.webp"
+    },
+    "elite": {
+      "plot": "p16",
+      "art": "/ui/home/b/elite.webp",
+      "w": 21,
+      "ar": 0.9679,
+      "parts": [
+        {
+          "kind": "flag",
+          "art": "/ui/home/p/flag_red.webp",
+          "at": [
+            0.6,
+            0.06
+          ],
+          "w": 0.2,
+          "sway": 5
+        }
+      ],
+      "bubble": [
+        0.88,
+        0.24
+      ],
+      "snow": "/ui/home/b/elite_snow.webp"
+    },
+    "campaign": {
+      "plot": "p17",
+      "art": "/ui/home/b/campaign.webp",
+      "w": 62,
+      "ar": 0.6597,
+      "parts": [
+        {
+          "kind": "flag",
+          "art": "/ui/home/p/flag_red.webp",
+          "at": [
+            0.155,
+            0.73
+          ],
+          "w": 0.17,
+          "sway": 5
+        },
+        {
+          "kind": "flag",
+          "art": "/ui/home/p/flag_jade.webp",
+          "at": [
+            0.855,
+            0.79
+          ],
+          "w": 0.17,
+          "sway": 5
+        },
+        {
+          "kind": "glow",
+          "at": [
+            0.5,
+            0.55
+          ],
+          "w": 0.12,
+          "night": true
+        }
+      ],
+      "bubble": [
+        0.5,
+        0.1
+      ],
+      "snow": "/ui/home/b/campaign_snow.webp"
+    },
+    "fortune": {
+      "plot": "s4",
+      "bubble": [
+        0.85,
+        0.2
+      ],
+      "art": "/ui/home/b/fortune.webp",
+      "ar": 0.9768,
+      "snow": "/ui/home/b/fortune_snow.webp"
+    },
+    "market": {
+      "plot": "s5",
+      "bubble": [
+        0.15,
+        0.2
+      ],
+      "art": "/ui/home/b/market.webp",
+      "ar": 0.95,
+      "snow": "/ui/home/b/market_snow.webp"
+    },
+    "dorm": {
+      "plot": "s6",
+      "bubble": [
+        0.85,
+        0.2
+      ],
+      "art": "/ui/home/b/dorm.webp",
+      "ar": 0.9107,
+      "snow": "/ui/home/b/dorm_snow.webp",
+      "label": [
+        0.36,
+        0.96
+      ]
+    }
+  },
+  "scaffold": "/ui/home/b/scaffold.webp",
+  "ground": [
+    {
+      "kind": "water",
+      "at": [
+        42,
+        28.2
+      ],
+      "w": 3.5,
+      "h": 1.1
+    },
+    {
+      "kind": "water",
+      "at": [
+        51.5,
+        31.7
+      ],
+      "w": 3,
+      "h": 1.0
+    },
+    {
+      "kind": "water",
+      "at": [
+        62.5,
+        38.2
+      ],
+      "w": 3,
+      "h": 1.0
+    },
+    {
+      "kind": "water",
+      "at": [
+        63.5,
+        56.3
+      ],
+      "w": 3,
+      "h": 1.8
+    },
+    {
+      "kind": "water",
+      "at": [
+        19,
+        92.3
+      ],
+      "w": 4,
+      "h": 1.2
+    }
+  ],
+  "spots": {
+    "idle": {
+      "x": 50,
+      "y": 63.6,
+      "w": 18
+    }
+  },
+  "mist": {
+    "image": "/ui/home/mist_1.webp",
+    "w": 30,
+    "images": [
+      "/ui/home/mist_1.webp",
+      "/ui/home/mist_2.webp",
+      "/ui/home/mist_3.webp"
+    ],
+    "fit": 1.1,
+    "stack": 2
+  },
+  "paths": [
+    [
+      [
+        50,
+        93
+      ],
+      [
+        50,
+        88
+      ],
+      [
+        50,
+        84
+      ],
+      [
+        48,
+        80
+      ],
+      [
+        47,
+        76
+      ],
+      [
+        48,
+        72
+      ],
+      [
+        50,
+        69
+      ],
+      [
+        50,
+        66
+      ],
+      [
+        50,
+        64
+      ],
+      [
+        50,
+        61
+      ],
+      [
+        50,
+        58
+      ],
+      [
+        50,
+        55
+      ],
+      [
+        48,
+        52
+      ],
+      [
+        44,
+        49
+      ],
+      [
+        42,
+        48
+      ],
+      [
+        38,
+        46
+      ],
+      [
+        43,
+        44
+      ],
+      [
+        44,
+        42
+      ],
+      [
+        43,
+        40
+      ],
+      [
+        40,
+        38
+      ],
+      [
+        47,
+        36
+      ],
+      [
+        49,
+        34
+      ],
+      [
+        39,
+        32
+      ],
+      [
+        43,
+        29.5
+      ],
+      [
+        55,
+        28
+      ],
+      [
+        52,
+        26
+      ],
+      [
+        55,
+        24
+      ],
+      [
+        52,
+        22
+      ],
+      [
+        46,
+        20
+      ],
+      [
+        49,
+        19
+      ],
+      [
+        51,
+        18.5
+      ]
+    ],
+    [
+      [
+        52,
+        26
+      ],
+      [
+        35,
+        26
+      ],
+      [
+        25,
+        25.5
+      ]
+    ],
+    [
+      [
+        56,
+        28
+      ],
+      [
+        72,
+        27
+      ],
+      [
+        80,
+        25.5
+      ]
+    ],
+    [
+      [
+        38,
+        35
+      ],
+      [
+        30,
+        36
+      ]
+    ],
+    [
+      [
+        47,
+        36.5
+      ],
+      [
+        60,
+        37
+      ],
+      [
+        72,
+        37
+      ]
+    ],
+    [
+      [
+        42,
+        44
+      ],
+      [
+        30,
+        45
+      ]
+    ],
+    [
+      [
+        44,
+        45
+      ],
+      [
+        60,
+        46
+      ],
+      [
+        72,
+        46.5
+      ]
+    ],
+    [
+      [
+        50,
+        62
+      ],
+      [
+        35,
+        62.5
+      ],
+      [
+        22,
+        61
+      ]
+    ],
+    [
+      [
+        50,
+        62
+      ],
+      [
+        66,
+        62.5
+      ],
+      [
+        80,
+        62
+      ]
+    ],
+    [
+      [
+        49,
+        70
+      ],
+      [
+        30,
+        70.5
+      ],
+      [
+        18,
+        70
+      ]
+    ],
+    [
+      [
+        50,
+        68
+      ],
+      [
+        60,
+        69.5
+      ],
+      [
+        72,
+        70
+      ]
+    ],
+    [
+      [
+        47,
+        75
+      ],
+      [
+        35,
+        76.5
+      ],
+      [
+        22,
+        77
+      ]
+    ],
+    [
+      [
+        47,
+        76
+      ],
+      [
+        58,
+        77
+      ],
+      [
+        66,
+        77
+      ]
+    ],
+    [
+      [
+        48,
+        82
+      ],
+      [
+        35,
+        83.5
+      ],
+      [
+        25,
+        83
+      ]
+    ],
+    [
+      [
+        50,
+        82
+      ],
+      [
+        62,
+        82.5
+      ],
+      [
+        74,
+        81.5
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "frames": [
+    {"name": "gh_sword", "sheet": "giangho_sheet_v1.png", "box": [0, 0, 455, 432], "max": 200},
+    {"name": "gh_palm", "sheet": "giangho_sheet_v1.png", "box": [455, 0, 872, 432], "max": 180},
+    {"name": "gh_lotus", "sheet": "giangho_sheet_v1.png", "box": [872, 0, 1338, 432], "max": 180},
+    {"name": "gh_taiji", "sheet": "giangho_sheet_v1.png", "box": [1338, 0, 1774, 432], "max": 200},
+    {"name": "gh_heart", "sheet": "giangho_sheet_v1.png", "box": [0, 432, 480, 887], "max": 160},
+    {"name": "gh_wave", "sheet": "giangho_sheet_v1.png", "box": [480, 432, 845, 887], "max": 170},
+    {"name": "gh_claw", "sheet": "giangho_sheet_v1.png", "box": [845, 432, 1328, 887], "max": 180},
+    {"name": "gh_tornado", "sheet": "giangho_sheet_v1.png", "box": [1328, 432, 1774, 887], "max": 200}
+  ]
+}

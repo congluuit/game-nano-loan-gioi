@@ -1,0 +1,30 @@
+{
+ "frames": {
+  "nguu_ma_vuong_bull": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 628,
+    "h": 340
+   },
+   "sourceSize": {
+    "w": 628,
+    "h": 340
+   },
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 628,
+    "h": 340
+   }
+  }
+ },
+ "meta": {
+  "image": "nguu_ma_vuong_fx.webp",
+  "size": {
+   "w": 1024,
+   "h": 340
+  },
+  "scale": 1
+ }
+}

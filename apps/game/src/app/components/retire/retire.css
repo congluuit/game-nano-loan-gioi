@@ -1,0 +1,72 @@
+/* Phòng Nhân Sự (RetirePanel, RetireHeroBox). Token Sơn Thủy dùng chung (styles.css). */
+.rt-modal { max-width: 400px; }
+.rt-panel { display: flex; flex-direction: column; gap: 8px; max-height: min(86vh, 720px); padding: 12px; }
+.rt-panel > * { flex-shrink: 0; }
+.rt-panel > .rt-list { flex-shrink: 1; }
+.rt-head { display: flex; align-items: center; gap: 8px; }
+.rt-have {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 4px;
+  border: 2px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-panel-2);
+  color: var(--color-cream);
+  font-size: 14px;
+}
+.rt-bar { display: flex; gap: 6px; }
+.rt-bar > * { flex: 1; }
+.rt-note { color: var(--color-muted); font-size: 11px; font-weight: 700; line-height: 1.35; }
+.rt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 120px;
+  max-height: 44vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+}
+.rt-empty { padding: 18px 10px; color: var(--color-muted); font-size: 12px; font-weight: 700; text-align: center; }
+.rt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 8px 4px 6px;
+  border: 2px solid var(--color-outline);
+  border-radius: 10px;
+  background: var(--color-panel-2);
+  color: var(--color-cream);
+  text-align: left;
+}
+.rt-row.is-on { border-color: var(--color-gold); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-gold) 60%, transparent); }
+.rt-row.is-off { opacity: 0.62; }
+.rt-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-outline);
+  border-radius: 5px;
+  background: var(--color-paper-2, #e9dcc0);
+}
+.rt-tick { width: 9px; height: 5px; border-left: 3px solid var(--color-son); border-bottom: 3px solid var(--color-son); transform: translateY(-1px) rotate(-45deg); }
+.rt-face { width: 38px; flex-shrink: 0; border-radius: 8px; }
+.rt-name { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.rt-name-t { overflow: hidden; white-space: nowrap; text-overflow: clip; font-size: 13px; font-weight: 800; }
+.rt-right { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; max-width: 46%; font-size: 13px; }
+.rt-unit { color: var(--color-muted); font-size: 10px; font-weight: 700; }
+.rt-block { color: var(--color-muted); font-size: 10px; font-weight: 700; line-height: 1.2; text-align: right; }
+.rt-foot { display: flex; align-items: center; gap: 8px; }
+.rt-sum { display: inline-flex; align-items: center; gap: 4px; flex: 1; color: var(--color-cream); font-size: 13px; font-weight: 800; }
+.rt-reward { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rt-reward-i { display: inline-flex; align-items: center; gap: 3px; font-size: 15px; }
+.rt-warn { color: var(--color-son); font-size: 12px; font-weight: 700; line-height: 1.35; }
+
+/* Ô ở tab Thức tỉnh của màn Tướng chi tiết. */
+.rt-box { margin-top: 12px; }
+.rt-box-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.rt-box-t { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px; flex: 1; min-width: 0; font-size: 12px; font-weight: 700; line-height: 1.3; }

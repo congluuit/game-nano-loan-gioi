@@ -1,0 +1,56 @@
+/* Tờ giấy trượt từ đáy (PaperSheet): bảng chi tiết chiêu, Duyên ở màn Tướng chi tiết.
+   Nền mực mờ, tờ giấy bo hai góc trên, chạm nền thì trượt xuống. Chữ trong giấy không viền.
+   Chỉ đổi transform và opacity; tắt khi giảm chuyển động. */
+.psheet-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(11, 17, 16, 0.55);
+  animation: psheet-veil-in 0.18s ease-out both;
+}
+.psheet-veil.is-out { animation: psheet-veil-out 0.2s ease-in both; }
+.psheet {
+  display: flex;
+  width: 100%;
+  max-height: 78%;
+  flex-direction: column;
+  padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  /* Mép rách quét mở (mặt nạ InkSweep cỡ 250%: vị trí 0% là hiện đủ, 100% là ẩn) và trồi 24px. */
+  -webkit-mask-image: var(--ink-mask);
+  mask-image: var(--ink-mask);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+  animation: psheet-sweep-in 0.2s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+}
+.psheet-veil.is-out .psheet { animation: psheet-sweep-out 0.18s ease-in both; }
+.psheet-body { min-height: 0; flex: 1 1 auto; overflow-y: auto; }
+/* Giấy trong giấy: phần thân của bảng chiêu bỏ khung riêng, chỉ còn các ô lõm. */
+.psheet-body > .paper { margin-top: 10px; padding: 0; border: 0; background: none; box-shadow: none; }
+.psheet-head { display: flex; align-items: flex-start; gap: 10px; }
+.psheet-name { font-size: 22px; line-height: 1.25; }
+.psheet-kind { margin-top: 1px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-inkmuted); }
+.psheet-sub { margin-top: 2px; font-size: 12px; font-style: italic; line-height: 1.35; color: var(--color-inkmuted); }
+.psheet-close { flex: none; }
+.psheet-title { font-family: var(--font-brush); font-size: 22px; line-height: 1.2; color: var(--color-ink); }
+
+@keyframes psheet-veil-in { from { opacity: 0; } }
+@keyframes psheet-veil-out { to { opacity: 0; } }
+@keyframes psheet-up { from { transform: translateY(100%); } }
+@keyframes psheet-down { to { transform: translateY(100%); } }
+@keyframes psheet-sweep-in {
+  from { transform: translateY(24px); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { transform: none; -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+}
+@keyframes psheet-sweep-out {
+  to { transform: translateY(12px); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+html[data-reduce-motion] .psheet-veil, html[data-reduce-motion] .psheet, .motion-off .psheet-veil, .motion-off .psheet { animation-duration: 0.01s !important; }
+@media (prefers-reduced-motion: reduce) { .psheet-veil, .psheet { animation-duration: 0.01s !important; } }

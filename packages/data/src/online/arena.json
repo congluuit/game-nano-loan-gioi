@@ -1,0 +1,10 @@
+{
+  "candidates": 3,
+  "pool": 12,
+  "pointWindow": 200,
+  "maxWindow": 1600,
+  "defend": {
+    "lose": [-10, -15, -20],
+    "win": [6, 4, 2]
+  }
+}

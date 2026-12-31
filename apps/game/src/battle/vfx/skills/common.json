@@ -1,0 +1,10 @@
+{
+  "hitByAnim": {
+    "slash": "cut", "sweep": "cut", "thrust": "pierce", "chop": "blunt", "smash": "blunt", "feast": "blunt", "uproot": "blunt",
+    "cast": "magic", "shoot": "magic", "bless": "magic", "point": "magic", "fan": "magic", "cry": "magic",
+    "twirl": "pierce", "spin_staff": "blunt", "spin_slash": "cut", "combo3": "cut", "leap_strike": "blunt", "dash_strike": "cut",
+    "charge": "blunt", "punch": "blunt", "kick": "blunt", "uppercut": "blunt", "throw": "pierce", "bow": "pierce",
+    "play": "magic", "roar": "magic", "summon": "magic", "stomp": "blunt", "backflip": "magic", "pray": "holy",
+    "drink": "magic", "pose": "magic"
+  }
+}

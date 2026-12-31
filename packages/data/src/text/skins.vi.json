@@ -1,0 +1,277 @@
+{
+  "$comment": "Chữ trang phục. skins.<id>: name, title, desc, quote, barks (ịch bản điền); ui: chữ Phòng Thay Đồ và tab Trang phục ở màn Nạp (điền, đọc qua apps/game/src/app/components/skin/text.ts). Không gạch dài, không emoji. (data-live-s2): tên, danh hiệu, mô tả, câu mở của Chu Du Pháo Hoa Giao Thừa và Nhị Lang Thần Múa Lân; (stunt-ui-text): barks 6 loại x 3 của hai skin này (pháo hoa giao thừa, đếm ngược; múa lân, trống, Hao Thiên Khuyển); Tết, giao thừa là phong tục bền nên không gắn season.",
+  "skins": {
+    "lu_bo_chu_re": {
+      "name": "Lữ Bố Chú Rể",
+      "title": "Chú Rể Đi Nhầm Đám",
+      "desc": "Áo dài gấm, khăn đóng, kích quấn lụa đỏ. Đi ăn cưới ba đám một ngày, đám nào trả phong bì to thì làm chú rể đám đó.",
+      "quote": "Hôm nay tôi lấy vợ. Đám nào thì để tôi xem thiệp đã.",
+      "barks": {
+        "enter": [
+          "Chú rể tới rồi! Họ nhà gái đứng bên nào?",
+          "Thiệp mời ghi giờ Thìn, tôi tới giờ Tỵ. Vẫn kịp.",
+          "Áo gấm hơi chật. Lỗi hiển thị, không phải tôi."
+        ],
+        "ult": [
+          "Phương Thiên Rước Dâu!",
+          "Lụa đỏ quét ngang, cả họ lên mâm!",
+          "Một đường kích, ba đám cưới!"
+        ],
+        "kill": [
+          "Khách về sớm thế, chưa ăn tráng miệng mà.",
+          "Một vị khách đã rời tiệc.",
+          "Phong bì để lại bàn đầu giúp tôi."
+        ],
+        "hurt": [
+          "Đừng đánh vào áo, áo thuê đấy!",
+          "Khăn đóng lệch rồi, ảnh cưới hỏng mất.",
+          "Ai ném pháo vào chú rể vậy?"
+        ],
+        "win": [
+          "Cưới xong rồi. Đám sau ở đâu, sếp?",
+          "Trăm năm hạnh phúc, mười trận toàn thắng.",
+          "Tiệc tan, chú rể vẫn còn nguyên khăn đóng."
+        ],
+        "lose": [
+          "Nhầm đám rồi. Đám này là đám đánh nhau.",
+          "Cô dâu bỏ về, tôi cũng về theo.",
+          "Hủy tiệc. Tiền cọc nhà hàng không hoàn lại."
+        ]
+      }
+    },
+    "gia_cat_luong_ong_do": {
+      "name": "Gia Cát Lượng Ông Đồ",
+      "title": "Ông Đồ Ngày Tết",
+      "desc": "Áo the, khăn xếp, cây bút lông to hơn cái quạt cũ. Viết câu đối Tết lấy may, chữ nào cũng ghi chú thêm một kế sách.",
+      "quote": "Mực tàu giấy đỏ đủ cả. Sếp xin chữ gì, tôi tính sẵn rồi.",
+      "barks": {
+        "enter": [
+          "Ông đồ ra phố. Ai xin chữ thì xếp hàng.",
+          "Mực mài xong rồi, chỉ chờ gió Đông thổi giấy.",
+          "Đứng đúng ô tôi dặn. Chữ đẹp phải ngay hàng."
+        ],
+        "ult": [
+          "Mượn Gió Viết Câu Đối!",
+          "Một nét bút, cả trận đổi vận!",
+          "Vế trên đánh, vế dưới thắng!"
+        ],
+        "kill": [
+          "Chữ Nhẫn viết xong. Anh ta không nhẫn được.",
+          "Một nét chấm hết.",
+          "Gạch tên khỏi sổ, nét gọn gàng."
+        ],
+        "hurt": [
+          "Đổ mực rồi! Câu đối nhòe hết.",
+          "Đánh thì đánh, đừng giẫm lên giấy đỏ.",
+          "Khăn xếp xệ rồi, kế sách vẫn thẳng."
+        ],
+        "win": [
+          "Xuân này thắng lớn. Đúng như câu đối tôi viết.",
+          "Treo câu đối lên cửa. Năm nay đắc thắng.",
+          "Tôi tính hết rồi, kể cả tiền lì xì."
+        ],
+        "lose": [
+          "Viết sai một nét, hỏng cả câu đối.",
+          "Giấy đỏ phai, mực đọng nghiên sầu.",
+          "Gió Đông về quê ăn Tết, chưa lên kịp."
+        ]
+      }
+    },
+    "na_tra_ruoc_den": {
+      "name": "Na Tra Rước Đèn",
+      "title": "Rước Đèn Trung Thu",
+      "desc": "Bánh xe lửa đổi thành đèn ông sao, tay cầm lồng đèn cá chép. Ba đầu đi ba ngả rước đèn, sáu tay ôm hết bánh nướng.",
+      "quote": "Tết Trung Thu rước đèn đi chơi. Đội nào cản đường thì soi đèn vào mặt.",
+      "barks": {
+        "enter": [
+          "Rước đèn tới rồi! Tùng dinh dinh, tùng dinh dinh!",
+          "Đèn ông sao sạc đầy. Lên đường thôi!",
+          "Ba đầu ngắm trăng, sáu tay cầm bánh."
+        ],
+        "ult": [
+          "Ông Sao Lửa Xoay!",
+          "Cá chép vượt vũ môn, đốt cả hàng!",
+          "Đèn xoay ba vòng, giặc chạy ba ngả!"
+        ],
+        "kill": [
+          "Tắt đèn rồi. Về ngủ sớm đi.",
+          "Một chiếc lồng đèn vừa bay lên trời.",
+          "Ăn bánh nướng chưa? Thôi muộn rồi."
+        ],
+        "hurt": [
+          "Đừng chọc thủng đèn, đèn giấy đấy!",
+          "Nến sắp tắt, ai che gió hộ với.",
+          "Ai giẫm lên đuôi cá chép của tôi?"
+        ],
+        "win": [
+          "Trăng tròn, đèn sáng, trận thắng!",
+          "Phá cỗ thôi! Bánh dẻo phần tôi ba cái.",
+          "Rước đèn một vòng, về đích đầu tiên."
+        ],
+        "lose": [
+          "Hết nến rồi. Sang năm rước tiếp.",
+          "Đèn cháy mất rồi. Mai đi mua cái khác.",
+          "Long Vương thổi tắt đèn tôi. Tôi biết mà."
+        ]
+      }
+    },
+    "thanh_giong_thuc_tinh": {
+      "name": "Phù Đổng Thức Tỉnh",
+      "title": "Giáp Sắt Ngựa Sắt",
+      "desc": "Giáp sắt, nón sắt, roi sắt, đủ bộ như lời xin vua năm xưa. Roi gãy thì nhổ tre, ăn xong bảy nong cơm thì lên đường.",
+      "quote": "Giáp sắt mặc rồi, roi sắt cầm rồi. Cơm đâu, ăn xong là đi.",
+      "barks": {
+        "enter": [
+          "Giáp sắt, nón sắt, roi sắt. Đủ bộ rồi.",
+          "Bảy nong cơm, ba nong cà. Ăn xong rồi, đánh!",
+          "Ngựa sắt hí ba tiếng. Lên đường!"
+        ],
+        "ult": [
+          "Roi Sắt Phá Giặc!",
+          "Roi gãy thì nhổ tre!",
+          "Ngựa sắt phun lửa, tre ngà quét ngang!"
+        ],
+        "kill": [
+          "Một roi. Đủ rồi.",
+          "Giặc tan một tên. Còn bao nhiêu?",
+          "Về báo với chủ tướng: Gióng đã lớn."
+        ],
+        "hurt": [
+          "Giáp sắt dày lắm, đánh mạnh nữa đi.",
+          "Móp giáp rồi. Thợ rèn làng tôi sửa được.",
+          "Đói rồi. Ai mang cơm ra đây."
+        ],
+        "win": [
+          "Đánh xong. Tôi bay về trời đây.",
+          "Giặc tan rồi. Cởi giáp, treo nón, về núi.",
+          "Ăn bảy nong cơm, thắng bảy trận."
+        ],
+        "lose": [
+          "Roi gãy, tre hết, cơm cũng hết.",
+          "Lần sau dặn vua rèn giáp dày hơn.",
+          "Tôi về làng ăn thêm, rồi lớn tiếp."
+        ]
+      }
+    },
+    "chu_du_phao_hoa": {
+      "name": "Chu Du Pháo Hoa Giao Thừa",
+      "title": "Đốt Pháo Đúng Giờ",
+      "desc": "Áo gấm đỏ son hoa mai, tay cầm cây pháo hoa cán tre dài. Hỏa công năm nay đổi thành pháo hoa giao thừa: đếm ngược ba, hai, một rồi cả bầu trời sáng, Tào Tháo đứng xem quên cả chạy.",
+      "quote": "Giao thừa đến rồi. Ba, hai, một. Đốt!",
+      "barks": {
+        "enter": [
+          "Pháo xếp hàng rồi. Thuyền địch xếp hàng chưa?",
+          "Còn mười giây tới giao thừa. Đủ đốt một trận.",
+          "Trời sinh Du. Giao thừa sinh pháo hoa."
+        ],
+        "ult": [
+          "Pháo Hoa Xích Bích!",
+          "Ba, hai, một. Đốt!",
+          "Cả bầu trời sáng, không cần mượn gió!"
+        ],
+        "kill": [
+          "Một quả pháo, một tràng pháo tay.",
+          "Nổ đúng giờ. Anh ta về đón giao thừa sớm.",
+          "Hoa nở trên đầu, khách rời sân."
+        ],
+        "hurt": [
+          "Tránh xa dây pháo! Cháy áo gấm bây giờ!",
+          "Ai châm ngòi sớm thế? Chưa tới giờ mà!",
+          "Pháo xịt rồi. Chắc ông Lượng tráo thuốc pháo."
+        ],
+        "win": [
+          "Năm mới thắng lớn. Pháo hoa này đốt mừng tôi.",
+          "Đốt xong rồi. Ghi tên tôi to hơn ông Lượng.",
+          "Trời sáng rực. Tào Tháo đứng xem quên cả chạy."
+        ],
+        "lose": [
+          "Pháo ẩm hết rồi. Năm sau đốt lại.",
+          "Đếm tới một thì mất điện. Xui đầu năm.",
+          "Trời sinh Du, sao còn sinh mưa đêm giao thừa."
+        ]
+      }
+    },
+    "nhi_lang_than_mua_lan": {
+      "name": "Nhị Lang Thần Múa Lân",
+      "title": "Đầu Lân Mắt Thứ Ba",
+      "desc": "Áo lân đỏ vàng, mắt thứ ba vẽ ngay giữa trán đầu lân. Hao Thiên Khuyển đội đầu lân chạy trước, trống gõ tới đâu địch dạt tới đó.",
+      "quote": "Tùng tùng xèng. Lân tới nhà, năm mới đánh thắng.",
+      "barks": {
+        "enter": [
+          "Tùng tùng xèng. Lân tới, mắt thứ ba đã bật.",
+          "Chó ơi, đội đầu lân vào. Chạy trước mở đường.",
+          "Bảy mươi ba phép. Phép mới nhất là múa lân."
+        ],
+        "ult": [
+          "Lân Vương Thiên Nhãn!",
+          "Đầu lân há miệng, cả hàng vào bụng!",
+          "Trống lên! Lân xuống!"
+        ],
+        "kill": [
+          "Lân đớp một miếng, năm mới hết xui.",
+          "Chó ơi, nhả ra. Hắn đâu phải bao lì xì.",
+          "Một hồi trống, một đứa ra sân."
+        ],
+        "hurt": [
+          "Đừng đánh đầu lân! Con chó đang ở trong đó!",
+          "Lệch nhịp trống rồi, lân vấp chân.",
+          "Áo lân thủng một lỗ. Mắt thứ ba vẫn nguyên."
+        ],
+        "win": [
+          "Lân múa xong, cả sân được lộc.",
+          "Chó ơi, tháo đầu lân ra. Về nhận lì xì.",
+          "Con khỉ đâu? Ra xem ta múa lân thắng."
+        ],
+        "lose": [
+          "Trống mỏi tay rồi. Lân về nghỉ Tết.",
+          "Đầu lân đội ngược, mắt thứ ba nhìn vào trong.",
+          "Chó ơi, cắp đầu lân chạy trước đi."
+        ]
+      }
+    }
+  },
+  "ui": {
+    "wardrobe": "Phòng Thay Đồ",
+    "open": "Trang phục",
+    "base": "Hình gốc",
+    "baseTitle": "Áo cũ mặc quen",
+    "equipped": "Đang mặc",
+    "equip": "Mặc",
+    "unequip": "Cởi",
+    "owned": "Đã có",
+    "pass": "Pass mùa {n}",
+    "awaken": "Cần Thức Tỉnh",
+    "howShop": "Bán ở màn Nạp, mua một lần mặc mãi.",
+    "howPass": "Quà cấp cuối nhánh trả phí Pass mùa {n}.",
+    "howAwaken": "Tự có khi Thức Tỉnh, cần {n} sao.",
+    "howAwakenReady": "Đủ sao rồi, Thức Tỉnh là có áo.",
+    "noHero": "Chưa có tướng này, có tướng rồi mới mặc được.",
+    "goShop": "Đi mua",
+    "goPass": "Tới Pass",
+    "goAwaken": "Thức Tỉnh",
+    "viewArt": "Tranh",
+    "viewRig": "Trong trận",
+    "note": "Chỉ đổi hình và tiếng, không đổi chỉ số.",
+    "equipDone": "Đã mặc {name}",
+    "unequipDone": "Về hình gốc rồi",
+    "unlockTitle": "Áo Mới",
+    "unlockKicker": "Trang phục mới",
+    "unlockEquip": "Mặc luôn",
+    "unlockHint": "Chạm chỗ khác để đóng",
+    "topupTab": "Trang phục",
+    "topupIntro": "Áo mới chỉ đổi hình và tiếng, không đổi chỉ số. Mua một lần, mặc mãi.",
+    "topupEmpty": "Tiệm may chưa bày áo nào.",
+    "topupTry": "Thử",
+    "passSkin": "Áo cuối Pass",
+    "passSkinLevel": "Cấp {n} nhánh trả phí",
+    "passSkinOwned": "Đã có áo, ô này đổi thành quà khác",
+    "preview": "Xem thử",
+    "previewTitle": "Xem thử",
+    "tabArt": "Tranh",
+    "tabMotion": "Động tác",
+    "dummyName": "Bù Nhìn",
+    "tabSkill": "Chiêu",
+    "buyNow": "Mua",
+    "autoPlay": "Tự chạy"
+  }
+}

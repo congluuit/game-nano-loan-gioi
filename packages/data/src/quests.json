@@ -1,0 +1,31 @@
+{
+  "activity": {
+    "max": 100,
+    "milestones": [
+      { "at": 20, "reward": [{ "item": "vang", "qty": 20000 }, { "item": "kimcuong", "qty": 20 }] },
+      { "at": 40, "reward": [{ "item": "kinhnghiem", "qty": 3000 }, { "item": "kimcuong", "qty": 20 }] },
+      { "at": 60, "reward": [{ "item": "da_cuonghoa", "qty": 20 }, { "item": "kimcuong", "qty": 20 }] },
+      { "at": 80, "reward": [{ "item": "da_dotpha", "qty": 10 }, { "item": "kimcuong", "qty": 20 }] },
+      { "at": 100, "reward": [{ "item": "phu_thienthu", "qty": 1 }, { "item": "kimcuong", "qty": 20 }] }
+    ]
+  },
+  "weekly": {
+    "milestones": [
+      { "at": 100, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "vang", "qty": 100000 }] },
+      { "at": 200, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "kinhnghiem", "qty": 20000 }] },
+      { "at": 300, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "phu_thienthu", "qty": 1 }] },
+      { "at": 400, "reward": [{ "item": "kimcuong", "qty": 50 }, { "item": "da_dotpha", "qty": 40 }] },
+      { "at": 500, "reward": [{ "item": "kimcuong", "qty": 100 }, { "item": "phu_thienthu", "qty": 1 }, { "item": "linh_thucthinh", "qty": 1 }, { "item": "trung_linhthu", "qty": 5 }] }
+    ]
+  },
+  "daily": [
+    { "id": "d_idle", "event": "idle_claimed", "target": 1, "points": 10, "goto": "home" },
+    { "id": "d_battle", "event": "battle_end", "target": 3, "points": 15, "goto": "campaign" },
+    { "id": "d_stage", "event": "stage_cleared", "target": 2, "points": 15, "goto": "campaign" },
+    { "id": "d_gacha", "event": "gacha_pulled", "target": 1, "points": 10, "goto": "summon", "feature": "summon" },
+    { "id": "d_level", "event": "hero_leveled", "target": 3, "points": 10, "goto": "heroes" },
+    { "id": "d_login", "event": "login_claimed", "target": 1, "points": 10, "goto": "login" },
+    { "id": "d_enhance", "event": "equip_enhanced", "target": 1, "points": 15, "goto": "equipment", "feature": "equipment" },
+    { "id": "d_dungeon", "event": "dungeon_cleared", "target": 2, "points": 15, "goto": "dungeon", "feature": "dungeon_gold" }
+  ]
+}

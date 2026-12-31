@@ -1,0 +1,33 @@
+{
+  "$comment": "Ải Vô Tận theo mùa (quy ước ở endless.ts). epoch là đầu mùa 1, trùng ngày mở chương 15 (release.json) và là 05:00 thứ Hai; mỗi mùa days ngày. chapters là vòng chương cho hồ địch, boss, nền theo mùa: đổi mùa thì đổi phe địch chứ không đổi độ khó, vì lực mỗi tầng giải ngược theo enemy như Tháp. enemy.points tầng 1 đo bằng packages/data/scripts/endless.ts: đội vừa hết ải 450 qua khoảng 20 tầng, đội ngày 120 của người nạp vừa khoảng 45 tầng. Thưởng tầng nhỏ vì leo lại mỗi mùa; phần chính là treo máy và hạng mùa (online/boards.json endless).",
+  "feature": "endless",
+  "epoch": "2027-01-18T05:00:00+07:00",
+  "days": 28,
+  "maxTime": 90,
+  "chapters": [15, 11, 12, 13, 14],
+  "enemy": {
+    "points": [{ "floor": 1, "stage": 435, "power": 180000 }],
+    "levelPerFloor": 0.5,
+    "starEvery": 20,
+    "powerGrowth": 0.025,
+    "teamSize": 5,
+    "monsters": [1, 2],
+    "bossEscorts": 3,
+    "bossLevel": 2,
+    "bossPower": 1.15,
+    "roleCap": 2,
+    "healerPower": 0.6,
+    "heroPower": { "son_tinh": 0.75, "lo_tri_tham": 0.8, "hoa_thuong_thieu_lam": 0.85, "chu_cuoi": 0.75, "thuy_tinh": 0.75, "lac_long_quan": 0.85, "bach_cot_tinh": 0.7 }
+  },
+  "reward": [
+    { "item": "vang", "qty": 8000 },
+    { "item": "kinhnghiem", "qty": 5000 }
+  ],
+  "milestoneEvery": 10,
+  "milestones": [
+    { "from": 10, "reward": [{ "item": "kimcuong", "qty": 30 }, { "item": "da_dotpha", "qty": 10 }] },
+    { "from": 50, "reward": [{ "item": "kimcuong", "qty": 40 }, { "item": "da_dotpha", "qty": 15 }, { "item": "linh_thucthinh", "qty": 1 }] }
+  ],
+  "idle": { "every": 10, "add": 0.02, "cap": 0.2, "items": ["vang", "kinhnghiem", "da_cuonghoa", "da_dotpha"] },
+  "sweepBack": 20
+}

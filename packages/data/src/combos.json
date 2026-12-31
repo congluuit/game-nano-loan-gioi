@@ -1,0 +1,302 @@
+{
+  "$comment": "Hợp Kích. rules: partnerRage là nộ tối thiểu của người kia, maxPerBattle số lần mỗi cặp mỗi trận, mult hệ số nhân damage của hai tuyệt kỹ (cặp ghi mult thì thay). extra là hiệu ứng người mở (người tung tuyệt kỹ trước) tung thêm. Dò bằng packages/data/test/combo-balance.test.ts (64 seed, đường gốc tắt cờ lệch 41 đến 59%): trung bình 14 cặp khoảng 54%, bộ Cao Thủ 44 đến 74%. Cặp đỡ đòn, hồi máu dùng extra trả nộ, khiên thay vì nhân sát thương; không cho hai cặp cùng bộ cùng trả nộ (nuôi nhau thành vòng).",
+  "rules": {
+    "partnerRage": 80,
+    "maxPerBattle": 2,
+    "mult": 1.15
+  },
+  "combos": [
+    {
+      "id": "hk_xich_bich",
+      "name": "Đông Phong Xích Bích",
+      "sub": "người mượn gió, người châm lửa, công ai nấy kể",
+      "heroes": [
+        "gia_cat_luong",
+        "chu_du"
+      ],
+      "vfx": "combo_hk_xich_bich",
+      "color": "#c8553d",
+      "mult": 1.05,
+      "extra": [
+        {
+          "kind": "dot",
+          "target": "allEnemies",
+          "dot": "burn",
+          "pct": 0.05,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "hk_tieu_dao",
+      "name": "Uy Chấn Tiêu Dao",
+      "sub": "tám trăm quân, mười vạn người chạy, sếp chỉ cần ký duyệt",
+      "heroes": [
+        "tao_thao",
+        "truong_lieu"
+      ],
+      "vfx": "combo_hk_tieu_dao",
+      "color": "#5b6b8c",
+      "extra": [
+        {
+          "kind": "control",
+          "target": "frontRow",
+          "status": "stun",
+          "turns": 1,
+          "chance": 0.6
+        }
+      ]
+    },
+    {
+      "id": "hk_do_doc",
+      "name": "Hai Đời Đô Đốc",
+      "sub": "nghề đốt trại địch, truyền từ sếp cũ sang sếp mới",
+      "heroes": [
+        "chu_du",
+        "luc_ton"
+      ],
+      "vfx": "combo_hk_do_doc",
+      "color": "#d0703a",
+      "mult": 1.2,
+      "extra": [
+        {
+          "kind": "dot",
+          "target": "backRow",
+          "dot": "burn",
+          "pct": 0.12,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "hk_chan_gia",
+      "name": "Chân Giả Mỹ Hầu",
+      "sub": "hai con khỉ một cây gậy, Phật Tổ cũng phải soi kỹ",
+      "heroes": [
+        "ton_ngo_khong",
+        "luc_nhi_mi_hau"
+      ],
+      "vfx": "combo_hk_chan_gia",
+      "color": "#b08a3e",
+      "mult": 1.1,
+      "extra": [
+        {
+          "kind": "markTarget",
+          "target": "highestAtkEnemy",
+          "pct": 0.2,
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "hk_thien_binh",
+      "name": "Thiên Binh Song Tướng",
+      "sub": "nhà trời cử hai người đi bắt một con khỉ",
+      "heroes": [
+        "na_tra",
+        "nhi_lang_than"
+      ],
+      "vfx": "combo_hk_thien_binh",
+      "color": "#c04848",
+      "mult": 1.0,
+      "extra": [
+        {
+          "kind": "control",
+          "target": "random2",
+          "status": "stun",
+          "turns": 1,
+          "chance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "hk_phong_than",
+      "name": "Phong Thần Bảng",
+      "sub": "một người ghi tên lên bảng, một người cố xóa tên mình",
+      "heroes": [
+        "khuong_tu_nha",
+        "dat_ky"
+      ],
+      "vfx": "combo_hk_phong_than",
+      "color": "#8a5a9e",
+      "extra": [
+        {
+          "kind": "control",
+          "target": "highestAtkEnemy",
+          "status": "silence",
+          "turns": 2,
+          "chance": 1
+        }
+      ],
+      "mult": 1.2
+    },
+    {
+      "id": "hk_chu_to",
+      "name": "Chủ Tớ Đại Danh",
+      "sub": "ông chủ ra tay, gia nô ra chân, cả phủ ra trận",
+      "heroes": [
+        "lu_tuan_nghia",
+        "yen_thanh"
+      ],
+      "vfx": "combo_hk_chu_to",
+      "color": "#4f7a5a",
+      "mult": 1.0,
+      "extra": [
+        {
+          "kind": "shield",
+          "target": "allAllies",
+          "pctMaxHp": 0.03,
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "hk_da_tru_lam",
+      "name": "Rừng Dã Trư",
+      "sub": "đang bị áp giải thì sư huynh nhảy ra từ bụi rậm",
+      "heroes": [
+        "lam_xung",
+        "lo_tri_tham"
+      ],
+      "vfx": "combo_hk_da_tru_lam",
+      "color": "#6e7d3a",
+      "mult": 1.25,
+      "extra": [
+        {
+          "kind": "control",
+          "target": "frontRow",
+          "status": "stun",
+          "turns": 1,
+          "chance": 0.6
+        },
+        {
+          "kind": "rage",
+          "target": "allAllies",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "hk_than_hanh",
+      "name": "Thần Hành Truyền Thư",
+      "sub": "quân sư viết thư, người chạy thư đến trước cả lúc viết",
+      "heroes": [
+        "ngo_dung",
+        "doi_tong"
+      ],
+      "vfx": "combo_hk_than_hanh",
+      "color": "#5a8a8a",
+      "extra": [
+        {
+          "kind": "rage",
+          "target": "allAllies",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "id": "hk_kiem_go",
+      "name": "Thầy Trò Kiếm Gỗ",
+      "sub": "thầy về hưu, trò không dám nói, kiếm thì nói hộ",
+      "heroes": [
+        "kiem_thanh_ve_huu",
+        "kiem_khach_huong_noi"
+      ],
+      "vfx": "combo_hk_kiem_go",
+      "color": "#7a8a9a",
+      "extra": [
+        {
+          "kind": "damage",
+          "target": "lowestHpEnemy",
+          "mult": 0.8
+        }
+      ]
+    },
+    {
+      "id": "hk_thuoc_gia",
+      "name": "Chốt Đơn Thuốc Lạ",
+      "sub": "giáo chủ lên sóng, lang băm chốt đơn, khán giả tự chịu",
+      "heroes": [
+        "giao_chu_livestream",
+        "lang_bam_giang_ho"
+      ],
+      "vfx": "combo_hk_thuoc_gia",
+      "color": "#9a6a8a",
+      "mult": 1.05,
+      "extra": [
+        {
+          "kind": "dot",
+          "target": "random3",
+          "dot": "poison",
+          "pct": 0.05,
+          "seconds": 5
+        }
+      ]
+    },
+    {
+      "id": "hk_chinh_phai",
+      "name": "Chính Phái Liên Minh",
+      "sub": "một bên xin cơm, một bên tụng kinh, cùng nhau giữ đạo",
+      "heroes": [
+        "bang_chu_an_xin",
+        "ni_co_nga_mi"
+      ],
+      "vfx": "combo_hk_chinh_phai",
+      "color": "#8a7a5a",
+      "mult": 1.15,
+      "extra": [
+        {
+          "kind": "damage",
+          "target": "allEnemies",
+          "mult": 0.6
+        },
+        {
+          "kind": "heal",
+          "target": "allAllies",
+          "mult": 0,
+          "pctMaxHp": 0.08
+        }
+      ]
+    },
+    {
+      "id": "hk_nuoc_dang",
+      "name": "Nước Dâng Núi Cao",
+      "sub": "đánh nhau mỗi năm một lần, năm nay đánh cùng phe",
+      "heroes": [
+        "son_tinh",
+        "thuy_tinh"
+      ],
+      "vfx": "combo_hk_nuoc_dang",
+      "color": "#3e6e8e",
+      "mult": 1.1,
+      "extra": [
+        {
+          "kind": "slow",
+          "target": "allEnemies",
+          "pct": 0.15,
+          "seconds": 4
+        }
+      ]
+    },
+    {
+      "id": "hk_tram_trung",
+      "name": "Bọc Trăm Trứng",
+      "sub": "năm mươi con lên núi, năm mươi con xuống biển, cả nhà ra quân",
+      "heroes": [
+        "lac_long_quan",
+        "au_co"
+      ],
+      "vfx": "combo_hk_tram_trung",
+      "color": "#a07a3a",
+      "extra": [
+        {
+          "kind": "shield",
+          "target": "allAllies",
+          "pctMaxHp": 0.05,
+          "seconds": 5
+        }
+      ],
+      "mult": 1.0
+    }
+  ]
+}

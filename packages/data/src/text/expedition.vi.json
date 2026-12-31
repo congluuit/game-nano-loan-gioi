@@ -1,0 +1,27 @@
+{
+  "$comment": "Chữ Đi Công Tác. Giữ đủ khóa của ExpeditionText; missions khóa theo id trong expeditions.json.",
+  "title": "Đi Công Tác",
+  "intro": "Tướng ngồi chơi trong kho thì cử đi công tác. Đi đủ giờ, về nộp quà cho sếp.",
+  "send": "Cử đi",
+  "claim": "Nhận quà",
+  "claimAll": "Nhận hết",
+  "refresh": "Xin đơn khác",
+  "empty": "Hết đơn công tác hôm nay. Mai phòng nhân sự giao tiếp.",
+  "busy": "Đang trực đội hình",
+  "away": "Đang đi công tác",
+  "met": "Đúng người đúng việc, quà thêm",
+  "missions": {
+    "tamquoc": { "name": "Họp Đào Viên", "desc": "Họp kết nghĩa định kỳ. Cần người Tam Quốc ngồi đầu bàn." },
+    "thanma": { "name": "Đi Thỉnh Kinh Hộ", "desc": "Đường xa, yêu quái nhiều, công tác phí ít. Cần người Thần Ma." },
+    "luongson": { "name": "Tụ Nghĩa Quán Nhậu", "desc": "Bàn chuyện đại sự ở quán đầu dốc. Cần người Lương Sơn trả tiền." },
+    "giangho": { "name": "Đại Hội Võ Lâm", "desc": "Ngồi nghe phát biểu ba tiếng. Cần người Giang Hồ chịu được." },
+    "datviet": { "name": "Hội Làng", "desc": "Làng mở hội, thiếu người kéo co. Cần người Đất Việt." },
+    "tank": { "name": "Đứng Chắn Cửa", "desc": "Đứng cửa kho cho khỏi ai mượn đồ không trả. Cần một tướng Đỡ đòn." },
+    "warrior": { "name": "Bốc Vác Kho Lương", "desc": "Kho về hàng, xe không có thang. Cần một tướng Chiến binh." },
+    "assassin": { "name": "Đi Rình Đối Thủ", "desc": "Xem đối thủ ăn trưa món gì. Cần một tướng Sát thủ đi nhẹ." },
+    "mage": { "name": "Sửa Máy Phát Phép", "desc": "Máy kêu to, phép ra yếu. Cần một tướng Pháp sư biết bấm nút." },
+    "support": { "name": "Chạy Việc Hậu Cần", "desc": "Mua trà, in giấy, đặt cơm cho cả phòng. Cần một tướng Hỗ trợ." },
+    "healer": { "name": "Trạm Xá Dã Chiến", "desc": "Cả xóm xếp hàng khám cảm cúm. Cần một tướng Hồi máu." },
+    "control": { "name": "Giữ Trật Tự Chợ Phiên", "desc": "Chợ đông, mặc cả to tiếng. Cần hai tướng Khống chế." }
+  }
+}

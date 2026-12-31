@@ -1,0 +1,92 @@
+{
+ "frames": [
+  {
+   "name": "st_bubble",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    4,
+    4,
+    380,
+    508
+   ],
+   "max": 256
+  },
+  {
+   "name": "st_star",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    388,
+    4,
+    764,
+    508
+   ],
+   "max": 112
+  },
+  {
+   "name": "st_heart",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    772,
+    4,
+    1148,
+    508
+   ],
+   "max": 128
+  },
+  {
+   "name": "st_reticle",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    1156,
+    4,
+    1532,
+    508
+   ],
+   "max": 160
+  },
+  {
+   "name": "st_bubbles",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    4,
+    516,
+    380,
+    1020
+   ],
+   "max": 144
+  },
+  {
+   "name": "st_frost",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    388,
+    516,
+    764,
+    1020
+   ],
+   "max": 192
+  },
+  {
+   "name": "st_shards",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    772,
+    516,
+    1148,
+    1020
+   ],
+   "max": 192
+  },
+  {
+   "name": "st_chevron",
+   "sheet": "status_sheet_v1.png",
+   "box": [
+    1156,
+    516,
+    1532,
+    1020
+   ],
+   "max": 128
+  }
+ ]
+}
